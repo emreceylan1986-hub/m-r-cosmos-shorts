@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-11-28T21:14:07.623152+00:00",
+  "uretim_zamani": "2026-11-29T18:12:36.938393+00:00",
   "haberler": [
     {
-      "baslik": "K2-72e's Secret: A Habitable World Receiving Twice As Much Starlight As Mars",
-      "url": "https://en.wikipedia.org/wiki/K2-72e",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Kepler-186f Vs Earth: Could Alien Life Live In A Red Sun's Glow?",
-      "url": "https://en.wikipedia.org/wiki/Kepler-186f",
+      "baslik": "Sun's Core Vs Outer Corona: Which Is Hotter?",
+      "url": "https://en.wikipedia.org/wiki/Coronal_heating_problem",
       "kaynak": "gemini-fallback",
       "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Kepler-452b Vs Sun: Earth's Bigger Cousin Orbits A Star 20 Percent Brighter",
-      "url": "https://en.wikipedia.org/wiki/Kepler-452b",
-      "kaynak": "gemini-fallback",
-      "skor": 996,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
