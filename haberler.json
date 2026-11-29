@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-11-29T19:15:10.631379+00:00",
+  "uretim_zamani": "2026-11-29T21:16:37.242358+00:00",
   "haberler": [
     {
-      "baslik": "Sun Vs Black Hole: Core Density Battle",
+      "baslik": "Sun's Secret Core: Vs Surface Temperature Battle",
       "url": "https://en.wikipedia.org/wiki/Sun",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Oumuamua's Secret: The First Visitor Faster Than Our Sun",
-      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
