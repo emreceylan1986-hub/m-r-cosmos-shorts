@@ -6,6 +6,7 @@ Akış (her adım terminale yazılır):
     2) MP3 süresi mutagen ile okunur
     3) Senaryo Gemini'ye verilir → 3 görsel arama anahtar kelimesi çıkarılır
     4) Pexels Videos API'den her keyword için 9:16 portrait HD klip indirilir
+       (bulunamazsa/QC red olursa NASA arşivi → Wikimedia fotoğrafı)
     5) Her klip MP3 süresinin 1/3'üne ffmpeg ile kırpılır + 1080×1920'a normalize
     6) ffmpeg concat ile birleştirilir
     7) MP3 ses parçası ffmpeg ile mux'lenir → final 1080×1920 MP4
@@ -382,6 +383,197 @@ ASGARI_GORSEL_GENISLIK = 800
 ASGARI_GORSEL_YUKSEKLIK = 1000
 
 
+# 🔴🔴 29 KAS 2026 — NASA GÖRSEL ARŞİVİ: CB'NİN KÖK SORUNUNA ÇÖZÜM
+# ÖLÇÜM (193 vision QC kaydı, 19-28 Kas, iki kanal):
+#   Akasha     : vision skor ort 6,73 · >=6 geçen %71
+#   CosmoBytes : vision skor ort 3,77 · >=6 geçen %32
+# Kelime bazında: calm 9,00 · burning 9,00 · dramatic 8,83 · candle 8,00 (AK sözlüğü)
+#            vs  nasa 3,24 (n=25) · moon 3,07 · planet 3,22 · nebula 3,00 ·
+#                supernova 3,00 · ganymede 1,75 (CB sözlüğü)
+# TEŞHİS: Pexels bir YAŞAM TARZI/DOĞA kütüphanesi — uzay stoğu YOK. AK'nin konusu
+# (mum, ışık, yağmur, pencere) tam Pexels'in güçlü olduğu alan; CB'nin konusu orada
+# hiç yok. Sorun sorgu YAZIMI değil, KAYNAĞIN KONUYA UYMAMASI.
+# ➡️ Pexels red olunca Wikimedia'dan ÖNCE NASA arşivi denenir.
+#
+# TELİF: NASA/JPL görselleri kamu malı; arama yanıtında 'rights' alanı boş geliyor,
+# atıf tavsiye ediliyor (zorunlu değil). Anahtar/kayıt gerekmez.
+#
+# ⚠️ GEMINI VISION QC BU YOLDA KOŞMUYOR — bilerek:
+#   (1) NASA arşivi konuya göre insan eliyle etiketli; 'ganymede' sorgusuna dönen
+#       görsel GERÇEKTEN Ganymede. QC, Pexels'in 'nebula'ya dans eden insan
+#       döndürmesini yakalamak için var.
+#   (2) CB'nin konusu uzay; NASA'dan gelen her kare kanalın konusunda.
+#   (3) Gemini kotası dar — her 5 klipten 1'i hâlihazırda denetimsiz geçiyor;
+#       ikinci bir vision çağrısı o oranı büyütür.
+#   Wikimedia yolunda da QC koşmuyor, yani davranış tutarlı.
+NASA_ARAMA_URL = "https://images-api.nasa.gov/search"
+NASA_VARLIK_URL = "https://images-assets.nasa.gov/image"
+NASA_ADAY_SAYISI = 25          # arama sayfası (alaka sırasına göre gelir)
+# 29 Kas ölçümü: 'ganymede' için dikey kadraja yetecek ilk görsel aramanın
+# 14. sırasındaydı (PIA02574, 1026×1748). 10'da kesilince hiç bulunamıyordu.
+NASA_OLCU_AZAMI = 18           # kaç adayın metadata.json'ı okunsun (istek tasarrufu)
+# Asıl süzgeç NASA_KALITE_ASGARI; bu yalnız 100×100 ikonları eler. Wikimedia'nın
+# 800×1000 kuralı buraya KOYULMADI: 786×1722'lik dikey bir kare o kuralla
+# reddediliyordu, oysa kırpma kalitesi 0,73 — kullanılabilir.
+NASA_ASGARI_KENAR = 600
+NASA_KAPSAM_ASGARI = 20        # arşivde bu kadar sonuç yoksa konu NASA'da yok demektir
+# 🔴 29 Kas — NASA ARŞİVİ SADECE GÖKBİLİM DEĞİL: 'moon surface' sorgusu ilk 8
+# sonucun tamamını donanım/tesis fotoğrafı döndürdü (GRC 'Fission Surface Power'
+# = laboratuvarda ısı borusu, KSC tesis kareleri). Kelime süzgeci bunu geçiriyordu
+# çünkü başlıkta 'surface' var. Merkez + Photojournal kimliği ayrımı temiz yapıyor:
+#   gökbilim sorguları → JPL/GSFC, kimlik 'PIA…' (puan 2-3)
+#   'moon surface'     → JSC/GRC/KSC, kimlik 'as11-…'/'KSC-…' (puan 0)
+# Puanı 2'nin altındaki aday ALINMAZ; NASA zayıfsa Wikimedia zaten sırada.
+NASA_GOKBILIM_MERKEZLERI = ("JPL", "GSFC", "MSFC", "STSCI")
+NASA_ASGARI_PUAN = 2
+# Photojournal'da güzel kareler kadar harita/mozaik/şema da var ('Io Culann-Tohil
+# Region in Color' siyah boşluklu bir mozaik, üstünde 100 km cetveli). Bunlar
+# ELENMİYOR (bazen tek seçenek) ama sona atılıyor; önce düz görsel denenir.
+# 'Artist Concept' listede YOK — illüstrasyonlar çoğu zaman en güzel kareler.
+NASA_SEMA_SOZCUKLERI = ("map", "montage", "mosaic", "diagram", "chart", "graph",
+                        "plot ", "topograph", "schematic", "stereo", "index",
+                        "sketch", "cross section", "cutaway", "comparison",
+                        # 29 Kas: 'Odyssey over Martian Sunrise, 3-D Artist
+                        # Concept' anaglif stereo cikti — gozlukssuz kirmizi/mavi
+                        # hayalet gorunuyor. Kareyi gorene kadar fark etmedim.
+                        "3-d", "3d ", "anaglyph",
+                        # 'Flattening of Brown Dwarf, Jupiter and Saturn
+                        # (Illustration)' uzerinde INGILIZCE yazi vardi
+                        # ("9.8 hour rotation"). Infografikler boyle etiketli;
+                        # "artist concept" LISTEDE YOK, onlar cogu zaman en
+                        # guzel kareler ve uzerlerinde yazi olmuyor.
+                        "illustration", "infographic")
+NASA_AZAMI_BAYT = 20 * 1024 * 1024
+# 9:16'ya kırpınca kalan genişlik / 1080. 1,0 = hiç şişirme yok.
+NASA_KALITE_IDEAL = 1.0
+NASA_KALITE_ASGARI = 0.55
+
+
+def _nasa_kirpma_kalitesi(w: int, h: int) -> float:
+    """Görsel 9:16'ya ortadan kırpıldığında kalan genişliğin 1080'e oranı.
+    Geniş panoramalar (1594×797) burada düşük puan alır: dikey kadrajda
+    genişliğin %72'si gider, kalan parça 1080'e şişerken bulanıklaşır."""
+    if w <= 0 or h <= 0:
+        return 0.0
+    kirpma_genislik = min(w, h * HEDEF_GENISLIK / HEDEF_YUKSEKLIK)
+    return kirpma_genislik / HEDEF_GENISLIK
+
+
+def _nasa_gokbilim_puani(nasa_id: str, merkez: str) -> int:
+    """Bu kayıt gökbilim görseli mi, donanım/tesis fotoğrafı mı? (0-3)"""
+    puan = 0
+    ust = (merkez or "").upper()
+    if ust.startswith(NASA_GOKBILIM_MERKEZLERI):
+        puan += 2
+    if (nasa_id or "").upper().startswith("PIA"):   # JPL Photojournal = gezegen arşivi
+        puan += 1
+    return puan
+
+
+def _nasa_olculer(nasa_id: str) -> tuple:
+    """metadata.json'dan (genişlik, yükseklik). Okunamazsa (0, 0)."""
+    try:
+        y = istek_yap(f"{NASA_VARLIK_URL}/{nasa_id}/metadata.json",
+                      headers={"User-Agent": "MR-Studio-Montajci/1.0"},
+                      timeout=ISTEK_ZAMAN_ASIMI, _denemeler=2)
+        y.raise_for_status()
+        m = y.json()
+        w = int(m.get("File:ImageWidth") or m.get("EXIF:ImageWidth") or 0)
+        h = int(m.get("File:ImageHeight") or m.get("EXIF:ImageHeight") or 0)
+        return w, h
+    except Exception:
+        return 0, 0
+
+
+def nasa_foto_indir(keyword: str, foto_hedef: Path) -> dict:
+    """NASA görsel arşivinden keyword için en alakalı+en temiz kareyi indir."""
+    import re as _re
+    yanit = istek_yap(
+        NASA_ARAMA_URL,
+        params={"q": keyword, "media_type": "image", "page_size": NASA_ADAY_SAYISI},
+        headers={"User-Agent": "MR-Studio-Montajci/1.0"},
+        timeout=ISTEK_ZAMAN_ASIMI,
+    )
+    yanit.raise_for_status()
+    koleksiyon = (yanit.json().get("collection") or {})
+    toplam = int(((koleksiyon.get("metadata") or {}).get("total_hits")) or 0)
+    if toplam < NASA_KAPSAM_ASGARI:
+        raise RuntimeError(f"'{keyword}' NASA arşivinde yok (yalnız {toplam} sonuç).")
+
+    # alaka: sorgudaki 4+ harfli kelimelerden biri başlık/açıklama/etikette geçmeli
+    kelimeler = _re.findall(r"[a-z]{4,}", keyword.lower())
+    adaylar = []
+    for oge in (koleksiyon.get("items") or []):
+        veri = (oge.get("data") or [{}])[0]
+        orig = [l.get("href") for l in (oge.get("links") or [])
+                if "~orig." in (l.get("href") or "")]
+        if not orig or not veri.get("nasa_id"):
+            continue
+        metin = " ".join([
+            veri.get("title") or "",
+            veri.get("description") or "",
+            " ".join(veri.get("keywords") or []),
+        ]).lower()
+        if kelimeler and not any(k in metin for k in kelimeler):
+            continue
+        puan = _nasa_gokbilim_puani(veri["nasa_id"], veri.get("center") or "")
+        if puan < NASA_ASGARI_PUAN:
+            continue
+        adaylar.append({"nasa_id": veri["nasa_id"], "url": orig[0],
+                        "title": veri.get("title") or veri["nasa_id"],
+                        "center": veri.get("center") or "", "puan": puan,
+                        "sema": any(w in (veri.get("title") or "").lower()
+                                    for w in NASA_SEMA_SOZCUKLERI)})
+    if not adaylar:
+        raise RuntimeError(f"'{keyword}' için NASA'da gökbilim görseli yok "
+                           f"(dönenler donanım/tesis karesi).")
+    # kararlı sıralama: alaka sırası korunur, yalnız şemalar sona kayar
+    adaylar.sort(key=lambda a: a["sema"])
+
+    # alaka sırasında yürü: ideal kaliteyi bulan ilk adayı AL (alaka > çözünürlük),
+    # bulamazsan ölçülenler arasından en iyisini kullan.
+    en_iyi = None
+    for aday in adaylar[:NASA_OLCU_AZAMI]:
+        w, h = _nasa_olculer(aday["nasa_id"])
+        if w < NASA_ASGARI_KENAR or h < NASA_ASGARI_KENAR:
+            continue
+        kalite = _nasa_kirpma_kalitesi(w, h)
+        if kalite < NASA_KALITE_ASGARI:
+            continue
+        aday.update({"w": w, "h": h, "kalite": kalite})
+        # Siralama: once sema OLMAYAN, sonra yuksek kalite. 29 Kas'ta yalniz
+        # kaliteye bakiyordum; 'rotating planet' icin 4000x4000'lik anaglif
+        # stereo kare (kalite 2,08) temiz kareleri doveriyordu.
+        if kalite >= NASA_KALITE_IDEAL and not aday["sema"]:
+            en_iyi = aday
+            break
+        if en_iyi is None or (aday["sema"], -kalite) < (en_iyi["sema"], -en_iyi["kalite"]):
+            en_iyi = aday
+    if en_iyi is None:
+        raise RuntimeError(f"'{keyword}' için NASA'da dikey kadraja yetecek görsel yok.")
+
+    indirme = istek_yap(en_iyi["url"], stream=True, timeout=INDIRME_ZAMAN_ASIMI,
+                        headers={"User-Agent": "MR-Studio-Montajci/1.0"})
+    indirme.raise_for_status()
+    uzunluk = int(indirme.headers.get("Content-Length") or 0)
+    if uzunluk > NASA_AZAMI_BAYT:
+        raise RuntimeError(f"NASA görseli fazla büyük ({uzunluk // (1 << 20)} MB).")
+    yazilan = 0
+    with open(foto_hedef, "wb") as f:
+        for parca in indirme.iter_content(chunk_size=1 << 15):
+            yazilan += len(parca)
+            if yazilan > NASA_AZAMI_BAYT:      # Content-Length yoksa akışta kes
+                raise RuntimeError("NASA görseli fazla büyük (akış kesildi).")
+            f.write(parca)
+    print(f"   ↳ NASA '{keyword}' → {en_iyi['title'][:40]} "
+          f"({en_iyi['w']}×{en_iyi['h']}, kalite {en_iyi['kalite']:.2f}, "
+          f"{en_iyi['center'] or 'NASA'})")
+    return {"keyword": keyword, "url": en_iyi["url"],
+            "boyut": (en_iyi["w"], en_iyi["h"]), "kaynak": "nasa",
+            "title": en_iyi["title"], "nasa_id": en_iyi["nasa_id"]}
+
+
+
 def wikimedia_foto_indir(keyword: str, foto_hedef: Path) -> dict:
     """Wikimedia Commons'tan keyword için en alakalı portrait fotoğrafı indir."""
     sonuc = istek_yap(
@@ -494,9 +686,10 @@ def _gorsel_qc_gecer_mi(klip_yolu: Path, keyword: str, baslik: str = "",
 def gorsel_kaynak_indir(keyword: str, hedef: Path, sure_sn: float, api_key: str, sira: int = 2,
                          baslik: str = "") -> dict:
     """
-    Önce Pexels video; başarısız olursa Wikimedia foto → Ken Burns video.
-    Faz 7: Gemini Vision QC — Pexels klibi konuyla eşleşmiyorsa Wikimedia'ya düş.
-    Wikimedia da fail olursa Pexels'i ZORLA kullanır (pipeline'ı koparma).
+    Sıra: Pexels video → NASA foto → Wikimedia foto → son çare Pexels(QC-red).
+    Faz 7: Gemini Vision QC — Pexels klibi konuyla eşleşmiyorsa fotoğrafa düşer.
+    29 Kas: araya NASA arşivi girdi (CB'de Pexels uzay klibi bulamıyor, ölçüm
+    yukarıda NASA_ARAMA_URL başlığında). Hiçbiri olmazsa Pexels'i ZORLA kullanır.
     """
     # 1. Pexels deneme (QC ile)
     pexels_bilgi = None
@@ -505,7 +698,7 @@ def gorsel_kaynak_indir(keyword: str, hedef: Path, sure_sn: float, api_key: str,
         pexels_bilgi = pexels_video_indir(keyword, hedef, api_key)
         _esik = QC_ESIK_HOOK if sira == 1 else QC_ESIK_DIGER
         if hedef.exists() and not _gorsel_qc_gecer_mi(hedef, keyword, baslik, _esik):
-            print(f"   ↳ Pexels '{keyword}' konuyla eşleşmedi (QC red) — Wikimedia denenecek")
+            print(f"   ↳ Pexels '{keyword}' konuyla eşleşmedi (QC red) — NASA denenecek")
             # Backup'a kaydet, sonra zorla geri yüklemek için
             backup = hedef.with_suffix(".pexels_backup.mp4")
             import shutil as _sh
@@ -513,14 +706,29 @@ def gorsel_kaynak_indir(keyword: str, hedef: Path, sure_sn: float, api_key: str,
             qc_passed = False
             hedef.unlink(missing_ok=True)
     except (requests.RequestException, RuntimeError) as e:
-        print(f"   ↳ Pexels '{keyword}' bulunamadı ({str(e)[:80]}) → Wikimedia denenecek")
+        print(f"   ↳ Pexels '{keyword}' bulunamadı ({str(e)[:80]}) → NASA denenecek")
         qc_passed = False
 
     if qc_passed and pexels_bilgi:
         return pexels_bilgi
 
-    # 2. Wikimedia deneme
     foto = hedef.with_suffix(".jpg")
+
+    # 2. NASA arşivi (29 Kas) — Pexels'te uzay stoğu yok, NASA'da var.
+    #    Wikimedia'dan ÖNCE denenir: NASA konuya göre etiketli ve çözünürlüğü yüksek.
+    #    Wikimedia'nın "portrait olmayan görseli alma" filtresi BURAYA UYGULANMAZ;
+    #    NASA kareleri kare/yatay geliyor, kadraj kaybı _nasa_kirpma_kalitesi ile
+    #    ölçülüyor ve Ken Burns zaten 1080×1920'ye çeviriyor.
+    try:
+        bilgi = nasa_foto_indir(keyword, foto)
+        foto_video_yap(foto, hedef, sure_sn)
+        bilgi["sure"] = sure_sn
+        bilgi["fotograf"] = f"NASA: {bilgi.get('title','?')[:30]}"
+        return bilgi
+    except Exception as e:
+        print(f"   ↳ NASA '{keyword}' fail ({str(e)[:80]}) → Wikimedia denenecek")
+
+    # 3. Wikimedia deneme
     try:
         bilgi = wikimedia_foto_indir(keyword, foto)
         foto_video_yap(foto, hedef, sure_sn)
@@ -530,7 +738,7 @@ def gorsel_kaynak_indir(keyword: str, hedef: Path, sure_sn: float, api_key: str,
     except Exception as e:
         print(f"   ↳ Wikimedia '{keyword}' de fail ({str(e)[:80]})")
 
-    # 3. Son çare: Pexels backup'ı zorla kullan (QC red olsa bile)
+    # 4. Son çare: Pexels backup'ı zorla kullan (QC red olsa bile)
     backup = hedef.with_suffix(".pexels_backup.mp4")
     if backup.exists():
         print(f"   ↳ Son çare: Pexels QC-red klibi zorla kullan")
@@ -544,8 +752,8 @@ def gorsel_kaynak_indir(keyword: str, hedef: Path, sure_sn: float, api_key: str,
         _zorla.setdefault("boyut", (HEDEF_GENISLIK, HEDEF_YUKSEKLIK))
         return _zorla
 
-    # 4. Hiç bulunamadıysa exception
-    raise RuntimeError(f"'{keyword}' için ne Pexels ne Wikimedia bulundu")
+    # 5. Hiç bulunamadıysa exception
+    raise RuntimeError(f"'{keyword}' için ne Pexels ne NASA ne Wikimedia bulundu")
 
 
 def pexels_video_indir(keyword: str, hedef: Path, api_key: str) -> dict:
@@ -749,7 +957,7 @@ def main() -> int:
         for k in keywords:
             _alt(k)
 
-        _adim(4, f"Görsel kaynak (Pexels → Wikimedia fallback) — klip başına {klip_basina:.2f} sn...")
+        _adim(4, f"Görsel kaynak (Pexels → NASA → Wikimedia) — klip başına {klip_basina:.2f} sn...")
         ham_klipler: list[Path] = []
         kaynak_foto_mu: list[bool] = []
         zayif_hook_mu: list[bool] = []   # 18 Eki: fotograf VEYA QC-red klip
@@ -759,7 +967,10 @@ def main() -> int:
                                         baslik=_konu)
             ham_klipler.append(ham)
             _kaynak = str(bilgi.get("fotograf", ""))
-            _foto = _kaynak.startswith(("Wikimedia:", "AI-Gemini:"))
+            # 29 Kas: NASA da fotograf → Ken Burns; hareketsiz oldugu icin hook
+            # adayi SAYILMAZ (olcum: tum klipleri red olan n=7 video Hook QC
+            # 5,43 ve %29'u private). Hareketli Pexels klibi varsa o basa gelir.
+            _foto = _kaynak.startswith(("Wikimedia:", "NASA:", "AI-Gemini:"))
             _qcred = bool(bilgi.get("qc_red")) or _kaynak.startswith("Pexels(QC-red):")
             kaynak_foto_mu.append(_foto)
             zayif_hook_mu.append(_foto or _qcred)
