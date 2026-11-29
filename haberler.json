@@ -1,11 +1,19 @@
 {
-  "uretim_zamani": "2026-11-29T18:12:36.938393+00:00",
+  "uretim_zamani": "2026-11-29T19:15:10.631379+00:00",
   "haberler": [
     {
-      "baslik": "Sun's Core Vs Outer Corona: Which Is Hotter?",
-      "url": "https://en.wikipedia.org/wiki/Coronal_heating_problem",
+      "baslik": "Sun Vs Black Hole: Core Density Battle",
+      "url": "https://en.wikipedia.org/wiki/Sun",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Oumuamua's Secret: The First Visitor Faster Than Our Sun",
+      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
+      "kaynak": "gemini-fallback",
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
