@@ -448,6 +448,21 @@ NASA_AZAMI_BAYT = 20 * 1024 * 1024
 NASA_KALITE_IDEAL = 1.0
 NASA_KALITE_ASGARI = 0.55
 
+# 🔴 29 Kas — AYNI KLİP İKİ KEZ KULLANILIYORDU.
+# Ölçüm (son 25 başarılı CB koşusu): 2 koşuda (%8) üç klipten ikisi AYNI dosya.
+#   run 46293678539: 'sun corona erupting' ve 'sun surface NASA' → ikisi de
+#   33111 KB'lik aynı Pexels videosu (normalize sonrası da 25933 KB, parlaklık 145).
+#   run 45881589128: 'TOI-715 b exoplanet animation' ve 'habitable exoplanet
+#   deep space' → ikisi de 23634 KB.
+# Yani 32 sn'lik videonun 21 sn'si tek çekim; seyirci için video donmuş görünüyor.
+# Sebep: pexels_video_indir her keyword için arama sonucunun ilk uygun videosunu
+# alıyor, daha önce ne indirdiğini bilmiyor. CB'nin uzay keyword'leri Pexels'te
+# aynı küçük havuza düştüğü için çakışıyor; Akasha'da 24 koşuda HİÇ olmadı
+# (AK kelime dağarcığı Pexels'in güçlü olduğu alan) — bu yüzden süzgeç CB'de.
+# Aynı risk NASA tarafında DAHA yüksek: sorgular daha dar, arşiv daha küçük.
+_KULLANILAN_PEXELS_IDLER = set()
+_KULLANILAN_NASA_IDLER = set()
+
 
 def _nasa_kirpma_kalitesi(w: int, h: int) -> float:
     """Görsel 9:16'ya ortadan kırpıldığında kalan genişliğin 1080'e oranı.
@@ -523,12 +538,14 @@ def nasa_foto_indir(keyword: str, foto_hedef: Path) -> dict:
                         "title": veri.get("title") or veri["nasa_id"],
                         "center": veri.get("center") or "", "puan": puan,
                         "sema": any(w in (veri.get("title") or "").lower()
-                                    for w in NASA_SEMA_SOZCUKLERI)})
+                                    for w in NASA_SEMA_SOZCUKLERI),
+                        "kullanilmis": veri["nasa_id"] in _KULLANILAN_NASA_IDLER})
     if not adaylar:
         raise RuntimeError(f"'{keyword}' için NASA'da gökbilim görseli yok "
                            f"(dönenler donanım/tesis karesi).")
-    # kararlı sıralama: alaka sırası korunur, yalnız şemalar sona kayar
-    adaylar.sort(key=lambda a: a["sema"])
+    # kararlı sıralama: alaka sırası korunur; aynı videoda kullanılmış kareler ve
+    # şemalar sona kayar. Eleme değil sıralama: başka aday yoksa yine kullanılır.
+    adaylar.sort(key=lambda a: (a["kullanilmis"], a["sema"]))
 
     # alaka sırasında yürü: ideal kaliteyi bulan ilk adayı AL (alaka > çözünürlük),
     # bulamazsan ölçülenler arasından en iyisini kullan.
@@ -544,10 +561,11 @@ def nasa_foto_indir(keyword: str, foto_hedef: Path) -> dict:
         # Siralama: once sema OLMAYAN, sonra yuksek kalite. 29 Kas'ta yalniz
         # kaliteye bakiyordum; 'rotating planet' icin 4000x4000'lik anaglif
         # stereo kare (kalite 2,08) temiz kareleri doveriyordu.
-        if kalite >= NASA_KALITE_IDEAL and not aday["sema"]:
+        if kalite >= NASA_KALITE_IDEAL and not aday["sema"] and not aday["kullanilmis"]:
             en_iyi = aday
             break
-        if en_iyi is None or (aday["sema"], -kalite) < (en_iyi["sema"], -en_iyi["kalite"]):
+        if en_iyi is None or ((aday["kullanilmis"], aday["sema"], -kalite)
+                              < (en_iyi["kullanilmis"], en_iyi["sema"], -en_iyi["kalite"])):
             en_iyi = aday
     if en_iyi is None:
         raise RuntimeError(f"'{keyword}' için NASA'da dikey kadraja yetecek görsel yok.")
@@ -568,6 +586,7 @@ def nasa_foto_indir(keyword: str, foto_hedef: Path) -> dict:
     print(f"   ↳ NASA '{keyword}' → {en_iyi['title'][:40]} "
           f"({en_iyi['w']}×{en_iyi['h']}, kalite {en_iyi['kalite']:.2f}, "
           f"{en_iyi['center'] or 'NASA'})")
+    _KULLANILAN_NASA_IDLER.add(en_iyi["nasa_id"])
     return {"keyword": keyword, "url": en_iyi["url"],
             "boyut": (en_iyi["w"], en_iyi["h"]), "kaynak": "nasa",
             "title": en_iyi["title"], "nasa_id": en_iyi["nasa_id"]}
@@ -789,9 +808,16 @@ def pexels_video_indir(keyword: str, hedef: Path, api_key: str) -> dict:
 
     en_iyi_dosya = en_iyi_video = None
     yedek_dosya = yedek_video = None
+    kullanilmis_dosya = kullanilmis_video = None
     for v in videolar:
         secim = _rendition(v)
         if not secim:
+            continue
+        if v.get("id") in _KULLANILAN_PEXELS_IDLER:
+            # 29 Kas: bu klip aynı videoda zaten kullanıldı. Tamamen eleme YOK —
+            # başka hiçbir aday kalmazsa tekrar, klipsiz kalmaktan iyidir.
+            if kullanilmis_dosya is None and secim.get("height", 0) <= AZAMI_YUKSEKLIK:
+                kullanilmis_dosya, kullanilmis_video = secim, v
             continue
         if secim.get("height", 0) <= AZAMI_YUKSEKLIK:
             en_iyi_dosya, en_iyi_video = secim, v
@@ -799,6 +825,13 @@ def pexels_video_indir(keyword: str, hedef: Path, api_key: str) -> dict:
         # Sadece devasa rendition sunan video → yedeğe al, önce başka video dene
         if yedek_dosya is None:
             yedek_dosya, yedek_video = secim, v
+    # Sıra bilinçli: kullanılmış ama NORMAL boyutlu klip, 4K rendition'dan ÖNCE
+    # gelir. Tekrar kusurdur ama 4K yolu ölçülmüş bir koşu iptaline yol açıyor
+    # (23 Ağu: normalize 4+5+6 dk, altyazıda 35 dk timeout, slot kayıp).
+    if en_iyi_dosya is None and kullanilmis_dosya is not None:
+        print(f"  [montajcı] '{keyword}' için kullanılmamış klip kalmadı → "
+              f"tekrar kaçınılamadı", flush=True)
+        en_iyi_dosya, en_iyi_video = kullanilmis_dosya, kullanilmis_video
     if en_iyi_dosya is None and yedek_dosya is not None:
         print(f"  [montajcı] uygun boyutta klip yok → {yedek_dosya.get('width')}×"
               f"{yedek_dosya.get('height')} ile devam (render yavaş olabilir)", flush=True)
@@ -812,6 +845,8 @@ def pexels_video_indir(keyword: str, hedef: Path, api_key: str) -> dict:
     with open(hedef, "wb") as f:
         for parca in indirme.iter_content(chunk_size=1 << 15):
             f.write(parca)
+    if en_iyi_video.get("id") is not None:
+        _KULLANILAN_PEXELS_IDLER.add(en_iyi_video["id"])
 
     return {
         "keyword": keyword,
