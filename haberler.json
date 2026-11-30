@@ -1,19 +1,19 @@
 {
-  "uretim_zamani": "2026-11-30T18:14:55.109144+00:00",
+  "uretim_zamani": "2026-11-30T19:12:06.440359+00:00",
   "haberler": [
     {
-      "baslik": "Sagittarius A*: The Hidden Monster Harboring Four Million Suns",
-      "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+      "baslik": "Saturn's Rings Vs A Bathtub: Why They Would Float",
+      "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Saturn's Rings Vs Earth's Ocean: Which Holds More Volume?",
-      "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+      "baslik": "Europa's Hidden Secret: Ice Shell Deeper Than Earth's Oceans",
+      "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
