@@ -1,17 +1,9 @@
 {
-  "uretim_zamani": "2026-11-30T19:12:06.440359+00:00",
+  "uretim_zamani": "2026-11-30T21:14:24.153268+00:00",
   "haberler": [
     {
-      "baslik": "Saturn's Rings Vs A Bathtub: Why They Would Float",
+      "baslik": "Saturn's Rings Vs Earth's Pacific Ocean: A Cosmic Size Battle",
       "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Europa's Hidden Secret: Ice Shell Deeper Than Earth's Oceans",
-      "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
