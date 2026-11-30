@@ -1,9 +1,17 @@
 {
-  "uretim_zamani": "2026-11-29T23:11:56.259897+00:00",
+  "uretim_zamani": "2026-11-30T18:14:55.109144+00:00",
   "haberler": [
     {
-      "baslik": "Ceres: The Hidden Ocean World Packing More Water Than A Thousand Earth Rivers",
-      "url": "https://en.wikipedia.org/wiki/Ceres_(dwarf_planet)",
+      "baslik": "Sagittarius A*: The Hidden Monster Harboring Four Million Suns",
+      "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Saturn's Rings Vs Earth's Ocean: Which Holds More Volume?",
+      "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
