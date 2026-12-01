@@ -1,16 +1,8 @@
 {
-  "uretim_zamani": "2026-12-01T18:17:10.056384+00:00",
+  "uretim_zamani": "2026-12-01T19:12:10.331142+00:00",
   "haberler": [
     {
-      "baslik": "Charon's frozen red canyon stretches twice as deep as the Grand Canyon on Earth",
-      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Titan methane lakes hold five hundred times more liquid hydrocarbons than all Earth's oil reserves",
+      "baslik": "Titan methane rivers flow twice as wide as the Amazon across an orange haze",
       "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 998,
