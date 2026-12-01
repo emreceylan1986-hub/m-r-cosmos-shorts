@@ -1,25 +1,17 @@
 {
-  "uretim_zamani": "2026-12-01T08:19:44.564725+00:00",
+  "uretim_zamani": "2026-12-01T18:17:10.056384+00:00",
   "haberler": [
     {
-      "baslik": "Titan's Secret: Deep Ocean Hides Under Oceans of Liquid Methane",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Enceladus Vs Earth: Ice Moon Shoots Water Geysers Farther Into Space",
-      "url": "https://en.wikipedia.org/wiki/Enceladus",
+      "baslik": "Charon's frozen red canyon stretches twice as deep as the Grand Canyon on Earth",
+      "url": "https://en.wikipedia.org/wiki/Charon_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Pillars of Creation's Secret: Giant Dust Towers Are Bigger Than Our Solar System",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+      "baslik": "Titan methane lakes hold five hundred times more liquid hydrocarbons than all Earth's oil reserves",
+      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
