@@ -1,17 +1,25 @@
 {
-  "uretim_zamani": "2026-11-30T23:11:15.357663+00:00",
+  "uretim_zamani": "2026-12-01T08:19:44.564725+00:00",
   "haberler": [
     {
-      "baslik": "Triton's Cold Mystery: Ice Volcanoes Shoot Plumes Fifty Miles High",
-      "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
+      "baslik": "Titan's Secret: Deep Ocean Hides Under Oceans of Liquid Methane",
+      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Enceladus Vs Earth: Ice Moon Shoots Water Geysers Farther Into Space",
+      "url": "https://en.wikipedia.org/wiki/Enceladus",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Saturn Vs Jupiter: Ring Battle Across the Solar System",
-      "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
+      "baslik": "Pillars of Creation's Secret: Giant Dust Towers Are Bigger Than Our Solar System",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
