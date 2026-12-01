@@ -1,11 +1,11 @@
 {
-  "uretim_zamani": "2026-12-01T19:12:10.331142+00:00",
+  "uretim_zamani": "2026-12-01T21:18:44.729995+00:00",
   "haberler": [
     {
-      "baslik": "Titan methane rivers flow twice as wide as the Amazon across an orange haze",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+      "baslik": "Neptune's winds blow faster than two thousand kilometers per hour",
+      "url": "https://en.wikipedia.org/wiki/Neptune",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
