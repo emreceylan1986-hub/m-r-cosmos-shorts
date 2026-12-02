@@ -1,11 +1,27 @@
 {
-  "uretim_zamani": "2026-12-01T21:18:44.729995+00:00",
+  "uretim_zamani": "2026-12-02T15:00:59.015886+00:00",
   "haberler": [
     {
-      "baslik": "Neptune's winds blow faster than two thousand kilometers per hour",
-      "url": "https://en.wikipedia.org/wiki/Neptune",
+      "baslik": "Sombrero Galaxy disk spans fifty thousand light years across the cosmos",
+      "url": "https://en.wikipedia.org/wiki/Sombrero_Galaxy",
       "kaynak": "gemini-fallback",
       "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Whirlpool Galaxy cosmic bridge pulls a neighboring galaxy twelve times smaller",
+      "url": "https://en.wikipedia.org/wiki/Whirlpool_Galaxy",
+      "kaynak": "gemini-fallback",
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Cartwheel Galaxy shockwave ripples across one hundred fifty thousand light years",
+      "url": "https://en.wikipedia.org/wiki/Cartwheel_Galaxy",
+      "kaynak": "gemini-fallback",
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
