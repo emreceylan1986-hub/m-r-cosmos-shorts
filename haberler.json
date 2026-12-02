@@ -1,25 +1,17 @@
 {
-  "uretim_zamani": "2026-12-02T19:14:17.399987+00:00",
+  "uretim_zamani": "2026-12-02T21:11:22.836197+00:00",
   "haberler": [
     {
-      "baslik": "Bootes Void: The Secret Hole in Space That Could Swallow Ten Thousand Galaxies",
-      "url": "https://en.wikipedia.org/wiki/B%C3%B6%C3%B6tes_void",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Laniakea Supercluster's Secret: A Cosmic Web Holding One Hundred Thousand Galaxies",
-      "url": "https://en.wikipedia.org/wiki/Laniakea_Supercluster",
+      "baslik": "Cartwheel Galaxy collision rings stretch twice as wide as our Milky Way",
+      "url": "https://en.wikipedia.org/wiki/Cartwheel_Galaxy",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Cosmic Web Vs Void: The World-Sized Battle Shaping Our Universe",
-      "url": "https://en.wikipedia.org/wiki/Galaxy_filament",
+      "baslik": "Tarantula Nebula nursery forms stars ten thousand times faster than our galaxy",
+      "url": "https://en.wikipedia.org/wiki/Tarantula_Nebula",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
