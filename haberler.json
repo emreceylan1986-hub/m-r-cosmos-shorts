@@ -1,25 +1,25 @@
 {
-  "uretim_zamani": "2026-12-02T18:13:20.948333+00:00",
+  "uretim_zamani": "2026-12-02T19:14:17.399987+00:00",
   "haberler": [
     {
-      "baslik": "Andromeda Galaxy's Secret: A Halo Twice as Wide as the Big Dipper",
-      "url": "https://en.wikipedia.org/wiki/Andromeda_Galaxy",
+      "baslik": "Bootes Void: The Secret Hole in Space That Could Swallow Ten Thousand Galaxies",
+      "url": "https://en.wikipedia.org/wiki/B%C3%B6%C3%B6tes_void",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Large Magellanic Cloud Vs Milky Way: A Cosmic Gravity Battle",
-      "url": "https://en.wikipedia.org/wiki/Large_Magellanic_Cloud",
+      "baslik": "Laniakea Supercluster's Secret: A Cosmic Web Holding One Hundred Thousand Galaxies",
+      "url": "https://en.wikipedia.org/wiki/Laniakea_Supercluster",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Coma Cluster's Dark Secret: Ten Times More Mass Than Visible Stars",
-      "url": "https://en.wikipedia.org/wiki/Coma_Cluster",
+      "baslik": "Cosmic Web Vs Void: The World-Sized Battle Shaping Our Universe",
+      "url": "https://en.wikipedia.org/wiki/Galaxy_filament",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
