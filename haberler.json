@@ -1,9 +1,17 @@
 {
-  "uretim_zamani": "2026-12-03T18:12:05.520857+00:00",
+  "uretim_zamani": "2026-12-03T19:15:44.399127+00:00",
   "haberler": [
     {
-      "baslik": "WASP-121b alien planet rains liquid rubies and sapphires down its night side",
-      "url": "https://en.wikipedia.org/wiki/WASP-121b",
+      "baslik": "TOI-849 b is a planetary core twice the size of Earth",
+      "url": "https://en.wikipedia.org/wiki/TOI-849_b",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Kepler-186f is an Earth sized world receiving one third the starlight",
+      "url": "https://en.wikipedia.org/wiki/Kepler-186f",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
