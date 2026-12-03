@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-12-03T19:15:44.399127+00:00",
+  "uretim_zamani": "2026-12-03T19:26:02.911100+00:00",
   "haberler": [
     {
-      "baslik": "TOI-849 b is a planetary core twice the size of Earth",
-      "url": "https://en.wikipedia.org/wiki/TOI-849_b",
+      "baslik": "TRAPPIST-1e rocky exoplanet receives double the starlight Earth gets",
+      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1e",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Kepler-186f is an Earth sized world receiving one third the starlight",
-      "url": "https://en.wikipedia.org/wiki/Kepler-186f",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
