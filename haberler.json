@@ -1,11 +1,11 @@
 {
-  "uretim_zamani": "2026-12-04T18:11:25.356624+00:00",
+  "uretim_zamani": "2026-12-04T19:11:26.997991+00:00",
   "haberler": [
     {
-      "baslik": "Betelgeuse's Secret: A Star Swelling Beyond the Orbit of Jupiter",
-      "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "baslik": "R Coronae Borealis: The Mystery Star That Fades 10,000 Times Dimmer",
+      "url": "https://en.wikipedia.org/wiki/R_Coronae_Borealis",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 988,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
