@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-12-04T10:06:22.328516+00:00",
+  "uretim_zamani": "2026-12-04T18:11:25.356624+00:00",
   "haberler": [
     {
-      "baslik": "Betelgeuse's Secret: A Star Swelling Beyond the Orbit of Mars",
+      "baslik": "Betelgeuse's Secret: A Star Swelling Beyond the Orbit of Jupiter",
       "url": "https://en.wikipedia.org/wiki/Betelgeuse",
       "kaynak": "gemini-fallback",
       "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Quasar Vs Pulsar: Which Cosmic Lighthouse Shines Brighter Than a Trillion Suns?",
-      "url": "https://en.wikipedia.org/wiki/Quasar",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
