@@ -1,30 +1,19 @@
 {
-  "uretim_zamani": "2026-12-03T21:13:05.830024+00:00",
+  "uretim_zamani": "2026-12-04T10:06:22.328516+00:00",
   "haberler": [
     {
-      "baslik": "Saturn's moon Titan has lakes of liquid methane",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
-      "ozet": "The only other world with surface liquid",
-      "kaynak": "evergreen",
-      "skor": 900,
+      "baslik": "Betelgeuse's Secret: A Star Swelling Beyond the Orbit of Mars",
+      "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "The Milky Way and Andromeda will collide in 4 billion years",
-      "url": "https://en.wikipedia.org/wiki/Andromeda%E2%80%93Milky_Way_collision",
-      "ozet": "A galactic merger already begun",
-      "kaynak": "evergreen",
-      "skor": 900,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Saturn's rings are made of billions of ice chunks",
-      "url": "https://en.wikipedia.org/wiki/Rings_of_Saturn",
-      "ozet": "From dust grains to house-sized boulders",
-      "kaynak": "evergreen",
-      "skor": 900,
+      "baslik": "Quasar Vs Pulsar: Which Cosmic Lighthouse Shines Brighter Than a Trillion Suns?",
+      "url": "https://en.wikipedia.org/wiki/Quasar",
+      "kaynak": "gemini-fallback",
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
