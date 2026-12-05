@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-04T21:11:15.494108+00:00",
+  "uretim_zamani": "2026-12-05T00:38:01.004156+00:00",
   "haberler": [
     {
-      "baslik": "Stephenson 2-18's Secret: The Star That Swallows Jupiter's Orbit",
-      "url": "https://en.wikipedia.org/wiki/Stephenson_2-18",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Betelgeuse Vs The Sun: A Red Supergiant Size Battle",
-      "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "baslik": "Gliese 667 Cc Vs Earth: Is This Alien World Better for Life?",
+      "url": "https://en.wikipedia.org/wiki/Gliese_667_Cc",
       "kaynak": "gemini-fallback",
       "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Sirius B white dwarf holds more mass than the Sun inside Earth's volume",
-      "url": "https://en.wikipedia.org/wiki/Sirius",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
