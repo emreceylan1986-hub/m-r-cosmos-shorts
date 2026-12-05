@@ -1,9 +1,17 @@
 {
-  "uretim_zamani": "2026-12-05T18:11:14.762319+00:00",
+  "uretim_zamani": "2026-12-05T19:11:19.669525+00:00",
   "haberler": [
     {
-      "baslik": "LHS 1140 b: An Alien Ice World Holding Twice Earth's Water",
-      "url": "https://en.wikipedia.org/wiki/LHS_1140_b",
+      "baslik": "Teegarden b: The Hidden Twin Receiving More Warmth Than Earth",
+      "url": "https://en.wikipedia.org/wiki/Teegarden%27s_Star_b",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Kapteyn b: The Ancient World Five Billion Years Older Than Earth",
+      "url": "https://en.wikipedia.org/wiki/Kapteyn_b",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
