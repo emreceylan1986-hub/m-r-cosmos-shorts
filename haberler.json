@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-12-05T19:11:19.669525+00:00",
+  "uretim_zamani": "2026-12-05T21:11:17.441034+00:00",
   "haberler": [
     {
-      "baslik": "Teegarden b: The Hidden Twin Receiving More Warmth Than Earth",
-      "url": "https://en.wikipedia.org/wiki/Teegarden%27s_Star_b",
+      "baslik": "GJ 1002 b Vs Earth: A Battle For Alien Life",
+      "url": "https://en.wikipedia.org/wiki/GJ_1002_b",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Kapteyn b: The Ancient World Five Billion Years Older Than Earth",
-      "url": "https://en.wikipedia.org/wiki/Kapteyn_b",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
