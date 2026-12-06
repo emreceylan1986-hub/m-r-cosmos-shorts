@@ -1,11 +1,27 @@
 {
-  "uretim_zamani": "2026-12-06T18:11:07.035247+00:00",
+  "uretim_zamani": "2026-12-06T19:14:10.946872+00:00",
   "haberler": [
     {
-      "baslik": "Sun Vs Jupiter: Our Star Holds 1,000 Times More Mass Than Every Planet Combined",
-      "url": "https://en.wikipedia.org/wiki/Solar_mass",
+      "baslik": "Oumuamua's Secret: The First Interstellar Visitor Tumble Faster Than Earth Missiles",
+      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
       "kaynak": "gemini-fallback",
-      "skor": 993,
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Phaethon Asteroid: The Sun-Grazing Rock That Bakes Hotter Than Molten Lava",
+      "url": "https://en.wikipedia.org/wiki/3200_Phaethon",
+      "kaynak": "gemini-fallback",
+      "skor": 998,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Black Hole Vs Light Speed: Who Wins?",
+      "url": "https://en.wikipedia.org/wiki/Black_hole",
+      "kaynak": "gemini-fallback",
+      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
