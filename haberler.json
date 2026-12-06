@@ -1,8 +1,8 @@
 {
-  "uretim_zamani": "2026-12-06T21:12:04.552008+00:00",
+  "uretim_zamani": "2026-12-06T23:13:58.152929+00:00",
   "haberler": [
     {
-      "baslik": "Halley's Comet: A Dirty Snowball Traveling 140 Times Faster Than a Bullet",
+      "baslik": "Halley's Comet: A Dirty Snowball Traveling Sixty Times Faster Than a Bullet",
       "url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
       "kaynak": "gemini-fallback",
       "skor": 1000,
@@ -10,16 +10,16 @@
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Sun's Core: Generating 386 Septillion Watts of Energy Every Second",
-      "url": "https://en.wikipedia.org/wiki/Solar_core",
+      "baslik": "Bennu Asteroid: A Spinning Mountain Holding Enough Force to Devastate Cities",
+      "url": "https://en.wikipedia.org/wiki/101955_Bennu",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Bennu Asteroid: Carrying Enough Carbon to Rebuild Earth's Oceans",
-      "url": "https://en.wikipedia.org/wiki/101955_Bennu",
+      "baslik": "Sun's Core: A Nuclear Furnace Hotter Than Twenty Million Degrees",
+      "url": "https://en.wikipedia.org/wiki/Solar_core",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
