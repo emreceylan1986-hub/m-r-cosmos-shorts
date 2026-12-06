@@ -1,27 +1,27 @@
 {
-  "uretim_zamani": "2026-12-06T19:14:10.946872+00:00",
+  "uretim_zamani": "2026-12-06T21:12:04.552008+00:00",
   "haberler": [
     {
-      "baslik": "Oumuamua's Secret: The First Interstellar Visitor Tumble Faster Than Earth Missiles",
-      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
+      "baslik": "Halley's Comet: A Dirty Snowball Traveling 140 Times Faster Than a Bullet",
+      "url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Sun's Core: Generating 386 Septillion Watts of Energy Every Second",
+      "url": "https://en.wikipedia.org/wiki/Solar_core",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Phaethon Asteroid: The Sun-Grazing Rock That Bakes Hotter Than Molten Lava",
-      "url": "https://en.wikipedia.org/wiki/3200_Phaethon",
+      "baslik": "Bennu Asteroid: Carrying Enough Carbon to Rebuild Earth's Oceans",
+      "url": "https://en.wikipedia.org/wiki/101955_Bennu",
       "kaynak": "gemini-fallback",
       "skor": 998,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Black Hole Vs Light Speed: Who Wins?",
-      "url": "https://en.wikipedia.org/wiki/Black_hole",
-      "kaynak": "gemini-fallback",
-      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
