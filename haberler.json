@@ -1,25 +1,25 @@
 {
-  "uretim_zamani": "2026-12-06T23:13:58.152929+00:00",
+  "uretim_zamani": "2026-12-07T18:12:07.435194+00:00",
   "haberler": [
     {
-      "baslik": "Halley's Comet: A Dirty Snowball Traveling Sixty Times Faster Than a Bullet",
-      "url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+      "baslik": "Enceladus shoots water geysers two hundred miles high into space",
+      "url": "https://en.wikipedia.org/wiki/Enceladus",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Bennu Asteroid: A Spinning Mountain Holding Enough Force to Devastate Cities",
-      "url": "https://en.wikipedia.org/wiki/101955_Bennu",
+      "baslik": "Jupiter's magnetic field is twenty thousand times stronger than Earth's",
+      "url": "https://en.wikipedia.org/wiki/Magnetosphere_of_Jupiter",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Sun's Core: A Nuclear Furnace Hotter Than Twenty Million Degrees",
-      "url": "https://en.wikipedia.org/wiki/Solar_core",
+      "baslik": "Io has four hundred active volcanoes spewing sulfur across its surface",
+      "url": "https://en.wikipedia.org/wiki/Io_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
