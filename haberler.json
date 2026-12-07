@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-07T19:13:25.474752+00:00",
+  "uretim_zamani": "2026-12-07T21:15:01.476782+00:00",
   "haberler": [
     {
-      "baslik": "Jupiter's Secret: Great Red Spot Is Deeper Than Earth's Oceans",
-      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot",
+      "baslik": "Callisto's Hidden Secret: An Ocean Locked Under Ice 100 Times Deeper Than Mariana Trench",
+      "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Miranda's Verona Rupes: A Cliff Twelve Times Deeper Than the Grand Canyon",
-      "url": "https://en.wikipedia.org/wiki/Verona_Rupes",
+      "baslik": "Miranda's Verona Rupes Canyon Drops 10 Times Deeper Than the Grand Canyon",
+      "url": "https://en.wikipedia.org/wiki/Miranda_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 995,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Jupiter Vs Sun: Giant Planet Weighs Two Times More Than All Planets Combined",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "kaynak": "gemini-fallback",
+      "skor": 994,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
