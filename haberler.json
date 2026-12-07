@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-07T21:15:01.476782+00:00",
+  "uretim_zamani": "2026-12-07T23:13:10.383994+00:00",
   "haberler": [
     {
-      "baslik": "Callisto's Hidden Secret: An Ocean Locked Under Ice 100 Times Deeper Than Mariana Trench",
-      "url": "https://en.wikipedia.org/wiki/Callisto_(moon)",
+      "baslik": "Jupiter's Secret: Io's Lava Volcanoes Blast Higher Than Mount Everest",
+      "url": "https://en.wikipedia.org/wiki/Io_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 998,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Miranda's Verona Rupes Canyon Drops 10 Times Deeper Than the Grand Canyon",
-      "url": "https://en.wikipedia.org/wiki/Miranda_(moon)",
-      "kaynak": "gemini-fallback",
-      "skor": 995,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Jupiter Vs Sun: Giant Planet Weighs Two Times More Than All Planets Combined",
-      "url": "https://en.wikipedia.org/wiki/Jupiter",
-      "kaynak": "gemini-fallback",
-      "skor": 994,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
