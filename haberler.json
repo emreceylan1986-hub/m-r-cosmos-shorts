@@ -1,11 +1,11 @@
 {
-  "uretim_zamani": "2026-12-07T23:13:10.383994+00:00",
+  "uretim_zamani": "2026-12-08T05:58:24.862926+00:00",
   "haberler": [
     {
-      "baslik": "Jupiter's Secret: Io's Lava Volcanoes Blast Higher Than Mount Everest",
-      "url": "https://en.wikipedia.org/wiki/Io_(moon)",
+      "baslik": "Neutron Star Vs Black Hole: The Ultimate Density Battle",
+      "url": "https://en.wikipedia.org/wiki/Neutron_star",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
