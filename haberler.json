@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-08T19:11:41.780021+00:00",
+  "uretim_zamani": "2026-12-08T21:11:16.680367+00:00",
   "haberler": [
     {
-      "baslik": "Dione's Hidden Ice World Vs Earth's Global Oceans",
-      "url": "https://en.wikipedia.org/wiki/Dione_(moon)",
+      "baslik": "Sagittarius A* Secret: Swallowing Matter Faster Than Ten Sun Fires",
+      "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Ganymede's Ocean: Hidden Sea Deep Than Earth's Entire Crust",
+      "url": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Mimas's Secret: Underground Ocean Beneath a Death Star Crater",
-      "url": "https://en.wikipedia.org/wiki/Mimas_(moon)",
+      "baslik": "Pillars of Creation Secret: Towering Three Light-Years Past Earth's Sun",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
