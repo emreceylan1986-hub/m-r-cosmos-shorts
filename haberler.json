@@ -1,17 +1,17 @@
 {
-  "uretim_zamani": "2026-12-08T18:11:44.357009+00:00",
+  "uretim_zamani": "2026-12-08T19:11:41.780021+00:00",
   "haberler": [
     {
-      "baslik": "Europa's Ocean: The Secret Alien Sea Below Jupiter's Ice",
-      "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+      "baslik": "Dione's Hidden Ice World Vs Earth's Global Oceans",
+      "url": "https://en.wikipedia.org/wiki/Dione_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Titan's Kraken Mare: An Ocean Deeper Than Earth's Empire State Building",
-      "url": "https://en.wikipedia.org/wiki/Kraken_Mare",
+      "baslik": "Mimas's Secret: Underground Ocean Beneath a Death Star Crater",
+      "url": "https://en.wikipedia.org/wiki/Mimas_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
