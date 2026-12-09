@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-12-09T19:11:44.649315+00:00",
+  "uretim_zamani": "2026-12-09T21:11:24.974918+00:00",
   "haberler": [
     {
-      "baslik": "Hoag's Object: The Impossible Galaxy Hidden in the Cosmic Web",
-      "url": "https://en.wikipedia.org/wiki/Hoag%27s_Object",
+      "baslik": "Messier 83's Secret: A Double Nucleus Hiding Two Galactic Cores",
+      "url": "https://en.wikipedia.org/wiki/Messier_83",
       "kaynak": "gemini-fallback",
       "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Vera C. Rubin Observatory Vs Hubble: The Great Cosmic Survey",
-      "url": "https://en.wikipedia.org/wiki/Vera_C._Rubin_Observatory",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
