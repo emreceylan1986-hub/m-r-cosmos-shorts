@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-09T03:11:54.576437+00:00",
+  "uretim_zamani": "2026-12-09T18:12:29.577441+00:00",
   "haberler": [
     {
-      "baslik": "Stephenson 2-18's Secret: Swallows Ten Thousand Suns",
-      "url": "https://en.wikipedia.org/wiki/Stephenson_2-18",
+      "baslik": "Messier 87*: The Hidden Monster 6.5 Billion Times Heavier Than Our Sun",
+      "url": "https://en.wikipedia.org/wiki/Messier_87*",
       "kaynak": "gemini-fallback",
       "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Quasar Vs Pulsar: Which Cosmic Powerhouse Wins?",
-      "url": "https://en.wikipedia.org/wiki/Quasar",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Pillars of Creation: The Secret Star Factory Light-Years Wide",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
-      "kaynak": "gemini-fallback",
-      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
