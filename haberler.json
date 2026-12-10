@@ -1,11 +1,19 @@
 {
-  "uretim_zamani": "2026-12-09T21:11:24.974918+00:00",
+  "uretim_zamani": "2026-12-10T07:20:41.608932+00:00",
   "haberler": [
     {
-      "baslik": "Messier 83's Secret: A Double Nucleus Hiding Two Galactic Cores",
-      "url": "https://en.wikipedia.org/wiki/Messier_83",
+      "baslik": "Gliese 12 b: A Secret World Cooler Than Venus Near Earth",
+      "url": "https://en.wikipedia.org/wiki/Gliese_12_b",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "HD 189733b: A Blue Hellscape Raining Glass Faster Than Sound",
+      "url": "https://en.wikipedia.org/wiki/HD_189733_b",
+      "kaynak": "gemini-fallback",
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
