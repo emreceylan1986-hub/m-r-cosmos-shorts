@@ -1,19 +1,11 @@
 {
-  "uretim_zamani": "2026-12-10T18:13:16.928542+00:00",
+  "uretim_zamani": "2026-12-10T19:18:19.984218+00:00",
   "haberler": [
     {
-      "baslik": "TOI-700 d exoplanet is six hundred light-years away and receives starlight twice as warm as Earth gets",
-      "url": "https://en.wikipedia.org/wiki/TOI-700_d",
+      "baslik": "TOI-1278 b exoplanet orbits ten times closer than Mercury to its star",
+      "url": "https://en.wikipedia.org/wiki/TOI-1278",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Proxima Centauri b orbits its red dwarf star twenty times closer than Earth is to the Sun",
-      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
