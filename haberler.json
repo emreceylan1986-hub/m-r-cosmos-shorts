@@ -1,17 +1,17 @@
 {
-  "uretim_zamani": "2026-12-10T07:20:41.608932+00:00",
+  "uretim_zamani": "2026-12-10T18:13:16.928542+00:00",
   "haberler": [
     {
-      "baslik": "Gliese 12 b: A Secret World Cooler Than Venus Near Earth",
-      "url": "https://en.wikipedia.org/wiki/Gliese_12_b",
+      "baslik": "TOI-700 d exoplanet is six hundred light-years away and receives starlight twice as warm as Earth gets",
+      "url": "https://en.wikipedia.org/wiki/TOI-700_d",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "HD 189733b: A Blue Hellscape Raining Glass Faster Than Sound",
-      "url": "https://en.wikipedia.org/wiki/HD_189733_b",
+      "baslik": "Proxima Centauri b orbits its red dwarf star twenty times closer than Earth is to the Sun",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
