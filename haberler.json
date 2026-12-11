@@ -1,25 +1,17 @@
 {
-  "uretim_zamani": "2026-12-11T19:11:29.575471+00:00",
+  "uretim_zamani": "2026-12-11T21:11:21.909523+00:00",
   "haberler": [
     {
-      "baslik": "Betelgeuse's Secret: A Star Swelling Wider Than Jupiter's Orbit",
-      "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "baslik": "Pillars of Creation's Secret: JWST Views vs Hubble Views",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Pillars of Creation: Hidden Ocean Worlds Inside Star-Forming Dust",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Rigel Vs Sun: A Blue Supergiant Brightness Battle",
-      "url": "https://en.wikipedia.org/wiki/Rigel",
+      "baslik": "Eta Carinae Vs The Sun: Death Star Battle",
+      "url": "https://en.wikipedia.org/wiki/Eta_Carinae",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
