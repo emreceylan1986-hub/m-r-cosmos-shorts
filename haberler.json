@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-11T08:52:32.377586+00:00",
+  "uretim_zamani": "2026-12-11T18:11:24.582740+00:00",
   "haberler": [
     {
-      "baslik": "Boomerang Nebula's Secret: Coldest Place in the Universe Vs Absolute Zero",
-      "url": "https://en.wikipedia.org/wiki/Boomerang_Nebula",
+      "baslik": "Pillars of Creation's Secret: JWST Reveals Hidden Stars Inside the Dust",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Rigel Star Shines Brighter Than Forty Thousand Suns Combined",
-      "url": "https://en.wikipedia.org/wiki/Rigel",
+      "baslik": "V769 Cassiopeiae Vs The Sun: A Stellar Size War",
+      "url": "https://en.wikipedia.org/wiki/V769_Cassiopeiae",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "V838 Monocerotis Secret: The Star Light Echo Warping Space",
+      "url": "https://en.wikipedia.org/wiki/V838_Monocerotis",
+      "kaynak": "gemini-fallback",
+      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
