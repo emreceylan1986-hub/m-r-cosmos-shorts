@@ -1,11 +1,19 @@
 {
-  "uretim_zamani": "2026-12-10T21:15:15.182100+00:00",
+  "uretim_zamani": "2026-12-11T08:52:32.377586+00:00",
   "haberler": [
     {
-      "baslik": "Kepler-22b Vs Earth: The Battle for the Ultimate Water World",
-      "url": "https://en.wikipedia.org/wiki/Kepler-22b",
+      "baslik": "Boomerang Nebula's Secret: Coldest Place in the Universe Vs Absolute Zero",
+      "url": "https://en.wikipedia.org/wiki/Boomerang_Nebula",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Rigel Star Shines Brighter Than Forty Thousand Suns Combined",
+      "url": "https://en.wikipedia.org/wiki/Rigel",
+      "kaynak": "gemini-fallback",
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
