@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-11T21:11:21.909523+00:00",
+  "uretim_zamani": "2026-12-12T09:13:10.182847+00:00",
   "haberler": [
     {
-      "baslik": "Pillars of Creation's Secret: JWST Views vs Hubble Views",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+      "baslik": "Gliese 581g: The Secret Ocean World Locked in Perpetual Day",
+      "url": "https://en.wikipedia.org/wiki/Gliese_581g",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Eta Carinae Vs The Sun: Death Star Battle",
-      "url": "https://en.wikipedia.org/wiki/Eta_Carinae",
+      "baslik": "Ross 128 b is a tranquil ocean world four light-years closer than Kepler planets",
+      "url": "https://en.wikipedia.org/wiki/Ross_128_b",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 993,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Kapteyn b's Secret: An Eleven Billion Year Old World Older Than Earth",
+      "url": "https://en.wikipedia.org/wiki/Kapteyn_b",
+      "kaynak": "gemini-fallback",
+      "skor": 992,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
