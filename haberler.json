@@ -1,9 +1,17 @@
 {
-  "uretim_zamani": "2026-12-12T18:11:42.976843+00:00",
+  "uretim_zamani": "2026-12-12T19:11:07.643121+00:00",
   "haberler": [
     {
-      "baslik": "Kepler-1606b spans three times wider than Earth with global oceans",
-      "url": "https://en.wikipedia.org/wiki/Kepler-1606b",
+      "baslik": "K2-18b: The Ocean World Hiding Chemical Clues of Life",
+      "url": "https://en.wikipedia.org/wiki/K2-18b",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Proxima Centauri b: Earth's Twin Under Triple Starlight",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
