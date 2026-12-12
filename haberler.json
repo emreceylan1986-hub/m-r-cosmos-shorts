@@ -1,17 +1,9 @@
 {
-  "uretim_zamani": "2026-12-12T19:11:07.643121+00:00",
+  "uretim_zamani": "2026-12-12T21:11:09.323008+00:00",
   "haberler": [
     {
-      "baslik": "K2-18b: The Ocean World Hiding Chemical Clues of Life",
-      "url": "https://en.wikipedia.org/wiki/K2-18b",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Proxima Centauri b: Earth's Twin Under Triple Starlight",
-      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
+      "baslik": "Wolf 1061c's Secret: The Nearby Ocean World Hiding Liquid Water",
+      "url": "https://en.wikipedia.org/wiki/Wolf_1061c",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
