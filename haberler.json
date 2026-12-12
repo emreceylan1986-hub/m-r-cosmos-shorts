@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-12T09:13:10.182847+00:00",
+  "uretim_zamani": "2026-12-12T18:11:42.976843+00:00",
   "haberler": [
     {
-      "baslik": "Gliese 581g: The Secret Ocean World Locked in Perpetual Day",
-      "url": "https://en.wikipedia.org/wiki/Gliese_581g",
+      "baslik": "Kepler-1606b spans three times wider than Earth with global oceans",
+      "url": "https://en.wikipedia.org/wiki/Kepler-1606b",
       "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Ross 128 b is a tranquil ocean world four light-years closer than Kepler planets",
-      "url": "https://en.wikipedia.org/wiki/Ross_128_b",
-      "kaynak": "gemini-fallback",
-      "skor": 993,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Kapteyn b's Secret: An Eleven Billion Year Old World Older Than Earth",
-      "url": "https://en.wikipedia.org/wiki/Kapteyn_b",
-      "kaynak": "gemini-fallback",
-      "skor": 992,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
