@@ -1,9 +1,25 @@
 {
-  "uretim_zamani": "2026-12-12T21:11:09.323008+00:00",
+  "uretim_zamani": "2026-12-13T07:21:35.381951+00:00",
   "haberler": [
     {
-      "baslik": "Wolf 1061c's Secret: The Nearby Ocean World Hiding Liquid Water",
-      "url": "https://en.wikipedia.org/wiki/Wolf_1061c",
+      "baslik": "Sun's core releases energy that takes one hundred thousand years to reach the surface",
+      "url": "https://en.wikipedia.org/wiki/Solar_core",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Halley's Comet nucleus is darker than charcoal reflecting only four percent of sunlight",
+      "url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+      "kaynak": "gemini-fallback",
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Oumuamua interstellar asteroid accelerated faster than gravity could explain",
+      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
