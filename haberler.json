@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-13T07:21:35.381951+00:00",
+  "uretim_zamani": "2026-12-13T18:11:20.716476+00:00",
   "haberler": [
     {
-      "baslik": "Sun's core releases energy that takes one hundred thousand years to reach the surface",
-      "url": "https://en.wikipedia.org/wiki/Solar_core",
+      "baslik": "Rogue Planet PSO J318.5-22 Drifts Alone Without A Parent Sun",
+      "url": "https://en.wikipedia.org/wiki/PSO_J318.5-22",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Halley's Comet nucleus is darker than charcoal reflecting only four percent of sunlight",
-      "url": "https://en.wikipedia.org/wiki/Halley%27s_Comet",
-      "kaynak": "gemini-fallback",
-      "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Oumuamua interstellar asteroid accelerated faster than gravity could explain",
-      "url": "https://en.wikipedia.org/wiki/%CA%BBOumuamua",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 996,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
