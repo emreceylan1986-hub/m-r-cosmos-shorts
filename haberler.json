@@ -1,11 +1,27 @@
 {
-  "uretim_zamani": "2026-12-13T18:11:20.716476+00:00",
+  "uretim_zamani": "2026-12-13T19:11:44.306202+00:00",
   "haberler": [
     {
-      "baslik": "Rogue Planet PSO J318.5-22 Drifts Alone Without A Parent Sun",
-      "url": "https://en.wikipedia.org/wiki/PSO_J318.5-22",
+      "baslik": "Jupiter's Core Vs Sun's Surface: Heat Battle!",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Psyche 16 Vs Earth's Entire Economy: The Gold Mine Asteroid",
+      "url": "https://en.wikipedia.org/wiki/16_Psyche",
       "kaynak": "gemini-fallback",
       "skor": 996,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Kuiper Belt's Secret: The Dark Ring Wider Than Fifty Suns",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "kaynak": "gemini-fallback",
+      "skor": 994,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
