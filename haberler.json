@@ -1,17 +1,17 @@
 {
-  "uretim_zamani": "2026-12-14T18:14:41.297318+00:00",
+  "uretim_zamani": "2026-12-14T19:15:09.011116+00:00",
   "haberler": [
     {
-      "baslik": "Jupiter's magnetic field is twenty thousand times stronger than Earth's",
-      "url": "https://en.wikipedia.org/wiki/Jupiter",
+      "baslik": "Jupiter's Secret: Ganymede Vs Earth's Ocean Battle",
+      "url": "https://en.wikipedia.org/wiki/Ganymede_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Saturn's moon Titan holds five hundred times more liquid natural gas than Earth",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+      "baslik": "Pillars of Creation: The Secret Star Nursery JWST Unlocked",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
