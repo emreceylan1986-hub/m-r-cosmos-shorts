@@ -1,11 +1,27 @@
 {
-  "uretim_zamani": "2026-12-13T21:11:18.483579+00:00",
+  "uretim_zamani": "2026-12-14T07:23:04.053558+00:00",
   "haberler": [
     {
-      "baslik": "Olympus Mons Secret: A Volcano Three Times Taller Than Everest",
-      "url": "https://en.wikipedia.org/wiki/Olympus_Mons",
+      "baslik": "Venus Swelters 400 Degrees Hotter Than A Pizza Oven",
+      "url": "https://en.wikipedia.org/wiki/Venus",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 996,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Rogue Planet SIMP J0136: Magnetic Field 200 Times Stronger Than Jupiter's",
+      "url": "https://en.wikipedia.org/wiki/SIMP_J01365663%2B0933473",
+      "kaynak": "gemini-fallback",
+      "skor": 995,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Venus Vs Earth: The Twin Planet's Hidden Ocean Secret",
+      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
+      "kaynak": "gemini-fallback",
+      "skor": 994,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
