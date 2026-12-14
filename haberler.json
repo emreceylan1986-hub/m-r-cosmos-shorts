@@ -1,27 +1,19 @@
 {
-  "uretim_zamani": "2026-12-14T07:23:04.053558+00:00",
+  "uretim_zamani": "2026-12-14T18:14:41.297318+00:00",
   "haberler": [
     {
-      "baslik": "Venus Swelters 400 Degrees Hotter Than A Pizza Oven",
-      "url": "https://en.wikipedia.org/wiki/Venus",
+      "baslik": "Jupiter's magnetic field is twenty thousand times stronger than Earth's",
+      "url": "https://en.wikipedia.org/wiki/Jupiter",
       "kaynak": "gemini-fallback",
-      "skor": 996,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Rogue Planet SIMP J0136: Magnetic Field 200 Times Stronger Than Jupiter's",
-      "url": "https://en.wikipedia.org/wiki/SIMP_J01365663%2B0933473",
+      "baslik": "Saturn's moon Titan holds five hundred times more liquid natural gas than Earth",
+      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 995,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Venus Vs Earth: The Twin Planet's Hidden Ocean Secret",
-      "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
-      "kaynak": "gemini-fallback",
-      "skor": 994,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
