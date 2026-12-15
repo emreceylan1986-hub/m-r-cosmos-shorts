@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-14T21:11:34.326402+00:00",
+  "uretim_zamani": "2026-12-15T13:42:04.472727+00:00",
   "haberler": [
     {
-      "baslik": "Pillars of Creation: The Secret Star Factory Four Light-Years Tall",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
+      "baslik": "Titan's Secret: Methane Seas Bigger Than Earth's Great Lakes",
+      "url": "https://en.wikipedia.org/wiki/Lakes_of_Titan",
       "kaynak": "gemini-fallback",
-      "skor": 997,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Titan's atmosphere Vs Earth's atmosphere: Density War",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
-      "kaynak": "gemini-fallback",
-      "skor": 995,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Stephenson 2-18: The Impossible Hypergiant Bigger Than Saturn's Orbit",
-      "url": "https://en.wikipedia.org/wiki/Stephenson_2-18",
-      "kaynak": "gemini-fallback",
-      "skor": 991,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
