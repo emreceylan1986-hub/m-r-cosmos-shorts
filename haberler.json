@@ -1,16 +1,8 @@
 {
-  "uretim_zamani": "2026-12-15T19:12:52.696459+00:00",
+  "uretim_zamani": "2026-12-15T21:12:35.037048+00:00",
   "haberler": [
     {
-      "baslik": "Pillars of Creation's Secret: JWST Reveals Hidden Star Births",
-      "url": "https://en.wikipedia.org/wiki/Pillars_of_Creation",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Triton's Hidden Ocean: Geysers Spray Ice Higher Than Mount Everest",
+      "baslik": "Triton moon's active geysers shoot nitrogen gas five miles high into space",
       "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
       "kaynak": "gemini-fallback",
       "skor": 999,
@@ -18,10 +10,10 @@
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Rogue Moon Drift: Free-Floating Worlds Alone in Deep Space",
-      "url": "https://en.wikipedia.org/wiki/Rogue_planet",
+      "baslik": "Titan's liquid methane lakes hold forty times more energy than all Earth's oil reserves",
+      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
       "kaynak": "gemini-fallback",
-      "skor": 997,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
