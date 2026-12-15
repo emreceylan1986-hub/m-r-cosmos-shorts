@@ -1,11 +1,27 @@
 {
-  "uretim_zamani": "2026-12-15T13:42:04.472727+00:00",
+  "uretim_zamani": "2026-12-15T18:12:59.282864+00:00",
   "haberler": [
     {
-      "baslik": "Titan's Secret: Methane Seas Bigger Than Earth's Great Lakes",
-      "url": "https://en.wikipedia.org/wiki/Lakes_of_Titan",
+      "baslik": "Bootes Void: The Secret Hole in the Universe Wider Than 300 Million Light Years",
+      "url": "https://en.wikipedia.org/wiki/Bo%C3%B6tes_void",
       "kaynak": "gemini-fallback",
       "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Miranda Moon Vs Earth: Ice Canyons Twelve Times Deeper Than the Grand Canyon",
+      "url": "https://en.wikipedia.org/wiki/Miranda_(moon)",
+      "kaynak": "gemini-fallback",
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Triton's Cold Secret: Cryovolcanoes Blasting Nitrogen Ice Forty Miles Above Neptune",
+      "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
+      "kaynak": "gemini-fallback",
+      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
