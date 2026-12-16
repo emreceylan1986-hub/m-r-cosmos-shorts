@@ -1,17 +1,9 @@
 {
-  "uretim_zamani": "2026-12-16T18:12:09.468423+00:00",
+  "uretim_zamani": "2026-12-16T19:11:21.334542+00:00",
   "haberler": [
     {
-      "baslik": "Orion Nebula: Secret Birthplace of Stars Swallows a Thousand Suns",
-      "url": "https://en.wikipedia.org/wiki/Orion_Nebula",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Quasar Vs Pulsar: Which Cosmic Engine Outshines a Trillion Suns?",
-      "url": "https://en.wikipedia.org/wiki/Quasar",
+      "baslik": "Abell 2218: Cosmic Lens Vs Distant Light",
+      "url": "https://en.wikipedia.org/wiki/Abell_2218",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
