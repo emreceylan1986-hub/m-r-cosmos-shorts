@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-15T21:12:35.037048+00:00",
+  "uretim_zamani": "2026-12-16T08:22:24.871358+00:00",
   "haberler": [
     {
-      "baslik": "Triton moon's active geysers shoot nitrogen gas five miles high into space",
-      "url": "https://en.wikipedia.org/wiki/Triton_(moon)",
+      "baslik": "Bootes Void's Secret: A cosmic hole that could swallow two thousand Milky Ways",
+      "url": "https://en.wikipedia.org/wiki/Bo%C3%B6tes_void",
+      "kaynak": "gemini-fallback",
+      "skor": 1000,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Milky Way Vs Andromeda: A cosmic collision four billion years away",
+      "url": "https://en.wikipedia.org/wiki/Andromeda%E2%80%93Milky_Way_collision",
       "kaynak": "gemini-fallback",
       "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Titan's liquid methane lakes hold forty times more energy than all Earth's oil reserves",
-      "url": "https://en.wikipedia.org/wiki/Titan_(moon)",
+      "baslik": "Centaurus A's Secret: A galaxy firing jets fifty times wider than the Milky Way",
+      "url": "https://en.wikipedia.org/wiki/Centaurus_A",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 997,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
