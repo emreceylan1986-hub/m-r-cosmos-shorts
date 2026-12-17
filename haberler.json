@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-17T18:16:28.737310+00:00",
+  "uretim_zamani": "2026-12-17T19:16:48.706128+00:00",
   "haberler": [
     {
-      "baslik": "Proxima Centauri b: The Hidden Ocean World Next Door",
-      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
+      "baslik": "Gliese 667 Cc holds water oceans under a permanent crimson sun",
+      "url": "https://en.wikipedia.org/wiki/Gliese_667_Cc",
       "kaynak": "gemini-fallback",
-      "skor": 1000,
+      "skor": 995,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "TRAPPIST-1e Vs Earth: The Ultimate Alien Life Battle",
-      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1e",
+      "baslik": "TRAPPIST-1 system packs seven Earth-sized worlds closer than Mercury",
+      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 992,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "WASP-76b's Hidden Nightside: Iron Rain Hotter Than Lava",
+      "url": "https://en.wikipedia.org/wiki/WASP-76b",
+      "kaynak": "gemini-fallback",
+      "skor": 991,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
