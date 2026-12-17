@@ -1,27 +1,19 @@
 {
-  "uretim_zamani": "2026-12-16T21:14:43.268047+00:00",
+  "uretim_zamani": "2026-12-17T18:16:28.737310+00:00",
   "haberler": [
     {
-      "baslik": "Comet Galaxy's Secret: A Stellar Tail Three Times Wider Than The Milky Way",
-      "url": "https://en.wikipedia.org/wiki/Comet_Galaxy",
+      "baslik": "Proxima Centauri b: The Hidden Ocean World Next Door",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Tadpole Galaxy Vs Milky Way: A Cosmic Tail Battle",
-      "url": "https://en.wikipedia.org/wiki/Tadpole_Galaxy",
+      "baslik": "TRAPPIST-1e Vs Earth: The Ultimate Alien Life Battle",
+      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1e",
       "kaynak": "gemini-fallback",
       "skor": 999,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Vera Rubin's Discovery: Dark Matter Holds Galaxies Together Ten Times Stronger Than Visible Stars",
-      "url": "https://en.wikipedia.org/wiki/Dark_matter",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
