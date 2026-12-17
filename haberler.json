@@ -1,19 +1,19 @@
 {
-  "uretim_zamani": "2026-12-17T21:13:42.794732+00:00",
+  "uretim_zamani": "2026-12-17T23:18:00.195535+00:00",
   "haberler": [
     {
-      "baslik": "TRAPPIST-1e: The Secret Earth-Sized World With Liquid Oceans",
-      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1e",
+      "baslik": "HD 189733 b rains glass sideways at seven times the speed of sound",
+      "url": "https://en.wikipedia.org/wiki/HD_189733_b",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "K2-18b Vs Earth: Life-Supporting Gas World Battle",
-      "url": "https://en.wikipedia.org/wiki/K2-18b",
+      "baslik": "WASP-121b puffs out its atmosphere thirty percent wider than normal planets",
+      "url": "https://en.wikipedia.org/wiki/WASP-121b",
       "kaynak": "gemini-fallback",
-      "skor": 999,
+      "skor": 998,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
