@@ -1,27 +1,19 @@
 {
-  "uretim_zamani": "2026-12-17T19:16:48.706128+00:00",
+  "uretim_zamani": "2026-12-17T21:13:42.794732+00:00",
   "haberler": [
     {
-      "baslik": "Gliese 667 Cc holds water oceans under a permanent crimson sun",
-      "url": "https://en.wikipedia.org/wiki/Gliese_667_Cc",
+      "baslik": "TRAPPIST-1e: The Secret Earth-Sized World With Liquid Oceans",
+      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1e",
       "kaynak": "gemini-fallback",
-      "skor": 995,
+      "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "TRAPPIST-1 system packs seven Earth-sized worlds closer than Mercury",
-      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
+      "baslik": "K2-18b Vs Earth: Life-Supporting Gas World Battle",
+      "url": "https://en.wikipedia.org/wiki/K2-18b",
       "kaynak": "gemini-fallback",
-      "skor": 992,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "WASP-76b's Hidden Nightside: Iron Rain Hotter Than Lava",
-      "url": "https://en.wikipedia.org/wiki/WASP-76b",
-      "kaynak": "gemini-fallback",
-      "skor": 991,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
