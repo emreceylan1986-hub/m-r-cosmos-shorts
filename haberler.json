@@ -1,19 +1,27 @@
 {
-  "uretim_zamani": "2026-12-18T01:16:44.033755+00:00",
+  "uretim_zamani": "2026-12-18T18:15:17.398237+00:00",
   "haberler": [
     {
-      "baslik": "Betelgeuse: A Dying Supergiant Shining Ten Thousand Times Brighter Than Our Sun",
-      "url": "https://en.wikipedia.org/wiki/Betelgeuse",
+      "baslik": "Rigel Star: The Cosmic Secret Shining Brighter Than 40,000 Suns",
+      "url": "https://en.wikipedia.org/wiki/Rigel",
       "kaynak": "gemini-fallback",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0
     },
     {
-      "baslik": "Rigel Supergiant Star Shines Brighter Than Forty Thousand Suns",
-      "url": "https://en.wikipedia.org/wiki/Rigel",
+      "baslik": "Antares Vs Sun: A Red Supergiant Monster Battle",
+      "url": "https://en.wikipedia.org/wiki/Antares",
       "kaynak": "gemini-fallback",
-      "skor": 998,
+      "skor": 999,
+      "yas_saat": 0,
+      "yorum_sayisi": 0
+    },
+    {
+      "baslik": "Sirius B Secret: A Dead Star Densest Than a Million Earths",
+      "url": "https://en.wikipedia.org/wiki/Sirius",
+      "kaynak": "gemini-fallback",
+      "skor": 996,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
