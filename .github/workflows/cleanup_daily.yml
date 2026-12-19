@@ -3,13 +3,18 @@ name: Kalite Temizleyici (günlük KURU rapor)
 # GÜVENLİK (25 Haz, Emre "temelli çöz" talimatı):
 # Otomatik silme YOK. Cron sadece KURU rapor üretir, GitHub Issue açar.
 # Gerçek silme için manuel workflow_dispatch + onayla=true gerek.
+# 19 Ara: ARTIK O DA YETMEZ. kalite_temizleyici.py `--gercek`i, ortamda
+# KALITE_TEMIZLEYICI_EMRE_ONAYI=EVET yoksa kuru moda düşürüyor ve bu değişken burada
+# BİLEREK tanımlı değil (gerekçe: kalite_temizleyici.py başındaki 19 Ara notu —
+# performans gerekçeli gizleme YouTube'un resmî açıklamasına göre yararsız/zararlı).
+# Bu dosyaya o değişkeni EKLEME; karar Emre Bey'in.
 on:
   schedule:
     - cron: "0 4 * * *"   # Her gece 04:00 UTC = 07:00 TR
   workflow_dispatch:
     inputs:
       onayla:
-        description: "GERÇEK silme yap (default false = sadece kuru rapor)"
+        description: "ETKİSİZ (19 Ara): gerçek mod kod içinde kilitli, her koşu kuru rapor"
         type: boolean
         default: false
       tavan:
@@ -63,8 +68,8 @@ jobs:
             ADAY=$(grep -c "→" cleanup_run.log || echo 0)
             if [ "$ADAY" -gt "0" ]; then
               gh issue create \
-                --title "🧹 Kalite Temizleyici Raporu — $(date -u +'%Y-%m-%d') ($ADAY aday)" \
-                --body "$(cat cleanup_run.log; printf -- '\n---\nGerçek silmek için: Actions → Kalite Temizleyici → Run workflow → **onayla=true**, **tavan=N** (max 5 önerilir)')" || true
+                --title "🧹 Düşük izlenen videolar (bilgi) — $(date -u +'%Y-%m-%d') ($ADAY video)" \
+                --body "$(cat cleanup_run.log; printf -- '\n---\nBu liste yalnız BİLGİDİR; hiçbir videoya dokunulmadı. Gizleme/silme önerilmez: YouTube düşük izlenen videonun kanalı cezalandırmadığını söylüyor (gerekçe kalite_temizleyici.py başında).')" || true
             fi
           fi
 

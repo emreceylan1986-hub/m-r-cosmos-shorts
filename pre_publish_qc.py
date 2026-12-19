@@ -5,6 +5,9 @@ Video upload edilmeden ÖNCE çağrılır:
   1) ffmpeg ile final mp4'ün 1. saniyesinden frame al
   2) Gemini Vision'a sor: "Bu hook çekici mi? Konu net mi?" (skor 0-10)
   3) Skor <5 ise UYARI flag — workflow private upload + denetim mail tetikler
+     19 Ara: karar artık yukleyici.hook_karari'nda — eşik altı video YÜKLENMEZ
+     (günde en çok 2 ret; 3.sünde eski davranış: private yükleme). Bu modül yalnız
+     puan verir; ölçemezse (None, sebep) döner ve çağıran hiçbir şeyi override etmez.
 
 Kullanım (modül):
     from pre_publish_qc import hook_qc
@@ -105,6 +108,9 @@ def main():
     )
     print(f"Skor: {skor}/10")
     print(f"Sebep: {sebep}")
+    # 19 Ara: skor None (ölçülemedi) iken `None >= 5` TypeError atıyordu.
+    if skor is None:
+        return 2
     return 0 if skor >= 5 else 1
 
 

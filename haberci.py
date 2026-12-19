@@ -7,6 +7,11 @@ Kaynaklar (hepsi RESMİ API, scraping yok, ban riski sıfır):
     1) HackerNews Firebase API  → gerçek "score" metriği ile popülerlik
     2) Reddit r/technology .json → "ups" metriği ile popülerlik
 
+# 19 Ara 2026: yukarıdaki tarif tarihseldir (kanal teknolojiden uzay nişine geçti, Reddit 17 Haz'da
+# 403 oldu). Güncel akış: konu_havuzu.json (912 doğrulanmış konu) → 45 gün özne soğuması →
+# olgu_kaynak.py (Wikipedia + NASA Exoplanet Archive'dan birimli olgular) → tek Gemini çağrısı
+# (açı + ≤45 karakter başlık) → Python sayı/üstünlük kapısı. Ayrıntı: `en_populer_3`.
+
 Çıktı: JSON dosyası ve konsol özeti
     {
       "uretim_zamani": "...",
@@ -119,6 +124,7 @@ def _reddit_praw_fetch(reddit, sub_name: str) -> list[dict]:
     return out
 
 
+# 19 Ara: bu fonksiyon ARTIK ÇAĞRILMIYOR (17 Haz'dan beri GitHub IP'lerine 403). Tanım duruyor.
 def reddit_haberleri() -> list[dict]:
     """4 viral subreddit'ten son 48 saatin top postları (uzay/astronomi/bilim).
 
@@ -190,6 +196,9 @@ def _normalize_url(url: str) -> str:
     return url.split("?")[0].rstrip("/").lower()
 
 
+# 19 Ara: bu fonksiyon ARTIK ÇAĞRILMIYOR (tanım geriye uyumluluk için duruyor).
+# Ölçüm: son 29 koşunun 29'unda "pytrends trend seed alınamadı" (Google 404/429);
+# çalıştığı dönemde de ABD genel arama trendi (spor/magazin) uzay nişiyle ilgisizdi.
 def gunun_trend_seedleri() -> list[str]:
     """
     Google Trends (pytrends) — günün US trending searches'inden seed çek.
@@ -412,12 +421,106 @@ def _baslik_benzer_mi(yeni: str, eski_setleri: list[set[str]], esik: float = 0.4
     return False
 
 
-def gemini_konu_uret(blokli_url: set[str], adet: int = 3) -> list[dict]:
-    """Reddit fail olursa fallback — Gemini'den niş konu üretir.
-    URL + konu/başlık benzerliği ile çift katmanlı dedup. pytrends seed eklenir."""
+# ---------------------------------------------------------------------------
+# 19 Ara — ESKİ YOL (Gemini'nin konuyu kendi seçtiği akış) artık 2. YEDEK.
+# Ana yol: konu_havuzu.json + olgu_kaynak (aşağıda `_olgu_yolu`). Bu yol yalnız
+# Wikipedia/NASA'ya ulaşılamadığında ya da havuz dosyası bozulduğunda çalışır.
+# Prompt metni (yukarıdaki GEMINI_KONU_SISTEM) kurumsal hafıza olarak AYNEN duruyor;
+# modele gitmeden önce şu bölümleri ÇIKARILIR — ölçüm (29 koşu + son 150 video):
+#   · "FAZ 1 ZORUNLU KURAL" (7 nesne + SECRET/HIDDEN kalıbı): 150 videonun 68'i tekrar,
+#     Sagittarius A* 10 kez; "secret/hidden" kalıbı yanlış iddia üretiyor.
+#   · "PROVEN VIRAL PATTERNS … MUST USE": aynı 7 nesneyi ve "SECRET" kelimesini dayatıyor.
+#   · "X Vs Y" zorunlu rotasyonu: başlık kalıbı rotasyonu artık Python'da (konu_motoru).
+#   · G4 "7 gün soğuma": yerine 45 gün ÖZNE soğuması, Python'da zorlanır.
+#   · G5 "her gün su/yaşam": 150 başlığın 21'i ötegezegen+yaşanabilirlik; 12 yanlış
+#     iddianın 6'sı bu kümeden.
+#   · G6 "kıyas ZORUNLU": kod kapısı 10 Eyl'de A/B ile kaldırılmıştı, prompt metni kalmıştı.
+# ---------------------------------------------------------------------------
+_PROMPT_CIKAR = [
+    r"═══ PROVEN VIRAL PATTERNS.*?(?=═══ FORBIDDEN PATTERNS)",
+    r"WRITE TITLES IN THE VIRAL PATTERN STYLE:.*?(?=Each object MUST have:)",
+    r"G4\. SUBJECT COOLDOWN.*?(?=G6\. )",
+    r"G6\. ★ QUANTIFIED COMPARISON.*?(?=G7\. )",
+    r"THE DECISIVE PAIR.*?(?=⚠️ NOTE ON THE OLD FAIL EXAMPLES)",
+]
+_PROMPT_EK = """
+═══ 19 Dec 2026 RULES (override anything above that conflicts) ═══
+R1. TRUE ONLY. Every title must be a well-established fact that the Wikipedia page at "url"
+    states. No number you are not certain the page contains. No "secret", "hidden",
+    "nobody knows", "scientists shocked". No refuted or candidate objects (e.g. Gliese 581g).
+R2. VARIETY. Spread the topics over DIFFERENT families: moons, planets, surface features,
+    comets/asteroids, stars, stellar remnants, black holes, nebulae, galaxies, large-scale
+    structure, missions/telescopes, historic events. At most 2 exoplanets per batch.
+R3. COOLDOWN. Never use a subject listed under SUBJECTS ON COOLDOWN, nor a moon/planet/
+    feature of the same system. Python enforces this; a violating topic is discarded.
+R4. A comparison in the title is welcome but NOT required. Short beats long.
+"""
+
+
+def _eski_yol_sistem_promptu() -> str:
+    """GEMINI_KONU_SISTEM'den ölçümle çürütülmüş bölümleri çıkarır, 19 Ara kurallarını ekler."""
+    metin = GEMINI_KONU_SISTEM
+    try:
+        for desen in _PROMPT_CIKAR:
+            metin = re.sub(desen, "", metin, flags=re.DOTALL)
+        metin = metin.replace("G3. FAMILIAR FIRST when possible (Europa, Betelgeuse, Jupiter, the Sun). Obscure",
+                              "G3. Obscure")
+        metin = metin.replace("but they MUST carry a G6 comparison,\n    because the name alone gives the viewer nothing.",
+                              "but the title must then say in plain words what the thing is.")
+        # "Rigel … forty thousand suns" YANLIŞ olgu (Wikipedia: 120.000) — örnek olarak verilmez
+        metin = re.sub(r"\n[^\n]*Rigel star shines brighter than forty thousand suns[^\n]*", "", metin)
+        metin = metin.replace('("brighter than forty thousand suns", "swelling beyond the orbit of Mars")', "")
+        metin = metin.replace("Output ONLY a JSON array of EXACTLY\n3 topic objects.",
+                              "Output ONLY a JSON array of topic objects.")
+        return metin + _PROMPT_EK
+    except Exception:
+        return GEMINI_KONU_SISTEM + _PROMPT_EK
+
+
+def _taze_json(dosya: str, azami_gun: int = 14) -> dict | None:
+    """19 Ara: öğrenme dosyası ancak TAZE ise okunur.
+
+    viral_patterns.json 17 Haz'dan beri güncellenmiyordu (state_push.sh commit listesinde
+    yok) ama her koşuda "own channel's recent viral hits" diye Gemini'ye veriliyordu.
+    Dosyada 'uretim' / 'guncelleme_tarihi' / 'tarih' yoksa ya da azami_gun'den eskiyse None.
+    """
+    try:
+        yol = Path(__file__).parent / dosya
+        if not yol.exists():
+            return None
+        veri = json.loads(yol.read_text(encoding="utf-8"))
+        if not isinstance(veri, dict):
+            return None
+        damga = veri.get("uretim") or veri.get("guncelleme_tarihi") or veri.get("tarih")
+        if not damga:
+            return None
+        t = datetime.fromisoformat(str(damga).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        if (_simdi_utc() - t).days > azami_gun:
+            print(f"[haberci] {dosya} {(_simdi_utc() - t).days} günlük (> {azami_gun}) → prompt'a VERİLMEDİ", flush=True)
+            return None
+        return veri
+    except Exception:
+        return None
+
+
+def gemini_konu_uret(blokli_url: set[str], adet: int = 3, kilit_denetimi=None,
+                     kilitli_adlar: list[str] | None = None) -> list[dict]:
+    """ESKİ YOL — Gemini'den niş konu üretir (19 Ara'dan beri 2. yedek, TEK çağrı).
+
+    # 19 Ara değişiklikleri (ölçüm: 29 koşunun 27'sinde bu fonksiyon 3-4 kez çağrıldı):
+    #   · 2 tur → 1 tur. 2. tur "uyar-geç" modundaydı, yani kapıyı zaten uygulamıyordu.
+    #   · `sorted(blokli_url)[-100:]` ALFABETİK son 100 URL'yi veriyordu (en yeni değil);
+    #     yerine soğumadaki ÖZNE ADLARI verilir (kilitli_adlar, en yeni önce).
+    #   · Kelime-örtüşme süzgeci (_baslik_benzer_mi) yerine ÖZNE soğuması (kilit_denetimi):
+    #     son 150 videoda eski süzgeç 38 gerçek tekrarın 19'unu kaçırdı, 112 farklı
+    #     konunun 37'sini yanlış reddetti; özne eşlemesi 92 tekrarın 86'sını yakalıyor.
+    #   · pytrends çağrısı kaldırıldı (29/29 koşuda hata; ABD genel arama trendi nişle ilgisiz).
+    #   · viral_patterns / competitor_signals yalnız TAZE (≤14 gün) ise prompt'a girer.
+    kilit_denetimi(baslik, url) -> neden | None. Verilmezse eski kelime-örtüşme süzgeci çalışır.
+    """
     import bridge
-    blokli_liste = sorted(list(blokli_url))[-100:]  # son 100 URL
-    bloklar = "\n".join(f"- {u}" for u in blokli_liste) or "(yok)"
     # YUKLEMELER son 50 başlık — semantik benzerlik için Gemini'ye + Python filter'a
     son_basliklar: list[str] = []
     try:
@@ -429,112 +532,87 @@ def gemini_konu_uret(blokli_url: set[str], adet: int = 3) -> list[dict]:
         pass
     baslik_bloklari = "\n".join(f"- {b}" for b in son_basliklar) or "(yok)"
     eski_set_listesi = [_basit_baslik_kelimeleri(b) for b in son_basliklar]
-
-    trend_seedleri = gunun_trend_seedleri()
-    trend_blok = (
-        f"\nTODAY'S GOOGLE TRENDS (top US search trends — gentle inspiration, "
-        f"NOT mandatory; pick a related space/astronomy angle ONLY if a clean "
-        f"connection exists; otherwise ignore):\n"
-        + "\n".join(f"  · {s}" for s in trend_seedleri)
-        if trend_seedleri else ""
-    )
+    sogumadakiler = ", ".join((kilitli_adlar or [])[:90]) or "(none)"
 
     # FAZ 4: Daily Theme — kanal kimliği için günün haftasının teması
-    import datetime
+    # 19 Ara: "STRONGLY prefer" → "gentle"; 7 temanın 4'ü aynı 5 nesneyi (Europa, Enceladus,
+    # Titan…) adıyla sayıyordu ve soğumaya takılan öneri üretiyordu. Adlar çıkarıldı.
+    import datetime as _dt
     DAILY_THEMES = {
-        0: "planets and moons (Jupiter, Saturn rings, Europa, Titan)",
-        1: "ocean worlds and icy moons (Europa, Enceladus, Titan) — water/life angle",
-        2: "galaxies, dark matter, cosmic structures",
-        3: "exoplanets, habitable zones, alien life potential",
-        4: "stars, supernovae, stellar evolution",
-        5: "habitable exoplanets and Earth-like worlds — water/life angle",
-        6: "solar system mysteries (Sun, asteroids, comets)",
+        0: "planets and their moons",
+        1: "surface features: volcanoes, canyons, craters, storms",
+        2: "galaxies and large-scale cosmic structures",
+        3: "missions, probes and telescopes — what they actually saw",
+        4: "stars, supernovae, stellar remnants",
+        5: "nebulae and star clusters",
+        6: "comets, asteroids, dwarf planets and the Sun",
     }
-    bugun_tema = DAILY_THEMES.get(datetime.datetime.now().weekday(), "any space/astronomy")
+    bugun_tema = DAILY_THEMES.get(_dt.datetime.now().weekday(), "any space/astronomy")
     tema_blok = (
-        f"\nDAILY THEME (today's editorial focus — STRONGLY prefer topics from this theme):\n"
+        f"\nDAILY THEME (gentle editorial focus — about half of the topics):\n"
         f"  → {bugun_tema}\n"
     )
 
     # FAZ 4: Sequel injection — son haftanın top viral'lerinin DEVAMI
+    # 19 Ara: yalnız TAZE dosya (≤14 gün). Bayat dosya "recent viral hits" diye verilmez.
     sequel_blok = ""
     try:
-        vp = Path(__file__).parent / "viral_patterns.json"
-        if vp.exists():
-            vp_data = json.loads(vp.read_text())
+        vp_data = _taze_json("viral_patterns.json")
+        if vp_data:
             ornek = vp_data.get("viral", {}).get("ornek_basliklar", [])[:3]
             if ornek:
                 sequel_blok = (
-                    f"\nSEQUEL OPPORTUNITY (own channel's recent viral hits — "
-                    f"consider a 'next chapter' or related-but-different topic):\n"
+                    f"\nOWN CHANNEL'S BEST RECENT TITLES (style reference only — "
+                    f"pick a DIFFERENT subject from a different family):\n"
                     + "\n".join(f"  · {t}" for t in ornek)
-                    + "\n  → If you make a sequel, pick an ADJACENT topic (same category, different example).\n"
-                    + "  → HARD RULE: NEVER the same star system/object within 21 days — "
+                    + "\n  → HARD RULE: NEVER the same star system/object within 45 days — "
                     + "sequel decay is proven on this channel (TRAPPIST: 1315→190→175→0).\n"
                 )
     except Exception:
         pass
 
     # FAZ 8: Real-Time Trending Detector — competitor'lardan VIRAL (10K+ izl) konular
+    # 19 Ara: yalnız TAZE + niş/Shorts süzgecinden geçmiş (nis_filtreli) sinyal. Eski dosya
+    # Veritasium/Kurzgesagt'ın 20-40 dk'lık niş dışı videolarını "SPACE shorts" diye veriyordu.
     trending_blok = ""
     try:
-        cs = Path(__file__).parent / "competitor_signals.json"
-        if cs.exists():
-            cs_data = json.loads(cs.read_text())
-            # 10K+ izlenmiş "GERÇEK viral" başlıklar
+        cs_data = _taze_json("competitor_signals.json", azami_gun=7)
+        if cs_data and cs_data.get("nis_filtreli"):
             top = cs_data.get("rakip_top_30_izlenme", [])
             gercek_viral = [t for t in top if t.get("views", 0) >= 10000][:8]
             if gercek_viral:
                 lines = [f"  · [{t['views']:,} views] {t['title'][:80]}" for t in gercek_viral]
                 trending_blok = (
-                    f"\nREAL-TIME TRENDING (10K+ view SPACE shorts from top channels, last 7d) "
-                    f"— THESE ANGLES ARE PROVEN VIRAL RIGHT NOW:\n"
-                    + "\n".join(lines)
-                    + "\n  → STRONGLY prefer adapting one of these angles to a different subject "
-                    + "(same hook structure, different object/region). Trend riding = algorithm boost.\n"
+                    f"\nSPACE SHORTS THAT ARE WORKING NOW (10K+ views, last 7d, other channels) "
+                    f"— study the TITLE SHAPE, do not copy the claim:\n"
+                    + "\n".join(lines) + "\n"
                 )
     except Exception:
         pass
     try:
+        sonuc: list[dict] = []
         # 2 turlu üretim: ilk turda red varsa Python filter'la ele, 2. turda
         # daha güçlü uyarıyla yeniden iste.
-        sonuc: list[dict] = []
-        for tur in range(2):
-            ek_uyari = (
-                ""
-                if tur == 0
-                else (
-                    "\n\nYOUR PREVIOUS BATCH CONTAINED TOPICS TOO SIMILAR TO BLOCKED "
-                    "TITLES. Choose entirely different space objects/phenomena. "
-                    "Forbidden subjects this round: "
-                    + ", ".join(sorted({list(s)[0] for s in eski_set_listesi if s})[:30])
-                    # 14 Ağu — KRİTİK: 2. tur kapısı "uyar-geç" modunda (starvation
-                    # koruması). Yani 1. turda G6 reddi yiyen konular 2. turda AYNEN
-                    # geçiyordu → uyum 3 gün sonra hâlâ %17. Çözüm: 2. tur PROMPT'una
-                    # G6/G7'yi tekrar bas ki üretilen başlıklar zaten kıyaslı gelsin.
-                    + "\n\n🔴 ABSOLUTE REQUIREMENT FOR THIS ROUND (previous batch was "
-                      "rejected for missing it): EVERY title MUST contain an explicit "
-                      "quantified comparison — 'than', 'times', 'twice', 'beyond', "
-                      "'as much as', 'could fit inside', 'wider/brighter/larger than'. "
-                      "Channel data: titles with a comparison earn 1.74x vs 0.93x "
-                      "(p=0.0005). A bare number is NOT enough — the number must land "
-                      "on a comparison target.\n"
-                      "AND: never use vague magnitude words (extreme, extremely, swings, "
-                      "massive scale, over time, dramatic, intense, powerful). "
-                      "Replace them with the number + what it is being compared to.\n"
-                      "Example rewrite: 'K2-9b is an extreme exoplanet where it rains "
-                      "liquid iron' → 'K2-9b rains liquid iron at 2000 degrees hotter "
-                      "than lava'."
-                )
-            )
+        #   14 Ağu — KRİTİK: 2. tur kapısı "uyar-geç" modunda (starvation
+        #   koruması). Yani 1. turda G6 reddi yiyen konular 2. turda AYNEN
+        #   geçiyordu → uyum 3 gün sonra hâlâ %17. Çözüm: 2. tur PROMPT'una
+        #   G6/G7'yi tekrar bas ki üretilen başlıklar zaten kıyaslı gelsin.
+        # ↑ (eski notlar, hafıza için duruyor)
+        # 19 Ara: tek tur (bkz. docstring). Eski 2. tur metni ("ABSOLUTE REQUIREMENT …
+        # EVERY title MUST contain an explicit quantified comparison") 10 Eyl A/B kararıyla
+        # (issue #395, p=0,446) çelişiyordu; starvation koruması artık zincirin
+        # sonraki halkaları (evergreen → havuzdan olgusuz konu) ile sağlanıyor.
+        for tur in range(1):
             yanit = bridge.gemini_metin_uret(
                 prompt=(
-                    f"BLOCKED Wikipedia URLs (do not reuse):\n{bloklar}\n\n"
-                    f"BLOCKED TITLES (do not produce semantically similar topics):\n{baslik_bloklari}"
-                    f"{trend_blok}{tema_blok}{sequel_blok}{trending_blok}{ek_uyari}\n\n"
-                    f"Produce exactly {adet} fresh viral space/astronomy topics now."
+                    f"SUBJECTS ON COOLDOWN (used in the last 45 days — do not use them or "
+                    f"anything in the same system):\n{sogumadakiler}\n\n"
+                    f"RECENT TITLES (do not produce semantically similar topics):\n{baslik_bloklari}"
+                    f"{tema_blok}{sequel_blok}{trending_blok}\n\n"
+                    f"Produce exactly {adet} fresh space/astronomy topics now, "
+                    f"each about a DIFFERENT object."
                 ),
-                sistem_promptu=GEMINI_KONU_SISTEM,
+                sistem_promptu=_eski_yol_sistem_promptu(),
                 sicaklik=0.95,
                 max_token=2048,
             )
@@ -543,23 +621,33 @@ def gemini_konu_uret(blokli_url: set[str], adet: int = 3) -> list[dict]:
                 continue
             kayitlar = json.loads(m.group(0))
             for i, k in enumerate(kayitlar[:adet]):
-                if not (k.get("baslik") and k.get("url")):
+                if not (isinstance(k, dict) and k.get("baslik") and k.get("url")):
                     continue
-                # Konu/başlık benzerliği kontrolü
-                if _baslik_benzer_mi(k["baslik"], eski_set_listesi):
+                # 19 Ara: ÖZNE soğuması (delinmez). Denetim verilmediyse eski kelime süzgeci.
+                if kilit_denetimi is not None:
+                    try:
+                        neden = kilit_denetimi(k["baslik"], k["url"])
+                    except Exception as hata:
+                        neden = None
+                        print(f"[haberci] özne denetimi çalışmadı ({type(hata).__name__}) → kelime süzgeci", flush=True)
+                        if _baslik_benzer_mi(k["baslik"], eski_set_listesi):
+                            neden = "eski bir başlığa çok benzer"
+                    if neden:
+                        print(f"[haberci] SOĞUMA red: {k['baslik'][:50]}… ({neden})", flush=True)
+                        continue
+                elif _baslik_benzer_mi(k["baslik"], eski_set_listesi):
                     print(f"[haberci] Gemini başlığı '{k['baslik'][:40]}…' eski bir konuya çok benzer → atlandı")
                     continue
                 # 11 Ağu: G6/G7 sert kapı. 1. turda ZORLA, 2. turda uyar-geç
                 # (starvation koruması — konu hiç üretilemezse pipeline durur).
+                # 19 Ara: G6 10 Eyl'de kaldırılmıştı; tek tur olduğu için "uyar-geç" de yok —
+                # reddedilen konu atlanır, 15 adaydan sıradaki denenir.
                 _red = _baslik_kapisi(k["baslik"])
                 if _red:
-                    if tur == 0:
-                        print(f"[haberci] TITLE GATE red ({_red}): {k['baslik'][:55]}…")
-                        continue
-                    print(f"[haberci] ⚠️ TITLE GATE uyarı ({_red}) — 2. tur, kabul: {k['baslik'][:55]}…")
-                # URL geçmişte var mı
-                if _normalize_url(k["url"]) in blokli_url:
-                    print(f"[haberci] Gemini URL'si geçmişte → atlandı: {k['url']}")
+                    print(f"[haberci] TITLE GATE red ({_red}): {k['baslik'][:55]}…")
+                    continue
+                if "wikipedia.org/wiki/" not in str(k["url"]):
+                    print(f"[haberci] Wikipedia URL'si değil → atlandı: {str(k['url'])[:60]}")
                     continue
                 sonuc.append({
                     "baslik": k["baslik"],
@@ -569,8 +657,6 @@ def gemini_konu_uret(blokli_url: set[str], adet: int = 3) -> list[dict]:
                     "yas_saat": 0,
                     "yorum_sayisi": 0,
                 })
-            if len(sonuc) >= 1:
-                break
         return sonuc[:adet]
     except Exception as hata:
         print(f"[haberci] Gemini fallback hatası: {hata}")
@@ -603,42 +689,386 @@ def _gecmise_ekle(yeni_urller: list[str]) -> None:
     )
 
 
+# ===========================================================================
+# 19 Ara — ANA YOL: KONU HAVUZU + KAYNAKTAN OLGU + TEK GEMINI ÇAĞRISI
+# ===========================================================================
+# Neden (ölçüm, 12 Kas-19 Ara, 29 koşu / son 150 video / 19 iddia denetimi):
+#   · Konuyu VE sayıyı Gemini hafızadan yazıyordu → denetlenen 19 iddianın 12'si yanlış
+#     (TOI-849b "sudan 40 kat yoğun": gerçek 5,2 g/cm³; TOI-715 b "42 ışık yılı": 138).
+#   · Promptta adı geçen 7 nesne dönüp duruyordu → 150 videonun 68'i tekrar.
+#   · Konu aşaması koşu başına 3-4 Gemini çağrısı yakıyordu (27/29 koşu "geçmiş bypass").
+# Yeni akış:
+#   1) konu_havuzu.json (912 nesne/olay/görev; her Wikipedia başlığı API ile doğrulandı)
+#      → 45 gün ÖZNE soğuması + kategori rotasyonu → aday sırası           [0 Gemini]
+#   2) olgu_kaynak: Wikipedia özeti + infobox, ötegezegende NASA Exoplanet Archive
+#      → birimli olgu satırları. Çekilemeyen konu ATLANIR, sıradaki denenir   [0 Gemini]
+#   3) Gemini'nin TEK işi: bu olgulardan en çarpıcı AÇIYI ve ≤45 karakter başlığı seçmek [1 Gemini]
+#   4) Python kapısı: başlıkta/açıda olgu dışı sayı, olguda olmayan üstünlük, tıklama tuzağı
+#      sözü varsa RED. Gemini yoksa/çıktısı kapıdan geçmezse şablon başlık (0 Gemini).
+# Hiçbiri olmazsa eski yola düşer (FAIL-SOFT); koşu bu blok yüzünden ölmez.
+OLGU_AZAMI_ADAY = 6        # en çok kaç konu için olgu çekimi denenir
+OLGU_SURE_BUTCESI = 90     # sn — olgu aşamasının toplam süre tavanı (Wikipedia 429 beklemeleri dahil)
+
+ACI_SISTEM = """You choose the ANGLE and the TITLE for ONE YouTube Short on CosmoBytes, an English
+space/astronomy channel. You receive a SUBJECT, a Wikipedia SUMMARY and a FACTS block that was
+fetched from Wikipedia / NASA Exoplanet Archive minutes ago. They are your ONLY source of truth.
+
+RULES
+1. ANGLE: pick the single most surprising, concrete, easy-to-picture fact in FACTS/SUMMARY.
+   One idea. Prefer something a viewer can SEE (size next to Earth, a storm, a surface, a journey).
+2. NUMBERS: every number you write must be copied from FACTS or SUMMARY (you may round to two
+   significant digits, e.g. 15.56 days -> "16 days"). Never a number from memory. If unsure,
+   write no number at all. Read the unit: parsecs are not light-years, radius is not mass.
+3. NO NEW CLAIMS: nothing that FACTS/SUMMARY does not say. No "secret", "hidden", "nobody knows",
+   "scientists shocked", "just discovered". No life/water/habitability talk unless SUMMARY says it.
+4. SUPERLATIVES (biggest, hottest, only, first...) only when FACTS/SUMMARY says so literally.
+   If the source says "one of the largest", you say "one of the largest".
+5. TITLES: at most 45 characters. Plain words a 12-year-old knows. No emoji, hashtag, quotes,
+   ALL CAPS or colon-lists. The title must make a viewer curious AND be literally true.
+   Name the subject by its common name; if the name is an obscure catalog ID, say what it is
+   instead ("This Planet", "A Dying Star").
+6. Write one title for EACH requested PATTERN, in the order given. Do not reuse the wording of
+   RECENT TITLES.
+
+OUTPUT — JSON only, no markdown:
+{"aci": "<one factual sentence, 60-140 characters, names the subject, states the angle>",
+ "kanca": "<first spoken line of the video, at most 12 words, true, a question or a concrete image>",
+ "basliklar": [{"kalip": "<PATTERN>", "baslik": "<title>"}, ...]}"""
+
+
+def _json_nesne_ayikla(metin: str) -> dict | None:
+    """Gemini yanıtından ilk JSON nesnesini çıkarır (```json çiti, baş/son gevezelik toleranslı)."""
+    if not metin:
+        return None
+    m = re.search(r"\{.*\}", metin, re.DOTALL)
+    if not m:
+        return None
+    try:
+        v = json.loads(m.group(0))
+        return v if isinstance(v, dict) else None
+    except ValueError:
+        return None
+
+
+def _wiki_url(baslik: str) -> str:
+    from urllib.parse import quote
+    return "https://en.wikipedia.org/wiki/" + quote((baslik or "").replace(" ", "_"), safe="()_,'*:!-.~")
+
+
+def _aci_baslik_sec(konu: dict, paket: dict, kalip_sira: list[str], eski_basliklar: list[str],
+                    son_kalip: str | None = None) -> dict:
+    """Açı + yayın başlığı. EN ÇOK 1 Gemini çağrısı; her çıktı Python kapısından geçer.
+
+    Dönüş: {"aci", "kanca", "yayin_basligi", "baslik_kalibi", "baslik_kaynagi", "gemini_cagri"}
+    Gemini patlar / kota biter / çıktı kapıdan geçmezse konu_motoru şablonları (0 çağrı).
+    """
+    import os
+    import konu_motoru as km
+    import olgu_kaynak as ok
+    olgular, ozet = paket.get("olgular", []), paket.get("ozet", "")
+    adlar = list(konu.get("_adlar") or [konu.get("ad", "")]) + [paket.get("wiki_baslik", ""), konu.get("nasa") or ""]
+    adlar = [a for a in adlar if a]
+    istenen = kalip_sira[:4]
+    sonuc = {"aci": "", "kanca": "", "yayin_basligi": "", "baslik_kalibi": "", "baslik_kaynagi": "",
+             "gemini_cagri": 0}
+
+    def kapi(b: str) -> str | None:
+        return km.baslik_kapisi(b, olgular, ozet=ozet, adlar=adlar, eski_basliklar=eski_basliklar,
+                                ek_kapi=_baslik_kapisi)
+
+    if os.environ.get("CB_KONU_GEMINI", "1") != "0":
+        try:
+            import bridge
+            kalip_satirlari = "\n".join(
+                f"  {i}. {km.KALIP_INGILIZCE[k][0]} — {km.KALIP_INGILIZCE[k][1]} (shape example, different "
+                f"subject: \"{km.KALIP_INGILIZCE[k][2]}\")" for i, k in enumerate(istenen, 1))
+            prompt = (
+                f"SUBJECT: {konu['ad']}  ({paket.get('tanim') or konu.get('tanim') or konu.get('kategori')})\n\n"
+                f"SUMMARY (Wikipedia):\n{ozet}\n\n"
+                "FACTS (fetched now; the only numbers you may use):\n"
+                + "\n".join(f"- {s}" for s in olgular) + "\n\n"
+                f"PATTERNS (one title each, in this order):\n{kalip_satirlari}\n\n"
+                "RECENT TITLES (do not echo their wording):\n"
+                + "\n".join(f"- {b}" for b in eski_basliklar[-10:]) + "\n\nReturn the JSON now."
+            )
+            sonuc["gemini_cagri"] = 1
+            yanit = bridge.gemini_metin_uret(prompt=prompt, sistem_promptu=ACI_SISTEM,
+                                             sicaklik=0.8, max_token=700)
+            v = _json_nesne_ayikla(yanit) or {}
+            aci = str(v.get("aci") or "").strip()
+            if 30 <= len(aci) <= 170:
+                ihlal = ok.sayi_kapisi(aci, olgular, ozet=ozet, adlar=adlar) or \
+                    ([_baslik_kapisi(aci)] if _baslik_kapisi(aci) else [])
+                ust = km._ustunluk_destekli(aci, " ".join(olgular) + " " + ozet)
+                if ihlal or ust:
+                    print(f"[haberci] Gemini açısı RED ({(ihlal or [ust])[0]}): {aci[:70]}", flush=True)
+                else:
+                    sonuc["aci"] = aci
+            kanca = str(v.get("kanca") or "").strip()
+            if 8 <= len(kanca) <= 90 and not ok.sayi_kapisi(kanca, olgular, ozet=ozet, adlar=adlar) \
+                    and not km._ustunluk_destekli(kanca, " ".join(olgular) + " " + ozet) \
+                    and not km._YASAK_SOZ.search(kanca):
+                sonuc["kanca"] = kanca
+            gecen: dict[str, str] = {}
+            for b in v.get("basliklar") or []:
+                baslik = str((b.get("baslik") if isinstance(b, dict) else b) or "").strip().strip('"')
+                if not baslik:
+                    continue
+                neden = kapi(baslik)
+                kalip = km.baslik_kalibi(baslik)
+                if neden:
+                    print(f"[haberci] başlık RED ({neden}): {baslik}", flush=True)
+                    continue
+                gecen.setdefault(kalip, baslik)
+            for k in kalip_sira:            # rotasyon sırası: en az kullanılan kalıp önce
+                if k in gecen:
+                    sonuc.update(yayin_basligi=gecen[k], baslik_kalibi=k, baslik_kaynagi="gemini")
+                    break
+        except Exception as hata:
+            print(f"[haberci] açı/başlık Gemini çağrısı başarısız ({type(hata).__name__}: {str(hata)[:90]}) "
+                  f"→ şablon", flush=True)
+
+    if not sonuc["yayin_basligi"]:
+        try:
+            s = km.sablon_baslik_sec(konu, paket, kalip_sira, eski_basliklar=eski_basliklar,
+                                     ek_kapi=_baslik_kapisi, adlar=adlar, son_kalip=son_kalip)
+            if s:
+                sonuc.update(yayin_basligi=s[0], baslik_kalibi=s[1], baslik_kaynagi="sablon")
+        except Exception as hata:
+            print(f"[haberci] şablon başlık hatası ({type(hata).__name__})", flush=True)
+    if not sonuc["aci"]:
+        try:
+            sonuc["aci"] = km.sablon_aci(konu, paket)
+        except Exception:
+            sonuc["aci"] = f"{konu.get('ad', '')}: {paket.get('tanim') or konu.get('tanim') or ''}".strip(": ")
+    return sonuc
+
+
+def _konu_baglami() -> dict | None:
+    """Havuz + soğuma + rotasyon durumu (tek seferde, 0 ağ isteği). Havuz yoksa None."""
+    import os
+    import random
+    import konu_motoru as km
+    havuz = km.havuzu_yukle()
+    if len(havuz) < 50:
+        print(f"[haberci] konu havuzu yok/eksik ({len(havuz)} konu) → eski yol", flush=True)
+        return None
+    yuklemeler = km.yuklemeleri_oku()
+    kullanim = km.kullanim_gecmisi(havuz)
+    kilit = km.kilitli_ozneler(havuz, kullanim)
+    son_kat = km.son_kategoriler(kullanim)
+    tohum = os.environ.get("CB_KONU_TOHUM")
+    rng = random.Random(int(tohum)) if (tohum or "").lstrip("-").isdigit() else random.Random()
+    return {
+        "km": km, "havuz": havuz, "yuklemeler": yuklemeler, "kullanim": kullanim, "kilit": kilit,
+        "son_kat": son_kat, "rng": rng,
+        "eski_basliklar": [k.get("title", "") for k in yuklemeler if k.get("title")],
+        "son_basliklar": km.son_basliklar(yuklemeler),
+        "kaliplar": km.son_kaliplar(kullanim, yuklemeler),
+        "ad": {k["anahtar"]: k for k in havuz},
+    }
+
+
+def _olgu_yolu(ctx: dict) -> dict | None:
+    """ANA YOL: kilitsiz havuz konusu + kaynaktan olgu + (≤1 Gemini) açı/başlık → haber sözlüğü."""
+    import olgu_kaynak as ok
+    km = ctx["km"]
+    sira = km.aday_sirasi(ctx["havuz"], ctx["kilit"], ctx["son_kat"], rng=ctx["rng"],
+                          agirlik=km.kategori_agirliklari())
+    print(f"[haberci] havuz {len(ctx['havuz'])} konu · soğumada {len(ctx['kilit'])} · "
+          f"son kategoriler {ctx['son_kat']} · aday {len(sira)}", flush=True)
+    bas = time.time()
+    ag_bos = 0
+    for konu in sira[:OLGU_AZAMI_ADAY]:
+        if time.time() - bas > OLGU_SURE_BUTCESI:
+            print(f"[haberci] olgu süre bütçesi ({OLGU_SURE_BUTCESI} sn) doldu", flush=True)
+            break
+        hata_once = getattr(ok, "DURUM", {}).get("ag_hatasi", 0)
+        paket = ok.olgulari_topla(konu)
+        if not paket:
+            # çekilemeyen konu YANMAZ: geçmişe yazılmadı
+            if getattr(ok, "DURUM", {}).get("ag_hatasi", 0) > hata_once:
+                ag_bos += 1
+                if ag_bos >= 2:
+                    print("[haberci] Wikipedia/NASA'ya art arda 2 konuda ulaşılamadı → olgu aşaması kesildi", flush=True)
+                    break
+            continue
+        kalip_sira = km.kalip_sirasi(ctx["kaliplar"], konu.get("kategori"))
+        secim = _aci_baslik_sec(konu, paket, kalip_sira, ctx["eski_basliklar"],
+                                son_kalip=(ctx["kaliplar"][-1] if ctx["kaliplar"] else None))
+        print(f"[haberci] KONU: {konu['ad']} [{konu['kategori']}] · {len(paket['olgular'])} olgu · "
+              f"başlık ({secim['baslik_kaynagi'] or 'yok'}/{secim['baslik_kalibi'] or '-'}): "
+              f"{secim['yayin_basligi']} · Gemini çağrısı: {secim['gemini_cagri']}", flush=True)
+        return {
+            # 'baslik' seslendirici.py'nin "Headline" girdisidir → olgudan doğrulanmış AÇI cümlesi.
+            "baslik": secim["aci"],
+            "url": _wiki_url(paket.get("wiki_baslik") or konu["wiki"]),
+            "kaynak": "olgu-havuzu",
+            "skor": 1000, "yas_saat": 0, "yorum_sayisi": 0,
+            # --- 19 Ara yeni alanlar (senaryo / montaj / yayın paketleri için) ---
+            "yayin_basligi": secim["yayin_basligi"],     # ≤45 karakter, kalıp rotasyonlu, kapıdan geçmiş
+            "baslik_kalibi": secim["baslik_kalibi"],
+            "baslik_kaynagi": secim["baslik_kaynagi"],
+            "aci": secim["aci"],
+            "kanca": secim["kanca"],
+            "ozne_anahtar": konu["anahtar"],             # soğuma anahtarı (normalleştirilmiş Wikipedia başlığı)
+            "ozne_ad": konu["ad"],                       # okunur ad ("Titan", "Sombrero Galaxy")
+            "wiki_baslik": paket.get("wiki_baslik") or konu["wiki"],
+            "konu_kategori": konu["kategori"],           # yuklemeler.json'daki 'kategori' (=tech) ile karışmasın
+            "ozet": paket.get("ozet", ""),
+            "olgular": paket.get("olgular", []),
+            "olgu_turleri": paket.get("turler", []),
+            "kaynaklar": paket.get("kaynaklar", []),
+            "gemini_cagri": secim["gemini_cagri"],
+        }
+    return None
+
+
+def _kilit_denetimi_kur(ctx: dict | None):
+    """Eski yol / evergreen için özne soğuması denetimi. ctx yoksa None (eski kelime süzgeci)."""
+    if not ctx:
+        return None
+    km = ctx["km"]
+
+    def denetim(baslik: str, url: str) -> str | None:
+        return km.serbest_konu_kilidi(baslik, url, ctx["havuz"], ctx["kilit"], ctx["son_basliklar"])
+    return denetim
+
+
+def _ozne_ekle(haber: dict, ctx: dict | None) -> dict:
+    """Havuz dışı yoldan gelen habere özne alanlarını ekler (geçmişe ÖZNE yazılabilsin)."""
+    try:
+        if haber.get("ozne_anahtar"):
+            return haber
+        import konu_motoru as km
+        a = km.url_anahtari(haber.get("url", ""))
+        k = (ctx or {}).get("ad", {}).get(a)
+        if not k and ctx:
+            oz = km.basliktan_ozneler(haber.get("baslik", ""), ctx["havuz"])
+            k = ctx["ad"].get(oz[0]) if oz else None
+        if k:
+            haber.update(ozne_anahtar=k["anahtar"], ozne_ad=k["ad"], konu_kategori=k["kategori"],
+                         wiki_baslik=k["wiki"])
+        elif a:
+            haber.update(ozne_anahtar=a, ozne_ad=a.split(" (")[0].title())
+    except Exception:
+        pass
+    return haber
+
+
+def _evergreen_kilitsiz(ctx: dict | None) -> dict | None:
+    """Evergreen listeden SOĞUMADA OLMAYAN bir konu (yoksa None — kilitli evergreen seçilmez)."""
+    denetim = _kilit_denetimi_kur(ctx)
+    if denetim is None:
+        # konu_motoru yok → eski davranış: URL geçmişinde olmayan evergreen (11 Tem mantığı)
+        eski = _evergreen_sec(1)
+        return eski[0] if eski else None
+    adaylar = []
+    for k in EVERGREEN_KONULAR:
+        try:
+            if denetim is None or denetim(k["baslik"], k["url"]) is None:
+                adaylar.append(k)
+        except Exception:
+            adaylar.append(k)
+    if not adaylar:
+        return None
+    rng = (ctx or {}).get("rng")
+    if rng is None:
+        import random as rng
+    return _ozne_ekle(dict(rng.choice(adaylar)), ctx)
+
+
+def _havuz_olgusuz(ctx: dict, en_eski: bool = False) -> dict | None:
+    """SON YEDEK: havuzdan olgusuz konu. Başlık = Wikipedia kısa tanımı (havuz kurulurken doğrulandı).
+
+    en_eski=False → kilitsiz bir konu. en_eski=True → HER ŞEY kilitliyse en uzun süredir
+    işlenmeyen konu (912 konuluk havuzda günde 4 videoyla pratikte olmaz; yine de koşu ölmesin).
+    """
+    km = ctx["km"]
+    if not en_eski:
+        sira = km.aday_sirasi(ctx["havuz"], ctx["kilit"], ctx["son_kat"], rng=ctx["rng"])
+    else:
+        son = {}
+        for u in ctx["kullanim"]:
+            son[u["anahtar"]] = u["tarih"]
+        sira = sorted(ctx["havuz"], key=lambda k: son.get(k["anahtar"], datetime.min.replace(tzinfo=timezone.utc)))
+    for konu in sira[:1]:
+        tanim = (konu.get("tanim") or "").strip().rstrip(".")
+        baslik = f"{konu['ad']}: {tanim}" if tanim else konu["ad"]
+        return {"baslik": baslik, "url": _wiki_url(konu["wiki"]), "kaynak": "havuz-olgusuz",
+                "skor": 800, "yas_saat": 0, "yorum_sayisi": 0, "ozne_anahtar": konu["anahtar"],
+                "ozne_ad": konu["ad"], "wiki_baslik": konu["wiki"], "konu_kategori": konu["kategori"]}
+    return None
+
+
 def en_populer_3() -> list[dict]:
     """17 Haz 2026: Reddit GitHub IP'lerini blokladı (403). Ana kaynak Gemini.
     Reddit kodu kaldırılmadı (geriye uyumluluk için tutuldu) ama
     PRIMARY kaynak artık Gemini + viral_radar (YouTube trending besli).
+
+    # 19 Ara: ZİNCİR YENİDEN KURULDU. Adı tarihsel; artık TEK konu döner
+    # (seslendirici yalnız haberler[0]'ı kullanıyordu, diğer 2 konu geçmişe yazılıp yanıyordu).
+    #   1) havuz + kaynaktan olgu + ≤1 Gemini (açı/başlık)
+    #   2) eski yol: Gemini konuyu kendi seçer — TEK çağrı, özne soğuması ZORUNLU
+    #   3) evergreen (yalnız soğumada olmayan)   4) havuzdan olgusuz konu
+    #   5) her şey kilitliyse en uzun süredir işlenmeyen konu
+    # "Geçmiş bypass" (gemini_konu_uret(set(), …)) KALDIRILDI: 29 koşunun 27'sinde çalışıp
+    # geçmişi tümden yok sayıyordu. Hiçbir adım özne soğumasını delemez.
+    # Reddit yedeği ÇAĞRILMIYOR: 17 Haz'dan beri 403, her koşuda 5 boş istek + 3 sn.
     """
-    gecmis = _gecmisi_oku()
+    ctx = None
+    try:
+        ctx = _konu_baglami()
+    except Exception as hata:
+        print(f"[haberci] konu bağlamı kurulamadı ({type(hata).__name__}: {str(hata)[:90]}) → eski yol", flush=True)
 
-    # 1. ÖNCELİK: Gemini direkt konu üretsin (viral_radar bloğu beslenir)
-    print("[haberci] Ana kaynak: Gemini + viral_radar (Reddit kaldırıldı 17 Haz)", flush=True)
-    secilen = gemini_konu_uret(gecmis, adet=15)
-    print(f"[haberci] Gemini'den {len(secilen)} konu önerisi geldi", flush=True)
-    if len(secilen) == 0:
-        print("[haberci] 1. tur boş → 2. tur Gemini (geçmiş bypass)", flush=True)
-        secilen = gemini_konu_uret(set(), adet=15)
-        print(f"[haberci] 2. tur Gemini'den {len(secilen)} konu geldi", flush=True)
-
-    # 2. Yedek: Reddit dene (eğer GitHub IP blok kalkmışsa bonus aday)
-    if len(secilen) < 3:
-        print("[haberci] Gemini yetersiz → Reddit deneniyor (yedek)...", flush=True)
+    # 1) ANA YOL
+    if ctx:
         try:
-            havuz = hackernews_haberleri() + reddit_haberleri()
-            benzersiz = _tekrarlari_ele(havuz)
-            ekstra = [
-                h for h in benzersiz if _normalize_url(h["url"]) not in gecmis
-            ]
-            ekstra.sort(key=lambda h: h["skor"], reverse=True)
-            mevcut_urller = {_normalize_url(h["url"]) for h in secilen}
-            for k in ekstra:
-                if _normalize_url(k["url"]) not in mevcut_urller:
-                    secilen.append(k)
-                    mevcut_urller.add(_normalize_url(k["url"]))
-            print(f"[haberci] Reddit yedeği sonrası toplam: {len(secilen)}", flush=True)
-        except Exception as h:
-            print(f"[haberci] Reddit yedek başarısız: {str(h)[:120]}", flush=True)
+            haber = _olgu_yolu(ctx)
+            if haber:
+                return [haber]
+            print("[haberci] olgu yolu konu çıkaramadı → eski yol (Gemini konu seçer)", flush=True)
+        except Exception as hata:
+            print(f"[haberci] olgu yolu hatası ({type(hata).__name__}: {str(hata)[:90]}) → eski yol", flush=True)
 
-    return secilen[:3]
+    # 2) ESKİ YOL — tek Gemini çağrısı, soğuma zorunlu, bypass YOK
+    try:
+        kilitli_adlar = []
+        if ctx:
+            gorulen = set()
+            for u in reversed(ctx["kullanim"]):
+                ad = (ctx["ad"].get(u["anahtar"]) or {}).get("ad") or u["anahtar"]
+                if u["anahtar"] in ctx["kilit"] and ad not in gorulen:
+                    gorulen.add(ad); kilitli_adlar.append(ad)
+        secilen = gemini_konu_uret(_gecmisi_oku(), adet=15, kilit_denetimi=_kilit_denetimi_kur(ctx),
+                                   kilitli_adlar=kilitli_adlar)
+        print(f"[haberci] eski yol: Gemini'den soğumadan geçen {len(secilen)} konu", flush=True)
+        if secilen:
+            return [_ozne_ekle(secilen[0], ctx)]
+    except Exception as hata:
+        print(f"[haberci] eski yol hatası ({type(hata).__name__}: {str(hata)[:90]})", flush=True)
+
+    # 3) EVERGREEN (soğumada olmayan)
+    try:
+        haber = _evergreen_kilitsiz(ctx)
+        if haber:
+            print("[haberci] evergreen (soğumada olmayan) seçildi", flush=True)
+            return [haber]
+    except Exception as hata:
+        print(f"[haberci] evergreen hatası ({type(hata).__name__})", flush=True)
+
+    # 4-5) HAVUZDAN OLGUSUZ / EN ESKİ
+    if ctx:
+        for en_eski in (False, True):
+            try:
+                haber = _havuz_olgusuz(ctx, en_eski=en_eski)
+                if haber:
+                    print(f"[haberci] havuzdan olgusuz konu ({'en eski' if en_eski else 'kilitsiz'})", flush=True)
+                    return [haber]
+            except Exception as hata:
+                print(f"[haberci] olgusuz havuz hatası ({type(hata).__name__})", flush=True)
+    return []
 
 
 # 11 Tem 2026 — EVERGREEN YEDEK: Gemini kotası biter + Reddit 403 olursa haberci
@@ -675,24 +1105,52 @@ def _evergreen_sec(adet: int = 3) -> list:
     return [dict(k) for k in havuz[:adet]]
 
 
+def _kullanilani_gecmise_yaz(haber: dict) -> None:
+    """19 Ara: YALNIZ kullanılacak konu geçmişe yazılır — ÖZNE + TARİH + başlık kalıbı.
+
+    Eskiden seçilen 3 URL'nin üçü de yazılıyor, video yalnız ilkinden yapılıyordu.
+    konu_motoru yazamazsa eski biçime (düz URL) düşer; koşu ölmez.
+    """
+    try:
+        import konu_motoru as km
+        km.gecmise_yaz({"anahtar": haber.get("ozne_anahtar") or km.url_anahtari(haber.get("url", "")),
+                        "ad": haber.get("ozne_ad", ""), "wiki": haber.get("wiki_baslik", ""),
+                        "kategori": haber.get("konu_kategori"), "url": haber.get("url", "")},
+                       kalip=haber.get("baslik_kalibi") or None, azami=GECMIS_AZAMI_KAYIT)
+    except Exception as hata:
+        print(f"[haberci] özne geçmişi yazılamadı ({type(hata).__name__}) → düz URL kaydı", flush=True)
+        if haber.get("url"):
+            _gecmise_ekle([haber["url"]])
+
+
 def main() -> int:
-    print("[haberci] Uzay/astronomi nişi — Reddit + Gemini fallback taranıyor...\n")
-    secilenler = en_populer_3()
+    print("[haberci] Uzay/astronomi nişi — konu havuzu + kaynaktan olgu (19 Ara)\n")
+    try:
+        secilenler = en_populer_3()
+    except Exception as hata:   # zincirin kendisi patlarsa bile evergreen'e düş
+        print(f"[haberci] konu zinciri hatası ({type(hata).__name__}: {str(hata)[:90]})", flush=True)
+        secilenler = []
 
     if not secilenler:
+        # 19 Ara: buraya yalnız havuz dosyası da okunamadıysa ve tüm evergreen soğumadaysa gelinir.
         print("[haberci] Gemini+Reddit boş → EVERGREEN havuzdan seçiliyor (pipeline korunur)", flush=True)
-        secilenler = _evergreen_sec(3)
+        secilenler = _evergreen_sec(1)
 
     if not secilenler:
         print("[haberci] Hiç haber bulunamadı (evergreen de boş?!).")
         return 1
+
+    # 19 Ara: 'ozne' = 'ozne_anahtar' takma adı (senaryo paketi 'ozne'yi küçük harfli anahtar olarak okuyor)
+    for h in secilenler:
+        if isinstance(h, dict) and h.get("ozne_anahtar") and not h.get("ozne"):
+            h["ozne"] = h["ozne_anahtar"]
 
     cikti = {
         "uretim_zamani": _simdi_utc().isoformat(),
         "haberler": secilenler,
     }
     CIKTI_DOSYASI.write_text(json.dumps(cikti, ensure_ascii=False, indent=2), encoding="utf-8")
-    _gecmise_ekle([h.get("url", "") for h in secilenler if h.get("url")])
+    _kullanilani_gecmise_yaz(secilenler[0])
 
     # Özet print SAVUNMACI: haberler.json zaten yazıldı. Gemini-fallback/sequel
     # dict'lerinde skor/yas_saat/kaynak olmayabilir — kozmetik print YÜZÜNDEN
@@ -700,6 +1158,10 @@ def main() -> int:
     for sira, h in enumerate(secilenler, 1):
         print(f"{sira}. [{h.get('kaynak','?')} · skor {h.get('skor','—')} · {h.get('yas_saat','—')} sa]")
         print(f"   {h.get('baslik','?')}")
+        if h.get("yayin_basligi"):
+            print(f"   yayın başlığı ({h.get('baslik_kalibi','?')}, {len(h['yayin_basligi'])} krk): {h['yayin_basligi']}")
+        if h.get("olgular"):
+            print(f"   olgu satırı: {len(h['olgular'])} · kaynak: {', '.join(h.get('kaynaklar', []))[:110]}")
         print(f"   {h.get('url','')}\n")
 
     print(f"[haberci] JSON dosyaya yazıldı: {CIKTI_DOSYASI.name}")

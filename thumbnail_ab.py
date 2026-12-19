@@ -11,6 +11,11 @@ Yayında A başlar. 24h+ sonra workflow Analytics CTR'sini ölçer:
 
 Çıktı: thumbnail_ab_state.json — kayıt + öğrenme tablosu
 
+19 Ara 2026 — BU MODÜL KAPALI (PEXELS_KAPAK_YAZIMI_ACIK = False). Gerekçe ve ölçüm
+thumbnail_yt_set'in üstündeki notta. Kapak yazan üç yolun üçü de kapalı:
+  post_upload.main → (çağrı kaldırıldı) · uret_iki → erken çıkış · karsilastir → erken çıkış
+ve hepsinin altındaki thumbnail_yt_set ile thumbnail.pexels_landscape_indir ayrıca kilitli.
+
 Kullanım:
     python3 thumbnail_ab.py --uret-iki <video_id> <baslik> [--vurgu KELIME]
     python3 thumbnail_ab.py --karsilastir   # 24h+ önceki tüm test'leri ölç
@@ -122,6 +127,13 @@ def thumbnail_yt_set(video_id: str, png_yolu: Path) -> bool:
 
 def uret_iki(video_id: str, baslik: str, vurgu: str = "") -> dict | None:
     """A ve B thumbnail üret + state'e kaydet. A'yı YT'ye set et."""
+    # 19 Ara: kapak yazımı kapalıyken Pexels'e ve diske hiç gidilmez (eskiden iki
+    # fotoğraf indirilip SONRA yazım reddediliyordu — boşa 4 ağ isteği). Çağrı zinciri:
+    # post_upload.py artık bu işlevi ÇAĞIRMIYOR; yalnız elle `--uret-iki` buraya düşer.
+    if not PEXELS_KAPAK_YAZIMI_ACIK:
+        print("[thumb_ab] KAPALI (19 Ara): Pexels kapağı üretilmez/yazılmaz — "
+              "Shorts kapağı videonun kendi karesidir")
+        return None
     THUMB_KLASORU.mkdir(exist_ok=True)
     if not vurgu:
         # En uzun anlamlı kelime
@@ -162,6 +174,15 @@ def uret_iki(video_id: str, baslik: str, vurgu: str = "") -> dict | None:
 
 def karsilastir():
     """24h+ önceki test'leri Analytics ile ölç + kazananı swap et."""
+    # 19 Ara: A/B KAPAK DEĞİŞİMİ KAPALI. Bu işlev 24 saat sonra canlı videonun kapağını
+    # yine Pexels fotoğrafından üretilmiş B kapağıyla değiştiriyordu (thumbnail_yt_set).
+    # Ölçüm: thumbnail_ab_state.json hiç commit edilmediği için 14/14 koşuda
+    # "A kazandı 0 | B kazandı 0" — karşılaştırma zaten hiç yapılmadı. main.yml'deki
+    # "8b) Thumbnail A/B karşılaştır" adımı da kaldırıldı. Bayrak False iken hiçbir
+    # API çağrısı yapılmaz (ne Analytics ne thumbnails.set).
+    if not PEXELS_KAPAK_YAZIMI_ACIK:
+        print("[thumb_ab] KAPALI (19 Ara): A/B kapak değişimi yapılmaz")
+        return
     durum = _durum_oku()
     testler = durum.get("testler", {})
     bekleyenler = [(vid, t) for vid, t in testler.items() if not t.get("olculmus")]

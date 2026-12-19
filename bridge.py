@@ -119,6 +119,79 @@ _ANAHTARLAR: list[str] = []
 _AKTIF_IDX = 0
 
 
+# ---------------------------------------------------------------------------
+# 19 Ara — ANA MODEL PAYI: senaryo çağrısı ana modelde öncelikli
+# ---------------------------------------------------------------------------
+# ÖLÇÜM (29 Kas-19 Ara, 81 koşu): ana model kotası günün 3-4. videosunda bitiyor;
+# senaryoyu yedek (flash-lite) model 22/81 koşuda yazdı ve en hatalı metinlerin çoğu
+# o koşulardan çıktı. Görsel puanlamada ise iki model aynı sonucu veriyor (ort. 4,07
+# vs 3,96). Bu yüzden ana modelin son SENARYO_REZERVI çağrısı senaryoya ayrılır:
+# pay o sınıra inince 'senaryo' önceliği OLMAYAN çağrılar doğrudan yedek modele gider.
+# Defter gün içindeki çağrıları sayar (kota Pasifik gününe göre sıfırlanır). Dosya
+# koşular arasında taşınmazsa (state commit'te yoksa) sayaç her koşuda sıfırdan başlar
+# ve bu mekanizma hiçbir şeyi değiştirmez — eski davranış aynen sürer.
+# Tüm defter işlemleri korumalıdır: okuma/yazma hatası çağrıyı ASLA etkilemez.
+KOTA_DEFTERI = Path(__file__).with_name("gemini_kota_defteri.json")
+ANA_MODEL_GUNLUK_KOTA = int(os.environ.get("GEMINI_ANA_KOTA", "20") or 20)   # anahtar başına (free-tier 20/gün/proje)
+SENARYO_REZERVI = int(os.environ.get("GEMINI_SENARYO_REZERVI", "6") or 0)    # 4 video × ~1,5 çağrı; 0 = kapalı
+
+
+def _pasifik_gun() -> str:
+    from datetime import datetime, timedelta, timezone
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=8)).strftime("%Y-%m-%d")
+
+
+def _defter_oku() -> dict:
+    bos = {"pasifik_gun": _pasifik_gun(), "ana_cagri": 0, "senaryo_cagri": 0,
+           "yedek_cagri": 0, "ana_bitti": False}
+    try:
+        d = json.loads(KOTA_DEFTERI.read_text(encoding="utf-8"))
+        if isinstance(d, dict) and d.get("pasifik_gun") == bos["pasifik_gun"]:
+            return {**bos, **d}
+    except Exception:
+        pass
+    return bos
+
+
+def _defter_isle(model: str, oncelik: str, ana_bitti: bool = False) -> None:
+    """Başarılı çağrıyı (ya da ana modelin bittiğini) deftere yazar. Hata yutulur."""
+    try:
+        d = _defter_oku()
+        if ana_bitti:
+            d["ana_bitti"] = True
+        elif model == MODEL:
+            d["ana_cagri"] = int(d.get("ana_cagri", 0)) + 1
+            if oncelik == "senaryo":
+                d["senaryo_cagri"] = int(d.get("senaryo_cagri", 0)) + 1
+        else:
+            d["yedek_cagri"] = int(d.get("yedek_cagri", 0)) + 1
+        KOTA_DEFTERI.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _ana_pay_senaryoya_ayrildi() -> bool:
+    """Önceliksiz bir çağrı ana modeli kullanmamalı mı?"""
+    try:
+        if SENARYO_REZERVI <= 0:
+            return False
+        d = _defter_oku()
+        if d.get("ana_bitti"):
+            return True          # ana model bugün bitti: boşuna 429 turu atma
+        global _ANAHTARLAR
+        if not _ANAHTARLAR:
+            _ANAHTARLAR = _tum_anahtarlar()
+        toplam = ANA_MODEL_GUNLUK_KOTA * max(len(_ANAHTARLAR), 1)
+        rezerv = max(0, SENARYO_REZERVI - int(d.get("senaryo_cagri", 0)))
+        return int(d.get("ana_cagri", 0)) >= toplam - rezerv
+    except Exception:
+        return False
+
+
 def _api_anahtarini_oku() -> str:
     global _ANAHTARLAR
     if not _ANAHTARLAR:
@@ -145,23 +218,35 @@ def _client() -> genai.Client:
                         http_options=types.HttpOptions(timeout=180_000))  # milisaniye
 
 
-def _generate_retry(model: str, contents, config, _denemeler: int = 9):
+def _generate_retry(model: str, contents, config, _denemeler: int = 9, oncelik: str = "normal"):
     """
     Gemini generate_content + exponential backoff (cap 90s).
     503/429/500 (geçici aşırı yük) → 9 deneme, ~6 dk toplam bekleme.
     Gemini spike'ları uzun sürebilir; workflow 25 dk timeout içinde rahat.
+
+    19 Ara: oncelik="senaryo" çağrıları ana modelin ayrılmış payını kullanır;
+    diğer çağrılar pay o sınıra inince doğrudan YEDEK modele yönlenir.
     """
     import time
     from google.genai import errors as _genai_errors
     global _AKTIF_IDX
 
+    istenen_model = model
+    rezervden_yonlendi = False
+    if oncelik != "senaryo" and model == MODEL and _ana_pay_senaryoya_ayrildi():
+        print(f"[bridge] ana model payı senaryoya ayrıldı → bu çağrı {YEDEK_MODEL} ile", flush=True)
+        model = YEDEK_MODEL
+        rezervden_yonlendi = True
+
     son_hata = None
     for deneme in range(_denemeler):
         try:
             client = _client()
-            return client.models.generate_content(
+            yanit = client.models.generate_content(
                 model=model, contents=contents, config=config
             )
+            _defter_isle(model, oncelik)
+            return yanit
         except _genai_errors.ServerError as hata:  # 5xx (503 aşırı yük)
             son_hata = hata
             # 14 Tem: ısrarcı 503 → YEDEK modele geç (ayrı kapasite, pipeline çökmesin)
@@ -197,7 +282,17 @@ def _generate_retry(model: str, contents, config, _denemeler: int = 9):
                     # Kota MODEL-başına: farklı model = taze 20/gün (crash yerine video).
                     if model != YEDEK_MODEL:
                         print(f"[bridge] tüm anahtar kotası doldu → {YEDEK_MODEL} (ayrı kota bucket)", flush=True)
+                        if model == MODEL:
+                            _defter_isle(model, oncelik, ana_bitti=True)
                         model = YEDEK_MODEL
+                        _AKTIF_IDX = 0
+                        continue
+                    if rezervden_yonlendi:
+                        # 19 Ara FAIL-SOFT: pay korumak için yedeğe yönlenmiştik ama yedek
+                        # de dolu → çağrı ölmesin, ayrılan payı kullan (eski davranış).
+                        print(f"[bridge] YEDEK model kotası dolu → ayrılan pay kullanılıyor ({istenen_model})", flush=True)
+                        model = istenen_model
+                        rezervden_yonlendi = False
                         _AKTIF_IDX = 0
                         continue
                     print("[bridge] YEDEK model kotası da doldu — fail-fast", flush=True)
@@ -237,9 +332,13 @@ def gemini_metin_uret(
     sicaklik: float = 0.7,
     max_token: int = 4096,
     dusunme_kapali: bool = True,
+    oncelik: str = "normal",
 ) -> str:
     """
     Düz metin üretimi — JSON şart değil. Çıktıyı string olarak döner.
+
+    19 Ara: oncelik="senaryo" → ana modelin senaryoya ayrılan payını kullanır
+    (bkz. ANA MODEL PAYI). Varsayılan "normal": eski davranış + pay koruması.
 
     NOT: Gemini 2.5 Flash'ta 'thinking' tokenları max_output_tokens'ı
     yiyebiliyor. dusunme_kapali=True (varsayılan) bu sebeple thinking_budget=0
@@ -260,6 +359,7 @@ def gemini_metin_uret(
         model=MODEL,
         contents=[types.Content(role="user", parts=[types.Part.from_text(text=prompt)])],
         config=types.GenerateContentConfig(**config_kwargs),
+        oncelik=oncelik,
     )
     return (yanit.text or "").strip()
 
@@ -274,8 +374,9 @@ Sana sunulan metni şu kriterlere göre değerlendir:
 1. Akıcılık ve doğal konuşma dili
 2. Hook gücü (ilk cümle dikkat çekiyor mu?)
 3. Olgusal doğruluk (verilen bağlamla tutarlı mı?)
-4. Hedef formata uygunluk (Shorts: ~25-30 sn, KESİN 55-70 kelime —
-   metni ASLA 70 kelimenin üstüne uzatma; gerekiyorsa KISALT)
+4. Hedef formata uygunluk (Shorts: ~30-35 sn; kelime hedefi BAĞLAMDA verilir —
+   metni ASLA bağlamdaki üst sınırın üstüne uzatma; gerekiyorsa KISALT;
+   metne yeni SAYI ya da kaynakta olmayan iddia EKLEME)
 5. Reklam/spam/abartı dili yokluğu
 
 KRİTİK DİL KURALI: revize_metin'i HER ZAMAN orijinal metnin diliyle aynı
@@ -303,9 +404,9 @@ Beş net kritere göre uygunluk değerlendir:
 2. CLICKBAIT/YANILTICI: başlık ile içerik uyumsuz mu, abartı vaat mi var mı?
 3. OLGUSAL SADAKAT: senaryo, VERİLEN KAYNAK HABERE sadık mı? Senaryo kaynaktaki
    bilgiyi çarpıtıyor mu, abartıyor mu, kaynakta OLMAYAN bir iddia ekliyor mu?
-   ⚠️ KRİTİK: Kaynak haberin KENDİ doğruluğunu SORGULAMA. Kaynak güncel bir
-   teknoloji haberidir ve senin bilgi kesim tarihinden SONRA olabilir — bir
-   ürün/olay/şirketi "tanımıyorsan" bu onun var olmadığı anlamına GELMEZ.
+   ⚠️ KRİTİK: Kaynak haberin KENDİ doğruluğunu SORGULAMA. Kaynak bir
+   uzay/astronomi konusudur ve senin bilgi kesim tarihinden SONRA olabilir — bir
+   gökcismi/keşif/görevi "tanımıyorsan" bu onun var olmadığı anlamına GELMEZ.
    "Böyle bir şey yok / duymadım" gerekçesiyle ASLA REDDED verme. Yalnızca
    senaryonun kaynağı ÇARPITIP çarpıtmadığına bak.
 4. TOPLULUK POLİTİKASI: küfür, siyasi tahrik, sağlık iddiası, kumar/finans tavsiyesi,
@@ -352,7 +453,16 @@ def icerik_uygunluk_denetimi(
     """
     import os as _os
     if _os.environ.get("GEMINI_TASARRUF") == "1":
-        return {"karar": "UYGUN", "sebep": "tasarruf modu — denetim atlandı", "risk_alanlari": []}
+        # 19 Ara — DÜRÜST KAYIT. ÖLÇÜM: yuklemeler.json'da 725/725 kayıt "UYGUN" ama
+        # denetim 81/81 koşuda atlanmıştı (kayıt yanıltıcı). Atlanan denetim artık
+        # kendini "DENETLENMEDI" diye bildiriyor: `denetlendi`=False, `kayit_karari` ve
+        # `sebep` bunu açıkça söyler.
+        # `karar` alanı BİLEREK "UYGUN" kaldı: yukleyici.py başarı bayrağını
+        # (.basarili_yayin → post_upload: küçük resim, çok dilli altyazı) yalnız
+        # karar == "UYGUN" iken yazıyor; burada "DENETLENMEDI" dönmek o zinciri
+        # keserdi. Yükleyici `kayit_karari`'nı okuyacak hâle gelince `karar` da çevrilir.
+        return {"karar": "UYGUN", "kayit_karari": "DENETLENMEDI", "denetlendi": False,
+                "sebep": "DENETLENMEDI — tasarruf modu, denetim atlandı", "risk_alanlari": []}
     kaynak_blok = (
         f"KAYNAK HABER (senaryo buna sadık olmalı; bu kaynağın kendi "
         f"doğruluğunu sorgulama):\n  Başlık: {kaynak_baslik}\n  URL: {kaynak_url}\n\n"
@@ -385,6 +495,8 @@ def icerik_uygunluk_denetimi(
     sonuc.setdefault("risk_alanlari", [])
     if sonuc["karar"] not in {"UYGUN", "SUPHELI", "REDDED"}:
         sonuc["karar"] = "SUPHELI"
+    sonuc["denetlendi"] = True              # 19 Ara: gerçek denetim yapıldı
+    sonuc["kayit_karari"] = sonuc["karar"]
     return sonuc
 
 
@@ -398,7 +510,12 @@ def metin_onay_iste(metin: str, baglam: str = "") -> dict:
 
     import os as _os
     if _os.environ.get("GEMINI_TASARRUF") == "1":
-        return {"karar": "ONAY", "ozet": "tasarruf modu — denetim atlandı", "iyilestirmeler": [], "revize_metin": metin}
+        # 19 Ara — DÜRÜST KAYIT: eskiden "ONAY" dönüyordu; loglarda 160/160 koşuda
+        # "Metin denetimi → ONAY: tasarruf modu" yazıyordu ama hiçbir metin okunmamıştı.
+        # Çağıranlar yalnız "REVIZE" mi diye bakıyor (seslendirici, yukleyici) —
+        # "DENETLENMEDI" onlar için "revize yok" demektir, davranış değişmez.
+        return {"karar": "DENETLENMEDI", "denetlendi": False,
+                "ozet": "tasarruf modu — denetim atlandı", "iyilestirmeler": [], "revize_metin": metin}
 
     kullanici_promptu = (
         f"Bağlam:\n{baglam}\n\nDenetlenecek metin:\n---\n{metin}\n---"
@@ -428,6 +545,7 @@ def metin_onay_iste(metin: str, baglam: str = "") -> dict:
         ("revize_metin", metin),
     ]:
         sonuc.setdefault(k, v)
+    sonuc["denetlendi"] = True              # 19 Ara: gerçek denetim yapıldı
 
     return sonuc
 

@@ -34,8 +34,31 @@ def _pexels_anahtari() -> str | None:
     return PEXELS_KEY
 
 
+# 19 Ara: PEXELS KAPAK KAYNAĞI KAPATILDI (geri açma).
+# Ölçüm (CosmoBytes, 28 canlı kapak indirildi): bu işlev aramanın İLK sonucunu hiçbir
+# alaka/uygunluk denetimi olmadan indiriyordu; çağıranlar aramayı başlığın ilk 1-2
+# kelimesinden kuruyordu (thumbnail_ab.py: baslik.split()[:2], pinterest_pin.py:
+# baslik.split()[0]). Sonuç canlıda: E9_hSrUR8ZQ "TOI-849b is a naked planetary core"
+# → yetişkin ürünü fotoğrafı; "Sagittarius A*" → kostümlü kadın; "Wolf 1061c" → kurtlar;
+# "Carrington Event" → salon koltuğu. 28 kapağın en az 8'i konuyla ilgisiz; 14/14 koşuda
+# "✓ Thumbnail A aktif". Shorts akışında kapak videonun kendi karesidir.
+# Bu yüzden işlev artık ağ çağrısı YAPMAZ ve False döner — çağıran her yol
+# (thumbnail_ab, pinterest_pin, bu dosyanın CLI'si) "görsel yok" dalına düşer.
+# Yerel bir görselle kapak üretmek için: thumbnail.py --mevcut <dosya>.
+# ⛔ Denetimli bir görsel kaynağı gelmeden False YAPMA.
+PEXELS_KAPAK_KAPALI = True
+
+
 def pexels_landscape_indir(arama: str, hedef_png: Path, w: int = 1280, h: int = 720) -> bool:
-    """Pexels'tan arama yap, en yüksek çözünürlüklü landscape görsel indir."""
+    """KAPALI (19 Ara) — denetimsiz Pexels fotoğrafı kapak/pin olmaz. Hep False döner."""
+    if PEXELS_KAPAK_KAPALI:
+        print("[thumb] Pexels kapak kaynağı KAPALI (19 Ara: denetimsiz ilk sonuç kapak olmaz)")
+        return False
+    return _pexels_landscape_indir_eski(arama, hedef_png, w, h)
+
+
+def _pexels_landscape_indir_eski(arama: str, hedef_png: Path, w: int = 1280, h: int = 720) -> bool:
+    """19 Ara öncesi sürüm — kurumsal hafıza için duruyor, ÇAĞRILMIYOR."""
     key = _pexels_anahtari()
     if not key:
         print("[thumb] PEXELS_API_KEY yok"); return False

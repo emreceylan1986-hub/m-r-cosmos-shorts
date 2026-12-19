@@ -15,6 +15,20 @@ Bu modül: viral video tespit eder + manuel paylaşım için talimat raporu üre
 Kullanım:
     python3 community_post.py            # son 7g viral'leri tara + kuyruğa ekle
     python3 community_post.py --raporu   # kuyruğu listele
+
+19 Ara — KOTA İSRAFI KESİLDİ:
+  Kusur: community_post_queue.json repoda yok ve state_push.sh onu commit etmiyor →
+  her koşu kuyruğu BOŞ bulup son 7 günün ≥500 izlenmeli her videosu için yeniden anket
+  yazdırıyordu; her biri ANA modelden bir Gemini çağrısı (aynı videoya her koşuda
+  yeniden). Denetim aynı kodu kardeş kanalda ölçtü: 82 koşuda 224 "Kuyruğa eklendi"
+  satırı, yalnız 10 benzersiz video. Ücretsiz kota günün 3-4. videosunda bitiyor;
+  bu çağrılar ertesi koşunun senaryosundan yiyordu. Üstelik istem kanalı
+  "nature/animals shorts channel" diye tanıtıyordu (başka kanalın şablonu) ve
+  üretilen anketi yayınlayan kod yok (elle paylaşım kuyruğu; Community API kapalı).
+  Yapılan: (1) main.yml'deki "13) Community Post" adımı kaldırıldı — hat artık bu
+  betiği ÇAĞIRMIYOR. (2) Betik elle çalıştırılırsa: koşu başına en çok
+  GEMINI_AZAMI_KOSU (1) Gemini çağrısı; geri kalan videolara Gemini'siz şablon anket.
+  (3) İstem uzay/astronomi kanalına göre düzeltildi.
 """
 import argparse, json, sys
 from datetime import datetime, timedelta, timezone
@@ -25,6 +39,12 @@ TOKEN = PANEL_KOK / "token.json"
 KUYRUK = PANEL_KOK / "community_post_queue.json"
 
 VIRAL_ESIK = 500  # 500+ izlenme = viral, Community Post adayı
+
+GEMINI_AZAMI_KOSU = 1   # 19 Ara: tek koşuda en çok bu kadar Gemini çağrısı (gerekçe dosya başında)
+_GEMINI_SAYAC = 0
+
+SABLON_ANKET = {"baslik": "Which part of this one surprised you most?",
+                "secenekler": ["🤯 The scale of it", "🔭 That we can measure it", "🤔 Still thinking"]}
 
 
 def yt_istemci():
@@ -38,17 +58,24 @@ def yt_istemci():
 
 
 def gemini_poll_uret(baslik: str) -> dict:
-    """Video başlığına göre Community Post poll metni üret."""
+    """Video başlığına göre Community Post anketi. Koşu başına en çok
+    GEMINI_AZAMI_KOSU Gemini çağrısı; sonrası (ve her hata durumunda) şablon anket."""
+    global _GEMINI_SAYAC
+    if _GEMINI_SAYAC >= GEMINI_AZAMI_KOSU:
+        return dict(SABLON_ANKET, kaynak="sablon")
     try:
         import bridge
     except ImportError:
-        return {"baslik": "What did you think?", "secenekler": ["🤯 Mind-blown", "😍 Loved it", "🤔 Hmm"]}
+        return dict(SABLON_ANKET, kaynak="sablon")
     sistem = (
-        "You write YouTube Community Tab POLLS for a nature/animals shorts channel. "
-        "Output JSON: {\"question\": \"...\", \"options\": [\"...\", \"...\", \"...\"]}. "
-        "Question max 15 words. 3 options, each max 5 words. Add an emoji to each option. "
-        "Tone: playful, casual."
+        "You write YouTube Community Tab POLLS for 'CosmoBytes', an English space & "
+        "astronomy Shorts channel. "
+        "Output JSON only: {\"question\": \"...\", \"options\": [\"...\", \"...\", \"...\"]}. "
+        "Question max 15 words. 3 options, each max 5 words, each starting with an emoji. "
+        "Tone: curious, friendly. Do NOT state any number, date or fact that is not in "
+        "the video title."
     )
+    _GEMINI_SAYAC += 1
     try:
         r = bridge.gemini_metin_uret(
             prompt=f"Video: {baslik}\n\nWrite the poll (3 options, JSON):",
@@ -60,14 +87,12 @@ def gemini_poll_uret(baslik: str) -> dict:
         m = re.search(r"\{.*\}", r, re.DOTALL)
         if m:
             d = json.loads(m.group())
-            return {
-                "baslik": d.get("question", "What blew your mind?"),
-                "secenekler": d.get("options", [])[:3],
-            }
+            secenekler = [str(x) for x in (d.get("options") or [])][:3]
+            if d.get("question") and len(secenekler) == 3:
+                return {"baslik": str(d["question"]), "secenekler": secenekler, "kaynak": "gemini"}
     except Exception as h:
         print(f"  Gemini fail: {str(h)[:100]}")
-    return {"baslik": f"Did you know about {baslik[:30]}?",
-            "secenekler": ["🤯 Mind-blown", "😍 Loved it", "🤔 Knew it"]}
+    return dict(SABLON_ANKET, kaynak="sablon")
 
 
 def kuyruga_ekle(yt, viral_videos: list[dict]):

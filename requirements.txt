@@ -7,9 +7,13 @@ google-auth>=2.30.0,<3
 google-auth-oauthlib>=1.2.0,<2
 google-auth-httplib2>=0.2.0,<1
 google-api-python-client>=2.130.0,<3
-pytrends>=4.9.0,<5
+# 19 Ara: pytrends KALDIRILDI (KONU paketi isteği). Tek kullanan trend_signal_mixer.py'ydi;
+# 29/29 koşuda "trend seed alinamadi: 404" verdi, çıktısını okuyan kod yoktu, adım
+# main.yml'den çıkarıldı. İçe aktarma try/except ImportError içinde → paket yokken çökmez.
 # Faz 0-3 yeni eklenenler (PRAW=Reddit OAuth, Pillow=thumbnail, deep-translator=i18n)
-praw>=7.7.0,<8
+# 19 Ara: praw KALDIRILDI (KONU paketi isteği). Tek kullanan haberci._praw_clienti;
+# Reddit 17/17 denemede 403 döndü, konu artık konu_havuzu.json'dan seçiliyor. İçe aktarma
+# try/except ImportError içinde ("praw yok — anonim fallback") → paket yokken çökmez.
 Pillow>=10.0.0,<12
 deep-translator>=1.11.4,<2
 pandas>=2.0.0,<3

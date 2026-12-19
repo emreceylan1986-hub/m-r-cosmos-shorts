@@ -118,6 +118,149 @@ def gorsel_konuyla_eslesir_mi(image_path: Path | str, keyword: str,
         return True
 
 
+# ---------------------------------------------------------------------------
+# 19 Ara 2026 — TOPLU PUANLAMA (tek Gemini çağrısı, N görsel)
+# ---------------------------------------------------------------------------
+# NEDEN: eski akış klip başına 1 vision çağrısı yapıyordu (video başına 3).
+# Tempo için klip sayısı 5-8'e çıkınca bu 5-8 çağrı olurdu; ücretsiz kota zaten
+# günün 3-4. videosunda bitiyor (ölçüm 29 Kas–19 Ara: CB koşularının %46'sında
+# "tüm anahtar kotası doldu", vision 'kontrolsüz kabul' 31 klip/19 koşu).
+# Artık videonun TÜM adayları (Pexels küçük resimleri + NASA/ESA video kareleri +
+# NASA/Wikimedia fotoğrafları) tek istekte puanlanır: video başına vision çağrısı
+# 3 → 1. Ayrıca skor bool'a ezilmeden döner; 0-3 (yanlış özne) ile 4-5 (genel
+# uzay) ayrımı seçimde kullanılır.
+TOPLU_AZAMI_GORSEL = 40
+
+
+def _api_anahtari_var_mi() -> bool:
+    if os.environ.get("GEMINI_API_KEY"):
+        return True
+    envf = PANEL_KOK / ".env"
+    try:
+        if envf.exists():
+            for line in envf.read_text().splitlines():
+                if line.startswith("GEMINI_API_KEY=") and line.split("=", 1)[1].strip():
+                    return True
+    except Exception:
+        pass
+    return False
+
+
+def toplu_puan_ayristir(metin: str, adet: int) -> list:
+    """Model çıktısından `adet` uzunlukta skor listesi (0-10 ya da None).
+    Saf Python — ağsız sınanabilir. Kabul edilen biçimler: [7,2,9] ·
+    {"scores":[..]} · "1: 7\n2: 2" · düz "7 2 9"."""
+    import json, re
+    skorlar: list = []
+    m = re.search(r"\[[^\[\]]*\]", metin or "", re.S)
+    if m:
+        try:
+            ham = json.loads(m.group(0))
+            for x in ham:
+                if isinstance(x, dict):
+                    x = x.get("score", x.get("skor"))
+                try:
+                    skorlar.append(max(0, min(10, int(round(float(x))))))
+                except (TypeError, ValueError):
+                    skorlar.append(None)
+        except Exception:
+            skorlar = []
+    if not skorlar:
+        ciftler = re.findall(r"(?m)^\s*(\d{1,2})\s*[:.)\-]\s*(\d{1,2})\b", metin or "")
+        if ciftler:
+            tablo = {int(a): int(b) for a, b in ciftler}
+            skorlar = [(max(0, min(10, tablo[i])) if i in tablo else None)
+                       for i in range(1, adet + 1)]
+    if not skorlar:
+        return [None] * adet
+    skorlar = skorlar[:adet]
+    return skorlar + [None] * (adet - len(skorlar))
+
+
+def toplu_puanla(ogeler: list, konu: str) -> list:
+    """ogeler: [{"yol": Path, "hedef": "bu çekim ne göstermeli"}...]
+    Dönüş: her öge için 0-10 skor; ölçülemeyen None. TEK Gemini çağrısı.
+    Hata/kota/anahtar yok → hepsi None (çağıran 'denetimsiz' kipine düşer;
+    koşu ölmez)."""
+    n = len(ogeler)
+    if n == 0:
+        return []
+    bos = [None] * n
+    if not kota_var_mi():
+        print("  [vision] günlük sayaç doldu — toplu denetim atlandı")
+        return bos
+    if not _api_anahtari_var_mi():
+        print("  [vision] GEMINI_API_KEY yok — toplu denetim atlandı")
+        return bos
+    try:
+        from google.genai import types as gtypes
+    except ImportError:
+        return bos
+
+    gecerli = []     # (asıl indeks, bayt, mime, hedef)
+    for i, o in enumerate(ogeler[:TOPLU_AZAMI_GORSEL]):
+        try:
+            yol = Path(o["yol"])
+            veri = yol.read_bytes()
+            if len(veri) < 300:
+                continue
+            mime = ("image/png" if yol.suffix.lower() == ".png" else "image/jpeg")
+            gecerli.append((i, veri, mime, str(o.get("hedef") or konu)[:120]))
+        except Exception:
+            continue
+    if not gecerli:
+        return bos
+
+    k = len(gecerli)
+    giris = (
+        f"You are checking candidate frames for a YouTube Shorts video about: '{konu[:200]}'.\n"
+        f"Below are {k} numbered frames. Each has a TARGET = what that shot should show.\n"
+        f"Some frames are a two-panel strip (start and end of the SAME clip, side by side): "
+        f"rate the strip by its WORSE panel.\n\n"
+        f"Rate EACH frame 0-10 for how well it matches its TARGET:\n"
+        f"  0-3 = WRONG: unrelated scene; people, presenters, interviews, audiences; "
+        f"offices, labs, hardware, rockets or launch pads (unless the target names them); "
+        f"on-screen text, logos, title cards, charts, diagrams, maps; household objects; "
+        f"or a DIFFERENT well-known object than the target (e.g. Earth or Earth's Moon "
+        f"when the target is another planet, moon or exoplanet)\n"
+        f"  4-5 = space-related and looks fine, but generic — not the target\n"
+        f"  6-7 = same category as the target (e.g. a gas giant for 'Jupiter'); plausible\n"
+        f"  8-10 = shows the target itself\n\n"
+        f"Output ONLY a JSON array of exactly {k} integers, in frame order. "
+        f"Example for 3 frames: [7,2,9]. No other text."
+    )
+    parcalar = [gtypes.Part.from_text(text=giris)]
+    for sira, (_i, veri, mime, hedef) in enumerate(gecerli, 1):
+        parcalar.append(gtypes.Part.from_text(text=f"Frame {sira} — TARGET: {hedef}"))
+        parcalar.append(gtypes.Part.from_bytes(data=veri, mime_type=mime))
+    try:
+        from vision_ortak import vision_uret
+        resp = vision_uret(
+            contents=[gtypes.Content(role="user", parts=parcalar)],
+            config=gtypes.GenerateContentConfig(
+                temperature=0.1, max_output_tokens=max(96, 24 + 8 * k),
+                thinking_config=gtypes.ThinkingConfig(thinking_budget=0),
+            ),
+        )
+        _sayac_artir()
+        _ham = (resp.text or "").strip()
+        skorlar = toplu_puan_ayristir(_ham, k)
+        _gelen = len([x for x in skorlar if x is not None])
+        if 0 < _gelen < k:
+            print(f"  [vision] UYARI: {k} kare için {_gelen} skor geldi — eksikler "
+                  f"'ölçülemedi' sayıldı (çıktı: {_ham[:80]!r})")
+    except Exception as h:
+        print(f"  [vision] toplu denetim hatası: {str(h)[:140]} — denetimsiz devam")
+        return bos
+    for (i, _v, _m, _h), sk in zip(gecerli, skorlar):
+        bos[i] = sk
+    olculen = [s for s in bos if s is not None]
+    if olculen:
+        print(f"  [vision] toplu denetim: {len(olculen)}/{n} görsel puanlandı, "
+              f"ort {sum(olculen)/len(olculen):.1f}/10 (tek çağrı)")
+    return bos
+
+
 def main():
     """CLI test: python gorsel_qc.py image.jpg 'sunfish'"""
     if len(sys.argv) < 3:

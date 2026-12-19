@@ -1,0 +1,6889 @@
+{
+ "surum": 1,
+ "uretim": "2026-12-19",
+ "aciklama": "CosmoBytes kuratorlu konu havuzu. Her 'wiki' basligi en.wikipedia.org Action API ile (redirects=1, anlam-ayrimi ve eksik sayfa elenerek) dogrulandi; otegezegenler NASA Exoplanet Archive pscomppars tablosunda ONAYLI olmak zorunda; ilk iki cumlesinde candidate/hypothetical/disputed/refuted gecen sayfalar alinmadi. Elle satir eklenebilir: ad, wiki, kategori zorunlu.",
+ "konular": [
+  {
+   "ad": "Mercury",
+   "wiki": "Mercury (planet)",
+   "kategori": "gezegen",
+   "tanim": "First planet from the Sun"
+  },
+  {
+   "ad": "Venus",
+   "wiki": "Venus",
+   "kategori": "gezegen",
+   "tanim": "Second planet from the Sun",
+   "grup": "venus"
+  },
+  {
+   "ad": "Earth",
+   "wiki": "Earth",
+   "kategori": "gezegen",
+   "tanim": "Third planet from the Sun"
+  },
+  {
+   "ad": "Mars",
+   "wiki": "Mars",
+   "kategori": "gezegen",
+   "tanim": "Fourth planet from the Sun"
+  },
+  {
+   "ad": "Jupiter",
+   "wiki": "Jupiter",
+   "kategori": "gezegen",
+   "tanim": "Fifth planet from the Sun",
+   "grup": "jupiter"
+  },
+  {
+   "ad": "Saturn",
+   "wiki": "Saturn",
+   "kategori": "gezegen",
+   "tanim": "Sixth planet from the Sun",
+   "grup": "saturn"
+  },
+  {
+   "ad": "Uranus",
+   "wiki": "Uranus",
+   "kategori": "gezegen",
+   "tanim": "Seventh planet from the Sun",
+   "grup": "uranus"
+  },
+  {
+   "ad": "Neptune",
+   "wiki": "Neptune",
+   "kategori": "gezegen",
+   "tanim": "Eighth planet from the Sun",
+   "grup": "neptune"
+  },
+  {
+   "ad": "Sun",
+   "wiki": "Sun",
+   "kategori": "gezegen",
+   "tanim": "Star at the centre of the Solar System",
+   "takma": [
+    "the Sun"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "Moon",
+   "wiki": "Moon",
+   "kategori": "gezegen",
+   "tanim": "Natural satellite orbiting Earth",
+   "takma": [
+    "the Moon"
+   ],
+   "grup": "moon"
+  },
+  {
+   "ad": "Io",
+   "wiki": "Io (moon)",
+   "kategori": "uydu",
+   "tanim": "Innermost Galilean moon of Jupiter"
+  },
+  {
+   "ad": "Europa",
+   "wiki": "Europa (moon)",
+   "kategori": "uydu",
+   "tanim": "Smallest Galilean moon of Jupiter"
+  },
+  {
+   "ad": "Ganymede",
+   "wiki": "Ganymede (moon)",
+   "kategori": "uydu",
+   "tanim": "Largest moon of Jupiter"
+  },
+  {
+   "ad": "Callisto",
+   "wiki": "Callisto (moon)",
+   "kategori": "uydu",
+   "tanim": "Second-largest moon of Jupiter"
+  },
+  {
+   "ad": "Amalthea",
+   "wiki": "Amalthea (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Jupiter"
+  },
+  {
+   "ad": "Titan",
+   "wiki": "Titan (moon)",
+   "kategori": "uydu",
+   "tanim": "Largest moon of Saturn",
+   "grup": "titan"
+  },
+  {
+   "ad": "Enceladus",
+   "wiki": "Enceladus",
+   "kategori": "uydu",
+   "tanim": "Natural satellite orbiting Saturn"
+  },
+  {
+   "ad": "Mimas",
+   "wiki": "Mimas",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Iapetus",
+   "wiki": "Iapetus (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Rhea",
+   "wiki": "Rhea (moon)",
+   "kategori": "uydu",
+   "tanim": "Second-largest moon of Saturn"
+  },
+  {
+   "ad": "Dione",
+   "wiki": "Dione (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Tethys",
+   "wiki": "Tethys (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Hyperion",
+   "wiki": "Hyperion (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Phoebe",
+   "wiki": "Phoebe (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Pan",
+   "wiki": "Pan (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn",
+   "takma": [
+    "Saturn's moon Pan"
+   ]
+  },
+  {
+   "ad": "Daphnis",
+   "wiki": "Daphnis (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Janus",
+   "wiki": "Janus (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Prometheus",
+   "wiki": "Prometheus (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Miranda",
+   "wiki": "Miranda (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Uranus"
+  },
+  {
+   "ad": "Ariel",
+   "wiki": "Ariel (moon)",
+   "kategori": "uydu",
+   "tanim": "Fourth-largest moon of Uranus"
+  },
+  {
+   "ad": "Umbriel",
+   "wiki": "Umbriel",
+   "kategori": "uydu",
+   "tanim": "Moon of Uranus"
+  },
+  {
+   "ad": "Titania",
+   "wiki": "Titania (moon)",
+   "kategori": "uydu",
+   "tanim": "Largest moon of Uranus"
+  },
+  {
+   "ad": "Oberon",
+   "wiki": "Oberon (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Uranus"
+  },
+  {
+   "ad": "Triton",
+   "wiki": "Triton (moon)",
+   "kategori": "uydu",
+   "tanim": "Largest moon of Neptune"
+  },
+  {
+   "ad": "Nereid",
+   "wiki": "Nereid (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Neptune"
+  },
+  {
+   "ad": "Proteus",
+   "wiki": "Proteus (moon)",
+   "kategori": "uydu",
+   "tanim": "Large moon of Neptune"
+  },
+  {
+   "ad": "Charon",
+   "wiki": "Charon (moon)",
+   "kategori": "uydu",
+   "tanim": "Largest natural satellite of Pluto",
+   "grup": "pluto"
+  },
+  {
+   "ad": "Phobos",
+   "wiki": "Phobos (moon)",
+   "kategori": "uydu",
+   "tanim": "Larger of the two moons of Mars"
+  },
+  {
+   "ad": "Deimos",
+   "wiki": "Deimos (moon)",
+   "kategori": "uydu",
+   "tanim": "Smaller and outer moon of Mars"
+  },
+  {
+   "ad": "Himalia",
+   "wiki": "Himalia (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Jupiter (Jupiter VI)"
+  },
+  {
+   "ad": "Dysnomia",
+   "wiki": "Dysnomia (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Eris"
+  },
+  {
+   "ad": "Methone",
+   "wiki": "Methone (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Epimetheus",
+   "wiki": "Epimetheus (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn"
+  },
+  {
+   "ad": "Atlas",
+   "wiki": "Atlas (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Saturn",
+   "takma": [
+    "Saturn's moon Atlas"
+   ]
+  },
+  {
+   "ad": "Puck",
+   "wiki": "Puck (moon)",
+   "kategori": "uydu",
+   "tanim": "Moon of Uranus"
+  },
+  {
+   "ad": "Pluto",
+   "wiki": "Pluto",
+   "kategori": "kucuk_cisim",
+   "tanim": "Largest dwarf planet in the Solar System",
+   "grup": "pluto"
+  },
+  {
+   "ad": "Ceres",
+   "wiki": "Ceres (dwarf planet)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Dwarf planet in the asteroid belt"
+  },
+  {
+   "ad": "Eris",
+   "wiki": "Eris (dwarf planet)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Most massive dwarf planet"
+  },
+  {
+   "ad": "Haumea",
+   "wiki": "Haumea",
+   "kategori": "kucuk_cisim",
+   "tanim": "Dwarf planet with a ring and two moons"
+  },
+  {
+   "ad": "Makemake",
+   "wiki": "Makemake",
+   "kategori": "kucuk_cisim",
+   "tanim": "Dwarf planet in the Kuiper belt"
+  },
+  {
+   "ad": "Sedna",
+   "wiki": "Sedna (dwarf planet)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Distant body in the outer Solar System"
+  },
+  {
+   "ad": "Gonggong",
+   "wiki": "Gonggong (dwarf planet)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Dwarf planet in the scattered-disc"
+  },
+  {
+   "ad": "Quaoar",
+   "wiki": "Quaoar",
+   "kategori": "kucuk_cisim",
+   "tanim": "Ringed dwarf planet in the Kuiper belt"
+  },
+  {
+   "ad": "Orcus",
+   "wiki": "Orcus (dwarf planet)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Trans-Neptunian dwarf planet"
+  },
+  {
+   "ad": "Vesta",
+   "wiki": "4 Vesta",
+   "kategori": "kucuk_cisim",
+   "tanim": "Second largest main-belt asteroid",
+   "takma": [
+    "4 Vesta"
+   ]
+  },
+  {
+   "ad": "Pallas",
+   "wiki": "2 Pallas",
+   "kategori": "kucuk_cisim",
+   "tanim": "Third-largest asteroid",
+   "takma": [
+    "2 Pallas"
+   ]
+  },
+  {
+   "ad": "Hygiea",
+   "wiki": "10 Hygiea",
+   "kategori": "kucuk_cisim",
+   "tanim": "Fourth-largest asteroid",
+   "takma": [
+    "10 Hygiea"
+   ]
+  },
+  {
+   "ad": "Psyche",
+   "wiki": "16 Psyche",
+   "kategori": "kucuk_cisim",
+   "tanim": "Metallic main-belt asteroid",
+   "takma": [
+    "asteroid Psyche",
+    "16 Psyche"
+   ],
+   "grup": "psyche"
+  },
+  {
+   "ad": "Eros",
+   "wiki": "433 Eros",
+   "kategori": "kucuk_cisim",
+   "tanim": "Near-Earth asteroid",
+   "takma": [
+    "asteroid Eros",
+    "433 Eros"
+   ]
+  },
+  {
+   "ad": "Bennu",
+   "wiki": "101955 Bennu",
+   "kategori": "kucuk_cisim",
+   "tanim": "Carbonaceous Apollo asteroid",
+   "takma": [
+    "101955 Bennu"
+   ],
+   "grup": "bennu"
+  },
+  {
+   "ad": "Ryugu",
+   "wiki": "162173 Ryugu",
+   "kategori": "kucuk_cisim",
+   "tanim": "Apollo asteroid",
+   "takma": [
+    "162173 Ryugu"
+   ],
+   "grup": "ryugu"
+  },
+  {
+   "ad": "Itokawa",
+   "wiki": "25143 Itokawa",
+   "kategori": "kucuk_cisim",
+   "tanim": "Potentially hazardous near-Earth asteroid in the Apollo group",
+   "takma": [
+    "25143 Itokawa"
+   ]
+  },
+  {
+   "ad": "Apophis",
+   "wiki": "99942 Apophis",
+   "kategori": "kucuk_cisim",
+   "tanim": "Potentially hazardous near-Earth asteroid",
+   "takma": [
+    "99942 Apophis"
+   ]
+  },
+  {
+   "ad": "Ida",
+   "wiki": "243 Ida",
+   "kategori": "kucuk_cisim",
+   "tanim": "Main-belt asteroid",
+   "takma": [
+    "asteroid Ida",
+    "243 Ida"
+   ]
+  },
+  {
+   "ad": "Kleopatra",
+   "wiki": "216 Kleopatra",
+   "kategori": "kucuk_cisim",
+   "tanim": "M-type asteroid",
+   "takma": [
+    "216 Kleopatra"
+   ]
+  },
+  {
+   "ad": "Toutatis",
+   "wiki": "4179 Toutatis",
+   "kategori": "kucuk_cisim",
+   "tanim": "Near-Earth asteroid of the Apollo and Alinda group",
+   "takma": [
+    "4179 Toutatis"
+   ]
+  },
+  {
+   "ad": "Didymos",
+   "wiki": "65803 Didymos",
+   "kategori": "kucuk_cisim",
+   "tanim": "Near-Earth asteroid",
+   "takma": [
+    "65803 Didymos"
+   ],
+   "grup": "dart"
+  },
+  {
+   "ad": "Dimorphos",
+   "wiki": "Dimorphos",
+   "kategori": "kucuk_cisim",
+   "tanim": "Moon of asteroid Didymos",
+   "grup": "dart"
+  },
+  {
+   "ad": "Arrokoth",
+   "wiki": "486958 Arrokoth",
+   "kategori": "kucuk_cisim",
+   "tanim": "Kuiper belt object",
+   "takma": [
+    "486958 Arrokoth"
+   ]
+  },
+  {
+   "ad": "Chiron",
+   "wiki": "2060 Chiron",
+   "kategori": "kucuk_cisim",
+   "tanim": "Ringed centaur and comet",
+   "takma": [
+    "2060 Chiron"
+   ]
+  },
+  {
+   "ad": "Chariklo",
+   "wiki": "10199 Chariklo",
+   "kategori": "kucuk_cisim",
+   "tanim": "Ringed centaur in the outer Solar System",
+   "takma": [
+    "10199 Chariklo"
+   ]
+  },
+  {
+   "ad": "Phaethon",
+   "wiki": "3200 Phaethon",
+   "kategori": "kucuk_cisim",
+   "tanim": "Asteroid responsible for the Geminids meteor shower",
+   "takma": [
+    "3200 Phaethon"
+   ]
+  },
+  {
+   "ad": "ʻOumuamua",
+   "wiki": "1I/ʻOumuamua",
+   "kategori": "kucuk_cisim",
+   "tanim": "Interstellar object that passed near Earth in 2017",
+   "takma": [
+    "Oumuamua",
+    "1I/ʻOumuamua"
+   ]
+  },
+  {
+   "ad": "Comet Borisov",
+   "wiki": "2I/Borisov",
+   "kategori": "kucuk_cisim",
+   "tanim": "Interstellar comet in 2019",
+   "takma": [
+    "Borisov",
+    "2I/Borisov"
+   ]
+  },
+  {
+   "ad": "3I/ATLAS",
+   "wiki": "3I/ATLAS",
+   "kategori": "kucuk_cisim",
+   "tanim": "Interstellar comet in 2025"
+  },
+  {
+   "ad": "Halley's Comet",
+   "wiki": "Halley's Comet",
+   "kategori": "kucuk_cisim",
+   "tanim": "Periodic comet",
+   "takma": [
+    "Halley",
+    "Comet Halley"
+   ]
+  },
+  {
+   "ad": "Comet Hale–Bopp",
+   "wiki": "Comet Hale–Bopp",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 1997",
+   "takma": [
+    "Hale-Bopp"
+   ]
+  },
+  {
+   "ad": "Comet 67P",
+   "wiki": "67P/Churyumov–Gerasimenko",
+   "kategori": "kucuk_cisim",
+   "tanim": "Periodic contact binary comet",
+   "takma": [
+    "67P",
+    "Churyumov-Gerasimenko",
+    "67P/Churyumov–Gerasimenko"
+   ],
+   "grup": "rosetta"
+  },
+  {
+   "ad": "Comet Shoemaker–Levy 9",
+   "wiki": "Comet Shoemaker–Levy 9",
+   "kategori": "kucuk_cisim",
+   "tanim": "Comet that collided with Jupiter",
+   "takma": [
+    "Shoemaker-Levy 9"
+   ]
+  },
+  {
+   "ad": "Comet NEOWISE",
+   "wiki": "Comet NEOWISE",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 2020",
+   "takma": [
+    "NEOWISE"
+   ]
+  },
+  {
+   "ad": "Comet Hyakutake",
+   "wiki": "Comet Hyakutake",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 1996",
+   "takma": [
+    "Hyakutake"
+   ]
+  },
+  {
+   "ad": "Comet Tempel 1",
+   "wiki": "Tempel 1",
+   "kategori": "kucuk_cisim",
+   "tanim": "Jupiter-family comet",
+   "takma": [
+    "Tempel 1"
+   ]
+  },
+  {
+   "ad": "Comet Encke",
+   "wiki": "Comet Encke",
+   "kategori": "kucuk_cisim",
+   "tanim": "Periodic comet",
+   "takma": [
+    "Encke"
+   ]
+  },
+  {
+   "ad": "Comet Wild 2",
+   "wiki": "81P/Wild",
+   "kategori": "kucuk_cisim",
+   "tanim": "Jupiter-family comet",
+   "takma": [
+    "Wild 2",
+    "81P/Wild"
+   ]
+  },
+  {
+   "ad": "Comet ISON",
+   "wiki": "Comet ISON",
+   "kategori": "kucuk_cisim",
+   "tanim": "Oort cloud comet"
+  },
+  {
+   "ad": "Comet McNaught",
+   "wiki": "Comet McNaught",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 2007",
+   "takma": [
+    "McNaught"
+   ]
+  },
+  {
+   "ad": "Comet Ikeya–Seki",
+   "wiki": "Comet Ikeya–Seki",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 1965",
+   "takma": [
+    "Ikeya-Seki"
+   ]
+  },
+  {
+   "ad": "Comet West",
+   "wiki": "C/1975 V1 (West)",
+   "kategori": "kucuk_cisim",
+   "tanim": "Great Comet of 1976",
+   "takma": [
+    "C/1975 V1"
+   ]
+  },
+  {
+   "ad": "Comet Borrelly",
+   "wiki": "19P/Borrelly",
+   "kategori": "kucuk_cisim",
+   "tanim": "Jupiter-family comet",
+   "takma": [
+    "Borrelly",
+    "19P/Borrelly"
+   ]
+  },
+  {
+   "ad": "Comet Hartley 2",
+   "wiki": "103P/Hartley",
+   "kategori": "kucuk_cisim",
+   "tanim": "Jupiter-family comet",
+   "takma": [
+    "Hartley 2",
+    "103P/Hartley"
+   ]
+  },
+  {
+   "ad": "Kuiper Belt",
+   "wiki": "Kuiper belt",
+   "kategori": "kucuk_cisim",
+   "tanim": "Area of the Solar System beyond the planets, comprising small bodies"
+  },
+  {
+   "ad": "Asteroid Belt",
+   "wiki": "Asteroid belt",
+   "kategori": "kucuk_cisim",
+   "tanim": "Region between the orbits of Mars and Jupiter"
+  },
+  {
+   "ad": "Heliosphere",
+   "wiki": "Heliosphere",
+   "kategori": "kucuk_cisim",
+   "tanim": "Region of space dominated by the Sun",
+   "takma": [
+    "heliopause"
+   ]
+  },
+  {
+   "ad": "Olympus Mons",
+   "wiki": "Olympus Mons",
+   "kategori": "olusum",
+   "tanim": "Martian volcano, highest point on Mars"
+  },
+  {
+   "ad": "Valles Marineris",
+   "wiki": "Valles Marineris",
+   "kategori": "olusum",
+   "tanim": "Valley system on Mars"
+  },
+  {
+   "ad": "Great Red Spot",
+   "wiki": "Great Red Spot",
+   "kategori": "olusum",
+   "tanim": "Persistent storm in Jupiter's atmosphere",
+   "takma": [
+    "Jupiter's Great Red Spot"
+   ],
+   "grup": "jupiter"
+  },
+  {
+   "ad": "Saturn's Rings",
+   "wiki": "Rings of Saturn",
+   "kategori": "olusum",
+   "tanim": "",
+   "takma": [
+    "Saturn rings",
+    "Saturn's rings",
+    "rings of Saturn"
+   ],
+   "grup": "saturn"
+  },
+  {
+   "ad": "Saturn's Hexagon",
+   "wiki": "Saturn's hexagon",
+   "kategori": "olusum",
+   "tanim": "Cloud pattern on the planet Saturn",
+   "takma": [
+    "Saturn hexagon"
+   ],
+   "grup": "saturn"
+  },
+  {
+   "ad": "Caloris Basin",
+   "wiki": "Caloris Planitia",
+   "kategori": "olusum",
+   "tanim": "Crater on Mercury",
+   "takma": [
+    "Caloris",
+    "Caloris Planitia"
+   ]
+  },
+  {
+   "ad": "Maxwell Montes",
+   "wiki": "Maxwell Montes",
+   "kategori": "olusum",
+   "tanim": "Montes on Venus",
+   "grup": "venus"
+  },
+  {
+   "ad": "Tharsis",
+   "wiki": "Tharsis",
+   "kategori": "olusum",
+   "tanim": "Volcanic plateau on Mars",
+   "takma": [
+    "Tharsis Bulge"
+   ]
+  },
+  {
+   "ad": "Hellas Planitia",
+   "wiki": "Hellas Planitia",
+   "kategori": "olusum",
+   "tanim": "Planitia on Mars",
+   "takma": [
+    "Hellas Basin"
+   ]
+  },
+  {
+   "ad": "Gale Crater",
+   "wiki": "Gale (crater)",
+   "kategori": "olusum",
+   "tanim": "Martian crater",
+   "takma": [
+    "Gale"
+   ]
+  },
+  {
+   "ad": "Jezero Crater",
+   "wiki": "Jezero (crater)",
+   "kategori": "olusum",
+   "tanim": "Crater on Mars",
+   "takma": [
+    "Jezero"
+   ]
+  },
+  {
+   "ad": "Korolev Crater",
+   "wiki": "Korolev (Martian crater)",
+   "kategori": "olusum",
+   "tanim": "Crater on Mars",
+   "takma": [
+    "Korolev"
+   ]
+  },
+  {
+   "ad": "Tycho Crater",
+   "wiki": "Tycho (lunar crater)",
+   "kategori": "olusum",
+   "tanim": "Prominent lunar impact crater",
+   "takma": [
+    "Tycho"
+   ],
+   "grup": "moon"
+  },
+  {
+   "ad": "South Pole-Aitken Basin",
+   "wiki": "South Pole–Aitken basin",
+   "kategori": "olusum",
+   "tanim": "Large impact crater on the Moon",
+   "takma": [
+    "Aitken basin",
+    "South Pole–Aitken basin"
+   ],
+   "grup": "moon"
+  },
+  {
+   "ad": "Copernicus Crater",
+   "wiki": "Copernicus (lunar crater)",
+   "kategori": "olusum",
+   "tanim": "Prominent depression on the Moon",
+   "takma": [
+    "Copernicus"
+   ],
+   "grup": "moon"
+  },
+  {
+   "ad": "Shackleton Crater",
+   "wiki": "Shackleton (crater)",
+   "kategori": "olusum",
+   "tanim": "Lunar impact crater",
+   "takma": [
+    "Shackleton"
+   ],
+   "grup": "moon"
+  },
+  {
+   "ad": "Kraken Mare",
+   "wiki": "Kraken Mare",
+   "kategori": "olusum",
+   "tanim": "Largest hydrocarbon lake on Titan",
+   "grup": "titan"
+  },
+  {
+   "ad": "Ligeia Mare",
+   "wiki": "Ligeia Mare",
+   "kategori": "olusum",
+   "tanim": "Sea on Titan",
+   "grup": "titan"
+  },
+  {
+   "ad": "Titan's Lakes",
+   "wiki": "Lakes and rivers of Titan",
+   "kategori": "olusum",
+   "tanim": "Hydrocarbon lakes on Titan, a moon of Saturn",
+   "takma": [
+    "Titan's lakes",
+    "lakes of Titan",
+    "Titan lakes",
+    "Lakes and rivers of Titan"
+   ],
+   "grup": "titan"
+  },
+  {
+   "ad": "Titan's Atmosphere",
+   "wiki": "Atmosphere of Titan",
+   "kategori": "olusum",
+   "tanim": "Gas layer surrounding the moon Titan",
+   "takma": [
+    "Titan's atmosphere",
+    "Atmosphere of Titan"
+   ],
+   "grup": "titan"
+  },
+  {
+   "ad": "Venus's Atmosphere",
+   "wiki": "Atmosphere of Venus",
+   "kategori": "olusum",
+   "tanim": "Gas layer surrounding Venus",
+   "takma": [
+    "Venus atmosphere",
+    "Venus's atmosphere",
+    "Venus surface",
+    "Atmosphere of Venus"
+   ],
+   "grup": "venus"
+  },
+  {
+   "ad": "Enceladus Tiger Stripes",
+   "wiki": "Tiger stripes (Enceladus)",
+   "kategori": "olusum",
+   "tanim": "Geographic feature on Enceladus",
+   "takma": [
+    "tiger stripes"
+   ]
+  },
+  {
+   "ad": "Valhalla Crater",
+   "wiki": "Valhalla (crater)",
+   "kategori": "olusum",
+   "tanim": "Large multi-ring impact crater on Jupiter's moon Callisto",
+   "takma": [
+    "Valhalla"
+   ]
+  },
+  {
+   "ad": "Verona Rupes",
+   "wiki": "Verona Rupes",
+   "kategori": "olusum",
+   "tanim": "Tallest cliff in the solar system"
+  },
+  {
+   "ad": "Sputnik Planitia",
+   "wiki": "Sputnik Planitia",
+   "kategori": "olusum",
+   "tanim": "Glaciated basin on Pluto",
+   "takma": [
+    "Pluto's heart"
+   ],
+   "grup": "pluto"
+  },
+  {
+   "ad": "Loki Patera",
+   "wiki": "Loki Patera",
+   "kategori": "olusum",
+   "tanim": "Largest volcanic depression on Jupiter's moon Io"
+  },
+  {
+   "ad": "Occator Crater",
+   "wiki": "Occator (crater)",
+   "kategori": "olusum",
+   "tanim": "Crater on Ceres",
+   "takma": [
+    "Occator"
+   ]
+  },
+  {
+   "ad": "Ahuna Mons",
+   "wiki": "Ahuna Mons",
+   "kategori": "olusum",
+   "tanim": "Largest mountain on Ceres"
+  },
+  {
+   "ad": "Herschel Crater",
+   "wiki": "Herschel (Mimantean crater)",
+   "kategori": "olusum",
+   "tanim": "Crater on Mimas",
+   "takma": [
+    "Herschel"
+   ]
+  },
+  {
+   "ad": "Rheasilvia",
+   "wiki": "Rheasilvia",
+   "kategori": "olusum",
+   "tanim": "Impact crater on the surface of the asteroid 4 Vesta"
+  },
+  {
+   "ad": "Great Dark Spot",
+   "wiki": "Great Dark Spot",
+   "kategori": "olusum",
+   "tanim": "Large storm in Neptune's atmosphere",
+   "grup": "neptune"
+  },
+  {
+   "ad": "Uranus's Rings",
+   "wiki": "Rings of Uranus",
+   "kategori": "olusum",
+   "tanim": "",
+   "takma": [
+    "Uranus rings",
+    "Rings of Uranus"
+   ],
+   "grup": "uranus"
+  },
+  {
+   "ad": "Jupiter's Rings",
+   "wiki": "Rings of Jupiter",
+   "kategori": "olusum",
+   "tanim": "",
+   "takma": [
+    "Jupiter rings",
+    "Rings of Jupiter"
+   ],
+   "grup": "jupiter"
+  },
+  {
+   "ad": "Jupiter's Magnetosphere",
+   "wiki": "Magnetosphere of Jupiter",
+   "kategori": "olusum",
+   "tanim": "Magnetic field around the Jovian system",
+   "takma": [
+    "Jupiter magnetic field",
+    "Jupiter's magnetic field",
+    "Jupiter magnetosphere",
+    "Magnetosphere of Jupiter"
+   ],
+   "grup": "jupiter"
+  },
+  {
+   "ad": "Sun's Corona",
+   "wiki": "Stellar corona",
+   "kategori": "olusum",
+   "tanim": "Outermost layer of a star's atmosphere",
+   "takma": [
+    "solar corona",
+    "Sun's corona",
+    "corona",
+    "outer atmosphere",
+    "Stellar corona"
+   ],
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Sunspots",
+   "wiki": "Sunspot",
+   "kategori": "olusum",
+   "tanim": "Temporary dark spots on the Sun's surface",
+   "takma": [
+    "sunspots",
+    "Sunspot"
+   ],
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Solar Flares",
+   "wiki": "Solar flare",
+   "kategori": "olusum",
+   "tanim": "Eruption of electromagnetic radiation",
+   "takma": [
+    "solar flares",
+    "Solar flare"
+   ],
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Coronal Mass Ejections",
+   "wiki": "Coronal mass ejection",
+   "kategori": "olusum",
+   "tanim": "Ejecta from the Sun's corona",
+   "takma": [
+    "CME",
+    "Coronal mass ejection"
+   ],
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Solar Wind",
+   "wiki": "Solar wind",
+   "kategori": "olusum",
+   "tanim": "Stream of charged particles from the Sun",
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Sun's Core",
+   "wiki": "Solar core",
+   "kategori": "olusum",
+   "tanim": "Central region of the Sun",
+   "takma": [
+    "Sun's core",
+    "core of the Sun",
+    "Solar core"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "Chicxulub Crater",
+   "wiki": "Chicxulub crater",
+   "kategori": "olusum",
+   "tanim": "Prehistoric impact crater in Mexico",
+   "takma": [
+    "Chicxulub"
+   ]
+  },
+  {
+   "ad": "Meteor Crater",
+   "wiki": "Meteor Crater",
+   "kategori": "olusum",
+   "tanim": "Meteorite impact crater in northern Arizona",
+   "takma": [
+    "Barringer Crater"
+   ]
+  },
+  {
+   "ad": "Vredefort Crater",
+   "wiki": "Vredefort impact structure",
+   "kategori": "olusum",
+   "tanim": "Largest verified impact structure on Earth",
+   "takma": [
+    "Vredefort",
+    "Vredefort impact structure"
+   ]
+  },
+  {
+   "ad": "Auroras",
+   "wiki": "Aurora",
+   "kategori": "olusum",
+   "tanim": "Atmospheric effect caused by the solar wind",
+   "takma": [
+    "northern lights",
+    "aurora borealis",
+    "Aurora"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Van Allen Belts",
+   "wiki": "Van Allen radiation belt",
+   "kategori": "olusum",
+   "tanim": "Zone of energetic charged particles around the planet Earth",
+   "takma": [
+    "Van Allen",
+    "Van Allen radiation belt"
+   ]
+  },
+  {
+   "ad": "Arsia Mons",
+   "wiki": "Arsia Mons",
+   "kategori": "olusum",
+   "tanim": "Martian volcano"
+  },
+  {
+   "ad": "Noctis Labyrinthus",
+   "wiki": "Noctis Labyrinthus",
+   "kategori": "olusum",
+   "tanim": "Labyrinthus on Mars"
+  },
+  {
+   "ad": "Mars's North Polar Cap",
+   "wiki": "Planum Boreum",
+   "kategori": "olusum",
+   "tanim": "Planum on Mars",
+   "takma": [
+    "Planum Boreum"
+   ]
+  },
+  {
+   "ad": "Stickney Crater",
+   "wiki": "Stickney (crater)",
+   "kategori": "olusum",
+   "tanim": "Largest crater on Phobos",
+   "takma": [
+    "Stickney"
+   ]
+  },
+  {
+   "ad": "Boösaule Montes",
+   "wiki": "Boösaule Montes",
+   "kategori": "olusum",
+   "tanim": "Tallest mountain of Jupiter's moon Io",
+   "takma": [
+    "Boosaule"
+   ]
+  },
+  {
+   "ad": "Tvashtar Paterae",
+   "wiki": "Tvashtar Paterae",
+   "kategori": "olusum",
+   "tanim": "Active volcanic region on the moon Io",
+   "takma": [
+    "Tvashtar"
+   ]
+  },
+  {
+   "ad": "Conamara Chaos",
+   "wiki": "Conamara Chaos",
+   "kategori": "olusum",
+   "tanim": "Region on Europa"
+  },
+  {
+   "ad": "Ithaca Chasma",
+   "wiki": "Ithaca Chasma",
+   "kategori": "olusum",
+   "tanim": "Major valley system on Tethys"
+  },
+  {
+   "ad": "Odysseus Crater",
+   "wiki": "Odysseus (crater)",
+   "kategori": "olusum",
+   "tanim": "Massive crater on Saturn's moon Tethys",
+   "takma": [
+    "Odysseus"
+   ]
+  },
+  {
+   "ad": "Tombaugh Regio",
+   "wiki": "Tombaugh Regio",
+   "kategori": "olusum",
+   "tanim": "Bright region on Pluto",
+   "grup": "pluto"
+  },
+  {
+   "ad": "Mare Imbrium",
+   "wiki": "Mare Imbrium",
+   "kategori": "olusum",
+   "tanim": "Vast lunar mare filling a basin on Earth's Moon",
+   "grup": "moon"
+  },
+  {
+   "ad": "Cydonia",
+   "wiki": "Cydonia (Mars)",
+   "kategori": "olusum",
+   "tanim": "Area of Mars",
+   "takma": [
+    "Face on Mars"
+   ]
+  },
+  {
+   "ad": "Utopia Planitia",
+   "wiki": "Utopia Planitia",
+   "kategori": "olusum",
+   "tanim": "Impact basin on Mars"
+  },
+  {
+   "ad": "Elysium Mons",
+   "wiki": "Elysium Mons",
+   "kategori": "olusum",
+   "tanim": "Martian volcano"
+  },
+  {
+   "ad": "Pele Volcano",
+   "wiki": "Pele (volcano)",
+   "kategori": "olusum",
+   "tanim": "Volcano on Jupiter's moon Io",
+   "takma": [
+    "Pele"
+   ]
+  },
+  {
+   "ad": "Ontario Lacus",
+   "wiki": "Ontario Lacus",
+   "kategori": "olusum",
+   "tanim": "Lake on Titan",
+   "grup": "titan"
+  },
+  {
+   "ad": "Wright Mons",
+   "wiki": "Wright Mons",
+   "kategori": "olusum",
+   "tanim": "Mountain on Pluto",
+   "grup": "pluto"
+  },
+  {
+   "ad": "Betelgeuse",
+   "wiki": "Betelgeuse",
+   "kategori": "yildiz",
+   "tanim": "Red supergiant star in the constellation Orion"
+  },
+  {
+   "ad": "Rigel",
+   "wiki": "Rigel",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Orion"
+  },
+  {
+   "ad": "Sirius",
+   "wiki": "Sirius",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in Earth's night sky",
+   "takma": [
+    "Dog Star"
+   ]
+  },
+  {
+   "ad": "Canopus",
+   "wiki": "Canopus",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation of Carina"
+  },
+  {
+   "ad": "Arcturus",
+   "wiki": "Arcturus",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Boötes"
+  },
+  {
+   "ad": "Vega",
+   "wiki": "Vega",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Lyra"
+  },
+  {
+   "ad": "Capella",
+   "wiki": "Capella",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Auriga"
+  },
+  {
+   "ad": "Procyon",
+   "wiki": "Procyon",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Canis Minor"
+  },
+  {
+   "ad": "Achernar",
+   "wiki": "Achernar",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Eridanus"
+  },
+  {
+   "ad": "Altair",
+   "wiki": "Altair",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Aquila"
+  },
+  {
+   "ad": "Aldebaran",
+   "wiki": "Aldebaran",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in Taurus"
+  },
+  {
+   "ad": "Antares",
+   "wiki": "Antares",
+   "kategori": "yildiz",
+   "tanim": "Binary star in the constellation Scorpius"
+  },
+  {
+   "ad": "Spica",
+   "wiki": "Spica",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Virgo"
+  },
+  {
+   "ad": "Pollux",
+   "wiki": "Pollux (star)",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Gemini"
+  },
+  {
+   "ad": "Fomalhaut",
+   "wiki": "Fomalhaut",
+   "kategori": "yildiz",
+   "tanim": "Triple star system in the constellation Piscis Austrinus"
+  },
+  {
+   "ad": "Deneb",
+   "wiki": "Deneb",
+   "kategori": "yildiz",
+   "tanim": "Blue supergiant star in the constellation Cygnus"
+  },
+  {
+   "ad": "Regulus",
+   "wiki": "Regulus",
+   "kategori": "yildiz",
+   "tanim": "Brightest star in the constellation Leo"
+  },
+  {
+   "ad": "Polaris",
+   "wiki": "Polaris",
+   "kategori": "yildiz",
+   "tanim": "Northern pole-star; brightest star in Ursa Minor",
+   "takma": [
+    "North Star"
+   ]
+  },
+  {
+   "ad": "Bellatrix",
+   "wiki": "Bellatrix",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Orion"
+  },
+  {
+   "ad": "Alpha Centauri",
+   "wiki": "Alpha Centauri",
+   "kategori": "yildiz",
+   "tanim": "Star system in the Centaurus constellation",
+   "grup": "alfacen"
+  },
+  {
+   "ad": "Proxima Centauri",
+   "wiki": "Proxima Centauri",
+   "kategori": "yildiz",
+   "tanim": "Nearest star to the Solar System",
+   "grup": "alfacen"
+  },
+  {
+   "ad": "Barnard's Star",
+   "wiki": "Barnard's Star",
+   "kategori": "yildiz",
+   "tanim": "Red dwarf star in the constellation Ophiuchus",
+   "grup": "barnard"
+  },
+  {
+   "ad": "Wolf 359",
+   "wiki": "Wolf 359",
+   "kategori": "yildiz",
+   "tanim": "Red dwarf in the constellation Leo"
+  },
+  {
+   "ad": "Tau Ceti",
+   "wiki": "Tau Ceti",
+   "kategori": "yildiz",
+   "tanim": "Single yellow-hued star in the constellation Cetus"
+  },
+  {
+   "ad": "Epsilon Eridani",
+   "wiki": "Epsilon Eridani",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Eridanus"
+  },
+  {
+   "ad": "61 Cygni",
+   "wiki": "61 Cygni",
+   "kategori": "yildiz",
+   "tanim": "Binary star system in the Cygnus constellation"
+  },
+  {
+   "ad": "UY Scuti",
+   "wiki": "UY Scuti",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Scutum"
+  },
+  {
+   "ad": "VY Canis Majoris",
+   "wiki": "VY Canis Majoris",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Canis Major"
+  },
+  {
+   "ad": "Stephenson 2-18",
+   "wiki": "Stephenson 2 DFK 1",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Scutum",
+   "takma": [
+    "Stephenson 2 18",
+    "Stephenson 2-18",
+    "Stephenson 2",
+    "Stephenson 2 DFK 1"
+   ]
+  },
+  {
+   "ad": "WOH G64",
+   "wiki": "WOH G64",
+   "kategori": "yildiz",
+   "tanim": "Binary star in the constellation Dorado"
+  },
+  {
+   "ad": "Mu Cephei",
+   "wiki": "Mu Cephei",
+   "kategori": "yildiz",
+   "tanim": "Red supergiant star in the constellation Cepheus",
+   "takma": [
+    "Garnet Star"
+   ]
+  },
+  {
+   "ad": "KY Cygni",
+   "wiki": "KY Cygni",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Cygnus"
+  },
+  {
+   "ad": "RW Cephei",
+   "wiki": "RW Cephei",
+   "kategori": "yildiz",
+   "tanim": "Hypergiant star in the constellation Cepheus"
+  },
+  {
+   "ad": "VV Cephei",
+   "wiki": "VV Cephei",
+   "kategori": "yildiz",
+   "tanim": "Binary star in the constellation Cepheus"
+  },
+  {
+   "ad": "NML Cygni",
+   "wiki": "NML Cygni",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Cygnus"
+  },
+  {
+   "ad": "R136a1",
+   "wiki": "R136a1",
+   "kategori": "yildiz",
+   "tanim": "Wolf–Rayet star in the constellation Dorado"
+  },
+  {
+   "ad": "Eta Carinae",
+   "wiki": "Eta Carinae",
+   "kategori": "yildiz",
+   "tanim": "Stellar system in the constellation Carina",
+   "grup": "etacar"
+  },
+  {
+   "ad": "Pistol Star",
+   "wiki": "Pistol Star",
+   "kategori": "yildiz",
+   "tanim": "Hypergiant star in Sagittarius"
+  },
+  {
+   "ad": "WR 102",
+   "wiki": "WR 102",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Sagittarius"
+  },
+  {
+   "ad": "WR 124",
+   "wiki": "WR 124",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Sagitta"
+  },
+  {
+   "ad": "WR 140",
+   "wiki": "WR 140",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation of Cygnus"
+  },
+  {
+   "ad": "Zeta Puppis",
+   "wiki": "Zeta Puppis",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation of Puppis",
+   "takma": [
+    "Naos"
+   ]
+  },
+  {
+   "ad": "Mira",
+   "wiki": "Mira",
+   "kategori": "yildiz",
+   "tanim": "Binary star system in the constellation Cetus"
+  },
+  {
+   "ad": "Algol",
+   "wiki": "Algol",
+   "kategori": "yildiz",
+   "tanim": "Eclipsing variable star in the constellation Perseus",
+   "takma": [
+    "Demon Star"
+   ]
+  },
+  {
+   "ad": "Castor",
+   "wiki": "Castor (star)",
+   "kategori": "yildiz",
+   "tanim": "Sextuple star system in Gemini"
+  },
+  {
+   "ad": "Tabby's Star",
+   "wiki": "Tabby's Star",
+   "kategori": "yildiz",
+   "tanim": "Star noted for unusual dimming events",
+   "takma": [
+    "KIC 8462852",
+    "Boyajian's Star"
+   ]
+  },
+  {
+   "ad": "Przybylski's Star",
+   "wiki": "Przybylski's Star",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Centaurus"
+  },
+  {
+   "ad": "Methuselah Star",
+   "wiki": "HD 140283",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Libra",
+   "takma": [
+    "HD 140283"
+   ]
+  },
+  {
+   "ad": "S5-HVS1",
+   "wiki": "S5-HVS1",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Grus"
+  },
+  {
+   "ad": "S2",
+   "wiki": "S2 (star)",
+   "kategori": "yildiz",
+   "tanim": "Star orbiting close to Sagittarius A*",
+   "takma": [
+    "star S2"
+   ],
+   "grup": "sgra"
+  },
+  {
+   "ad": "Earendel",
+   "wiki": "Earendel (astronomical object)",
+   "kategori": "yildiz",
+   "tanim": "Distant star or star cluster",
+   "takma": [
+    "WHL0137-LS"
+   ]
+  },
+  {
+   "ad": "Icarus",
+   "wiki": "Icarus (star)",
+   "kategori": "yildiz",
+   "tanim": "Blue supergiant star in the constellation Leo",
+   "takma": [
+    "star Icarus",
+    "MACS J1149 Lensed Star 1"
+   ]
+  },
+  {
+   "ad": "Scholz's Star",
+   "wiki": "Scholz's Star",
+   "kategori": "yildiz",
+   "tanim": "Binary stellar systems in the constellation Monoceros"
+  },
+  {
+   "ad": "Gliese 710",
+   "wiki": "Gliese 710",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Serpens"
+  },
+  {
+   "ad": "TRAPPIST-1",
+   "wiki": "TRAPPIST-1",
+   "kategori": "yildiz",
+   "tanim": "Red dwarf star in the constellation Aquarius",
+   "grup": "trappist1"
+  },
+  {
+   "ad": "Kepler-444",
+   "wiki": "Kepler-444",
+   "kategori": "yildiz",
+   "tanim": "Triple star system in the constellation of Lyra"
+  },
+  {
+   "ad": "Epsilon Aurigae",
+   "wiki": "Epsilon Aurigae",
+   "kategori": "yildiz",
+   "tanim": "Multiple star system in the constellation of Auriga"
+  },
+  {
+   "ad": "T Coronae Borealis",
+   "wiki": "T Coronae Borealis",
+   "kategori": "yildiz",
+   "tanim": "Recurrent nova in the constellation Corona Borealis",
+   "takma": [
+    "Blaze Star"
+   ]
+  },
+  {
+   "ad": "Rho Cassiopeiae",
+   "wiki": "Rho Cassiopeiae",
+   "kategori": "yildiz",
+   "tanim": "Yellow hypergiant star in the constellation Cassiopeia"
+  },
+  {
+   "ad": "P Cygni",
+   "wiki": "P Cygni",
+   "kategori": "yildiz",
+   "tanim": "Variable star in the constellation Cygnus"
+  },
+  {
+   "ad": "CW Leonis",
+   "wiki": "CW Leonis",
+   "kategori": "yildiz",
+   "tanim": "Carbon star in the constellation Leo"
+  },
+  {
+   "ad": "Alnitak",
+   "wiki": "Alnitak",
+   "kategori": "yildiz",
+   "tanim": "Triple star system in the constellation Orion"
+  },
+  {
+   "ad": "Alnilam",
+   "wiki": "Alnilam",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Orion, in the center of the Orion's Belt"
+  },
+  {
+   "ad": "Mintaka",
+   "wiki": "Mintaka",
+   "kategori": "yildiz",
+   "tanim": "Five-star system in the constellation Orion"
+  },
+  {
+   "ad": "Mizar",
+   "wiki": "Mizar",
+   "kategori": "yildiz",
+   "tanim": "Quadruple star system in Ursa Major"
+  },
+  {
+   "ad": "Albireo",
+   "wiki": "Albireo",
+   "kategori": "yildiz",
+   "tanim": "Double star system in the constellation Cygnus"
+  },
+  {
+   "ad": "Thuban",
+   "wiki": "Thuban",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation of Draco"
+  },
+  {
+   "ad": "Zeta Ophiuchi",
+   "wiki": "Zeta Ophiuchi",
+   "kategori": "yildiz",
+   "tanim": "O-type main sequence star in the constellation Ophiuchus"
+  },
+  {
+   "ad": "AE Aurigae",
+   "wiki": "AE Aurigae",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Auriga"
+  },
+  {
+   "ad": "HE 1523-0901",
+   "wiki": "HE 1523−0901",
+   "kategori": "yildiz",
+   "tanim": "Red giant star in the constellation Libra",
+   "takma": [
+    "HE 1523−0901"
+   ]
+  },
+  {
+   "ad": "SMSS J0313-6708",
+   "wiki": "SMSS J031300.36−670839.3",
+   "kategori": "yildiz",
+   "tanim": "Star in the constrellation Hydrus",
+   "takma": [
+    "SMSS J031300.36−670839.3"
+   ]
+  },
+  {
+   "ad": "EBLM J0555-57",
+   "wiki": "EBLM J0555−57",
+   "kategori": "yildiz",
+   "tanim": "Triple star system in the constellation Pictor",
+   "takma": [
+    "EBLM J0555−57"
+   ]
+  },
+  {
+   "ad": "Luhman 16",
+   "wiki": "Luhman 16",
+   "kategori": "yildiz",
+   "tanim": "Binary brown dwarf system in the constellation Vela"
+  },
+  {
+   "ad": "WISE 0855−0714",
+   "wiki": "WISE 0855−0714",
+   "kategori": "yildiz",
+   "tanim": "Brown dwarf in the constellation Hydra",
+   "takma": [
+    "WISE 0855"
+   ]
+  },
+  {
+   "ad": "Teegarden's Star",
+   "wiki": "Teegarden's Star",
+   "kategori": "yildiz",
+   "tanim": "Red dwarf star in the constellation Aries",
+   "grup": "teegarden"
+  },
+  {
+   "ad": "Lalande 21185",
+   "wiki": "Lalande 21185",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Ursa Major"
+  },
+  {
+   "ad": "Ross 128",
+   "wiki": "Ross 128",
+   "kategori": "yildiz",
+   "tanim": "Small star in constellation of Virgo",
+   "grup": "ross128"
+  },
+  {
+   "ad": "55 Cancri",
+   "wiki": "55 Cancri",
+   "kategori": "yildiz",
+   "tanim": "Binary star with at least seven exoplanets 41 light-years away",
+   "grup": "55cnc"
+  },
+  {
+   "ad": "51 Pegasi",
+   "wiki": "51 Pegasi",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Pegasus",
+   "grup": "51peg"
+  },
+  {
+   "ad": "HR 8799",
+   "wiki": "HR 8799",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Pegasus"
+  },
+  {
+   "ad": "Beta Pictoris",
+   "wiki": "Beta Pictoris",
+   "kategori": "yildiz",
+   "tanim": "Second brightest star in the southern constellation of Pictor",
+   "grup": "betapic"
+  },
+  {
+   "ad": "AU Microscopii",
+   "wiki": "AU Microscopii",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Microscopium"
+  },
+  {
+   "ad": "HL Tauri",
+   "wiki": "HL Tauri",
+   "kategori": "yildiz",
+   "tanim": "Star in constellation Taurus"
+  },
+  {
+   "ad": "PDS 70",
+   "wiki": "PDS 70",
+   "kategori": "yildiz",
+   "tanim": "T Tauri-type star in the constellation Centaurus",
+   "grup": "pds70"
+  },
+  {
+   "ad": "T Tauri",
+   "wiki": "T Tauri",
+   "kategori": "yildiz",
+   "tanim": "Star in constellation Taurus"
+  },
+  {
+   "ad": "V838 Monocerotis",
+   "wiki": "V838 Monocerotis",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Monoceros"
+  },
+  {
+   "ad": "Sakurai's Object",
+   "wiki": "Sakurai's Object",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Sagittarius"
+  },
+  {
+   "ad": "Delta Cephei",
+   "wiki": "Delta Cephei",
+   "kategori": "yildiz",
+   "tanim": "Binary star system in the constellation Cepheus"
+  },
+  {
+   "ad": "RR Lyrae",
+   "wiki": "RR Lyrae",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Lyra"
+  },
+  {
+   "ad": "Kepler-16",
+   "wiki": "Kepler-16",
+   "kategori": "yildiz",
+   "tanim": "Binary star system in the constellation Cygnus",
+   "grup": "kepler16"
+  },
+  {
+   "ad": "Kappa Cassiopeiae",
+   "wiki": "Kappa Cassiopeiae",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Cassiopeia"
+  },
+  {
+   "ad": "Mu Columbae",
+   "wiki": "Mu Columbae",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Columba"
+  },
+  {
+   "ad": "VFTS 352",
+   "wiki": "VFTS 352",
+   "kategori": "yildiz",
+   "tanim": "Contact binary star system in the constellation Dorado"
+  },
+  {
+   "ad": "VFTS 102",
+   "wiki": "VFTS 102",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Dorado"
+  },
+  {
+   "ad": "V Hydrae",
+   "wiki": "V Hydrae",
+   "kategori": "yildiz",
+   "tanim": "Variable star in the constellation Hydra"
+  },
+  {
+   "ad": "R Coronae Borealis",
+   "wiki": "R Coronae Borealis",
+   "kategori": "yildiz",
+   "tanim": "Variable star in the constellation Corona Borealis"
+  },
+  {
+   "ad": "Gamma Cassiopeiae",
+   "wiki": "Gamma Cassiopeiae",
+   "kategori": "yildiz",
+   "tanim": "Star system in the constellation Cassiopeia"
+  },
+  {
+   "ad": "Sirius B",
+   "wiki": "Sirius B",
+   "kategori": "yildiz",
+   "tanim": "Closest known white dwarf star to Earth"
+  },
+  {
+   "ad": "Alcyone",
+   "wiki": "Alcyone (star)",
+   "kategori": "yildiz",
+   "tanim": "Star system in the constellation Taurus"
+  },
+  {
+   "ad": "Vela X-1",
+   "wiki": "Vela X-1",
+   "kategori": "yildiz",
+   "tanim": "X-ray emission source in the constellation Vela"
+  },
+  {
+   "ad": "2MASS J0523−1403",
+   "wiki": "2MASS J0523−1403",
+   "kategori": "yildiz",
+   "tanim": "Red dwarf star in the constellation Lepus"
+  },
+  {
+   "ad": "Caffau's Star",
+   "wiki": "SDSS J102915+172927",
+   "kategori": "yildiz",
+   "tanim": "Population II star in the constellation Leo",
+   "takma": [
+    "SDSS J102915+172927"
+   ]
+  },
+  {
+   "ad": "Kepler-11",
+   "wiki": "Kepler-11",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Cygnus"
+  },
+  {
+   "ad": "Cygnus OB2-12",
+   "wiki": "Cygnus OB2-12",
+   "kategori": "yildiz",
+   "tanim": "Blue hypergiant star"
+  },
+  {
+   "ad": "Westerlund 1-26",
+   "wiki": "Westerlund 1 W26",
+   "kategori": "yildiz",
+   "tanim": "Star in the constellation Ara",
+   "takma": [
+    "Westerlund 1 W26"
+   ]
+  },
+  {
+   "ad": "AH Scorpii",
+   "wiki": "AH Scorpii",
+   "kategori": "yildiz",
+   "tanim": "Red supergiant star in the constellation Scorpius"
+  },
+  {
+   "ad": "Crab Pulsar",
+   "wiki": "Crab Pulsar",
+   "kategori": "kalinti",
+   "tanim": "Pulsar in the constellation Taurus",
+   "grup": "crab"
+  },
+  {
+   "ad": "Vela Pulsar",
+   "wiki": "Vela Pulsar",
+   "kategori": "kalinti",
+   "tanim": "Multi-spectrum pulsar in the constellation Vela"
+  },
+  {
+   "ad": "PSR J1748−2446ad",
+   "wiki": "PSR J1748−2446ad",
+   "kategori": "kalinti",
+   "tanim": "Pulsar in the constellation Sagittarius",
+   "takma": [
+    "PSR J1748-2446ad"
+   ]
+  },
+  {
+   "ad": "PSR B1919+21",
+   "wiki": "PSR B1919+21",
+   "kategori": "kalinti",
+   "tanim": "Pulsar in the constellation Vulpecula",
+   "takma": [
+    "first pulsar"
+   ]
+  },
+  {
+   "ad": "Hulse-Taylor Pulsar",
+   "wiki": "Hulse–Taylor pulsar",
+   "kategori": "kalinti",
+   "tanim": "Pulsar in the constellation Aquila",
+   "takma": [
+    "Hulse-Taylor",
+    "Hulse–Taylor pulsar"
+   ]
+  },
+  {
+   "ad": "PSR J0348+0432",
+   "wiki": "PSR J0348+0432",
+   "kategori": "kalinti",
+   "tanim": "Pulsar–white dwarf binary system in Taurus constellation"
+  },
+  {
+   "ad": "PSR J0952-0607",
+   "wiki": "PSR J0952−0607",
+   "kategori": "kalinti",
+   "tanim": "Massive millisecond pulsar in the Milky Way",
+   "takma": [
+    "PSR J0952−0607",
+    "PSR J0952–0607"
+   ]
+  },
+  {
+   "ad": "Double Pulsar",
+   "wiki": "PSR J0737−3039",
+   "kategori": "kalinti",
+   "tanim": "Double pulsar in the constellation Puppis",
+   "takma": [
+    "PSR J0737-3039",
+    "PSR J0737−3039"
+   ]
+  },
+  {
+   "ad": "Black Widow Pulsar",
+   "wiki": "Black Widow pulsar",
+   "kategori": "kalinti",
+   "tanim": "Millisecond pulsar in the constellation Sagitta"
+  },
+  {
+   "ad": "SGR 1806-20",
+   "wiki": "SGR 1806−20",
+   "kategori": "kalinti",
+   "tanim": "Magnetar in the constellation Sagittarius",
+   "takma": [
+    "SGR 1806−20"
+   ]
+  },
+  {
+   "ad": "SGR 1900+14",
+   "wiki": "SGR 1900+14",
+   "kategori": "kalinti",
+   "tanim": "Soft gamma repeater in the constellation Aquila"
+  },
+  {
+   "ad": "SGR 1935+2154",
+   "wiki": "SGR 1935+2154",
+   "kategori": "kalinti",
+   "tanim": "Soft gamma repeater in the constellation Vulpecula"
+  },
+  {
+   "ad": "RX J1856.5-3754",
+   "wiki": "RX J1856.5−3754",
+   "kategori": "kalinti",
+   "tanim": "Star in the constellation Corona Australis",
+   "takma": [
+    "RX J1856.5−3754"
+   ]
+  },
+  {
+   "ad": "Geminga",
+   "wiki": "Geminga",
+   "kategori": "kalinti",
+   "tanim": "X-ray pulsar in the constellation Gemini"
+  },
+  {
+   "ad": "Cygnus X-1",
+   "wiki": "Cygnus X-1",
+   "kategori": "kalinti",
+   "tanim": "X-ray binary in Cygnus containing a stellar black hole"
+  },
+  {
+   "ad": "V404 Cygni",
+   "wiki": "V404 Cygni",
+   "kategori": "kalinti",
+   "tanim": "Multiple system in the constellation Cygnus"
+  },
+  {
+   "ad": "GRS 1915+105",
+   "wiki": "GRS 1915+105",
+   "kategori": "kalinti",
+   "tanim": "Binary system in the constellation Aquila"
+  },
+  {
+   "ad": "SS 433",
+   "wiki": "SS 433",
+   "kategori": "kalinti",
+   "tanim": "Binary star system in the constellation Aquila"
+  },
+  {
+   "ad": "A0620-00",
+   "wiki": "A0620-00",
+   "kategori": "kalinti",
+   "tanim": "Binary star in the constellation Monoceros"
+  },
+  {
+   "ad": "Gaia BH1",
+   "wiki": "Gaia BH1",
+   "kategori": "kalinti",
+   "tanim": "Binary system containing a black hole"
+  },
+  {
+   "ad": "Gaia BH3",
+   "wiki": "Gaia BH3",
+   "kategori": "kalinti",
+   "tanim": "Binary system in Aquila"
+  },
+  {
+   "ad": "Scorpius X-1",
+   "wiki": "Scorpius X-1",
+   "kategori": "kalinti",
+   "tanim": "Astronomical X-ray source"
+  },
+  {
+   "ad": "Van Maanen's Star",
+   "wiki": "Van Maanen 2",
+   "kategori": "kalinti",
+   "tanim": "White dwarf in the constellation Pisces",
+   "takma": [
+    "van Maanen",
+    "Van Maanen 2"
+   ]
+  },
+  {
+   "ad": "Diamond Star BPM 37093",
+   "wiki": "BPM 37093",
+   "kategori": "kalinti",
+   "tanim": "White dwarf star in the constellation Centaurus",
+   "takma": [
+    "Lucy star",
+    "BPM 37093"
+   ]
+  },
+  {
+   "ad": "ZTF J1901+1458",
+   "wiki": "ZTF J1901+1458",
+   "kategori": "kalinti",
+   "tanim": "White dwarf star"
+  },
+  {
+   "ad": "Neutron Stars",
+   "wiki": "Neutron star",
+   "kategori": "kalinti",
+   "tanim": "Collapsed core of a massive star",
+   "takma": [
+    "neutron stars",
+    "Neutron star"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Magnetars",
+   "wiki": "Magnetar",
+   "kategori": "kalinti",
+   "tanim": "Type of neutron star with a strong magnetic field",
+   "takma": [
+    "magnetars",
+    "Magnetar"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Pulsars",
+   "wiki": "Pulsar",
+   "kategori": "kalinti",
+   "tanim": "Type of neutron star with beams of radiation",
+   "takma": [
+    "pulsars",
+    "Pulsar"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "White Dwarfs",
+   "wiki": "White dwarf",
+   "kategori": "kalinti",
+   "tanim": "Stellar core remnant",
+   "takma": [
+    "white dwarfs",
+    "White dwarf"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "4U 0142+61",
+   "wiki": "4U 0142+61",
+   "kategori": "kalinti",
+   "tanim": "Pulsar in the constellation Cassiopeia"
+  },
+  {
+   "ad": "PSR J1719−1438",
+   "wiki": "PSR J1719−1438",
+   "kategori": "kalinti",
+   "tanim": "Millisecond pulsar in the constellation Serpens"
+  },
+  {
+   "ad": "Cassiopeia A",
+   "wiki": "Cassiopeia A",
+   "kategori": "kalinti",
+   "tanim": "Supernova remnant in the constellation Cassiopeia",
+   "takma": [
+    "Cas A"
+   ]
+  },
+  {
+   "ad": "Vela Supernova Remnant",
+   "wiki": "Vela supernova remnant",
+   "kategori": "kalinti",
+   "tanim": "Supernova remnant in the constellation Vela"
+  },
+  {
+   "ad": "Tycho's Supernova",
+   "wiki": "SN 1572",
+   "kategori": "kalinti",
+   "tanim": "Supernova in the constellation Cassiopeia",
+   "takma": [
+    "Tycho's supernova",
+    "SN 1572"
+   ]
+  },
+  {
+   "ad": "Kepler's Supernova",
+   "wiki": "Kepler's Supernova",
+   "kategori": "kalinti",
+   "tanim": "Supernova visible from Earth in the 17th century",
+   "takma": [
+    "SN 1604"
+   ]
+  },
+  {
+   "ad": "RCW 86",
+   "wiki": "SN 185",
+   "kategori": "kalinti",
+   "tanim": "Possible supernova event located in Centaurus-Circinus",
+   "takma": [
+    "SN 185"
+   ]
+  },
+  {
+   "ad": "Spaghetti Nebula",
+   "wiki": "Simeis 147",
+   "kategori": "kalinti",
+   "tanim": "Supernova remnant in the Milky Way",
+   "takma": [
+    "Simeis 147"
+   ]
+  },
+  {
+   "ad": "Manatee Nebula",
+   "wiki": "Westerhout 50",
+   "kategori": "kalinti",
+   "tanim": "Supernova remnant nebula in the constellation Aquila",
+   "takma": [
+    "Westerhout 50",
+    "W50"
+   ]
+  },
+  {
+   "ad": "Sagittarius A*",
+   "wiki": "Sagittarius A*",
+   "kategori": "kara_delik",
+   "tanim": "Supermassive black hole at the center of the Milky Way",
+   "takma": [
+    "Sgr A*",
+    "Sagittarius A",
+    "Milky Way's black hole"
+   ],
+   "grup": "sgra"
+  },
+  {
+   "ad": "TON 618",
+   "wiki": "TON 618",
+   "kategori": "kara_delik",
+   "tanim": "Quasar"
+  },
+  {
+   "ad": "Holmberg 15A",
+   "wiki": "Holmberg 15A",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Cetus"
+  },
+  {
+   "ad": "S5 0014+81",
+   "wiki": "S5 0014+81",
+   "kategori": "kara_delik",
+   "tanim": "Black Hole in the constellation Cepheus"
+  },
+  {
+   "ad": "OJ 287",
+   "wiki": "OJ 287",
+   "kategori": "kara_delik",
+   "tanim": "BL Lac object in the constellation Cancer"
+  },
+  {
+   "ad": "3C 273",
+   "wiki": "3C 273",
+   "kategori": "kara_delik",
+   "tanim": "Brightest quasar from Earth located in the constellation Virgo"
+  },
+  {
+   "ad": "ULAS J1342+0928",
+   "wiki": "ULAS J1342+0928",
+   "kategori": "kara_delik",
+   "tanim": "Third most distant quasar known located in the constellation Boötes"
+  },
+  {
+   "ad": "Quasar J0529-4351",
+   "wiki": "QSO J0529−4351",
+   "kategori": "kara_delik",
+   "tanim": "Quasar with extreme luminosity",
+   "takma": [
+    "J0529-4351",
+    "QSO J0529−4351"
+   ]
+  },
+  {
+   "ad": "NGC 1277",
+   "wiki": "NGC 1277",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Perseus"
+  },
+  {
+   "ad": "Cygnus A",
+   "wiki": "Cygnus A",
+   "kategori": "kara_delik",
+   "tanim": "Radio galaxy"
+  },
+  {
+   "ad": "NGC 4889",
+   "wiki": "NGC 4889",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Coma Berenices"
+  },
+  {
+   "ad": "APM 08279+5255",
+   "wiki": "APM 08279+5255",
+   "kategori": "kara_delik",
+   "tanim": "Quasar"
+  },
+  {
+   "ad": "3C 279",
+   "wiki": "3C 279",
+   "kategori": "kara_delik",
+   "tanim": "Optically violent variable quasar in the constellation Virgo"
+  },
+  {
+   "ad": "Markarian 421",
+   "wiki": "Markarian 421",
+   "kategori": "kara_delik",
+   "tanim": "Blazar located in the constellation Ursa Major"
+  },
+  {
+   "ad": "Markarian 231",
+   "wiki": "Markarian 231",
+   "kategori": "kara_delik",
+   "tanim": "Seyfert galaxy in the constellation Ursa Major"
+  },
+  {
+   "ad": "Phoenix Cluster",
+   "wiki": "Phoenix Cluster",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy cluster in the constellation Phoenix",
+   "takma": [
+    "Phoenix A"
+   ]
+  },
+  {
+   "ad": "Black Holes",
+   "wiki": "Black hole",
+   "kategori": "kara_delik",
+   "tanim": "Compact astronomical body",
+   "takma": [
+    "black holes",
+    "Black hole"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Supermassive Black Holes",
+   "wiki": "Supermassive black hole",
+   "kategori": "kara_delik",
+   "tanim": "Largest type of black hole",
+   "takma": [
+    "supermassive black holes",
+    "Supermassive black hole"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Quasars",
+   "wiki": "Quasar",
+   "kategori": "kara_delik",
+   "tanim": "Active galactic nucleus (AGN) containing a supermassive black hole",
+   "takma": [
+    "quasars",
+    "Quasar"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Blazars",
+   "wiki": "Blazar",
+   "kategori": "kara_delik",
+   "tanim": "Very compact quasi-stellar radio source",
+   "takma": [
+    "Blazar"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Hercules A",
+   "wiki": "Hercules A",
+   "kategori": "kara_delik",
+   "tanim": "Radio-source galaxy in the constellation Hercules"
+  },
+  {
+   "ad": "NGC 1600",
+   "wiki": "NGC 1600",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Eridanus"
+  },
+  {
+   "ad": "Abell 1201 BCG",
+   "wiki": "Abell 1201 BCG",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Leo"
+  },
+  {
+   "ad": "PKS 1302−102",
+   "wiki": "PKS 1302−102",
+   "kategori": "kara_delik",
+   "tanim": "Quasar"
+  },
+  {
+   "ad": "4C +37.11",
+   "wiki": "4C +37.11",
+   "kategori": "kara_delik",
+   "tanim": "Radio galaxy and elliptical galaxy in the constellation Perseus"
+  },
+  {
+   "ad": "NGC 4261",
+   "wiki": "NGC 4261",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Virgo"
+  },
+  {
+   "ad": "M87",
+   "wiki": "Messier 87",
+   "kategori": "kara_delik",
+   "tanim": "Galaxy in the constellation Virgo",
+   "takma": [
+    "Messier 87",
+    "M87 black hole",
+    "Virgo A"
+   ],
+   "grup": "m87"
+  },
+  {
+   "ad": "H1821+643",
+   "wiki": "H1821+643",
+   "kategori": "kara_delik",
+   "tanim": "Quasar in the constellation Draco"
+  },
+  {
+   "ad": "ULAS J1120+0641",
+   "wiki": "ULAS J1120+0641",
+   "kategori": "kara_delik",
+   "tanim": "One of the most distant quasars known"
+  },
+  {
+   "ad": "SDSS J0100+2802",
+   "wiki": "SDSS J0100+2802",
+   "kategori": "kara_delik",
+   "tanim": "Hyperluminous quasar in the constellation Pisces"
+  },
+  {
+   "ad": "Accretion Disks",
+   "wiki": "Accretion disk",
+   "kategori": "kara_delik",
+   "tanim": "Structure formed by diffuse material in orbital motion around a massive central body",
+   "takma": [
+    "Accretion disk"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Tidal Disruption Events",
+   "wiki": "Tidal disruption event",
+   "kategori": "kara_delik",
+   "tanim": "Pulling apart of a star by tidal forces",
+   "takma": [
+    "Tidal disruption event"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Orion Nebula",
+   "wiki": "Orion Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Diffuse nebula in the constellation Orion",
+   "grup": "orion"
+  },
+  {
+   "ad": "Pillars of Creation",
+   "wiki": "Pillars of Creation",
+   "kategori": "bulutsu",
+   "tanim": "Astrophotograph by the Hubble Space Telescope",
+   "takma": [
+    "Eagle Nebula",
+    "Messier 16"
+   ]
+  },
+  {
+   "ad": "Crab Nebula",
+   "wiki": "Crab Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Supernova remnant in the constellation Taurus",
+   "grup": "crab"
+  },
+  {
+   "ad": "Helix Nebula",
+   "wiki": "Helix Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Aquarius",
+   "takma": [
+    "Eye of God"
+   ]
+  },
+  {
+   "ad": "Ring Nebula",
+   "wiki": "Ring Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in Lyra"
+  },
+  {
+   "ad": "Cat's Eye Nebula",
+   "wiki": "Cat's Eye Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Draco"
+  },
+  {
+   "ad": "Horsehead Nebula",
+   "wiki": "Horsehead Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Dark nebula in the constellation Orion",
+   "grup": "orion"
+  },
+  {
+   "ad": "Carina Nebula",
+   "wiki": "Carina Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Interstellar clouds in the constellation Carina",
+   "grup": "etacar"
+  },
+  {
+   "ad": "Lagoon Nebula",
+   "wiki": "Lagoon Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in Sagittarius"
+  },
+  {
+   "ad": "Trifid Nebula",
+   "wiki": "Trifid Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Sagittarius"
+  },
+  {
+   "ad": "Omega Nebula",
+   "wiki": "Omega Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in Sagittarius",
+   "takma": [
+    "Swan Nebula"
+   ]
+  },
+  {
+   "ad": "Tarantula Nebula",
+   "wiki": "Tarantula Nebula",
+   "kategori": "bulutsu",
+   "tanim": "H II region in the constellation Dorado"
+  },
+  {
+   "ad": "Veil Nebula",
+   "wiki": "Veil Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Cloud of heated and ionized gas and dust in the constellation Cygnus",
+   "takma": [
+    "Cygnus Loop"
+   ]
+  },
+  {
+   "ad": "Rosette Nebula",
+   "wiki": "Rosette Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Monoceros"
+  },
+  {
+   "ad": "North America Nebula",
+   "wiki": "North America Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cygnus"
+  },
+  {
+   "ad": "Butterfly Nebula",
+   "wiki": "NGC 6302",
+   "kategori": "bulutsu",
+   "tanim": "Bipolar planetary nebula in the constellation Scorpius",
+   "takma": [
+    "Bug Nebula",
+    "NGC 6302"
+   ]
+  },
+  {
+   "ad": "Boomerang Nebula",
+   "wiki": "Boomerang Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Protoplanetary nebula in the constellation Centaurus"
+  },
+  {
+   "ad": "Red Rectangle Nebula",
+   "wiki": "Red Rectangle",
+   "kategori": "bulutsu",
+   "tanim": "Protoplanetary nebula in the constellation Monoceros",
+   "takma": [
+    "Red Rectangle"
+   ]
+  },
+  {
+   "ad": "Hourglass Nebula",
+   "wiki": "Engraved Hourglass Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Musca",
+   "takma": [
+    "Engraved Hourglass Nebula",
+    "MyCn 18"
+   ]
+  },
+  {
+   "ad": "Ant Nebula",
+   "wiki": "Mz 3",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Norma",
+   "takma": [
+    "Mz 3"
+   ]
+  },
+  {
+   "ad": "Eskimo Nebula",
+   "wiki": "Eskimo Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Gemini"
+  },
+  {
+   "ad": "Dumbbell Nebula",
+   "wiki": "Dumbbell Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Vulpecula"
+  },
+  {
+   "ad": "Bubble Nebula",
+   "wiki": "Bubble Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cassiopeia",
+   "takma": [
+    "NGC 7635"
+   ]
+  },
+  {
+   "ad": "Cone Nebula",
+   "wiki": "Cone Nebula",
+   "kategori": "bulutsu",
+   "tanim": "H II region in the constellation Monoceros"
+  },
+  {
+   "ad": "Flame Nebula",
+   "wiki": "Flame Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Orion",
+   "grup": "orion"
+  },
+  {
+   "ad": "Witch Head Nebula",
+   "wiki": "IC 2118",
+   "kategori": "bulutsu",
+   "tanim": "Reflection nebula in the constellation Eridanus",
+   "takma": [
+    "IC 2118"
+   ]
+  },
+  {
+   "ad": "Pelican Nebula",
+   "wiki": "Pelican Nebula",
+   "kategori": "bulutsu",
+   "tanim": "H II region in the constellation of Cygnus"
+  },
+  {
+   "ad": "Heart Nebula",
+   "wiki": "Heart Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cassiopeia"
+  },
+  {
+   "ad": "Soul Nebula",
+   "wiki": "Westerhout 5",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cassiopeia",
+   "takma": [
+    "Westerhout 5"
+   ]
+  },
+  {
+   "ad": "California Nebula",
+   "wiki": "California Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Perseus"
+  },
+  {
+   "ad": "Homunculus Nebula",
+   "wiki": "Homunculus Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Bipolar emission nebula in the constellation Carina",
+   "grup": "etacar"
+  },
+  {
+   "ad": "Egg Nebula",
+   "wiki": "Egg Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Protoplanetary nebula"
+  },
+  {
+   "ad": "Stingray Nebula",
+   "wiki": "Stingray Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Ara"
+  },
+  {
+   "ad": "Southern Ring Nebula",
+   "wiki": "NGC 3132",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Vela",
+   "takma": [
+    "NGC 3132"
+   ]
+  },
+  {
+   "ad": "Saturn Nebula",
+   "wiki": "Saturn Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Aquarius"
+  },
+  {
+   "ad": "Owl Nebula",
+   "wiki": "Owl Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Ursa Major"
+  },
+  {
+   "ad": "Twin Jet Nebula",
+   "wiki": "M2-9",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula",
+   "takma": [
+    "Minkowski's Butterfly",
+    "M2-9"
+   ]
+  },
+  {
+   "ad": "Coalsack Nebula",
+   "wiki": "Coalsack Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Dark nebula in the constellation Crux",
+   "takma": [
+    "Coalsack"
+   ]
+  },
+  {
+   "ad": "Barnard 68",
+   "wiki": "Barnard 68",
+   "kategori": "bulutsu",
+   "tanim": "Dark absorption nebula"
+  },
+  {
+   "ad": "Rho Ophiuchi Cloud",
+   "wiki": "Rho Ophiuchi cloud complex",
+   "kategori": "bulutsu",
+   "tanim": "Interstellar cloud",
+   "takma": [
+    "Rho Ophiuchi",
+    "Rho Ophiuchi cloud complex"
+   ]
+  },
+  {
+   "ad": "Barnard's Loop",
+   "wiki": "Barnard's Loop",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation of Orion",
+   "grup": "orion"
+  },
+  {
+   "ad": "Gum Nebula",
+   "wiki": "Gum Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Vela"
+  },
+  {
+   "ad": "NGC 604",
+   "wiki": "NGC 604",
+   "kategori": "bulutsu",
+   "tanim": "H II region inside the Triangulum Galaxy"
+  },
+  {
+   "ad": "Elephant's Trunk Nebula",
+   "wiki": "Elephant's Trunk Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Nebula in the constellation Cepheus"
+  },
+  {
+   "ad": "Thor's Helmet",
+   "wiki": "NGC 2359",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Canis Major",
+   "takma": [
+    "Thor's Helmet Nebula",
+    "NGC 2359"
+   ]
+  },
+  {
+   "ad": "Crescent Nebula",
+   "wiki": "Crescent Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cygnus"
+  },
+  {
+   "ad": "Jellyfish Nebula",
+   "wiki": "IC 443",
+   "kategori": "bulutsu",
+   "tanim": "Supernova remnant in the constellation Gemini",
+   "takma": [
+    "IC 443"
+   ]
+  },
+  {
+   "ad": "Medusa Nebula",
+   "wiki": "Medusa Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in constellation Gemini"
+  },
+  {
+   "ad": "Necklace Nebula",
+   "wiki": "Necklace Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Sagitta"
+  },
+  {
+   "ad": "Iris Nebula",
+   "wiki": "Iris Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Reflection nebula in the constellation Cepheus"
+  },
+  {
+   "ad": "Statue of Liberty Nebula",
+   "wiki": "NGC 3576",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Carina",
+   "takma": [
+    "NGC 3576"
+   ]
+  },
+  {
+   "ad": "Mystic Mountain",
+   "wiki": "Mystic Mountain",
+   "kategori": "bulutsu",
+   "tanim": "Cosmic nebula",
+   "grup": "etacar"
+  },
+  {
+   "ad": "Monkey Head Nebula",
+   "wiki": "NGC 2174",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Orion",
+   "takma": [
+    "NGC 2174"
+   ]
+  },
+  {
+   "ad": "Lobster Nebula",
+   "wiki": "NGC 6357",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Scorpius",
+   "takma": [
+    "War and Peace Nebula",
+    "NGC 6357"
+   ]
+  },
+  {
+   "ad": "Cat's Paw Nebula",
+   "wiki": "NGC 6334",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Scorpius",
+   "takma": [
+    "NGC 6334"
+   ]
+  },
+  {
+   "ad": "Spirograph Nebula",
+   "wiki": "IC 418",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Lepus",
+   "takma": [
+    "IC 418"
+   ]
+  },
+  {
+   "ad": "Retina Nebula",
+   "wiki": "IC 4406",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation of Lupus",
+   "takma": [
+    "IC 4406"
+   ]
+  },
+  {
+   "ad": "Blue Snowball Nebula",
+   "wiki": "NGC 7662",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Andromeda",
+   "takma": [
+    "NGC 7662"
+   ]
+  },
+  {
+   "ad": "Little Dumbbell Nebula",
+   "wiki": "Little Dumbbell Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Perseus"
+  },
+  {
+   "ad": "Ghost Nebula",
+   "wiki": "Ghost Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Nebula in the constellation Cepheus"
+  },
+  {
+   "ad": "Running Chicken Nebula",
+   "wiki": "IC 2944",
+   "kategori": "bulutsu",
+   "tanim": "H II region and open cluster in the constellation Centaurus",
+   "takma": [
+    "IC 2944"
+   ]
+  },
+  {
+   "ad": "Fox Fur Nebula",
+   "wiki": "Fox Fur Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Nebula in the constellation Monoceros"
+  },
+  {
+   "ad": "Wizard Nebula",
+   "wiki": "NGC 7380",
+   "kategori": "bulutsu",
+   "tanim": "Open cluster in the constellation Cepheus",
+   "takma": [
+    "NGC 7380"
+   ]
+  },
+  {
+   "ad": "NGC 2440",
+   "wiki": "NGC 2440",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Puppis"
+  },
+  {
+   "ad": "Bow-Tie Nebula",
+   "wiki": "NGC 40",
+   "kategori": "bulutsu",
+   "tanim": "Planetary Nebula in the constellation of Cepheus",
+   "takma": [
+    "NGC 40"
+   ]
+  },
+  {
+   "ad": "Westbrook Nebula",
+   "wiki": "Westbrook Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Bipolar planetary nebula"
+  },
+  {
+   "ad": "Sharpless 2-106",
+   "wiki": "Sh 2-106",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Cygnus",
+   "takma": [
+    "Sh 2-106"
+   ]
+  },
+  {
+   "ad": "N44 Superbubble",
+   "wiki": "N44 (emission nebula)",
+   "kategori": "bulutsu",
+   "tanim": "Emission nebula in the constellation Dorado",
+   "takma": [
+    "N44"
+   ]
+  },
+  {
+   "ad": "Henize 70",
+   "wiki": "Henize 70",
+   "kategori": "bulutsu",
+   "tanim": "H II region in the Large Magellanic Cloud"
+  },
+  {
+   "ad": "HH 46/47",
+   "wiki": "HH 46/47",
+   "kategori": "bulutsu",
+   "tanim": "Herbig-Haro objects in the constellation Vela"
+  },
+  {
+   "ad": "Southern Crab Nebula",
+   "wiki": "Southern Crab Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Centaurus"
+  },
+  {
+   "ad": "Oyster Nebula",
+   "wiki": "NGC 1501",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Camelopardalis",
+   "takma": [
+    "NGC 1501"
+   ]
+  },
+  {
+   "ad": "Lemon Slice Nebula",
+   "wiki": "Lemon Slice Nebula",
+   "kategori": "bulutsu",
+   "tanim": "Planetary nebula in the constellation Camelopardalis"
+  },
+  {
+   "ad": "Orion Molecular Cloud",
+   "wiki": "Orion molecular cloud complex",
+   "kategori": "bulutsu",
+   "tanim": "Star-forming region in the constellation Orion",
+   "takma": [
+    "Orion molecular cloud complex"
+   ],
+   "grup": "orion"
+  },
+  {
+   "ad": "Taurus Molecular Cloud",
+   "wiki": "Taurus molecular cloud",
+   "kategori": "bulutsu",
+   "tanim": "Interstellar molecular cloud in the constellations Taurus and Auriga"
+  },
+  {
+   "ad": "Planetary Nebulae",
+   "wiki": "Planetary nebula",
+   "kategori": "bulutsu",
+   "tanim": "Type of emission nebula created by dying red giants",
+   "takma": [
+    "planetary nebulae",
+    "Planetary nebula"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Dark Nebulae",
+   "wiki": "Dark nebula",
+   "kategori": "bulutsu",
+   "tanim": "Type of interstellar cloud that obscures visible light",
+   "takma": [
+    "Dark nebula"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Pleiades",
+   "wiki": "Pleiades",
+   "kategori": "kume",
+   "tanim": "Star cluster in the constellation of Taurus",
+   "takma": [
+    "Seven Sisters"
+   ]
+  },
+  {
+   "ad": "Hyades",
+   "wiki": "Hyades (star cluster)",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Taurus"
+  },
+  {
+   "ad": "Omega Centauri",
+   "wiki": "Omega Centauri",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Centaurus"
+  },
+  {
+   "ad": "Hercules Cluster M13",
+   "wiki": "Messier 13",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Hercules",
+   "takma": [
+    "Great Hercules Cluster",
+    "M13",
+    "Messier 13"
+   ]
+  },
+  {
+   "ad": "47 Tucanae",
+   "wiki": "47 Tucanae",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Tucana"
+  },
+  {
+   "ad": "Messier 4",
+   "wiki": "Messier 4",
+   "kategori": "kume",
+   "tanim": "Globular cluster in Scorpius",
+   "takma": [
+    "M4"
+   ]
+  },
+  {
+   "ad": "Messier 15",
+   "wiki": "Messier 15",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Pegasus",
+   "takma": [
+    "M15"
+   ]
+  },
+  {
+   "ad": "Messier 80",
+   "wiki": "Messier 80",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Scorpius",
+   "takma": [
+    "M80"
+   ]
+  },
+  {
+   "ad": "Messier 3",
+   "wiki": "Messier 3",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Canes Venatici"
+  },
+  {
+   "ad": "Messier 5",
+   "wiki": "Messier 5",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Serpens"
+  },
+  {
+   "ad": "Messier 22",
+   "wiki": "Messier 22",
+   "kategori": "kume",
+   "tanim": "Elliptical globular cluster in the constellation Sagittarius"
+  },
+  {
+   "ad": "Beehive Cluster",
+   "wiki": "Beehive Cluster",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Cancer",
+   "takma": [
+    "Praesepe"
+   ]
+  },
+  {
+   "ad": "Double Cluster",
+   "wiki": "Double Cluster",
+   "kategori": "kume",
+   "tanim": "Open clusters in the constellation Perseus"
+  },
+  {
+   "ad": "Jewel Box Cluster",
+   "wiki": "Jewel Box (star cluster)",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Crux",
+   "takma": [
+    "Jewel Box"
+   ]
+  },
+  {
+   "ad": "Wild Duck Cluster",
+   "wiki": "Wild Duck Cluster",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Scutum"
+  },
+  {
+   "ad": "Butterfly Cluster",
+   "wiki": "Butterfly Cluster",
+   "kategori": "kume",
+   "tanim": "Open cluster in Scorpius"
+  },
+  {
+   "ad": "Ptolemy Cluster",
+   "wiki": "Messier 7",
+   "kategori": "kume",
+   "tanim": "Open star cluster in the constellation of Scorpius",
+   "takma": [
+    "Messier 7"
+   ]
+  },
+  {
+   "ad": "Westerlund 1",
+   "wiki": "Westerlund 1",
+   "kategori": "kume",
+   "tanim": "Super star cluster in the Milky Way Galaxy"
+  },
+  {
+   "ad": "R136",
+   "wiki": "R136",
+   "kategori": "kume",
+   "tanim": "Super star cluster in the constellation Dorado, in the Large Magellanic Cloud"
+  },
+  {
+   "ad": "Trapezium Cluster",
+   "wiki": "Trapezium Cluster",
+   "kategori": "kume",
+   "tanim": "Open cluster in the Orion Nebula in the constellation Orion",
+   "takma": [
+    "Trapezium"
+   ],
+   "grup": "orion"
+  },
+  {
+   "ad": "Arches Cluster",
+   "wiki": "Arches Cluster",
+   "kategori": "kume",
+   "tanim": "Densest star cluster known",
+   "grup": "sgra"
+  },
+  {
+   "ad": "Quintuplet Cluster",
+   "wiki": "Quintuplet Cluster",
+   "kategori": "kume",
+   "tanim": "Dense star cluster of massive young stars in the constellation of Sagittarius",
+   "grup": "sgra"
+  },
+  {
+   "ad": "NGC 6397",
+   "wiki": "NGC 6397",
+   "kategori": "kume",
+   "tanim": "Globular cluster of stars in the Milky Way"
+  },
+  {
+   "ad": "Terzan 5",
+   "wiki": "Terzan 5",
+   "kategori": "kume",
+   "tanim": "Globular cluster"
+  },
+  {
+   "ad": "Messier 67",
+   "wiki": "Messier 67",
+   "kategori": "kume",
+   "tanim": "Old open cluster in the constellation Cancer"
+  },
+  {
+   "ad": "NGC 2419",
+   "wiki": "NGC 2419",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Lynx"
+  },
+  {
+   "ad": "Messier 54",
+   "wiki": "Messier 54",
+   "kategori": "kume",
+   "tanim": "Globular cluster in Sagittarius"
+  },
+  {
+   "ad": "Christmas Tree Cluster",
+   "wiki": "NGC 2264",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Monoceros",
+   "takma": [
+    "NGC 2264"
+   ]
+  },
+  {
+   "ad": "Westerlund 2",
+   "wiki": "Westerlund 2",
+   "kategori": "kume",
+   "tanim": "Open star cluster in the Carina constellation"
+  },
+  {
+   "ad": "NGC 3603",
+   "wiki": "NGC 3603",
+   "kategori": "kume",
+   "tanim": "Open cluster in the constellation Carina"
+  },
+  {
+   "ad": "Messier 92",
+   "wiki": "Messier 92",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Hercules"
+  },
+  {
+   "ad": "Palomar 5",
+   "wiki": "Palomar 5",
+   "kategori": "kume",
+   "tanim": "Globular cluster in the constellation Serpens"
+  },
+  {
+   "ad": "Globular Clusters",
+   "wiki": "Globular cluster",
+   "kategori": "kume",
+   "tanim": "Spherical collection of stars",
+   "takma": [
+    "Globular cluster"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Milky Way",
+   "wiki": "Milky Way",
+   "kategori": "galaksi",
+   "tanim": "Galaxy containing the Solar System"
+  },
+  {
+   "ad": "Andromeda Galaxy",
+   "wiki": "Andromeda Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Barred spiral galaxy in the Local Group",
+   "takma": [
+    "Andromeda"
+   ]
+  },
+  {
+   "ad": "Triangulum Galaxy",
+   "wiki": "Triangulum Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Spiral galaxy in the constellation Triangulum"
+  },
+  {
+   "ad": "Large Magellanic Cloud",
+   "wiki": "Large Magellanic Cloud",
+   "kategori": "galaksi",
+   "tanim": "Satellite galaxy of the Milky Way"
+  },
+  {
+   "ad": "Small Magellanic Cloud",
+   "wiki": "Small Magellanic Cloud",
+   "kategori": "galaksi",
+   "tanim": "Dwarf irregular galaxy, satellite galaxy of the Milky Way"
+  },
+  {
+   "ad": "Sombrero Galaxy",
+   "wiki": "Sombrero Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Virgo",
+   "takma": [
+    "Sombrero"
+   ]
+  },
+  {
+   "ad": "Whirlpool Galaxy",
+   "wiki": "Whirlpool Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Canes Venatici"
+  },
+  {
+   "ad": "Pinwheel Galaxy",
+   "wiki": "Pinwheel Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Ursa Major"
+  },
+  {
+   "ad": "Bode's Galaxy",
+   "wiki": "Messier 81",
+   "kategori": "galaksi",
+   "tanim": "Spiral galaxy in the constellation Ursa Major",
+   "takma": [
+    "Messier 81"
+   ]
+  },
+  {
+   "ad": "Cigar Galaxy",
+   "wiki": "Messier 82",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Ursa Major",
+   "takma": [
+    "Messier 82"
+   ]
+  },
+  {
+   "ad": "Southern Pinwheel Galaxy",
+   "wiki": "Messier 83",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Hydra",
+   "takma": [
+    "Messier 83"
+   ]
+  },
+  {
+   "ad": "Centaurus A",
+   "wiki": "Centaurus A",
+   "kategori": "galaksi",
+   "tanim": "Radio galaxy in the constellation Centaurus"
+  },
+  {
+   "ad": "Cartwheel Galaxy",
+   "wiki": "Cartwheel Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Sculptor"
+  },
+  {
+   "ad": "Hoag's Object",
+   "wiki": "Hoag's Object",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Serpens Caput"
+  },
+  {
+   "ad": "Antennae Galaxies",
+   "wiki": "Antennae Galaxies",
+   "kategori": "galaksi",
+   "tanim": "Galaxies in the constellation Corvus"
+  },
+  {
+   "ad": "Black Eye Galaxy",
+   "wiki": "Black Eye Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Spiral galaxy in the constellation Coma Berenices"
+  },
+  {
+   "ad": "Sunflower Galaxy",
+   "wiki": "Messier 63",
+   "kategori": "galaksi",
+   "tanim": "Spiral galaxy in the constellation Canes Venatici",
+   "takma": [
+    "Messier 63"
+   ]
+  },
+  {
+   "ad": "NGC 1300",
+   "wiki": "NGC 1300",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Eridanus"
+  },
+  {
+   "ad": "Tadpole Galaxy",
+   "wiki": "Tadpole Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Draco"
+  },
+  {
+   "ad": "Mice Galaxies",
+   "wiki": "Mice Galaxies",
+   "kategori": "galaksi",
+   "tanim": "Galaxies in the constellation of Coma Berenices"
+  },
+  {
+   "ad": "Stephan's Quintet",
+   "wiki": "Stephan's Quintet",
+   "kategori": "galaksi",
+   "tanim": "Visual grouping of five galaxies"
+  },
+  {
+   "ad": "IC 1101",
+   "wiki": "IC 1101",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Virgo"
+  },
+  {
+   "ad": "Malin 1",
+   "wiki": "Malin 1",
+   "kategori": "galaksi",
+   "tanim": "Spiral galaxy in the constellation Coma Berenices"
+  },
+  {
+   "ad": "Condor Galaxy",
+   "wiki": "NGC 6872",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Pavo",
+   "takma": [
+    "NGC 6872"
+   ]
+  },
+  {
+   "ad": "Comet Galaxy",
+   "wiki": "Comet Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Sculptor"
+  },
+  {
+   "ad": "GN-z11",
+   "wiki": "GN-z11",
+   "kategori": "galaksi",
+   "tanim": "High-redshift galaxy in the constellation Ursa Major"
+  },
+  {
+   "ad": "JADES-GS-z13-0",
+   "wiki": "JADES-GS-z13-0",
+   "kategori": "galaksi",
+   "tanim": "High-redshift Lyman-break galaxy that is one of the oldest galaxies known"
+  },
+  {
+   "ad": "JADES-GS-z14-0",
+   "wiki": "JADES-GS-z14-0",
+   "kategori": "galaksi",
+   "tanim": "Lyman-break galaxy that is one of the oldest known galaxies"
+  },
+  {
+   "ad": "Sagittarius Dwarf Galaxy",
+   "wiki": "Sagittarius Dwarf Spheroidal Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Satellite galaxy of the Milky Way",
+   "takma": [
+    "Sagittarius Dwarf Spheroidal Galaxy"
+   ]
+  },
+  {
+   "ad": "Segue 1",
+   "wiki": "Segue 1",
+   "kategori": "galaksi",
+   "tanim": "Dwarf galaxy in the constellation Leo"
+  },
+  {
+   "ad": "Dragonfly 44",
+   "wiki": "Dragonfly 44",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in constellation Coma Berenices"
+  },
+  {
+   "ad": "Messier 32",
+   "wiki": "Messier 32",
+   "kategori": "galaksi",
+   "tanim": "Dwarf elliptical galaxy in the constellation Andromeda"
+  },
+  {
+   "ad": "Sculptor Galaxy",
+   "wiki": "Sculptor Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Intermediate spiral galaxy in the constellation Sculptor",
+   "takma": [
+    "NGC 253"
+   ]
+  },
+  {
+   "ad": "Needle Galaxy",
+   "wiki": "NGC 4565",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Coma Berenices",
+   "takma": [
+    "NGC 4565"
+   ]
+  },
+  {
+   "ad": "Messier 77",
+   "wiki": "Messier 77",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Cetus"
+  },
+  {
+   "ad": "Messier 106",
+   "wiki": "Messier 106",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Canes Venatici"
+  },
+  {
+   "ad": "Phantom Galaxy",
+   "wiki": "Messier 74",
+   "kategori": "galaksi",
+   "tanim": "Face-on spiral galaxy in the constellation Pisces",
+   "takma": [
+    "Messier 74"
+   ]
+  },
+  {
+   "ad": "Leo Triplet",
+   "wiki": "Leo Triplet",
+   "kategori": "galaksi",
+   "tanim": "Group of galaxies in the constellation Leo"
+  },
+  {
+   "ad": "NGC 4993",
+   "wiki": "NGC 4993",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation of Hydra"
+  },
+  {
+   "ad": "Arp 220",
+   "wiki": "Arp 220",
+   "kategori": "galaksi",
+   "tanim": "Luminous infrared galaxy in the constellation Serpens"
+  },
+  {
+   "ad": "Great Barred Spiral Galaxy",
+   "wiki": "NGC 1365",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Fornax",
+   "takma": [
+    "NGC 1365"
+   ]
+  },
+  {
+   "ad": "NGC 1232",
+   "wiki": "NGC 1232",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Eridanus"
+  },
+  {
+   "ad": "NGC 2207 and IC 2163",
+   "wiki": "NGC 2207 and IC 2163",
+   "kategori": "galaksi",
+   "tanim": "Pair of colliding spiral galaxies in the constellation Canis Major"
+  },
+  {
+   "ad": "NGC 6240",
+   "wiki": "NGC 6240",
+   "kategori": "galaksi",
+   "tanim": "Galaxy merger remnant in the constellation Ophiuchus"
+  },
+  {
+   "ad": "Arp 273",
+   "wiki": "Arp 273",
+   "kategori": "galaksi",
+   "tanim": "Pair of interacting galaxies in the constellation Andromeda"
+  },
+  {
+   "ad": "Mayall's Object",
+   "wiki": "Mayall's Object",
+   "kategori": "galaksi",
+   "tanim": "Two colliding galaxies in Ursa Major"
+  },
+  {
+   "ad": "ESO 137-001",
+   "wiki": "ESO 137-001",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Triangulum Australe"
+  },
+  {
+   "ad": "I Zwicky 18",
+   "wiki": "I Zwicky 18",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Ursa Major"
+  },
+  {
+   "ad": "Barnard's Galaxy",
+   "wiki": "NGC 6822",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Sagittarius",
+   "takma": [
+    "NGC 6822"
+   ]
+  },
+  {
+   "ad": "Alcyoneus",
+   "wiki": "Alcyoneus (galaxy)",
+   "kategori": "galaksi",
+   "tanim": "Large radio galaxy"
+  },
+  {
+   "ad": "Porphyrion",
+   "wiki": "Porphyrion (radio galaxy)",
+   "kategori": "galaksi",
+   "tanim": "Radio galaxy located in the constellation of Draco, 8 billion light years away"
+  },
+  {
+   "ad": "MACS0647-JD",
+   "wiki": "MACS0647-JD",
+   "kategori": "galaksi",
+   "tanim": "One of the farthest known galaxies from the Earth in the constellation Camelopardalis"
+  },
+  {
+   "ad": "Cosmos Redshift 7",
+   "wiki": "Cosmos Redshift 7",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Sextans"
+  },
+  {
+   "ad": "Whale Galaxy",
+   "wiki": "NGC 4631",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Canes Venatici",
+   "takma": [
+    "NGC 4631"
+   ]
+  },
+  {
+   "ad": "Spindle Galaxy",
+   "wiki": "NGC 5866",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Draco",
+   "takma": [
+    "NGC 5866"
+   ]
+  },
+  {
+   "ad": "Backward Galaxy",
+   "wiki": "NGC 4622",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Centaurus",
+   "takma": [
+    "NGC 4622"
+   ]
+  },
+  {
+   "ad": "NGC 1512",
+   "wiki": "NGC 1512",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Horologium"
+  },
+  {
+   "ad": "NGC 2623",
+   "wiki": "NGC 2623",
+   "kategori": "galaksi",
+   "tanim": "Interacting galaxy in the constellation Cancer"
+  },
+  {
+   "ad": "Hanny's Voorwerp",
+   "wiki": "Hanny's Voorwerp",
+   "kategori": "galaksi",
+   "tanim": "Astronomical object appearing as a bright blob, discovered by Hanny van Arkel"
+  },
+  {
+   "ad": "Messier 49",
+   "wiki": "Messier 49",
+   "kategori": "galaksi",
+   "tanim": "Elliptical galaxy in the constellation Virgo"
+  },
+  {
+   "ad": "NGC 3370",
+   "wiki": "NGC 3370",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Leo"
+  },
+  {
+   "ad": "NGC 891",
+   "wiki": "NGC 891",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Andromeda"
+  },
+  {
+   "ad": "NGC 7331",
+   "wiki": "NGC 7331",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Pegasus"
+  },
+  {
+   "ad": "Fireworks Galaxy",
+   "wiki": "NGC 6946",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellations Cepheus & Cygnus",
+   "takma": [
+    "NGC 6946"
+   ]
+  },
+  {
+   "ad": "NGC 1097",
+   "wiki": "NGC 1097",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Fornax"
+  },
+  {
+   "ad": "Medusa Merger",
+   "wiki": "NGC 4194",
+   "kategori": "galaksi",
+   "tanim": "Interacting galaxy pair in the constellation of Ursa Major",
+   "takma": [
+    "NGC 4194"
+   ]
+  },
+  {
+   "ad": "NGC 474",
+   "wiki": "NGC 474",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Pisces"
+  },
+  {
+   "ad": "WLM Galaxy",
+   "wiki": "Wolf–Lundmark–Melotte",
+   "kategori": "galaksi",
+   "tanim": "Irregular galaxy in the Local Group",
+   "takma": [
+    "Wolf–Lundmark–Melotte"
+   ]
+  },
+  {
+   "ad": "Butterfly Galaxies",
+   "wiki": "NGC 4567 and NGC 4568",
+   "kategori": "galaksi",
+   "tanim": "Interacting galaxy pair in the constellation Virgo",
+   "takma": [
+    "NGC 4567 and NGC 4568"
+   ]
+  },
+  {
+   "ad": "Circinus Galaxy",
+   "wiki": "Circinus Galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Circinus"
+  },
+  {
+   "ad": "NGC 300",
+   "wiki": "NGC 300",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Sculptor"
+  },
+  {
+   "ad": "Local Group",
+   "wiki": "Local Group",
+   "kategori": "galaksi",
+   "tanim": "Group of galaxies that includes the Milky Way"
+  },
+  {
+   "ad": "Rubin's Galaxy",
+   "wiki": "UGC 2885",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Perseus",
+   "takma": [
+    "UGC 2885"
+   ]
+  },
+  {
+   "ad": "NGC 2775",
+   "wiki": "NGC 2775",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Cancer"
+  },
+  {
+   "ad": "Messier 60",
+   "wiki": "Messier 60",
+   "kategori": "galaksi",
+   "tanim": "Elliptical galaxy in the constellation Virgo"
+  },
+  {
+   "ad": "M60-UCD1",
+   "wiki": "M60-UCD1",
+   "kategori": "galaksi",
+   "tanim": "Galaxy in the constellation Virgo"
+  },
+  {
+   "ad": "GHZ2",
+   "wiki": "GHZ2",
+   "kategori": "galaksi",
+   "tanim": "Lyman-break galaxy that is one of the oldest galaxies known",
+   "takma": [
+    "GLASS-z12"
+   ]
+  },
+  {
+   "ad": "CEERS-93316",
+   "wiki": "CEERS-93316",
+   "kategori": "galaksi",
+   "tanim": "Possibly one of the oldest galaxies observed"
+  },
+  {
+   "ad": "SPT0418-47",
+   "wiki": "SPT0418−47",
+   "kategori": "galaksi",
+   "tanim": "Old and extremely distant galaxy in the constellation Horologium",
+   "takma": [
+    "SPT0418−47"
+   ]
+  },
+  {
+   "ad": "Cosmic Horseshoe",
+   "wiki": "Cosmic Horseshoe",
+   "kategori": "galaksi",
+   "tanim": "Gravitationally lensed galaxy"
+  },
+  {
+   "ad": "Starburst Galaxies",
+   "wiki": "Starburst galaxy",
+   "kategori": "galaksi",
+   "tanim": "Galaxy undergoing an exceptionally high rate of star formation",
+   "takma": [
+    "Starburst galaxy"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Boötes Void",
+   "wiki": "Boötes Void",
+   "kategori": "buyuk_yapi",
+   "tanim": "Region of space",
+   "takma": [
+    "Bootes Void",
+    "Boötes Void"
+   ]
+  },
+  {
+   "ad": "Great Attractor",
+   "wiki": "Great Attractor",
+   "kategori": "buyuk_yapi",
+   "tanim": "Region of gravitational attraction in the local universe"
+  },
+  {
+   "ad": "Laniakea Supercluster",
+   "wiki": "Laniakea Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Basin of attraction home to the Milky Way",
+   "takma": [
+    "Laniakea"
+   ]
+  },
+  {
+   "ad": "Virgo Supercluster",
+   "wiki": "Virgo Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Local supercluster home to the Milky Way"
+  },
+  {
+   "ad": "Sloan Great Wall",
+   "wiki": "Sloan Great Wall",
+   "kategori": "buyuk_yapi",
+   "tanim": "Cosmic structure formed by a galaxy filament"
+  },
+  {
+   "ad": "CfA2 Great Wall",
+   "wiki": "CfA2 Great Wall",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy wall in the constellation Coma"
+  },
+  {
+   "ad": "Shapley Supercluster",
+   "wiki": "Shapley Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Supercluster in the constellation Centaurus"
+  },
+  {
+   "ad": "KBC Void",
+   "wiki": "Local Hole",
+   "kategori": "buyuk_yapi",
+   "tanim": "Large, comparatively empty region of space",
+   "takma": [
+    "Local Hole"
+   ]
+  },
+  {
+   "ad": "Local Void",
+   "wiki": "Local Void",
+   "kategori": "buyuk_yapi",
+   "tanim": "Vast void adjacent to the Local Group"
+  },
+  {
+   "ad": "CMB Cold Spot",
+   "wiki": "CMB cold spot",
+   "kategori": "buyuk_yapi",
+   "tanim": "Region in space",
+   "takma": [
+    "Eridanus Supervoid"
+   ]
+  },
+  {
+   "ad": "Dipole Repeller",
+   "wiki": "Dipole repeller",
+   "kategori": "buyuk_yapi",
+   "tanim": "Center of effective repulsion in the large-scale flow of galaxies near the Milky Way"
+  },
+  {
+   "ad": "Giant Arc",
+   "wiki": "Giant Arc",
+   "kategori": "buyuk_yapi",
+   "tanim": "Large-scale structure in the observable universe seen in 2021"
+  },
+  {
+   "ad": "Big Ring",
+   "wiki": "Big Ring",
+   "kategori": "buyuk_yapi",
+   "tanim": "Ring-shaped large-scale structure near the constellation Boötes"
+  },
+  {
+   "ad": "Huge Large Quasar Group",
+   "wiki": "Huge-LQG",
+   "kategori": "buyuk_yapi",
+   "tanim": "Large Quasar Group",
+   "takma": [
+    "Huge-LQG"
+   ]
+  },
+  {
+   "ad": "Local Bubble",
+   "wiki": "Local Bubble",
+   "kategori": "buyuk_yapi",
+   "tanim": "Milky Way superbubble"
+  },
+  {
+   "ad": "Center of the Milky Way",
+   "wiki": "Galactic Center",
+   "kategori": "galaksi",
+   "tanim": "Rotational center of the Milky Way galaxy",
+   "takma": [
+    "galactic center",
+    "Galactic Center",
+    "Fermi bubbles"
+   ],
+   "grup": "sgra"
+  },
+  {
+   "ad": "Magellanic Stream",
+   "wiki": "Magellanic Stream",
+   "kategori": "buyuk_yapi",
+   "tanim": "HVCld in Sculptor by MClds"
+  },
+  {
+   "ad": "Smith's Cloud",
+   "wiki": "Smith's Cloud",
+   "kategori": "buyuk_yapi",
+   "tanim": "High velocity cloud in the constellation Aquila"
+  },
+  {
+   "ad": "Radcliffe Wave",
+   "wiki": "Radcliffe wave",
+   "kategori": "buyuk_yapi",
+   "tanim": "Coherent, wave-shaped gaseous structure in the Milky Way"
+  },
+  {
+   "ad": "Gould Belt",
+   "wiki": "Gould Belt",
+   "kategori": "buyuk_yapi",
+   "tanim": "Ring of stars in the Milky Way galaxy"
+  },
+  {
+   "ad": "Observable Universe",
+   "wiki": "Observable universe",
+   "kategori": "buyuk_yapi",
+   "tanim": "All of space observable from the Earth at the present"
+  },
+  {
+   "ad": "Hubble Deep Field",
+   "wiki": "Hubble Deep Field",
+   "kategori": "buyuk_yapi",
+   "tanim": "Multiple exposure image of deep space in the constellation Ursa Major"
+  },
+  {
+   "ad": "Hubble Ultra-Deep Field",
+   "wiki": "Hubble Ultra-Deep Field",
+   "kategori": "buyuk_yapi",
+   "tanim": "Deep-field space image in Fornax"
+  },
+  {
+   "ad": "Cosmic Microwave Background",
+   "wiki": "Cosmic microwave background",
+   "kategori": "buyuk_yapi",
+   "tanim": "Trace radiation from the early universe",
+   "takma": [
+    "CMB"
+   ]
+  },
+  {
+   "ad": "Zone of Avoidance",
+   "wiki": "Zone of Avoidance",
+   "kategori": "buyuk_yapi",
+   "tanim": "Area of sky obscured by the Milky Way"
+  },
+  {
+   "ad": "Saraswati Supercluster",
+   "wiki": "Saraswati Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Supercluster of galaxies in the Pisces constellation"
+  },
+  {
+   "ad": "Pisces-Cetus Supercluster Complex",
+   "wiki": "Pisces–Cetus Supercluster Complex",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy supercluster complex containing the Virgo Supercluster",
+   "takma": [
+    "Pisces–Cetus Supercluster Complex"
+   ]
+  },
+  {
+   "ad": "South Pole Wall",
+   "wiki": "South Pole Wall",
+   "kategori": "buyuk_yapi",
+   "tanim": "Massive cosmic structure"
+  },
+  {
+   "ad": "Perseus-Pisces Supercluster",
+   "wiki": "Perseus–Pisces Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy supercluster in the constellations Perseus and Pisces",
+   "takma": [
+    "Perseus–Pisces Supercluster"
+   ]
+  },
+  {
+   "ad": "Hyperion Proto-Supercluster",
+   "wiki": "Hyperion proto-supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Sextans"
+  },
+  {
+   "ad": "Quipu Superstructure",
+   "wiki": "Quipu (cosmic structure)",
+   "kategori": "buyuk_yapi",
+   "tanim": "Cosmic superstructure; galaxy hypercluster",
+   "takma": [
+    "Quipu"
+   ]
+  },
+  {
+   "ad": "Bullet Cluster",
+   "wiki": "Bullet Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Two colliding clusters of galaxies in constellation Carina"
+  },
+  {
+   "ad": "El Gordo Galaxy Cluster",
+   "wiki": "El Gordo (galaxy cluster)",
+   "kategori": "buyuk_yapi",
+   "tanim": "Largest distant galaxy cluster observed",
+   "takma": [
+    "El Gordo"
+   ]
+  },
+  {
+   "ad": "Abell 2218",
+   "wiki": "Abell 2218",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Draco"
+  },
+  {
+   "ad": "Abell 1689",
+   "wiki": "Abell 1689",
+   "kategori": "buyuk_yapi",
+   "tanim": "Large galaxy cluster in the constellation Virgo"
+  },
+  {
+   "ad": "Abell 370",
+   "wiki": "Abell 370",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Cetus"
+  },
+  {
+   "ad": "Pandora's Cluster",
+   "wiki": "Abell 2744",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Sculptor",
+   "takma": [
+    "Abell 2744"
+   ]
+  },
+  {
+   "ad": "Virgo Cluster",
+   "wiki": "Virgo Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Virgo"
+  },
+  {
+   "ad": "Coma Cluster",
+   "wiki": "Coma Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Cluster of galaxies in the constellation Coma Berenices"
+  },
+  {
+   "ad": "Perseus Cluster",
+   "wiki": "Perseus Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Perseus"
+  },
+  {
+   "ad": "Fornax Cluster",
+   "wiki": "Fornax Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Fornax"
+  },
+  {
+   "ad": "Norma Cluster",
+   "wiki": "Norma Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Norma"
+  },
+  {
+   "ad": "Einstein Cross",
+   "wiki": "Einstein Cross",
+   "kategori": "buyuk_yapi",
+   "tanim": "Gravitationally lensed image of a quasar"
+  },
+  {
+   "ad": "Einstein Rings",
+   "wiki": "Einstein ring",
+   "kategori": "buyuk_yapi",
+   "tanim": "Feature seen when light is gravitationally lensed by an object",
+   "takma": [
+    "Einstein ring"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Gravitational Lensing",
+   "wiki": "Gravitational lens",
+   "kategori": "buyuk_yapi",
+   "tanim": "Light bending by mass between source and observer",
+   "takma": [
+    "gravitational lensing",
+    "Gravitational lens"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Cosmic Voids",
+   "wiki": "Void (astronomy)",
+   "kategori": "buyuk_yapi",
+   "tanim": "Vast empty spaces between filaments with few or no galaxies",
+   "takma": [
+    "cosmic voids",
+    "Void"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Hercules Supercluster",
+   "wiki": "Hercules Superclusters",
+   "kategori": "buyuk_yapi",
+   "tanim": "Superclusters in the constellation Hercules",
+   "takma": [
+    "Hercules Superclusters"
+   ]
+  },
+  {
+   "ad": "Corona Borealis Supercluster",
+   "wiki": "Corona Borealis Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Supercluster in the constellation Corona Borealis"
+  },
+  {
+   "ad": "Horologium-Reticulum Supercluster",
+   "wiki": "Horologium-Reticulum Supercluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Supercluster in the constellations Horologium and Eridanus"
+  },
+  {
+   "ad": "Musket Ball Cluster",
+   "wiki": "Musket Ball Cluster",
+   "kategori": "buyuk_yapi",
+   "tanim": "Collision of two galaxy clusters in the constellation Cancer"
+  },
+  {
+   "ad": "Train Wreck Cluster",
+   "wiki": "Abell 520",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation of Orion",
+   "takma": [
+    "Abell 520"
+   ]
+  },
+  {
+   "ad": "Webb's First Deep Field Cluster",
+   "wiki": "SMACS 0723",
+   "kategori": "buyuk_yapi",
+   "tanim": "Galaxy cluster in the constellation Volans",
+   "takma": [
+    "SMACS 0723",
+    "SMACS J0723.3–7327"
+   ]
+  },
+  {
+   "ad": "Webb's First Deep Field",
+   "wiki": "Webb's First Deep Field",
+   "kategori": "buyuk_yapi",
+   "tanim": "First operational image from NASA's James Webb Space Telescope"
+  },
+  {
+   "ad": "Proxima Centauri b",
+   "wiki": "Proxima Centauri b",
+   "kategori": "otegezegen",
+   "tanim": "Terrestrial planet orbiting the star Proxima Centauri",
+   "takma": [
+    "Proxima b"
+   ],
+   "grup": "alfacen",
+   "nasa": "Proxima Cen b"
+  },
+  {
+   "ad": "TRAPPIST-1e",
+   "wiki": "TRAPPIST-1e",
+   "kategori": "otegezegen",
+   "tanim": "Earth-size exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 e"
+  },
+  {
+   "ad": "TRAPPIST-1d",
+   "wiki": "TRAPPIST-1d",
+   "kategori": "otegezegen",
+   "tanim": "Small rocky exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 d"
+  },
+  {
+   "ad": "TRAPPIST-1f",
+   "wiki": "TRAPPIST-1f",
+   "kategori": "otegezegen",
+   "tanim": "Earth-size exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 f"
+  },
+  {
+   "ad": "TRAPPIST-1b",
+   "wiki": "TRAPPIST-1b",
+   "kategori": "otegezegen",
+   "tanim": "Rocky exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 b"
+  },
+  {
+   "ad": "TRAPPIST-1c",
+   "wiki": "TRAPPIST-1c",
+   "kategori": "otegezegen",
+   "tanim": "Rocky exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 c"
+  },
+  {
+   "ad": "TRAPPIST-1g",
+   "wiki": "TRAPPIST-1g",
+   "kategori": "otegezegen",
+   "tanim": "Earth-size exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 g"
+  },
+  {
+   "ad": "TRAPPIST-1h",
+   "wiki": "TRAPPIST-1h",
+   "kategori": "otegezegen",
+   "tanim": "Small Earth-sized exoplanet orbiting TRAPPIST-1",
+   "grup": "trappist1",
+   "nasa": "TRAPPIST-1 h"
+  },
+  {
+   "ad": "Kepler-22b",
+   "wiki": "Kepler-22b",
+   "kategori": "otegezegen",
+   "tanim": "Mini-Neptune exoplanet orbiting Kepler-22",
+   "nasa": "Kepler-22 b"
+  },
+  {
+   "ad": "Kepler-442b",
+   "wiki": "Kepler-442b",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting Kepler-442",
+   "nasa": "Kepler-442 b"
+  },
+  {
+   "ad": "Kepler-62f",
+   "wiki": "Kepler-62f",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting Kepler-62",
+   "grup": "kepler62",
+   "nasa": "Kepler-62 f"
+  },
+  {
+   "ad": "Kepler-62e",
+   "wiki": "Kepler-62e",
+   "kategori": "otegezegen",
+   "tanim": "Habitable-zone super-Earth planet orbiting Kepler-62",
+   "grup": "kepler62",
+   "nasa": "Kepler-62 e"
+  },
+  {
+   "ad": "Kepler-16b",
+   "wiki": "Kepler-16b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting Kepler-16",
+   "grup": "kepler16",
+   "nasa": "Kepler-16 b"
+  },
+  {
+   "ad": "Kepler-10b",
+   "wiki": "Kepler-10b",
+   "kategori": "otegezegen",
+   "tanim": "Terrestrial exoplanet orbiting Kepler-10",
+   "nasa": "Kepler-10 b"
+  },
+  {
+   "ad": "Kepler-78b",
+   "wiki": "Kepler-78b",
+   "kategori": "otegezegen",
+   "tanim": "Terrestrial lava planet orbiting Kepler-78",
+   "nasa": "Kepler-78 b"
+  },
+  {
+   "ad": "Kepler-1649c",
+   "wiki": "Kepler-1649c",
+   "kategori": "otegezegen",
+   "tanim": "Earth-size exoplanet orbiting Kepler-1649",
+   "nasa": "Kepler-1649 c"
+  },
+  {
+   "ad": "Kepler-69c",
+   "wiki": "Kepler-69c",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting Kepler-69",
+   "nasa": "Kepler-69 c"
+  },
+  {
+   "ad": "Kepler-438b",
+   "wiki": "Kepler-438b",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting Kepler-438",
+   "nasa": "Kepler-438 b"
+  },
+  {
+   "ad": "Kepler-37b",
+   "wiki": "Kepler-37b",
+   "kategori": "otegezegen",
+   "tanim": "Sub-Earth orbiting Kepler-37, currently the smallest known exoplanet",
+   "nasa": "Kepler-37 b"
+  },
+  {
+   "ad": "Kepler-7b",
+   "wiki": "Kepler-7b",
+   "kategori": "otegezegen",
+   "tanim": "Planet orbiting Kepler-7",
+   "nasa": "Kepler-7 b"
+  },
+  {
+   "ad": "Kepler-1647b",
+   "wiki": "Kepler-1647b",
+   "kategori": "otegezegen",
+   "tanim": "Circumbinary gas giant orbiting the Kepler-1647 star system",
+   "nasa": "Kepler-1647 b"
+  },
+  {
+   "ad": "Kepler-36b",
+   "wiki": "Kepler-36b",
+   "kategori": "otegezegen",
+   "tanim": "Suspected lava-like super-Earth orbiting Kepler-36",
+   "nasa": "Kepler-36 b"
+  },
+  {
+   "ad": "K2-18b",
+   "wiki": "K2-18b",
+   "kategori": "otegezegen",
+   "tanim": "Sub-Neptune orbiting the red dwarf K2-18",
+   "nasa": "K2-18 b"
+  },
+  {
+   "ad": "K2-141b",
+   "wiki": "K2-141b",
+   "kategori": "otegezegen",
+   "tanim": "Massive rocky exoplanet",
+   "nasa": "K2-141 b"
+  },
+  {
+   "ad": "K2-72e",
+   "wiki": "K2-72e",
+   "kategori": "otegezegen",
+   "tanim": "Goldilocks terrestrial exoplanet orbiting K2-72",
+   "nasa": "K2-72 e"
+  },
+  {
+   "ad": "51 Pegasi b",
+   "wiki": "51 Pegasi b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting 51 Pegasi",
+   "takma": [
+    "Dimidium"
+   ],
+   "grup": "51peg",
+   "nasa": "51 Peg b"
+  },
+  {
+   "ad": "HD 209458 b",
+   "wiki": "HD 209458 b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant exoplanet orbiting HD 209458",
+   "takma": [
+    "Osiris planet"
+   ],
+   "nasa": "HD 209458 b"
+  },
+  {
+   "ad": "HD 189733 b",
+   "wiki": "HD 189733 b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter exoplanet in the constellation Vulpecula",
+   "nasa": "HD 189733 b"
+  },
+  {
+   "ad": "HD 80606 b",
+   "wiki": "HD 80606 b",
+   "kategori": "otegezegen",
+   "tanim": "Eccentric hot Jupiter in the constellation Ursa Major",
+   "nasa": "HD 80606 b"
+  },
+  {
+   "ad": "HD 106906 b",
+   "wiki": "HD 106906 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet in the constellation Crux",
+   "nasa": "HD 106906 b"
+  },
+  {
+   "ad": "55 Cancri e",
+   "wiki": "55 Cancri Ae",
+   "kategori": "otegezegen",
+   "tanim": "Hot Super-Earth orbiting 55 Cancri A",
+   "takma": [
+    "Janssen",
+    "55 Cancri Ae"
+   ],
+   "grup": "55cnc",
+   "nasa": "55 Cnc e"
+  },
+  {
+   "ad": "WASP-12b",
+   "wiki": "WASP-12b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter exoplanet in the constellation Auriga",
+   "nasa": "WASP-12 b"
+  },
+  {
+   "ad": "WASP-17b",
+   "wiki": "WASP-17b",
+   "kategori": "otegezegen",
+   "tanim": "Hot-Jupiter exoplanet in the orbit of the star WASP-17",
+   "nasa": "WASP-17 b"
+  },
+  {
+   "ad": "WASP-76b",
+   "wiki": "WASP-76b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter orbiting WASP-76",
+   "nasa": "WASP-76 b"
+  },
+  {
+   "ad": "WASP-121b",
+   "wiki": "WASP-121b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter exoplanet orbiting WASP-121",
+   "nasa": "WASP-121 b"
+  },
+  {
+   "ad": "WASP-39b",
+   "wiki": "WASP-39b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet in constellation of Virgo",
+   "nasa": "WASP-39 b"
+  },
+  {
+   "ad": "WASP-96b",
+   "wiki": "WASP-96b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant exoplanet targeted for spectroscopy",
+   "nasa": "WASP-96 b"
+  },
+  {
+   "ad": "WASP-107b",
+   "wiki": "WASP-107b",
+   "kategori": "otegezegen",
+   "tanim": "Super Neptune orbiting WASP-107",
+   "nasa": "WASP-107 b"
+  },
+  {
+   "ad": "WASP-193b",
+   "wiki": "WASP-193b",
+   "kategori": "otegezegen",
+   "tanim": "Puffy exoplanet in constellation Hydra",
+   "nasa": "WASP-193 b"
+  },
+  {
+   "ad": "WASP-18b",
+   "wiki": "WASP-18b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet that has an orbital period of less than one day",
+   "nasa": "WASP-18 b"
+  },
+  {
+   "ad": "WASP-33b",
+   "wiki": "WASP-33b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter orbiting HD 15082",
+   "nasa": "WASP-33 b"
+  },
+  {
+   "ad": "WASP-43b",
+   "wiki": "WASP-43b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet in the constellation Sextans",
+   "nasa": "WASP-43 b"
+  },
+  {
+   "ad": "WASP-103b",
+   "wiki": "WASP-103b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter orbiting WASP-103",
+   "nasa": "WASP-103 b"
+  },
+  {
+   "ad": "KELT-9b",
+   "wiki": "KELT-9b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jovian exoplanet orbiting KELT-9",
+   "nasa": "KELT-9 b"
+  },
+  {
+   "ad": "TrES-2b",
+   "wiki": "TrES-2b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting TrES-2, known for being the \"Darkest Exoplanet\"",
+   "nasa": "TrES-2 b"
+  },
+  {
+   "ad": "TrES-4b",
+   "wiki": "TrES-4b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter exoplanet orbiting a Sun-like star",
+   "nasa": "TrES-4 b"
+  },
+  {
+   "ad": "HAT-P-7b",
+   "wiki": "HAT-P-7b",
+   "kategori": "otegezegen",
+   "tanim": "Super Jupiter orbiting HAT-P-7",
+   "nasa": "HAT-P-7 b"
+  },
+  {
+   "ad": "HAT-P-11b",
+   "wiki": "HAT-P-11b",
+   "kategori": "otegezegen",
+   "tanim": "Super Neptune orbiting HAT-P-11",
+   "nasa": "HAT-P-11 b"
+  },
+  {
+   "ad": "HAT-P-67b",
+   "wiki": "HAT-P-67b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant exoplanet orbiting HAT-P-67",
+   "nasa": "HAT-P-67 b"
+  },
+  {
+   "ad": "CoRoT-7b",
+   "wiki": "CoRoT-7b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Super-Earth orbiting CoRoT-7",
+   "nasa": "CoRoT-7 b"
+  },
+  {
+   "ad": "GJ 1214 b",
+   "wiki": "GJ 1214 b",
+   "kategori": "otegezegen",
+   "tanim": "Sub-Neptune orbiting GJ 1214",
+   "takma": [
+    "Gliese 1214 b"
+   ],
+   "nasa": "GJ 1214 b"
+  },
+  {
+   "ad": "Gliese 436 b",
+   "wiki": "Gliese 436 b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Neptune exoplanet orbiting Gliese 436",
+   "nasa": "GJ 436 b"
+  },
+  {
+   "ad": "Gliese 667 Cc",
+   "wiki": "Gliese 667 Cc",
+   "kategori": "otegezegen",
+   "tanim": "Goldilocks super-Earth orbiting Gliese 667 C",
+   "nasa": "GJ 667 C c"
+  },
+  {
+   "ad": "Gliese 486 b",
+   "wiki": "Gliese 486 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet in the constellation Virgo",
+   "nasa": "GJ 486 b"
+  },
+  {
+   "ad": "Gliese 1132 b",
+   "wiki": "GJ 1132 b",
+   "kategori": "otegezegen",
+   "tanim": "Terrestrial exoplanet orbiting GJ 1132",
+   "takma": [
+    "GJ 1132 b"
+   ],
+   "nasa": "GJ 1132 b"
+  },
+  {
+   "ad": "Gliese 367 b",
+   "wiki": "Gliese 367 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting the star Gliese 367",
+   "nasa": "GJ 367 b"
+  },
+  {
+   "ad": "LHS 1140 b",
+   "wiki": "LHS 1140 b",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting LHS 1140",
+   "nasa": "LHS 1140 b"
+  },
+  {
+   "ad": "LHS 3844 b",
+   "wiki": "LHS 3844 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet in the constellation Indus",
+   "nasa": "LHS 3844 b"
+  },
+  {
+   "ad": "TOI-700 d",
+   "wiki": "TOI-700 d",
+   "kategori": "otegezegen",
+   "tanim": "Goldilocks terrestrial planet orbiting TOI-700",
+   "grup": "toi700",
+   "nasa": "TOI-700 d"
+  },
+  {
+   "ad": "TOI-700 e",
+   "wiki": "TOI-700 e",
+   "kategori": "otegezegen",
+   "tanim": "Earth-size exoplanet in Dorado",
+   "grup": "toi700",
+   "nasa": "TOI-700 e"
+  },
+  {
+   "ad": "TOI-715 b",
+   "wiki": "TOI-715 b",
+   "kategori": "otegezegen",
+   "tanim": "First exoplanet discovered by TESS in the conservative habitable zone",
+   "nasa": "TOI-715 b"
+  },
+  {
+   "ad": "TOI-1452 b",
+   "wiki": "TOI-1452 b",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting TOI-1452",
+   "nasa": "TOI-1452 b"
+  },
+  {
+   "ad": "TOI-561 b",
+   "wiki": "TOI-561 b",
+   "kategori": "otegezegen",
+   "tanim": "Ultra-short period exoplanet orbiting TOI-561",
+   "nasa": "TOI-561 b"
+  },
+  {
+   "ad": "TOI-1338 b",
+   "wiki": "TOI-1338 b",
+   "kategori": "otegezegen",
+   "tanim": "Circumbinary exoplanet orbiting TOI-1338",
+   "nasa": "TOI-1338 b"
+  },
+  {
+   "ad": "LTT 9779 b",
+   "wiki": "LTT 9779 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet in the Neptunian Desert",
+   "nasa": "LTT 9779 b"
+  },
+  {
+   "ad": "LTT 1445 Ab",
+   "wiki": "LTT 1445Ab",
+   "kategori": "otegezegen",
+   "tanim": "",
+   "takma": [
+    "LTT 1445Ab"
+   ],
+   "nasa": "LTT 1445 A b"
+  },
+  {
+   "ad": "Ross 128 b",
+   "wiki": "Ross 128 b",
+   "kategori": "otegezegen",
+   "tanim": "Confirmed terrestrial exoplanet orbiting Ross 128",
+   "grup": "ross128",
+   "nasa": "Ross 128 b"
+  },
+  {
+   "ad": "Wolf 1061c",
+   "wiki": "Wolf 1061c",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting Wolf 1061",
+   "nasa": "Wolf 1061 c"
+  },
+  {
+   "ad": "Wolf 1069 b",
+   "wiki": "Wolf 1069 b",
+   "kategori": "otegezegen",
+   "tanim": "Potentially habitable Earth-sized exoplanet",
+   "nasa": "Wolf 1069 b"
+  },
+  {
+   "ad": "Teegarden's Star b",
+   "wiki": "Teegarden's Star b",
+   "kategori": "otegezegen",
+   "tanim": "Goldilocks terrestrial exoplanet orbiting Teegarden's Star",
+   "takma": [
+    "Teegarden b"
+   ],
+   "grup": "teegarden",
+   "nasa": "Teegarden's Star b"
+  },
+  {
+   "ad": "Barnard's Star b",
+   "wiki": "Barnard's Star b",
+   "kategori": "otegezegen",
+   "tanim": "Sub-Earth exoplanet orbiting Barnard's Star",
+   "takma": [
+    "Barnard b"
+   ],
+   "grup": "barnard",
+   "nasa": "Barnard b"
+  },
+  {
+   "ad": "Epsilon Eridani b",
+   "wiki": "Epsilon Eridani b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant orbiting Epsilon Eridani",
+   "nasa": "eps Eri b"
+  },
+  {
+   "ad": "Beta Pictoris b",
+   "wiki": "Beta Pictoris b",
+   "kategori": "otegezegen",
+   "tanim": "Super Jupiter orbiting Beta Pictoris",
+   "grup": "betapic",
+   "nasa": "bet Pic b"
+  },
+  {
+   "ad": "Poltergeist",
+   "wiki": "PSR B1257+12 B",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting PSR B1257+12",
+   "takma": [
+    "PSR B1257+12 B"
+   ],
+   "nasa": "PSR B1257+12 c"
+  },
+  {
+   "ad": "Diamond Planet PSR J1719-1438 b",
+   "wiki": "PSR J1719−1438 b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar pulsar planet",
+   "takma": [
+    "PSR J1719-1438 b",
+    "PSR J1719−1438 b"
+   ],
+   "nasa": "PSR J1719-1438 b"
+  },
+  {
+   "ad": "Methuselah Planet",
+   "wiki": "PSR B1620−26 b",
+   "kategori": "otegezegen",
+   "tanim": "Ancient circumbinary jovian exoplanet orbiting PSR B1620-26 binary system",
+   "takma": [
+    "PSR B1620-26 b",
+    "PSR B1620−26 b"
+   ],
+   "nasa": "PSR B1620-26 b"
+  },
+  {
+   "ad": "OGLE-2005-BLG-390Lb",
+   "wiki": "OGLE-2005-BLG-390Lb",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth ice exoplanet",
+   "nasa": "OGLE-2005-BLG-390L b"
+  },
+  {
+   "ad": "HIP 65426 b",
+   "wiki": "HIP 65426 b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant exoplanet orbiting HIP 65426",
+   "nasa": "HIP 65426 b"
+  },
+  {
+   "ad": "Upsilon Andromedae b",
+   "wiki": "Upsilon Andromedae b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet in the Andromeda constellation",
+   "nasa": "ups And b"
+  },
+  {
+   "ad": "HD 149026 b",
+   "wiki": "HD 149026 b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet in the constellation Hercules",
+   "nasa": "HD 149026 b"
+  },
+  {
+   "ad": "GJ 504 b",
+   "wiki": "Gliese 504 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting the star Gliese 504",
+   "takma": [
+    "Gliese 504 b"
+   ],
+   "nasa": "GJ 504 b"
+  },
+  {
+   "ad": "51 Eridani b",
+   "wiki": "51 Eridani b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet",
+   "nasa": "51 Eri b"
+  },
+  {
+   "ad": "HD 20782 b",
+   "wiki": "HD 20782 b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet in the constellation Fornax",
+   "nasa": "HD 20782 b"
+  },
+  {
+   "ad": "COCONUTS-2b",
+   "wiki": "COCONUTS-2b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant exoplanet orbiting L 34-26",
+   "nasa": "COCONUTS-2 b"
+  },
+  {
+   "ad": "HR 8799 e",
+   "wiki": "HR 8799 e",
+   "kategori": "otegezegen",
+   "tanim": "Jovian planet orbiting HR 8799",
+   "nasa": "HR 8799 e"
+  },
+  {
+   "ad": "Kepler-11b",
+   "wiki": "Kepler-11b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting Kepler-11",
+   "nasa": "Kepler-11 b"
+  },
+  {
+   "ad": "Gliese 876 d",
+   "wiki": "Gliese 876 d",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth orbiting Gliese 876",
+   "nasa": "GJ 876 d"
+  },
+  {
+   "ad": "Gliese 3470 b",
+   "wiki": "GJ 3470 b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Neptune orbiting GJ 3470",
+   "takma": [
+    "GJ 3470 b"
+   ],
+   "nasa": "GJ 3470 b"
+  },
+  {
+   "ad": "XO-3b",
+   "wiki": "XO-3b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet in the constellation Camelopardalis",
+   "nasa": "XO-3 b"
+  },
+  {
+   "ad": "HAT-P-1b",
+   "wiki": "HAT-P-1b",
+   "kategori": "otegezegen",
+   "tanim": "Hot Jupiter orbiting HAT-P-1",
+   "nasa": "HAT-P-1 b"
+  },
+  {
+   "ad": "Kepler-9b",
+   "wiki": "Kepler-9b",
+   "kategori": "otegezegen",
+   "tanim": "Extrasolar planet",
+   "nasa": "Kepler-9 b"
+  },
+  {
+   "ad": "WASP-189b",
+   "wiki": "WASP-189 b",
+   "kategori": "otegezegen",
+   "tanim": "Ultra-hot Jupiter in the constellation Libra",
+   "takma": [
+    "WASP-189 b"
+   ],
+   "nasa": "WASP-189 b"
+  },
+  {
+   "ad": "HD 63433 d",
+   "wiki": "HD 63433 d",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting G-type star HD 63433",
+   "nasa": "HD 63433 d"
+  },
+  {
+   "ad": "Kepler-1625b",
+   "wiki": "Kepler-1625b",
+   "kategori": "otegezegen",
+   "tanim": "Gas giant orbiting Kepler-1625",
+   "nasa": "Kepler-1625 b"
+  },
+  {
+   "ad": "TOI-4603 b",
+   "wiki": "TOI-4603 b",
+   "kategori": "otegezegen",
+   "tanim": "Exoplanet orbiting the star HD 245134",
+   "nasa": "TOI-4603 b"
+  },
+  {
+   "ad": "Gliese 581c",
+   "wiki": "Gliese 581c",
+   "kategori": "otegezegen",
+   "tanim": "Super-Earth exoplanet orbiting Gliese 581",
+   "nasa": "GJ 581 c"
+  },
+  {
+   "ad": "Hot Jupiters",
+   "wiki": "Hot Jupiter",
+   "kategori": "kavram",
+   "tanim": "Gas giant planet orbiting close to a star",
+   "takma": [
+    "hot Jupiters",
+    "Hot Jupiter"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Rogue Planets",
+   "wiki": "Rogue planet",
+   "kategori": "kavram",
+   "tanim": "Planet not gravitationally bound to a star",
+   "takma": [
+    "rogue planets",
+    "Rogue planet"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Super-Earths",
+   "wiki": "Super-Earth",
+   "kategori": "kavram",
+   "tanim": "Type of exoplanet larger than Earth",
+   "takma": [
+    "Super-Earth"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "PSO J318.5-22",
+   "wiki": "PSO J318.5−22",
+   "kategori": "kavram",
+   "tanim": "Extrasolar free-floating planet",
+   "takma": [
+    "PSO J318.5−22"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "CFBDSIR 2149-0403",
+   "wiki": "CFBDSIR 2149−0403",
+   "kategori": "kavram",
+   "tanim": "Celestial object in the constellation Aquarius",
+   "takma": [
+    "CFBDSIR 2149−0403"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Voyager 1",
+   "wiki": "Voyager 1",
+   "kategori": "gorev",
+   "tanim": "NASA space probe launched in 1977",
+   "grup": "voyager"
+  },
+  {
+   "ad": "Voyager 2",
+   "wiki": "Voyager 2",
+   "kategori": "gorev",
+   "tanim": "NASA space probe launched in 1977",
+   "grup": "voyager"
+  },
+  {
+   "ad": "Pioneer 10",
+   "wiki": "Pioneer 10",
+   "kategori": "gorev",
+   "tanim": "First spacecraft to visit Jupiter and the outer Solar System (1972–2003)"
+  },
+  {
+   "ad": "Pioneer 11",
+   "wiki": "Pioneer 11",
+   "kategori": "gorev",
+   "tanim": "First spacecraft to visit Saturn (1973–1995)"
+  },
+  {
+   "ad": "New Horizons",
+   "wiki": "New Horizons",
+   "kategori": "gorev",
+   "tanim": "NASA space probe launched in 2006",
+   "grup": "pluto"
+  },
+  {
+   "ad": "Cassini",
+   "wiki": "Cassini–Huygens",
+   "kategori": "gorev",
+   "tanim": "Mission to Saturn (1997–2017)",
+   "takma": [
+    "Cassini-Huygens",
+    "Cassini spacecraft",
+    "Cassini–Huygens"
+   ],
+   "grup": "saturn"
+  },
+  {
+   "ad": "Huygens Probe",
+   "wiki": "Huygens (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "First spacecraft to land on Titan",
+   "takma": [
+    "Huygens"
+   ],
+   "grup": "titan"
+  },
+  {
+   "ad": "Galileo Spacecraft",
+   "wiki": "Galileo (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "First NASA mission to orbit Jupiter (1989–2003)",
+   "takma": [
+    "Galileo probe",
+    "Galileo"
+   ]
+  },
+  {
+   "ad": "Juno",
+   "wiki": "Juno (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "Second NASA orbiter mission to Jupiter launched in 2011",
+   "takma": [
+    "Juno spacecraft"
+   ],
+   "grup": "jupiter"
+  },
+  {
+   "ad": "Parker Solar Probe",
+   "wiki": "Parker Solar Probe",
+   "kategori": "gorev",
+   "tanim": "NASA probe of the Sun's outer corona",
+   "grup": "sun"
+  },
+  {
+   "ad": "Solar Orbiter",
+   "wiki": "Solar Orbiter",
+   "kategori": "gorev",
+   "tanim": "European space-based solar observatory",
+   "grup": "sun"
+  },
+  {
+   "ad": "James Webb Space Telescope",
+   "wiki": "James Webb Space Telescope",
+   "kategori": "gorev",
+   "tanim": "NASA/ESA/CSA infrared space telescope launched in 2021",
+   "takma": [
+    "JWST",
+    "Webb telescope",
+    "James Webb"
+   ]
+  },
+  {
+   "ad": "Hubble Space Telescope",
+   "wiki": "Hubble Space Telescope",
+   "kategori": "gorev",
+   "tanim": "NASA/ESA space telescope launched in 1990",
+   "takma": [
+    "Hubble telescope",
+    "Hubble"
+   ]
+  },
+  {
+   "ad": "Chandra X-ray Observatory",
+   "wiki": "Chandra X-ray Observatory",
+   "kategori": "gorev",
+   "tanim": "NASA space telescope launched in 1999",
+   "takma": [
+    "Chandra"
+   ]
+  },
+  {
+   "ad": "Spitzer Space Telescope",
+   "wiki": "Spitzer Space Telescope",
+   "kategori": "gorev",
+   "tanim": "NASA infrared space telescope (2003–2020)",
+   "takma": [
+    "Spitzer"
+   ]
+  },
+  {
+   "ad": "Kepler Space Telescope",
+   "wiki": "Kepler space telescope",
+   "kategori": "gorev",
+   "tanim": "NASA space telescope for exoplanetology (2009–2018)",
+   "takma": [
+    "Kepler telescope"
+   ]
+  },
+  {
+   "ad": "TESS",
+   "wiki": "Transiting Exoplanet Survey Satellite",
+   "kategori": "gorev",
+   "tanim": "NASA satellite of the Explorer program",
+   "takma": [
+    "Transiting Exoplanet Survey Satellite"
+   ]
+  },
+  {
+   "ad": "Gaia",
+   "wiki": "Gaia (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "ESA space observatory for astrometry (2013–2025)",
+   "takma": [
+    "Gaia spacecraft"
+   ]
+  },
+  {
+   "ad": "Euclid",
+   "wiki": "Euclid (space telescope)",
+   "kategori": "gorev",
+   "tanim": "European visible and near-infrared space observatory, launched in 2023",
+   "takma": [
+    "Euclid telescope"
+   ]
+  },
+  {
+   "ad": "Apollo 11",
+   "wiki": "Apollo 11",
+   "kategori": "gorev",
+   "tanim": "First crewed Moon landing (1969)",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Apollo 13",
+   "wiki": "Apollo 13",
+   "kategori": "gorev",
+   "tanim": "Aborted Moon landing mission in the Apollo program",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Apollo 8",
+   "wiki": "Apollo 8",
+   "kategori": "gorev",
+   "tanim": "First crewed space mission to orbit the Moon",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Apollo 17",
+   "wiki": "Apollo 17",
+   "kategori": "gorev",
+   "tanim": "Sixth and most recent crewed Moon landing",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Sputnik 1",
+   "wiki": "Sputnik 1",
+   "kategori": "gorev",
+   "tanim": "First artificial Earth satellite",
+   "takma": [
+    "Sputnik"
+   ]
+  },
+  {
+   "ad": "Vostok 1",
+   "wiki": "Vostok 1",
+   "kategori": "gorev",
+   "tanim": "First human spaceflight in history (1961)"
+  },
+  {
+   "ad": "Luna 9",
+   "wiki": "Luna 9",
+   "kategori": "gorev",
+   "tanim": "1966 uncrewed space mission of the Soviet Union's Luna programme"
+  },
+  {
+   "ad": "Venera 7",
+   "wiki": "Venera 7",
+   "kategori": "gorev",
+   "tanim": "Soviet lander mission to Venus (1970)",
+   "grup": "venera"
+  },
+  {
+   "ad": "Venera 13",
+   "wiki": "Venera 13",
+   "kategori": "gorev",
+   "tanim": "Soviet space probe that landed on Venus in 1982",
+   "grup": "venera"
+  },
+  {
+   "ad": "Mariner 10",
+   "wiki": "Mariner 10",
+   "kategori": "gorev",
+   "tanim": "First spacecraft to visit Mercury (1973–1975)"
+  },
+  {
+   "ad": "Mariner 4",
+   "wiki": "Mariner 4",
+   "kategori": "gorev",
+   "tanim": "First successful NASA mission to Mars (1964–1967)"
+  },
+  {
+   "ad": "Viking 1",
+   "wiki": "Viking 1",
+   "kategori": "gorev",
+   "tanim": "NASA robotic spacecraft sent to Mars"
+  },
+  {
+   "ad": "Sojourner",
+   "wiki": "Sojourner (rover)",
+   "kategori": "gorev",
+   "tanim": "First NASA Mars rover on Mars Pathfinder mission"
+  },
+  {
+   "ad": "Spirit Rover",
+   "wiki": "Spirit (rover)",
+   "kategori": "gorev",
+   "tanim": "NASA Mars rover, active from 2004 to 2010",
+   "takma": [
+    "Spirit"
+   ]
+  },
+  {
+   "ad": "Opportunity Rover",
+   "wiki": "Opportunity (rover)",
+   "kategori": "gorev",
+   "tanim": "NASA Mars rover deployed in 2004",
+   "takma": [
+    "Opportunity"
+   ]
+  },
+  {
+   "ad": "Curiosity Rover",
+   "wiki": "Curiosity (rover)",
+   "kategori": "gorev",
+   "tanim": "NASA rover exploring Mars since 2012",
+   "takma": [
+    "Curiosity"
+   ]
+  },
+  {
+   "ad": "Perseverance Rover",
+   "wiki": "Perseverance (rover)",
+   "kategori": "gorev",
+   "tanim": "NASA Mars rover deployed in 2021",
+   "takma": [
+    "Perseverance"
+   ],
+   "grup": "perseverance"
+  },
+  {
+   "ad": "Ingenuity Helicopter",
+   "wiki": "Ingenuity (helicopter)",
+   "kategori": "gorev",
+   "tanim": "Retired NASA helicopter on the Mars 2020 mission",
+   "takma": [
+    "Ingenuity"
+   ],
+   "grup": "perseverance"
+  },
+  {
+   "ad": "InSight",
+   "wiki": "InSight",
+   "kategori": "gorev",
+   "tanim": "NASA Mars lander (2018–2022)"
+  },
+  {
+   "ad": "Mars Reconnaissance Orbiter",
+   "wiki": "Mars Reconnaissance Orbiter",
+   "kategori": "gorev",
+   "tanim": "NASA spacecraft active since 2005"
+  },
+  {
+   "ad": "MAVEN",
+   "wiki": "MAVEN",
+   "kategori": "gorev",
+   "tanim": "NASA Mars orbiter (2013–2025)"
+  },
+  {
+   "ad": "Phoenix Mars Lander",
+   "wiki": "Phoenix (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA Mars lander",
+   "takma": [
+    "Phoenix"
+   ]
+  },
+  {
+   "ad": "Zhurong Rover",
+   "wiki": "Zhurong (rover)",
+   "kategori": "gorev",
+   "tanim": "Chinese rover on Mars",
+   "takma": [
+    "Zhurong"
+   ]
+  },
+  {
+   "ad": "Chang'e 4",
+   "wiki": "Chang'e 4",
+   "kategori": "gorev",
+   "tanim": "2019 Chinese lunar lander & rover"
+  },
+  {
+   "ad": "Chang'e 5",
+   "wiki": "Chang'e 5",
+   "kategori": "gorev",
+   "tanim": "Chinese lunar exploration mission"
+  },
+  {
+   "ad": "Chang'e 6",
+   "wiki": "Chang'e 6",
+   "kategori": "gorev",
+   "tanim": "Chinese lunar sample-return mission"
+  },
+  {
+   "ad": "Chandrayaan-3",
+   "wiki": "Chandrayaan-3",
+   "kategori": "gorev",
+   "tanim": "Indian lunar mission (2023–present)"
+  },
+  {
+   "ad": "SLIM Moon Lander",
+   "wiki": "Smart Lander for Investigating Moon",
+   "kategori": "gorev",
+   "tanim": "Japanese lunar lander (2023–2024)",
+   "takma": [
+    "SLIM",
+    "Smart Lander for Investigating Moon"
+   ]
+  },
+  {
+   "ad": "Hayabusa2",
+   "wiki": "Hayabusa2",
+   "kategori": "gorev",
+   "tanim": "Japanese space mission to asteroid Ryugu",
+   "grup": "ryugu"
+  },
+  {
+   "ad": "Hayabusa",
+   "wiki": "Hayabusa",
+   "kategori": "gorev",
+   "tanim": "Japanese probe to asteroid and sample return (2003–2010)"
+  },
+  {
+   "ad": "OSIRIS-REx",
+   "wiki": "OSIRIS-REx",
+   "kategori": "gorev",
+   "tanim": "NASA asteroid sample return mission (2016–2023)",
+   "grup": "bennu"
+  },
+  {
+   "ad": "DART",
+   "wiki": "Double Asteroid Redirection Test",
+   "kategori": "gorev",
+   "tanim": "2021 NASA planetary defense mission",
+   "takma": [
+    "DART mission",
+    "Double Asteroid Redirection Test"
+   ],
+   "grup": "dart"
+  },
+  {
+   "ad": "Rosetta",
+   "wiki": "Rosetta (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "European mission to study Comet 67P/Churyumov-Gerasimenko (2004–2016)",
+   "takma": [
+    "Rosetta spacecraft"
+   ],
+   "grup": "rosetta"
+  },
+  {
+   "ad": "Philae Lander",
+   "wiki": "Philae (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "Robotic European Space Agency lander that accompanied the Rosetta spacecraft",
+   "takma": [
+    "Philae"
+   ],
+   "grup": "rosetta"
+  },
+  {
+   "ad": "Deep Impact",
+   "wiki": "Deep Impact (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA space probe (2005–2013)"
+  },
+  {
+   "ad": "Stardust",
+   "wiki": "Stardust (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA sample-return mission to Comet 81P/Wild 2 (1999–2011)"
+  },
+  {
+   "ad": "NEAR Shoemaker",
+   "wiki": "NEAR Shoemaker",
+   "kategori": "gorev",
+   "tanim": "American space probe to asteroid (1996–2001)"
+  },
+  {
+   "ad": "Dawn Spacecraft",
+   "wiki": "Dawn (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA orbiter mission to asteroid Vesta and dwarf planet Ceres (2007–2018)",
+   "takma": [
+    "Dawn"
+   ]
+  },
+  {
+   "ad": "MESSENGER",
+   "wiki": "MESSENGER",
+   "kategori": "gorev",
+   "tanim": "NASA mission to Mercury (2004–2015)"
+  },
+  {
+   "ad": "BepiColombo",
+   "wiki": "BepiColombo",
+   "kategori": "gorev",
+   "tanim": "ESA/JAXA mission to study Mercury in orbit (since 2018)"
+  },
+  {
+   "ad": "Magellan Spacecraft",
+   "wiki": "Magellan (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA orbiter mission to Venus (1989–1994)",
+   "takma": [
+    "Magellan"
+   ],
+   "grup": "venus"
+  },
+  {
+   "ad": "Akatsuki",
+   "wiki": "Akatsuki (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "Japanese orbiter mission to Venus (2010–2024)",
+   "grup": "venus"
+  },
+  {
+   "ad": "International Space Station",
+   "wiki": "International Space Station",
+   "kategori": "gorev",
+   "tanim": "Modular space station in low Earth orbit",
+   "takma": [
+    "ISS"
+   ]
+  },
+  {
+   "ad": "Mir",
+   "wiki": "Mir",
+   "kategori": "gorev",
+   "tanim": "Soviet/Russian space station (1986–2001)"
+  },
+  {
+   "ad": "Skylab",
+   "wiki": "Skylab",
+   "kategori": "gorev",
+   "tanim": "First space station launched and operated by NASA (1973–1979)"
+  },
+  {
+   "ad": "Tiangong Space Station",
+   "wiki": "Tiangong space station",
+   "kategori": "gorev",
+   "tanim": "Chinese modular space station (since 2021)",
+   "takma": [
+    "Tiangong"
+   ]
+  },
+  {
+   "ad": "Saturn V",
+   "wiki": "Saturn V",
+   "kategori": "gorev",
+   "tanim": "American super heavy-lift expendable rocket",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Space Launch System",
+   "wiki": "Space Launch System",
+   "kategori": "gorev",
+   "tanim": "NASA super heavy-lift expendable rocket used in the Artemis program",
+   "grup": "artemis"
+  },
+  {
+   "ad": "Artemis I",
+   "wiki": "Artemis I",
+   "kategori": "gorev",
+   "tanim": "2022 uncrewed Moon-orbiting NASA mission",
+   "grup": "artemis"
+  },
+  {
+   "ad": "Artemis II",
+   "wiki": "Artemis II",
+   "kategori": "gorev",
+   "tanim": "2026 crewed flyby of the Moon",
+   "grup": "artemis"
+  },
+  {
+   "ad": "Lunar Reconnaissance Orbiter",
+   "wiki": "Lunar Reconnaissance Orbiter",
+   "kategori": "gorev",
+   "tanim": "NASA robotic spacecraft orbiting the moon"
+  },
+  {
+   "ad": "LCROSS",
+   "wiki": "LCROSS",
+   "kategori": "gorev",
+   "tanim": "Lunar Impactor"
+  },
+  {
+   "ad": "Europa Clipper",
+   "wiki": "Europa Clipper",
+   "kategori": "gorev",
+   "tanim": "NASA space mission to Jupiter and Europa"
+  },
+  {
+   "ad": "JUICE",
+   "wiki": "Jupiter Icy Moons Explorer",
+   "kategori": "gorev",
+   "tanim": "European mission to study Jupiter and its moons since 2023",
+   "takma": [
+    "Jupiter Icy Moons Explorer"
+   ]
+  },
+  {
+   "ad": "Lucy Spacecraft",
+   "wiki": "Lucy (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA mission to fly by eight asteroids",
+   "takma": [
+    "Lucy mission",
+    "Lucy"
+   ]
+  },
+  {
+   "ad": "Psyche Spacecraft",
+   "wiki": "Psyche (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "Reconnaissance NASA mission of the main belt asteroid 16 Psyche",
+   "takma": [
+    "Psyche mission",
+    "Psyche"
+   ],
+   "grup": "psyche"
+  },
+  {
+   "ad": "Dragonfly",
+   "wiki": "Dragonfly (Titan space probe)",
+   "kategori": "gorev",
+   "tanim": "Future NASA mission to Titan",
+   "takma": [
+    "Dragonfly mission"
+   ],
+   "grup": "titan"
+  },
+  {
+   "ad": "Event Horizon Telescope",
+   "wiki": "Event Horizon Telescope",
+   "kategori": "gorev",
+   "tanim": "Global radio telescope array"
+  },
+  {
+   "ad": "LIGO",
+   "wiki": "LIGO",
+   "kategori": "gorev",
+   "tanim": "Gravitational wave observatory site"
+  },
+  {
+   "ad": "Arecibo Telescope",
+   "wiki": "Arecibo Telescope",
+   "kategori": "gorev",
+   "tanim": "Former radio telescope in Puerto Rico, United States",
+   "takma": [
+    "Arecibo Observatory"
+   ]
+  },
+  {
+   "ad": "FAST Telescope",
+   "wiki": "Five-hundred-meter Aperture Spherical Telescope",
+   "kategori": "gorev",
+   "tanim": "Radio telescope in Guizhou, China",
+   "takma": [
+    "Five-hundred-meter Aperture Spherical Telescope"
+   ]
+  },
+  {
+   "ad": "Very Large Telescope",
+   "wiki": "Very Large Telescope",
+   "kategori": "gorev",
+   "tanim": "Telescope in the Atacama Desert, Chile"
+  },
+  {
+   "ad": "Extremely Large Telescope",
+   "wiki": "Extremely Large Telescope",
+   "kategori": "gorev",
+   "tanim": "Major astronomical facility in Chile"
+  },
+  {
+   "ad": "ALMA",
+   "wiki": "Atacama Large Millimeter Array",
+   "kategori": "gorev",
+   "tanim": "66-telescope radio observatory in Chile",
+   "takma": [
+    "Atacama Large Millimeter Array"
+   ]
+  },
+  {
+   "ad": "Square Kilometre Array",
+   "wiki": "Square Kilometre Array",
+   "kategori": "gorev",
+   "tanim": "International radio telescope project"
+  },
+  {
+   "ad": "Vera C. Rubin Observatory",
+   "wiki": "Vera C. Rubin Observatory",
+   "kategori": "gorev",
+   "tanim": "Astronomical observatory in Chile",
+   "takma": [
+    "Rubin Observatory"
+   ]
+  },
+  {
+   "ad": "Keck Observatory",
+   "wiki": "W. M. Keck Observatory",
+   "kategori": "gorev",
+   "tanim": "Astronomical observatory in Hawaii",
+   "takma": [
+    "W. M. Keck Observatory"
+   ]
+  },
+  {
+   "ad": "Gran Telescopio Canarias",
+   "wiki": "Gran Telescopio Canarias",
+   "kategori": "gorev",
+   "tanim": "Optical telescope on La Palma, Spain"
+  },
+  {
+   "ad": "Planck Spacecraft",
+   "wiki": "Planck (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "ESA space observatory (2009–2013)",
+   "takma": [
+    "Planck"
+   ]
+  },
+  {
+   "ad": "WMAP",
+   "wiki": "Wilkinson Microwave Anisotropy Probe",
+   "kategori": "gorev",
+   "tanim": "NASA satellite of the Explorer program (2001–2010)",
+   "takma": [
+    "Wilkinson Microwave Anisotropy Probe"
+   ]
+  },
+  {
+   "ad": "Fermi Gamma-ray Space Telescope",
+   "wiki": "Fermi Gamma-ray Space Telescope",
+   "kategori": "gorev",
+   "tanim": "Space telescope for gamma-ray astronomy launched in 2008"
+  },
+  {
+   "ad": "IceCube Neutrino Observatory",
+   "wiki": "IceCube Neutrino Observatory",
+   "kategori": "gorev",
+   "tanim": "Neutrino detector at the South Pole",
+   "takma": [
+    "IceCube"
+   ]
+  },
+  {
+   "ad": "Voyager Golden Record",
+   "wiki": "Voyager Golden Record",
+   "kategori": "gorev",
+   "tanim": "Two phonograph records aboard NASA's Voyager spacecraft",
+   "takma": [
+    "Golden Record"
+   ],
+   "grup": "voyager"
+  },
+  {
+   "ad": "Pioneer Plaque",
+   "wiki": "Pioneer plaque",
+   "kategori": "gorev",
+   "tanim": "Plaques on the Pioneer 10 and 11 space probes with pictorial messages about humanity"
+  },
+  {
+   "ad": "Pale Blue Dot",
+   "wiki": "Pale Blue Dot",
+   "kategori": "gorev",
+   "tanim": "Photograph of Earth by Voyager 1",
+   "grup": "voyager"
+  },
+  {
+   "ad": "Earthrise",
+   "wiki": "Earthrise",
+   "kategori": "gorev",
+   "tanim": "1968 photograph of Earth from lunar orbit",
+   "grup": "apollo"
+  },
+  {
+   "ad": "The Blue Marble",
+   "wiki": "The Blue Marble",
+   "kategori": "gorev",
+   "tanim": "Photograph of Earth taken by Apollo 17 crew",
+   "takma": [
+    "Blue Marble"
+   ],
+   "grup": "apollo"
+  },
+  {
+   "ad": "SOHO",
+   "wiki": "Solar and Heliospheric Observatory",
+   "kategori": "gorev",
+   "tanim": "European space observatory",
+   "takma": [
+    "Solar and Heliospheric Observatory"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "Ulysses",
+   "wiki": "Ulysses (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA/ESA solar probe (1990–2009)"
+  },
+  {
+   "ad": "Lunokhod 1",
+   "wiki": "Lunokhod 1",
+   "kategori": "gorev",
+   "tanim": "Soviet lunar rover; first rover to operate on the Moon"
+  },
+  {
+   "ad": "Tianwen-1",
+   "wiki": "Tianwen-1",
+   "kategori": "gorev",
+   "tanim": "2020 Interplanetary mission by China to place an orbiter, lander, and rover on Mars"
+  },
+  {
+   "ad": "Hope Mars Probe",
+   "wiki": "Emirates Mars Mission",
+   "kategori": "gorev",
+   "tanim": "Space exploration probe mission to Mars",
+   "takma": [
+    "Emirates Mars Mission"
+   ]
+  },
+  {
+   "ad": "Mars Orbiter Mission",
+   "wiki": "Mars Orbiter Mission",
+   "kategori": "gorev",
+   "tanim": "Indian orbiter mission to Mars (2013–2022)",
+   "takma": [
+    "Mangalyaan"
+   ]
+  },
+  {
+   "ad": "SPHEREx",
+   "wiki": "SPHEREx",
+   "kategori": "gorev",
+   "tanim": "NASA near-infrared space observatory"
+  },
+  {
+   "ad": "Nancy Grace Roman Space Telescope",
+   "wiki": "Nancy Grace Roman Space Telescope",
+   "kategori": "gorev",
+   "tanim": "NASA infrared space telescope launched in 2026",
+   "takma": [
+    "Roman Space Telescope"
+   ]
+  },
+  {
+   "ad": "Giant Magellan Telescope",
+   "wiki": "Giant Magellan Telescope",
+   "kategori": "gorev",
+   "tanim": "Telescope under construction in Chile"
+  },
+  {
+   "ad": "Thirty Meter Telescope",
+   "wiki": "Thirty Meter Telescope",
+   "kategori": "gorev",
+   "tanim": "Future observatory in the United States"
+  },
+  {
+   "ad": "Compton Gamma Ray Observatory",
+   "wiki": "Compton Gamma Ray Observatory",
+   "kategori": "gorev",
+   "tanim": "NASA space observatory designed to detect X-rays and gamma rays (1991–2000)"
+  },
+  {
+   "ad": "Venera 9",
+   "wiki": "Venera 9",
+   "kategori": "gorev",
+   "tanim": "1975 Soviet uncrewed space mission to Venus",
+   "grup": "venera"
+  },
+  {
+   "ad": "Vega program",
+   "wiki": "Vega program",
+   "kategori": "gorev",
+   "tanim": "1985 Soviet space program with the first balloon flight on Venus"
+  },
+  {
+   "ad": "Giotto",
+   "wiki": "Giotto (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "European mission to comets Halley and Grigg–Skjellerup (1985–1992)"
+  },
+  {
+   "ad": "Luna 2",
+   "wiki": "Luna 2",
+   "kategori": "gorev",
+   "tanim": "1959 Soviet uncrewed space mission to impact the surface of the Moon"
+  },
+  {
+   "ad": "Luna 3",
+   "wiki": "Luna 3",
+   "kategori": "gorev",
+   "tanim": "Soviet lunar probe launched in 1959"
+  },
+  {
+   "ad": "Apollo 15",
+   "wiki": "Apollo 15",
+   "kategori": "gorev",
+   "tanim": "Fourth crewed Moon landing",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Lunar Roving Vehicle",
+   "wiki": "Lunar Roving Vehicle",
+   "kategori": "gorev",
+   "tanim": "Vehicle driven by astronauts on the Moon (1971–1972)",
+   "grup": "apollo"
+  },
+  {
+   "ad": "Surveyor 3",
+   "wiki": "Surveyor 3",
+   "kategori": "gorev",
+   "tanim": "NASA lunar lander"
+  },
+  {
+   "ad": "Mars Science Laboratory",
+   "wiki": "Mars Science Laboratory",
+   "kategori": "gorev",
+   "tanim": "Robotic mission that deployed the ''Curiosity'' rover to Mars in 2012"
+  },
+  {
+   "ad": "Mars Express",
+   "wiki": "Mars Express",
+   "kategori": "gorev",
+   "tanim": "European orbiter mission to Mars (2003–present)"
+  },
+  {
+   "ad": "Venus Express",
+   "wiki": "Venus Express",
+   "kategori": "gorev",
+   "tanim": "European orbiter mission to Venus (2005–2015)",
+   "grup": "venus"
+  },
+  {
+   "ad": "Kaguya",
+   "wiki": "SELENE",
+   "kategori": "gorev",
+   "tanim": "Japanese lunar orbiter spacecraft",
+   "takma": [
+    "SELENE"
+   ]
+  },
+  {
+   "ad": "Chandrayaan-1",
+   "wiki": "Chandrayaan-1",
+   "kategori": "gorev",
+   "tanim": "Indian lunar mission (2008–2009)"
+  },
+  {
+   "ad": "Space Shuttle",
+   "wiki": "Space Shuttle",
+   "kategori": "gorev",
+   "tanim": "Partially reusable launch system and space plane"
+  },
+  {
+   "ad": "Salyut 1",
+   "wiki": "Salyut 1",
+   "kategori": "gorev",
+   "tanim": "Soviet space station (1971)"
+  },
+  {
+   "ad": "Explorer 1",
+   "wiki": "Explorer 1",
+   "kategori": "gorev",
+   "tanim": "First satellite launched by the United States (1958)"
+  },
+  {
+   "ad": "Laika",
+   "wiki": "Laika",
+   "kategori": "gorev",
+   "tanim": "Soviet dog, first animal to orbit Earth (c. 1954–1957)"
+  },
+  {
+   "ad": "Genesis Spacecraft",
+   "wiki": "Genesis (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "NASA sample return probe (2001–2004)",
+   "takma": [
+    "Genesis"
+   ]
+  },
+  {
+   "ad": "Deep Space 1",
+   "wiki": "Deep Space 1",
+   "kategori": "gorev",
+   "tanim": "NASA flyby mission to asteroid Braille and Comet Borrelly (1998–2001)"
+  },
+  {
+   "ad": "IKAROS",
+   "wiki": "IKAROS",
+   "kategori": "gorev",
+   "tanim": "First interplanetary solar sail spacecraft"
+  },
+  {
+   "ad": "LightSail",
+   "wiki": "LightSail",
+   "kategori": "gorev",
+   "tanim": "LEO solar sailing demo project"
+  },
+  {
+   "ad": "Herschel Space Observatory",
+   "wiki": "Herschel Space Observatory",
+   "kategori": "gorev",
+   "tanim": "ESA space telescope (2009–2013)"
+  },
+  {
+   "ad": "XMM-Newton",
+   "wiki": "XMM-Newton",
+   "kategori": "gorev",
+   "tanim": "X-ray space observatory"
+  },
+  {
+   "ad": "NuSTAR",
+   "wiki": "NuSTAR",
+   "kategori": "gorev",
+   "tanim": "NASA X-ray space telescope of the Explorer program"
+  },
+  {
+   "ad": "Swift Observatory",
+   "wiki": "Neil Gehrels Swift Observatory",
+   "kategori": "gorev",
+   "tanim": "NASA satellite of the Explorer program",
+   "takma": [
+    "Neil Gehrels Swift Observatory"
+   ]
+  },
+  {
+   "ad": "IXPE",
+   "wiki": "IXPE",
+   "kategori": "gorev",
+   "tanim": "NASA satellite of the Explorer program",
+   "takma": [
+    "Imaging X-ray Polarimetry Explorer"
+   ]
+  },
+  {
+   "ad": "XRISM",
+   "wiki": "X-Ray Imaging and Spectroscopy Mission",
+   "kategori": "gorev",
+   "tanim": "Japanese space observatory (2023–Present)",
+   "takma": [
+    "X-Ray Imaging and Spectroscopy Mission"
+   ]
+  },
+  {
+   "ad": "CHEOPS",
+   "wiki": "CHEOPS",
+   "kategori": "gorev",
+   "tanim": "European optical space telescope launched in 2019"
+  },
+  {
+   "ad": "PLATO",
+   "wiki": "PLATO (spacecraft)",
+   "kategori": "gorev",
+   "tanim": "European space telescope to detect exoplanets"
+  },
+  {
+   "ad": "Aditya-L1",
+   "wiki": "Aditya-L1",
+   "kategori": "gorev",
+   "tanim": "India's first solar observation mission",
+   "grup": "sun"
+  },
+  {
+   "ad": "Hinode",
+   "wiki": "Hinode (satellite)",
+   "kategori": "gorev",
+   "tanim": "Japanese satellite",
+   "grup": "sun"
+  },
+  {
+   "ad": "Solar Dynamics Observatory",
+   "wiki": "Solar Dynamics Observatory",
+   "kategori": "gorev",
+   "tanim": "NASA mission, launched in 2010 to GSO",
+   "grup": "sun"
+  },
+  {
+   "ad": "Inouye Solar Telescope",
+   "wiki": "Daniel K. Inouye Solar Telescope",
+   "kategori": "gorev",
+   "tanim": "Scientific facility at Haleakala Observatory in Hawaii, US",
+   "takma": [
+    "Daniel K. Inouye Solar Telescope"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "Green Bank Telescope",
+   "wiki": "Green Bank Telescope",
+   "kategori": "gorev",
+   "tanim": "Radio telescope in Green Bank, WV, US"
+  },
+  {
+   "ad": "Very Large Array",
+   "wiki": "Very Large Array",
+   "kategori": "gorev",
+   "tanim": "Radio astronomy observatory in New Mexico, US"
+  },
+  {
+   "ad": "MeerKAT",
+   "wiki": "MeerKAT",
+   "kategori": "gorev",
+   "tanim": "64-antenna radio telescope in South Africa"
+  },
+  {
+   "ad": "Subaru Telescope",
+   "wiki": "Subaru Telescope",
+   "kategori": "gorev",
+   "tanim": "Japanese telescope and observatory"
+  },
+  {
+   "ad": "Supernova 1987A",
+   "wiki": "SN 1987A",
+   "kategori": "olay",
+   "tanim": "1987 supernova event in the constellation Dorado",
+   "takma": [
+    "SN 1987A"
+   ]
+  },
+  {
+   "ad": "Supernova of 1006",
+   "wiki": "SN 1006",
+   "kategori": "olay",
+   "tanim": "Supernova observed from Earth in 1006",
+   "takma": [
+    "SN 1006"
+   ]
+  },
+  {
+   "ad": "Tunguska Event",
+   "wiki": "Tunguska event",
+   "kategori": "olay",
+   "tanim": "1908 air burst explosion in Siberia, Russia",
+   "takma": [
+    "Tunguska"
+   ]
+  },
+  {
+   "ad": "Chelyabinsk Meteor",
+   "wiki": "Chelyabinsk meteor",
+   "kategori": "olay",
+   "tanim": "Near-Earth asteroid that fell over Russia in 2013",
+   "takma": [
+    "Chelyabinsk"
+   ]
+  },
+  {
+   "ad": "Carrington Event",
+   "wiki": "Carrington Event",
+   "kategori": "olay",
+   "tanim": "Geomagnetic storm in 1859",
+   "grup": "sun"
+  },
+  {
+   "ad": "GW150914",
+   "wiki": "First observation of gravitational waves",
+   "kategori": "olay",
+   "tanim": "2015 detection made by LIGO interferometers",
+   "takma": [
+    "first gravitational wave",
+    "First observation of gravitational waves"
+   ]
+  },
+  {
+   "ad": "GW170817",
+   "wiki": "GW170817",
+   "kategori": "olay",
+   "tanim": "Gravitational-wave signal detected in 2017"
+  },
+  {
+   "ad": "GRB 221009A",
+   "wiki": "GRB 221009A",
+   "kategori": "olay",
+   "tanim": "Record-breaking gamma-ray burst",
+   "takma": [
+    "BOAT gamma-ray burst"
+   ]
+  },
+  {
+   "ad": "GRB 080319B",
+   "wiki": "GRB 080319B",
+   "kategori": "olay",
+   "tanim": "Gamma-ray burst in the constellation Boötes"
+  },
+  {
+   "ad": "The Cow (AT2018cow)",
+   "wiki": "SN 2018cow",
+   "kategori": "olay",
+   "tanim": "Supernova event of June 2018 in the constellation Hercules",
+   "takma": [
+    "SN 2018cow",
+    "AT2018cow"
+   ]
+  },
+  {
+   "ad": "ASASSN-15lh",
+   "wiki": "ASASSN-15lh",
+   "kategori": "olay",
+   "tanim": "2015 hypernova event in the constellation Indus"
+  },
+  {
+   "ad": "SN 2006gy",
+   "wiki": "SN 2006gy",
+   "kategori": "olay",
+   "tanim": "2006 hypernova in constellation Perseus"
+  },
+  {
+   "ad": "Fast Radio Bursts",
+   "wiki": "Fast radio burst",
+   "kategori": "kavram",
+   "tanim": "Astronomical high energy transient pulse",
+   "takma": [
+    "fast radio burst",
+    "FRB"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Wow! Signal",
+   "wiki": "Wow! signal",
+   "kategori": "olay",
+   "tanim": "1977 radio signal detected as part of SETI"
+  },
+  {
+   "ad": "May 2024 Solar Storm",
+   "wiki": "May 2024 solar storms",
+   "kategori": "olay",
+   "tanim": "Series of intense solar storms in 2024",
+   "takma": [
+    "May 2024 solar storms"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "Swift J1644+57",
+   "wiki": "Swift J1644+57",
+   "kategori": "olay",
+   "tanim": "Tidal disruption event in the constellation Draco"
+  },
+  {
+   "ad": "AT2021lwx",
+   "wiki": "AT 2021lwx",
+   "kategori": "olay",
+   "tanim": "Astronomical event",
+   "takma": [
+    "AT 2021lwx"
+   ]
+  },
+  {
+   "ad": "Oh-My-God Particle",
+   "wiki": "Oh-My-God particle",
+   "kategori": "olay",
+   "tanim": "Ultra-high-energy cosmic ray detected in 1991"
+  },
+  {
+   "ad": "Arecibo Message",
+   "wiki": "Arecibo message",
+   "kategori": "olay",
+   "tanim": "Radio message sent into space in 1974"
+  },
+  {
+   "ad": "2017 Great American Eclipse",
+   "wiki": "Solar eclipse of August 21, 2017",
+   "kategori": "olay",
+   "tanim": "Total eclipse visible from the mainland US",
+   "takma": [
+    "Solar eclipse of August 21, 2017"
+   ]
+  },
+  {
+   "ad": "Transit of Venus",
+   "wiki": "Transit of Venus",
+   "kategori": "olay",
+   "tanim": "Astronomical transit of Venus across the Sun",
+   "grup": "venus"
+  },
+  {
+   "ad": "GW190521",
+   "wiki": "GW190521",
+   "kategori": "olay",
+   "tanim": "Gravitational-wave observation"
+  },
+  {
+   "ad": "SN 2023ixf",
+   "wiki": "SN 2023ixf",
+   "kategori": "olay",
+   "tanim": "Supernova in the Pinwheel Galaxy"
+  },
+  {
+   "ad": "GRB 130427A",
+   "wiki": "GRB 130427A",
+   "kategori": "olay",
+   "tanim": "Gamma-ray burst"
+  },
+  {
+   "ad": "Bastille Day solar storm",
+   "wiki": "Bastille Day solar storm",
+   "kategori": "olay",
+   "tanim": "Solar storm on 14–16 July 2000",
+   "grup": "sun"
+  },
+  {
+   "ad": "Solar storm of August 1972",
+   "wiki": "August 1972 solar storms",
+   "kategori": "olay",
+   "tanim": "Solar storms during solar cycle 20",
+   "takma": [
+    "August 1972 solar storms"
+   ],
+   "grup": "sun"
+  },
+  {
+   "ad": "July 2012 solar storm",
+   "wiki": "July 2012 solar storm",
+   "kategori": "olay",
+   "tanim": "Notable coronal mass ejection",
+   "grup": "sun"
+  },
+  {
+   "ad": "SN 2014J",
+   "wiki": "SN 2014J",
+   "kategori": "olay",
+   "tanim": "Supernova in Messier 82"
+  },
+  {
+   "ad": "iPTF14hls",
+   "wiki": "IPTF14hls",
+   "kategori": "olay",
+   "tanim": "Supernova star in SDSS J092034.44+504148.7"
+  },
+  {
+   "ad": "SN 1885A",
+   "wiki": "SN 1885A",
+   "kategori": "olay",
+   "tanim": "1885 supernova in the Andromeda Galaxy"
+  },
+  {
+   "ad": "Cassini Grand Finale",
+   "wiki": "Cassini retirement",
+   "kategori": "olay",
+   "tanim": "Retirement of NASA's Cassini spacecraft on 15 September 2017",
+   "takma": [
+    "Cassini retirement"
+   ]
+  },
+  {
+   "ad": "Peekskill meteorite",
+   "wiki": "Peekskill meteorite",
+   "kategori": "olay",
+   "tanim": "Meteorite which landed in Peekskill, New York, United States in 1992"
+  },
+  {
+   "ad": "Sikhote-Alin Meteorite",
+   "wiki": "Sikhote-Alin meteorite",
+   "kategori": "olay",
+   "tanim": "1947 meteorite impact in southeastern Russia"
+  },
+  {
+   "ad": "Hoba Meteorite",
+   "wiki": "Hoba meteorite",
+   "kategori": "olay",
+   "tanim": "Largest known intact meteorite"
+  },
+  {
+   "ad": "Allan Hills 84001",
+   "wiki": "Allan Hills 84001",
+   "kategori": "olay",
+   "tanim": "Martian meteorite discovered in Antarctica in 1984",
+   "takma": [
+    "ALH84001"
+   ]
+  },
+  {
+   "ad": "Murchison Meteorite",
+   "wiki": "Murchison meteorite",
+   "kategori": "olay",
+   "tanim": "Meteorite found in Victoria, Australia"
+  },
+  {
+   "ad": "Perseids",
+   "wiki": "Perseids",
+   "kategori": "olay",
+   "tanim": "Prolific meteor shower associated with the comet Swift-Tuttle"
+  },
+  {
+   "ad": "Leonids",
+   "wiki": "Leonids",
+   "kategori": "olay",
+   "tanim": "Meteor shower associated with the comet Tempel–Tuttle"
+  },
+  {
+   "ad": "Geminids",
+   "wiki": "Geminids",
+   "kategori": "olay",
+   "tanim": "Meteor shower"
+  },
+  {
+   "ad": "Great Comet of 1882",
+   "wiki": "Great Comet of 1882",
+   "kategori": "olay",
+   "tanim": "Kreutz sungrazer comet"
+  },
+  {
+   "ad": "Great Comet of 1811",
+   "wiki": "Great Comet of 1811",
+   "kategori": "olay",
+   "tanim": "Non-periodic comet"
+  },
+  {
+   "ad": "GRB 090423",
+   "wiki": "GRB 090423",
+   "kategori": "olay",
+   "tanim": "Very distant gamma-ray burst detected in 2009"
+  },
+  {
+   "ad": "GRB 190114C",
+   "wiki": "GRB 190114C",
+   "kategori": "olay",
+   "tanim": "Notable high energy gamma ray burst explosion"
+  },
+  {
+   "ad": "GW190814",
+   "wiki": "GW190814",
+   "kategori": "olay",
+   "tanim": "Gravitational wave of a \"mass gap\" collision"
+  },
+  {
+   "ad": "Brown Dwarfs",
+   "wiki": "Brown dwarf",
+   "kategori": "kavram",
+   "tanim": "Substellar object",
+   "takma": [
+    "brown dwarfs",
+    "Brown dwarf"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Red Dwarfs",
+   "wiki": "Red dwarf",
+   "kategori": "kavram",
+   "tanim": "Dim, low mass stars on the main sequence",
+   "takma": [
+    "red dwarfs",
+    "Red dwarf"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Supernovae",
+   "wiki": "Supernova",
+   "kategori": "kavram",
+   "tanim": "Astrophysical phenomenon",
+   "takma": [
+    "supernovas",
+    "Supernova"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Kilonovae",
+   "wiki": "Kilonova",
+   "kategori": "kavram",
+   "tanim": "Aftermath of a neutron star merger",
+   "takma": [
+    "Kilonova"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Gamma-Ray Bursts",
+   "wiki": "Gamma-ray burst",
+   "kategori": "kavram",
+   "tanim": "Flash of gamma rays from a distant galaxy",
+   "takma": [
+    "gamma-ray bursts",
+    "gamma ray burst",
+    "Gamma-ray burst"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Gravitational Waves",
+   "wiki": "Gravitational wave",
+   "kategori": "kavram",
+   "tanim": "Aspect of relativity in physics",
+   "takma": [
+    "gravitational waves",
+    "Gravitational wave"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Big Bang",
+   "wiki": "Big Bang",
+   "kategori": "kavram",
+   "tanim": "Physical theory of the cosmos",
+   "genel": true
+  },
+  {
+   "ad": "Expansion of the Universe",
+   "wiki": "Hubble's law",
+   "kategori": "kavram",
+   "tanim": "Observation in physical cosmology",
+   "takma": [
+    "Hubble's law"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Light-Year",
+   "wiki": "Light-year",
+   "kategori": "kavram",
+   "tanim": "Distance that light travels in one year",
+   "genel": true
+  },
+  {
+   "ad": "Lagrange Points",
+   "wiki": "Lagrange point",
+   "kategori": "kavram",
+   "tanim": "Equilibrium points near two orbiting bodies",
+   "takma": [
+    "Lagrange point"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Roche Limit",
+   "wiki": "Roche limit",
+   "kategori": "kavram",
+   "tanim": "Orbital radius at which a satellite might break up due to gravitational force",
+   "genel": true
+  },
+  {
+   "ad": "Tidal Locking",
+   "wiki": "Tidal locking",
+   "kategori": "kavram",
+   "tanim": "Situation in which an astronomical object's orbital period matches its rotational period",
+   "takma": [
+    "tidally locked"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Cryovolcanoes",
+   "wiki": "Cryovolcano",
+   "kategori": "kavram",
+   "tanim": "Volcano that erupts gases and volatile material",
+   "takma": [
+    "ice volcano",
+    "Cryovolcano"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Zodiacal Light",
+   "wiki": "Zodiacal light",
+   "kategori": "kavram",
+   "tanim": "Faint solar glow caused by interplanetary dust at sunset and sunrise",
+   "genel": true
+  },
+  {
+   "ad": "Wolf-Rayet Stars",
+   "wiki": "Wolf–Rayet star",
+   "kategori": "kavram",
+   "tanim": "Heterogeneous class of stars with unusual spectra",
+   "takma": [
+    "Wolf-Rayet",
+    "Wolf–Rayet star"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Cepheid Variables",
+   "wiki": "Cepheid variable",
+   "kategori": "kavram",
+   "tanim": "Type of variable star that pulsates radially",
+   "takma": [
+    "Cepheid",
+    "Cepheid variable"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Protoplanetary Disks",
+   "wiki": "Protoplanetary disk",
+   "kategori": "kavram",
+   "tanim": "Gas and dust surrounding a newly formed star",
+   "takma": [
+    "Protoplanetary disk"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Cosmic Rays",
+   "wiki": "Cosmic ray",
+   "kategori": "kavram",
+   "tanim": "High-energy particle, mainly originating outside the Solar System",
+   "takma": [
+    "cosmic rays",
+    "Cosmic ray"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Space Debris",
+   "wiki": "Space debris",
+   "kategori": "kavram",
+   "tanim": "Pollution around Earth by defunct artificial objects",
+   "takma": [
+    "space junk"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Olbers' Paradox",
+   "wiki": "Olbers' paradox",
+   "kategori": "kavram",
+   "tanim": "Argument in astrophysics against the theory of an unchanging universe",
+   "takma": [
+    "Olbers paradox",
+    "Olbers's paradox"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Solar Eclipses",
+   "wiki": "Solar eclipse",
+   "kategori": "kavram",
+   "tanim": "Event wherein the Sun is obscured by the Moon",
+   "takma": [
+    "Solar eclipse"
+   ],
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Lunar Eclipses",
+   "wiki": "Lunar eclipse",
+   "kategori": "kavram",
+   "tanim": "Natural phenomenon wherein the Earth casts a shadow on the Moon",
+   "takma": [
+    "Lunar eclipse"
+   ],
+   "grup": "moon",
+   "genel": true
+  },
+  {
+   "ad": "Red Giants",
+   "wiki": "Red giant",
+   "kategori": "kavram",
+   "tanim": "Type of large cool star",
+   "takma": [
+    "Red giant"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Hypergiants",
+   "wiki": "Hypergiant",
+   "kategori": "kavram",
+   "tanim": "Rare star with tremendous luminosity and high rates of mass loss by stellar winds",
+   "takma": [
+    "Hypergiant"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Blue Stragglers",
+   "wiki": "Blue straggler",
+   "kategori": "kavram",
+   "tanim": "Main sequence star that is more luminous and bluer than expected",
+   "takma": [
+    "Blue straggler"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Stellar nucleosynthesis",
+   "wiki": "Stellar nucleosynthesis",
+   "kategori": "kavram",
+   "tanim": "Creation of chemical elements within stars",
+   "genel": true
+  },
+  {
+   "ad": "Chandrasekhar Limit",
+   "wiki": "Chandrasekhar limit",
+   "kategori": "kavram",
+   "tanim": "Maximum mass of a stable white dwarf star",
+   "genel": true
+  },
+  {
+   "ad": "Escape Velocity",
+   "wiki": "Escape velocity",
+   "kategori": "kavram",
+   "tanim": "Concept in celestial mechanics",
+   "genel": true
+  },
+  {
+   "ad": "Speed of Light",
+   "wiki": "Speed of light",
+   "kategori": "kavram",
+   "tanim": "Speed of electromagnetic waves",
+   "genel": true
+  },
+  {
+   "ad": "Absolute zero",
+   "wiki": "Absolute zero",
+   "kategori": "kavram",
+   "tanim": "Lowest theoretical temperature",
+   "genel": true
+  },
+  {
+   "ad": "Habitable Zone",
+   "wiki": "Habitable zone",
+   "kategori": "kavram",
+   "tanim": "Orbits where planets may have liquid surface water",
+   "takma": [
+    "Goldilocks zone",
+    "Circumstellar habitable zone"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Type Ia Supernovae",
+   "wiki": "Type Ia supernova",
+   "kategori": "kavram",
+   "tanim": "Type of supernova in binary systems",
+   "takma": [
+    "Type Ia supernova"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Stellar Black Holes",
+   "wiki": "Stellar black hole",
+   "kategori": "kavram",
+   "tanim": "Black hole formed by a collapsed star",
+   "takma": [
+    "Stellar black hole"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Micrometeoroid",
+   "wiki": "Micrometeoroid",
+   "kategori": "kavram",
+   "tanim": "Meteoroid with a mass of less than one gram",
+   "genel": true
+  },
+  {
+   "ad": "Meteor Showers",
+   "wiki": "Meteor shower",
+   "kategori": "kavram",
+   "tanim": "Celestial event caused by streams of meteoroids entering Earth's atmosphere",
+   "takma": [
+    "Meteor shower"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Astronomical Unit",
+   "wiki": "Astronomical unit",
+   "kategori": "kavram",
+   "tanim": "Mean distance between Earth and the Sun",
+   "genel": true
+  },
+  {
+   "ad": "Cosmic Dust",
+   "wiki": "Cosmic dust",
+   "kategori": "kavram",
+   "tanim": "Dust floating in space",
+   "genel": true
+  },
+  {
+   "ad": "Interstellar Medium",
+   "wiki": "Interstellar medium",
+   "kategori": "kavram",
+   "tanim": "Matter and radiation in the space between the star systems in a galaxy",
+   "genel": true
+  },
+  {
+   "ad": "Galactic Year",
+   "wiki": "Galactic year",
+   "kategori": "kavram",
+   "tanim": "Unit of time",
+   "genel": true
+  },
+  {
+   "ad": "Solar Cycle",
+   "wiki": "Solar cycle",
+   "kategori": "kavram",
+   "tanim": "Periodic change in the Sun's activity",
+   "grup": "sun",
+   "genel": true
+  },
+  {
+   "ad": "Orbital Resonance",
+   "wiki": "Orbital resonance",
+   "kategori": "kavram",
+   "tanim": "Regular and periodic mutual gravitational influence of orbiting bodies",
+   "genel": true
+  },
+  {
+   "ad": "Neutrino",
+   "wiki": "Neutrino",
+   "kategori": "kavram",
+   "tanim": "Elementary particle with extremely low mass",
+   "genel": true
+  },
+  {
+   "ad": "Ocean Worlds",
+   "wiki": "Ocean world",
+   "kategori": "kavram",
+   "tanim": "Planet containing a significant amount of water or other liquid",
+   "takma": [
+    "Ocean world"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Ice Giants",
+   "wiki": "Ice giant",
+   "kategori": "kavram",
+   "tanim": "Type of giant planet",
+   "takma": [
+    "Ice giant"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Gas Giants",
+   "wiki": "Gas giant",
+   "kategori": "kavram",
+   "tanim": "Giant planet mostly made of light elements",
+   "takma": [
+    "Gas giant"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Trojan Asteroids",
+   "wiki": "Trojan (celestial body)",
+   "kategori": "kavram",
+   "tanim": "Objects sharing the orbit of a larger one",
+   "takma": [
+    "Trojan"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Diamond Rain",
+   "wiki": "Extraterrestrial diamonds",
+   "kategori": "kavram",
+   "tanim": "Diamonds formed outside of Earth",
+   "takma": [
+    "Extraterrestrial diamonds"
+   ],
+   "genel": true
+  },
+  {
+   "ad": "Great Oxidation Event",
+   "wiki": "Great Oxidation Event",
+   "kategori": "kavram",
+   "tanim": "Paleoproterozoic surge in atmospheric oxygen",
+   "genel": true
+  }
+ ]
+}

@@ -3,6 +3,24 @@ kalite_temizleyici.py — Bad Performer Auto-Private (Faz 7 + 25 Haz GÜVENLİK)
 
 7g+ eski + <50 izlenme + <2 beğeni olan public videoları PRIVATE'a alır.
 Sebep: YouTube algoritması düşük-performans oranı kanal puanını düşürür.
+  ↑ 19 Ara: BU GEREKÇE YANLIŞ — aşağıdaki "KURU MODDA KALIR" notuna bak.
+
+═══ 19 Ara — KURU MODDA KALIR. GERÇEK MODA ALMA. ═══
+Bu betiğin varlık gerekçesi ("düşük izlenen video kanal puanını düşürür") YouTube'un
+kendi açıklamalarıyla çelişiyor:
+  · YouTube Yardım (support.google.com/youtube/answer/16559651): tek bir videonun
+    düşük performansı kanalı genel olarak cezalandırmaz.
+  · YouTube (R. Ritchie, 28 Mar 2024): çok iyi bir nedenin yoksa video silme/gizleme;
+    gizlenen videoyla birlikte onu izleyen kitleyle bağ da gider.
+Yani gizleme yararsız, olası etkisi zararlı tarafta. Ölçüm (CosmoBytes): 19 Ara kuru
+koşusu (run 50472523975) 647 public videodan 136'sını (%21) "kriteri karşılıyor" buldu —
+gerçek modda kanalın beşte biri gizlenirdi. Bugüne dek gerçek modda gizlenen video YOK
+(temizleyici_log.json repoda hiç oluşmadı; son 100 koşunun 100'ü zamanlanmış kuru koşu).
+KORUMA: `--gercek` tek başına YETMEZ; ortamda KALITE_TEMIZLEYICI_EMRE_ONAYI=EVET
+yoksa betik kuru moda düşer ve bunu loga yazar. Bu değişken hiçbir workflow'da
+tanımlı DEĞİLDİR; cleanup_daily.yml'deki `onayla=true` girdisi de artık gerçek moda
+geçirmez. Gerçek mod yalnız Emre Bey'in açık kararıyla, bilerek, elle açılır.
+Düşük izlenmenin çaresi gizlemek değil, tutmayan videoyu üretmemektir.
 
 ═══ GÜVENLİK KATMANI (25 Haz, Emre talimatı "temelli çöz") ═══
 1) MAX_PER_RUN = 5  → tek çalıştırmada en fazla 5 video silinir, fazla aday varsa
@@ -107,6 +125,14 @@ def main() -> int:
 
     # ─── KURU/GERÇEK MOD ─────────────────────────────────────────
     kuru = not args.gercek
+    # 19 Ara KORUMA (gerekçe dosya başında): --gercek, ortamda açık onay yoksa
+    # kuru moda düşer. Geri alma (--geri-al) bundan etkilenmez — o public'e açar.
+    import os as _os
+    if args.gercek and _os.environ.get("KALITE_TEMIZLEYICI_EMRE_ONAYI", "") != "EVET":
+        log("⛔ --gercek istendi ama KALITE_TEMIZLEYICI_EMRE_ONAYI=EVET yok → KURU moda "
+            "düşüldü. (19 Ara: performans gerekçeli gizleme YouTube'un resmî açıklamasına "
+            "göre yararsız/zararlı tarafta; gerçek mod yalnız Emre Bey'in açık kararıyla.)")
+        kuru = True
     tavan = args.tavan
 
     yj_yolu = PANEL_KOK / "yuklemeler.json"
@@ -116,9 +142,11 @@ def main() -> int:
 
     log(f"=== Kalite temizleyici başladı (mod={'KURU' if kuru else 'GERÇEK'}, tavan={tavan}) ===")
 
+    # 19 Ara: yukleyici atlanan denetimi artık "DENETLENMEDI" yazıyor (dürüst kayıt);
+    # süzgeç yalnız "UYGUN" arasaydı yeni videolar bu (kuru) listeden sessizce düşerdi.
     aday_ids = [v["video_id"] for v in yj
-                if v.get("gizlilik") == "public"
-                and v.get("denetim_karari") == "UYGUN"]
+                if v.get("video_id") and v.get("gizlilik") == "public"
+                and v.get("denetim_karari") in ("UYGUN", "DENETLENMEDI")]
     log(f"Pipeline public video aday sayısı: {len(aday_ids)}")
     if not aday_ids:
         log("Aday yok"); return 0
@@ -154,15 +182,19 @@ def main() -> int:
 
     # ─── GÜVENLIK TAVAN ──────────────────────────────────────────
     if len(silinmeyecekler) > tavan:
-        log(f"⚠️  TAVAN AŞILDI ({len(silinmeyecekler)} > {tavan}) — sadece ilk {tavan} işlenecek")
-        log(f"⚠️  Tüm listeyi --tavan {len(silinmeyecekler)} ile yeniden çalıştır + onay ver")
+        # 19 Ara: "…--tavan N ile yeniden çalıştır + onay ver" daveti kaldırıldı
+        # (gerekçe dosya başında); artık yalnız kaç videonun listelendiği yazılır.
+        log(f"Liste kısaltıldı: kriteri karşılayan {len(silinmeyecekler)} videonun en az izlenen {tavan} tanesi gösteriliyor")
         silinmeyecekler = silinmeyecekler[:tavan]
 
     if kuru:
-        log("[KURU MOD] Aşağıdaki videolar GERÇEK çalıştırıldığında silinecek (henüz silinmedi):")
+        # 19 Ara: metin "silinecek / silmek için --gercek ekle" diyordu; her gün açılan
+        # issue zararlı işleme davet ediyordu. Artık yalnız düşük izlenenleri listeler.
+        log("[KURU MOD] 7 günden eski, düşük izlenen videolar (BİLGİ — hiçbirine dokunulmadı):")
         for v in silinmeyecekler:
             log(f"  [{v['yas_saat']:.0f}h] {v['izl']}izl {v['begeni']}👍 → {v['title']}")
-        log(f"=== KURU bitti — {len(silinmeyecekler)} video silinme adayı. Silmek için --gercek ekle. ===")
+        log(f"=== KURU bitti — {len(silinmeyecekler)} video listelendi. Gizleme ÖNERİLMEZ "
+            f"(dosya başındaki 19 Ara notu). ===")
         return 0
 
     # ─── GERÇEK SİLME ────────────────────────────────────────────

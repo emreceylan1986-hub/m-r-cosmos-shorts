@@ -12,6 +12,18 @@ seslendirici.py prompt'una feedback yaz.
 
 Kullanım:
     python retention_learner.py
+
+# 19 Ara 2026:
+#   · SÜRE VARSAYIMI DÜZELTİLDİ. Her video 30 sn sayılıyordu; "ilk_5sn_watch" alanı da aslında
+#     eğrinin 5. NOKTASIYDI (videonun %5'i ≈ 1,5 sn), 5. saniyesi değil. Artık gerçek süre
+#     videos.list(contentDetails) ile okunur (20 video = 1 kota birimi); okunamazsa 30 sn'ye düşer
+#     ve kayıtta "sure_kaynagi": "varsayim" yazar.
+#   · GİRİŞ TUTMA ölçüleri eklendi: 3. ve 5. saniyede izleyicinin kaçı duruyor + kanal medyanı.
+#     Shorts'ta kaydırıp geçme kararı ilk saniyelerde verilir; drop-off saniyesinden daha
+#     doğrudan bir "kanca çalışıyor mu" ölçüsüdür.
+#   · DİKKAT (teşhis): retention_feedback.json'ı OKUYAN KOD YOK ("seslendirici prompt'una
+#     otomatik yedirilir" cümlesi gerçekleşmemiş) ve state_push.sh commit etmiyor. Senaryo ve
+#     yayın paketlerine istek yazıldı. Bu dosya canlı Analytics API ile SINANAMADI (yalnız stub).
 """
 import json, sys
 from datetime import datetime, timezone
@@ -70,7 +82,40 @@ def video_retention(yta, ch_id: str, video_id: str) -> list[tuple[float, float]]
         print(f"  retention {video_id[:8]}: {h}"); return []
 
 
-def drop_noktalari(curve: list[tuple[float, float]]) -> list[dict]:
+def sure_saniye(iso: str) -> int | None:
+    """ISO 8601 süre ('PT34S', 'PT1M2S') → saniye."""
+    import re
+    m = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", iso or "")
+    if not m or not any(m.groups()):
+        return None
+    g, sa, dk, sn = (int(x) if x else 0 for x in m.groups())
+    return g * 86400 + sa * 3600 + dk * 60 + sn
+
+
+def video_sureleri(yt, ids: list[str]) -> dict[str, int]:
+    """19 Ara: gerçek video süreleri (sn). Hata → {} (çağıran 30 sn varsayımına düşer)."""
+    sureler: dict[str, int] = {}
+    try:
+        for i in range(0, len(ids), 50):
+            r = yt.videos().list(part="contentDetails", id=",".join(ids[i:i + 50])).execute()
+            for it in r.get("items", []):
+                sn = sure_saniye((it.get("contentDetails") or {}).get("duration", ""))
+                if sn:
+                    sureler[it["id"]] = sn
+    except Exception as h:
+        print(f"[retention] süre okunamadı ({type(h).__name__}) → {SHORT_DURATION_SN} sn varsayımı")
+    return sureler
+
+
+def saniyede_tutma(curve: list[tuple[float, float]], saniye: float, sure_sn: float) -> float | None:
+    """Eğride verilen SANİYEYE en yakın noktadaki audienceWatchRatio (video o saniyeden kısaysa None)."""
+    if not curve or not sure_sn or saniye > sure_sn:
+        return None
+    hedef = saniye / sure_sn
+    return round(min(curve, key=lambda n: abs(n[0] - hedef))[1], 3)
+
+
+def drop_noktalari(curve: list[tuple[float, float]], sure_sn: float = SHORT_DURATION_SN) -> list[dict]:
     """En büyük 3 drop noktasını bul (consecutive watchratio diff)."""
     if len(curve) < 2: return []
     drops = []
@@ -81,7 +126,7 @@ def drop_noktalari(curve: list[tuple[float, float]]) -> list[dict]:
                       "watch_baslangic": round(curve[i-1][1], 3),
                       "watch_son": round(curve[i][1], 3),
                       "drop": round(delta, 3),
-                      "saniye_yaklasik": round(curve[i][0] * SHORT_DURATION_SN, 1)})
+                      "saniye_yaklasik": round(curve[i][0] * (sure_sn or SHORT_DURATION_SN), 1)})
     drops.sort(key=lambda d: -d["drop"])
     return drops[:3]
 
@@ -105,19 +150,40 @@ def main() -> int:
         "ortalama_drop_noktalari": {},
     }
 
+    sureler = video_sureleri(yt, aday_ids)          # 19 Ara: gerçek süre
     tum_drop_saniyeler = []
+    tutma3, tutma5 = [], []
     for vid in aday_ids:
         curve = video_retention(yta, ch_id, vid)
         if not curve: continue
-        drops = drop_noktalari(curve)
+        sure = sureler.get(vid) or SHORT_DURATION_SN
+        drops = drop_noktalari(curve, sure)
+        t3, t5 = saniyede_tutma(curve, 3, sure), saniyede_tutma(curve, 5, sure)
         rapor["video_analizi"][vid] = {
             "veri_nokta": len(curve),
-            "ilk_5sn_watch": round(curve[min(4, len(curve)-1)][1], 3) if curve else 0,
-            "son_5sn_watch": round(curve[max(0, len(curve)-5)][1], 3) if curve else 0,
+            "sure_sn": sure,
+            "sure_kaynagi": "api" if vid in sureler else "varsayim",
+            # 19 Ara: aşağıdaki iki alan eski adlarıyla duruyor ama artık GERÇEK saniyeye göre
+            # (eskiden eğrinin 5. noktası = videonun %5'iydi).
+            "ilk_5sn_watch": t5 if t5 is not None else 0,
+            "son_5sn_watch": (saniyede_tutma(curve, max(sure - 5, 0), sure) or 0),
+            "ilk_3sn_tutma": t3,
+            "ilk_5sn_tutma": t5,
             "top_3_drop": drops,
         }
+        if t3 is not None: tutma3.append(t3)
+        if t5 is not None: tutma5.append(t5)
         for d in drops:
             tum_drop_saniyeler.append(d["saniye_yaklasik"])
+
+    def _medyan(x):
+        x = sorted(x)
+        return None if not x else (x[len(x) // 2] if len(x) % 2 else round((x[len(x) // 2 - 1] + x[len(x) // 2]) / 2, 3))
+    rapor["giris_tutma"] = {"ilk_3sn_medyan": _medyan(tutma3), "ilk_5sn_medyan": _medyan(tutma5),
+                            "video": len(tutma3)}
+    if tutma3:
+        print(f"  Giriş tutma medyanı: 3. sn {rapor['giris_tutma']['ilk_3sn_medyan']} · "
+              f"5. sn {rapor['giris_tutma']['ilk_5sn_medyan']} ({len(tutma3)} video)")
 
     # Pattern: en sık drop saniyesi
     if tum_drop_saniyeler:
@@ -135,6 +201,10 @@ def main() -> int:
         "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\n"
         f"Top drop seconds: {sorted(bucket.most_common(5), key=lambda x: -x[1]) if tum_drop_saniyeler else 'no data yet'}\n"
         "→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\n"
+        # 19 Ara: giriş tutma — kanca için doğrudan ölçü
+        + (f"Viewers still watching at second 3: {rapor['giris_tutma']['ilk_3sn_medyan']} "
+           f"(median of {rapor['giris_tutma']['video']} videos; 1.0 = everyone).\n"
+           if rapor["giris_tutma"]["ilk_3sn_medyan"] is not None else "")
     )
     rapor["seslendirici_feedback"] = feedback_metin
 

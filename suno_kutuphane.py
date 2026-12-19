@@ -51,17 +51,28 @@ def track_tarama():
         print(f"     Öneri: 'gentle nature documentary background', 'epic wildlife discovery', etc.")
 
 
-def track_sec(belirteci: str | None = None) -> str | None:
-    """Bir Suno track yolu döndür. belirteci = arama keyword (opsiyonel)."""
+def track_sec(belirteci: str | None = None, haric=None) -> str | None:
+    """Bir Suno track yolu döndür. belirteci = arama keyword (opsiyonel).
+
+    19 Ara: `haric` = yakın zamanda kullanılmış dosya adları (montajci'nin
+    muzik_gecmisi.json'ından). Kütüphanede başka parça varsa onlar seçilmez —
+    Jamendo tarafında ölçülen tekdüzelik (tek parça 43/69 video) kütüphane
+    dolduğunda burada tekrarlanmasın. Hepsi kullanılmışsa eski davranış (rastgele).
+    Sınama: test_CB_montaj/t13 (3 parçalı sahte kütüphane, 2'si hariç → hep 3.)."""
     if not META.exists():
         track_tarama()
     if not META.exists() or not (meta := json.loads(META.read_text())):
         return None
+    haric = {str(h).lower() for h in (haric or ())}
+
+    def _sec(liste):
+        taze = [m for m in liste if str(m.get("dosya", "")).lower() not in haric]
+        return random.choice(taze or liste)["yol"]
     if belirteci:
         eslesen = [m for m in meta if belirteci.lower() in m["dosya"].lower()]
         if eslesen:
-            return random.choice(eslesen)["yol"]
-    return random.choice(meta)["yol"]
+            return _sec(eslesen)
+    return _sec(meta)
 
 
 def main():

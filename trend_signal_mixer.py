@@ -8,8 +8,14 @@ competitor_signals.json'ı tek bir "sıcak" konu listesinde birleştirir.
 
 Kullanım:
     python trend_signal_mixer.py
+
+# 19 Ara 2026: VARSAYILAN OLARAK DEVRE DIŞI (CB_TREND_MIXER=1 ile açılır).
+#   Ölçüm: (1) trend_signals.json'ı repoda OKUYAN KOD YOK (grep: yalnız bu dosya yazıyor) —
+#   "haberci'nin prompt'una seed olur" cümlesi hiç gerçekleşmemiş; (2) pytrends son 29 koşunun
+#   29'unda hata verdi; (3) her koşuda 5 pytrends + 9 autocomplete isteği ve ~8 sn bekleme
+#   boşa gidiyordu. Kod silinmedi; biri çıktıyı gerçekten tüketecekse bayrakla açar.
 """
-import json, time, urllib.parse
+import json, os, time, urllib.parse
 from datetime import datetime
 from pathlib import Path
 import requests
@@ -77,6 +83,10 @@ def competitor_ipuclari() -> list[str]:
 
 
 def main():
+    if os.environ.get("CB_TREND_MIXER") != "1":
+        print("[trend] devre dışı (19 Ara: çıktıyı okuyan kod yok, pytrends 29/29 koşuda hata). "
+              "Açmak için CB_TREND_MIXER=1.")
+        return
     rapor = {
         "uretim": datetime.utcnow().isoformat(timespec="seconds") + "Z",
         "kaynaklar": {},

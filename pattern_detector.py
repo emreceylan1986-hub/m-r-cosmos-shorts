@@ -8,6 +8,16 @@ keyword + başlık şablonu + uzunluk + kategori istatistiği çıkar.
 
 Kullanım:
     python pattern_detector.py [--esik 500]
+
+# 19 Ara 2026:
+#   · Çıktıya KATEGORİ ve BAŞLIK KALIBI bazında medyan izlenme tablosu eklendi
+#     ("kategori_medyan", "kalip_medyan"; yalnız public + en az 3 günlük videolar).
+#     konu_motoru.kategori_agirliklari() bu tabloyu YALNIZ dosya ≤14 günlükse ve kategori
+#     başına n≥5 ise kullanır; aksi halde editoryal taban ağırlıkta kalır.
+#   · DİKKAT (teşhis): bu dosya main.yml'de haberci'den SONRA çalışıyor ve state_push.sh
+#     viral_patterns.json'ı commit ETMİYOR → çıktı bir sonraki koşuya hiç ulaşmıyor; repodaki
+#     kopya 17 Haz'dan kalma. Döngünün kapanması için commit listesine eklenmesi gerekir
+#     (yayın paketine istek yazıldı). O zamana kadar tüketiciler bayat dosyayı OKUMAZ.
 """
 import argparse, json, re
 from collections import Counter
@@ -34,6 +44,59 @@ through during without within against own""".split())
 
 def kelime_cikar(metin: str) -> list[str]:
     return [w for w in re.findall(r"[A-Za-z]{3,}", metin.lower()) if w not in STOPWORDS]
+
+
+def medyan(degerler: list) -> float:
+    d = sorted(degerler)
+    if not d:
+        return 0.0
+    o = len(d) // 2
+    return float(d[o]) if len(d) % 2 else (d[o - 1] + d[o]) / 2.0
+
+
+def kirilim_tablolari(public: dict, yuklemeler: list, asgari_gun: int = 3, simdi: datetime | None = None) -> dict:
+    """19 Ara: kategori ve başlık kalıbı bazında medyan izlenme (yalnız olgun videolar).
+
+    public: {video_id: {"views", "title", …}} · yuklemeler: yuklemeler.json kayıtları
+    (zaman; varsa ozne_anahtar / konu_kategori / baslik_kalibi — yoksa başlıktan çıkarılır).
+    Dönüş: {"kategori_medyan": {kat: {"n", "medyan"}}, "kalip_medyan": {kalıp: {"n", "medyan"}},
+            "olgun_video": n, "eslesmeyen": n}. konu_motoru yüklenemezse {} (FAIL-SOFT).
+    """
+    try:
+        import konu_motoru as km
+    except Exception as hata:
+        print(f"[pattern] konu_motoru yüklenemedi ({type(hata).__name__}) → kırılım tablosu yok")
+        return {}
+    simdi = simdi or datetime.utcnow()
+    havuz = km.havuzu_yukle()
+    kat_haritasi = {k["anahtar"]: k["kategori"] for k in havuz}
+    kayit = {v.get("video_id"): v for v in yuklemeler if v.get("video_id")}
+    kat_izl: dict[str, list] = {}
+    kalip_izl: dict[str, list] = {}
+    olgun = eslesmeyen = 0
+    for vid, v in public.items():
+        k = kayit.get(vid) or {}
+        try:
+            t = datetime.fromisoformat(str(k.get("zaman", "")).replace("Z", "+00:00")).replace(tzinfo=None)
+        except ValueError:
+            continue
+        if (simdi - t).days < asgari_gun:
+            continue                      # taze videonun izlenmesi henüz oturmadı
+        olgun += 1
+        kalip = k.get("baslik_kalibi") or km.baslik_kalibi(v["title"])
+        kalip_izl.setdefault(kalip, []).append(v["views"])
+        ozne = k.get("ozne_anahtar") or (km.basliktan_ozneler(v["title"], havuz) or [None])[0]
+        # yuklemeler.json'daki mevcut 'kategori' alanı YouTube kategorisidir (hepsi "tech") — o değil
+        kat = k.get("konu_kategori") or kat_haritasi.get(ozne)
+        if kat:
+            kat_izl.setdefault(kat, []).append(v["views"])
+        else:
+            eslesmeyen += 1
+    return {
+        "kategori_medyan": {k: {"n": len(x), "medyan": medyan(x)} for k, x in sorted(kat_izl.items())},
+        "kalip_medyan": {k: {"n": len(x), "medyan": medyan(x)} for k, x in sorted(kalip_izl.items())},
+        "olgun_video": olgun, "eslesmeyen": eslesmeyen, "asgari_gun": asgari_gun,
+    }
 
 
 def yt_istemci():
@@ -115,6 +178,16 @@ def main() -> int:
                 ozel_viral.append((w, cnt, dip_cnt))
         ozel_viral.sort(key=lambda x: -x[1])
         rapor["viral_ozel_kelimeler"] = ozel_viral[:15]
+
+    # 19 Ara: kategori / başlık kalıbı kırılımı (konu rotasyonu için ölçüm; küçük n'de kullanılmaz)
+    try:
+        rapor.update(kirilim_tablolari(public, yj))
+        for ad in ("kategori_medyan", "kalip_medyan"):
+            if rapor.get(ad):
+                print(f"[pattern] {ad}: " + ", ".join(f"{k}={v['medyan']:.0f} (n={v['n']})"
+                                                      for k, v in rapor[ad].items()))
+    except Exception as hata:
+        print(f"[pattern] kırılım tablosu atlandı ({type(hata).__name__}: {str(hata)[:80]})")
 
     CIKTI.write_text(json.dumps(rapor, ensure_ascii=False, indent=2))
     print(f"[pattern] Yazıldı: {CIKTI}")

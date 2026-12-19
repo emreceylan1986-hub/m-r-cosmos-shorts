@@ -1,8 +1,9 @@
 import argparse
 import json
+import os
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from google.auth.transport.requests import Request
@@ -23,6 +24,24 @@ TOKEN_DOSYASI = PANEL_KOK / "token.json"
 YUKLEME_LOGU = PANEL_KOK / "yuklemeler.json"
 DENETIM_UYARI_FLAG = PANEL_KOK / ".denetim_uyari"   # workflow şüpheli içerik issue tetikleyici
 BASARI_BILDIRIM_FLAG = PANEL_KOK / ".basarili_yayin" # workflow başarılı yayın issue tetikleyici
+
+# 19 Ara — HOOK QC DÜŞÜKSE YÜKLEME YOK (eski davranış: PRIVATE yükle).
+# Ölçüm (CosmoBytes): yuklemeler.json 5-19 Ara 57 kayıttan 10'u private (%17,5); 29 Kas'tan
+# beri 14 video "Hook zayıf → PRIVATE" yolundan gizli kaldı ve hiçbiri açılmadı. Gizli
+# video kimseye gösterilmiyor ama yuklemeler.json'a yazıldığı için slot_kapisi onu günlük
+# adede sayıyordu (slot_kapisi._bugunku_sayi gizliliğe bakmaz): 4 ve 18 Ara'da günde
+# yalnız 2 public video çıktı. Yeni davranış: eşik altı video YÜKLENMEZ ve
+# yuklemeler.json'a YAZILMAZ (slot sayımı o dosyadan — slot_kapisi.py'ye dokunulmadı),
+# sonraki tetik yeni konuyla dener (haberci konuyu haber_gecmisi.json'a zaten yazdı).
+# Kota koruması: aynı UTC gününde en çok HOOK_RET_GUNLUK_AZAMI ret; sonrasında eski
+# davranışa (private yükleme) dönülür ki tetikleyiciler bütün gün boşa senaryo/TTS/montaj
+# yakmasın. Sayaç hook_ret.json'da (main.yml "ek durum" adımı commit eder); dosyaya
+# YAZILAMAZSA ret yapılmaz, eski davranış uygulanır.
+HOOK_ESIK = 5
+HOOK_RET_GUNLUK_AZAMI = 2
+HOOK_RET_DOSYASI = PANEL_KOK / "hook_ret.json"
+HOOK_RET_FLAG = PANEL_KOK / ".hook_ret"               # workflow "video yüklenmedi" issue tetikleyici
+YUKLEME_TAMAM_FLAG = PANEL_KOK / ".yukleme_tamam"     # workflow: bu koşuda YouTube'a video çıktı
 
 YOUTUBE_SCOPES = [
     "https://www.googleapis.com/auth/youtube",
@@ -126,8 +145,38 @@ def en_son_video_ve_senaryo() -> tuple[Path, str]:
 # Metadata üretimi + denetimi
 # ---------------------------------------------------------------------------
 
-def _metadata_dogrula(veri: dict) -> dict:
+def _kelime_sinirinda_kes(metin: str, azami: int) -> str:
+    """Metni `azami` karaktere KELİME sınırında indirir (sözcük ortasından kesmez,
+    '...' eklemez). 19 Ara: eski kod başlığı [:97] + "..." ile kesiyordu — yarım
+    sözcük + üç nokta akışta bozuk görünür."""
+    metin = re.sub(r"\s+", " ", metin or "").strip()
+    if len(metin) <= azami:
+        return metin
+    kesik = metin[:azami + 1]
+    if " " in kesik:
+        kesik = kesik[:kesik.rindex(" ")]
+    return kesik[:azami].rstrip(" ,;:—–-")
+
+
+def _metadata_dogrula(veri: dict, yedek_baslik: str = "") -> dict:
     """Metadata alanlarını YouTube gereksinimlerine göre doğrular ve düzeltir."""
+    # 19 Ara: alan tipleri sağlamlaştırıldı. Gemini "tags"i bazen düz metin döndürüyor;
+    # ", ".join(str) harf harf ayırırdı. Etiketler: liste, '#'siz, ≤30 karakter, en çok
+    # 15 adet ve toplam ≤450 karakter (YouTube sınırı 500).
+    if not isinstance(veri.get("description"), str):
+        veri["description"] = str(veri.get("description") or "")
+    _et = veri.get("tags")
+    if isinstance(_et, str):
+        _et = re.split(r"[,\n]+", _et)
+    _temiz, _toplam = [], 0
+    for _t in (_et or []):
+        _t = re.sub(r"[<>#\"]", "", str(_t)).strip().lower()
+        if not _t or len(_t) > 30 or _t in _temiz:
+            continue
+        if _toplam + len(_t) + 1 > 450 or len(_temiz) >= 15:
+            break
+        _temiz.append(_t); _toplam += len(_t) + 1
+    veri["tags"] = _temiz or list(_METADATA_YEDEK)
     # YouTube API title/description'da < ve > kabul etmiyor (XSS güvenliği).
     # Gemini bazen kaynaktaki HTML tag adlarını (örn '<dl>') başlığa olduğu
     # gibi taşıyor → 'invalidTitle' 400. Tag karakterlerini güvenli formata çevir.
@@ -141,10 +190,17 @@ def _metadata_dogrula(veri: dict) -> dict:
         veri["title"] = re.sub(
             r'^\s*(?:[QA]|Soru|Cevap|Question|Answer)\s*[:\-\u2013.]\s*',
             "", veri["title"], flags=re.I).strip().strip('"').strip()
+    if isinstance(veri.get("title"), str):
+        # 19 Ara: satır sonu/çift boşluk + sondaki hashtag kuyruğu başlıktan temizlenir
+        veri["title"] = re.sub(r"\s+", " ", veri["title"]).strip()
+        veri["title"] = re.sub(r"(?:\s+#\w+)+\s*$", "", veri["title"]).strip()
     if not veri.get("title"):
-        veri["title"] = "Tech News Update"
+        # 19 Ara: yedek başlık "Tech News Update" idi (başka kanalın şablonu — uzay
+        # kanalında teknoloji haberi başlığı). Artık çağıranın verdiği (özne/senaryo)
+        # ya da kanala uygun genel başlık.
+        veri["title"] = _kelime_sinirinda_kes(yedek_baslik, 95) or "A Space Fact Worth Knowing"
     if len(veri["title"]) > 100:
-        veri["title"] = veri["title"][:97] + "..."
+        veri["title"] = _kelime_sinirinda_kes(veri["title"], 100)
     if "#Shorts" not in veri["description"]:
         veri["description"] = veri["description"].rstrip() + "\n\n#Shorts"
     # 31 Tem: SHORTS→LONG-FORM KÖPRÜSÜ — günlük ~1K Shorts izleyicisini long-form'a
@@ -197,7 +253,263 @@ def baslik_kapisi(b: str) -> str | None:
 _KAPI_AZAMI_DENEME = 3
 
 
-def metadata_uret(senaryo: str) -> dict:
+# ---------------------------------------------------------------------------
+# 19 Ara — KONU KAYDI (haberler.json[0]) + GEMINI'SİZ METADATA + SAYI KAPISI + ATIF
+# ---------------------------------------------------------------------------
+def _haber_oku() -> dict:
+    """haberler.json'daki ilk haber (bu videonun konusu). Yok/bozuk → {} (eski akış)."""
+    try:
+        h = json.loads((PANEL_KOK / "haberler.json").read_text(encoding="utf-8"))
+        ilk = (h.get("haberler") or [{}])[0]
+        return ilk if isinstance(ilk, dict) else {}
+    except Exception:
+        return {}
+
+
+def _cumleler(metin: str) -> list[str]:
+    return [c.strip() for c in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", metin or "").strip()) if c.strip()]
+
+
+_SAYI_SOZCUK = re.compile(
+    r"\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|"
+    r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion|"
+    r"half|twice|double|triple)\b", re.I)
+_CTA_SOZ = re.compile(r"\b(?:subscribe|follow|like|comment|share|tap|click)\b", re.I)
+
+
+def aciklama_senaryodan(senaryo: str, ozne_ad: str = "", azami: int = 330) -> str:
+    """Açıklama gövdesi, Gemini'siz: senaryonun KENDİ cümleleri (aynen, sırası bozulmadan).
+    İlk satır özneyi adıyla anan ilk olgu cümlesidir (izleyiciye değer: konu + olgu ilk
+    80 karakterde); ardından en çok 2 cümle daha. Atlananlar: sorular, CTA cümleleri,
+    "And it gets stranger." gibi ≤6 kelimelik geçiş cümleleri (sayı/özne içermiyorsa).
+    Senaryo SENARYO paketinin sayı kapısından geçtiği için buraya yeni olgu GİREMEZ.
+    Yeterli cümle yoksa '' (çağıran Gemini yoluna düşer)."""
+    ozne_kok = (ozne_ad or "").strip().lower()
+    # özne TAM sözcük olarak aranır ("Sun" ≠ "sunlight"; ölçüldü: alt dizgi eşleşmesi
+    # açıklamayı senaryonun ortasındaki "That means half the planet…" cümlesinden başlatıyordu)
+    _ozne_re = re.compile(r"(?<![A-Za-z0-9])" + re.escape(ozne_kok) + r"(?![A-Za-z0-9])", re.I) if ozne_kok else None
+    def _ozne_var(c: str) -> bool:
+        return bool(_ozne_re and _ozne_re.search(c))
+    adaylar = []
+    for c in _cumleler(senaryo):
+        if c.endswith("?") or _CTA_SOZ.search(c):
+            continue
+        kelime = len(c.split())
+        if kelime <= 6 and not _SAYI_SOZCUK.search(c) and not _ozne_var(c):
+            continue
+        adaylar.append(c)
+    if not adaylar:
+        return ""
+    # İlk satır: özneyi anan cümle ilk İKİ aday içindeyse o; değilse senaryonun açılış
+    # cümlesi (ortadaki bir cümle "That/This/It…" diye başlar, tek başına anlaşılmaz).
+    bas = 0
+    for i, c in enumerate(adaylar[:2]):
+        if _ozne_var(c):
+            bas = i
+            break
+    ilk = _kelime_sinirinda_kes(adaylar[bas], 200)
+    devam, uzunluk = [], len(ilk)
+    for c in adaylar[bas + 1:bas + 3]:
+        if uzunluk + 1 + len(c) > azami:
+            break
+        devam.append(c); uzunluk += 1 + len(c)
+    govde = ilk + ("\n" + " ".join(devam) if devam else "")
+    return govde if len(govde) >= 40 else ""
+
+
+# konu_havuzu.json kategorileri → (etiketler, açıklama hashtag'i). Yalnız kategorinin
+# TAMAMI için doğru olan genel etiketler (ör. 'kucuk_cisim' cüce gezegen de kuyrukluyıldız
+# da olabilir → "asteroid" yazılmaz). Bilinmeyen kategori → yalnız genel etiketler.
+_KATEGORI_ETIKET = {
+    "gezegen":     (["planets", "solarsystem"], "#planets"),
+    "uydu":        (["moons", "solarsystem"], "#moons"),
+    "kucuk_cisim": (["solarsystem", "planetaryscience"], "#solarsystem"),
+    "olusum":      (["solarsystem", "planetaryscience"], "#solarsystem"),
+    "yildiz":      (["stars", "astrophysics"], "#stars"),
+    "kalinti":     (["stars", "astrophysics"], "#astrophysics"),
+    "kara_delik":  (["blackhole", "blackholes"], "#blackhole"),
+    "bulutsu":     (["nebula", "deepspace"], "#nebula"),
+    "kume":        (["starcluster", "deepspace"], "#deepspace"),
+    "galaksi":     (["galaxy", "galaxies"], "#galaxy"),
+    "buyuk_yapi":  (["cosmology", "deepspace"], "#cosmology"),
+    "otegezegen":  (["exoplanet", "exoplanets"], "#exoplanets"),
+    "kavram":      (["astrophysics", "physics"], "#astrophysics"),
+    "gorev":       (["spacemission", "spaceexploration"], "#spaceexploration"),
+    "olay":        (["astrophysics", "spacehistory"], "#astrophysics"),
+}
+
+
+def _kaynak_satiri(haber: dict) -> str:
+    """'Source: Wikipedia — "Oberon (moon)"' — olgunun GERÇEKTEN çekildiği kaynak.
+    Yalnız konu paketinin kaynaktan doldurduğu kayıtlarda (kaynak='olgu-havuzu');
+    modelin yazdığı konularda (gemini-fallback) kaynak satırı YAZILMAZ (uydurma atıf olur).
+    Bağlantı yazılmaz (Shorts açıklamasında dış bağlantı tıklanmıyor), ad yazılır."""
+    try:
+        if haber.get("kaynak") != "olgu-havuzu":
+            return ""
+        adlar = []
+        for u in (haber.get("kaynaklar") or [haber.get("url") or ""]):
+            m = re.match(r"https?://([^/]+)/", str(u) + "/")
+            if not m:
+                continue
+            alan = m.group(1).lower()
+            ad = ("Wikipedia" if alan.endswith("wikipedia.org") else
+                  "NASA" if alan.endswith("nasa.gov") else
+                  "ESA" if alan.endswith("esa.int") else alan)
+            if ad not in adlar:
+                adlar.append(ad)
+        if not adlar:
+            return ""
+        wiki = re.sub(r'[<>"]', "", str(haber.get("wiki_baslik") or "")).strip()
+        ilk = adlar[0] + (f' — "{wiki}"' if adlar[0] == "Wikipedia" and wiki else "")
+        return ("Source: " if len(adlar) == 1 else "Sources: ") + ", ".join([ilk] + adlar[1:3])
+    except Exception:
+        return ""
+
+
+def sayi_ihlalleri(metin: str, haber: dict) -> list:
+    """Metindeki sayıların konu kaydındaki olgu bloğunda karşılığı var mı? [] = geçti.
+    0 Gemini çağrısı (hook_predictor.sayi_kapisi — SENARYO paketinin kapısı, senaryoya da
+    aynısı uygulanıyor). Olgu bloğu yoksa / modül yüklenemezse [] (kapı çalışmaz, engellemez)."""
+    try:
+        import hook_predictor as _hp
+        olgular = _hp.olgu_satirlari(haber or {})
+        if not olgular:
+            return []
+        return list(_hp.sayi_kapisi(metin or "", olgular, str((haber or {}).get("ozne_ad") or "")) or [])
+    except Exception as _h:
+        print(f"[yukleyici] sayı kapısı çalışmadı ({str(_h)[:70]}) → atlandı", flush=True)
+        return []
+
+
+def hazir_baslik(haber: dict) -> str:
+    """KONU paketinin ürettiği yayın başlığı (haberler.json[0].yayin_basligi: ≤45 karakter,
+    kalıp rotasyonlu, sayı/üstünlük kapısından geçmiş). Kullanılabilirse döner, yoksa ''.
+    19 Ara ÖNCESİ: başlık burada senaryodan 60-95 karakter olarak YENİDEN üretiliyordu;
+    haberci'nin kalıp rotasyonu canlıya hiç yansımıyordu (son 3 haftada başlıkların
+    çoğu aynı kıyas kalıbındaydı). Son denetim: sayı kapısı (0 API çağrısı)."""
+    try:
+        b = re.sub(r"\s+", " ", str((haber or {}).get("yayin_basligi") or "")).strip()
+        b = b.replace("<", "(").replace(">", ")")
+        if not (8 <= len(b) <= 100):
+            return ""
+        ihlal = sayi_ihlalleri(b, haber)
+        if ihlal:
+            print(f"[yukleyici] haberci başlığı sayı kapısından geçmedi ({str(ihlal[0])[:80]}) "
+                  f"→ kullanılmadı: {b}", flush=True)
+            return ""
+        return b
+    except Exception:
+        return ""
+
+
+def gemini_siz_metadata(senaryo: str, haber: dict, baslik: str) -> dict | None:
+    """Başlık (haberci) + açıklama (senaryonun kendi cümleleri) + etiketler (kategori +
+    özne) — 0 Gemini çağrısı. 19 Ara GEREKÇE: ücretsiz kota günün 3-4. videosunda bitiyor
+    (ölçüm: CB koşularının %46'sında tüm anahtarlar doldu); metadata çağrısı video başına
+    1 istekti ve ürettiği açıklama senaryoda OLMAYAN sayı taşıyabiliyordu. Senaryo zaten
+    sayı kapısından geçmiş metin; açıklama ondan alınınca hem kota hem doğruluk kazanılır.
+    Kurulamazsa None → çağıran eski Gemini yoluna düşer (fail-soft)."""
+    try:
+        if not baslik:
+            return None
+        ozne = str(haber.get("ozne_ad") or "").strip()
+        govde = aciklama_senaryodan(senaryo, ozne)
+        if not govde:
+            return None
+        ihlal = sayi_ihlalleri(govde, haber)
+        if ihlal:
+            # senaryo kapıdan geçtiyse buraya düşülmez; düşülürse ihlalli cümleler atılır
+            govde = aciklamadan_ihlalli_cumleleri_at(govde, haber)
+            if len(govde) < 40:
+                return None
+        kat_etiket, kat_hashtag = _KATEGORI_ETIKET.get(str(haber.get("konu_kategori") or ""), ([], ""))
+        etiketler = ["space", "astronomy", "universe"]
+        ozne_etiket = re.sub(r"[^a-z0-9]", "", ozne.lower())
+        if 3 <= len(ozne_etiket) <= 30:
+            etiketler.append(ozne_etiket)
+        etiketler += kat_etiket + ["cosmos", "science", "spacefacts", "shorts"]
+        hashtagler = ["#Shorts", "#space", "#astronomy"] + ([kat_hashtag] if kat_hashtag else []) + ["#science"]
+        kaynak = _kaynak_satiri(haber)
+        aciklama = govde + ("\n\n" + kaynak if kaynak else "") + "\n\n" + " ".join(hashtagler)
+        veri = _metadata_dogrula({"title": baslik, "description": aciklama,
+                                  "tags": list(dict.fromkeys(etiketler))}, yedek_baslik=ozne)
+        veri["_metadata_yolu"] = "gemini-siz"
+        return veri
+    except Exception as _h:
+        print(f"[yukleyici] Gemini'siz metadata kurulamadı ({str(_h)[:80]}) → Gemini yolu", flush=True)
+        return None
+
+
+def aciklamadan_ihlalli_cumleleri_at(aciklama: str, haber: dict) -> str:
+    """Açıklamanın hashtag satırından ÖNCEKİ gövdesinde, olgu bloğunda karşılığı olmayan
+    sayı taşıyan cümleleri atar (0 API). Olgu bloğu yoksa metin aynen döner."""
+    try:
+        if not sayi_ihlalleri(aciklama, haber):
+            return aciklama
+        satirlar = aciklama.split("\n")
+        yeni = []
+        for satir in satirlar:
+            if satir.strip().startswith("#") or not satir.strip():
+                yeni.append(satir)
+                continue
+            kalan = [c for c in _cumleler(satir) if not sayi_ihlalleri(c, haber)]
+            atilan = len(_cumleler(satir)) - len(kalan)
+            if atilan:
+                print(f"[yukleyici] sayı kapısı açıklamadan {atilan} cümle çıkardı", flush=True)
+            if kalan:
+                yeni.append(" ".join(kalan))
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(yeni)).strip()
+    except Exception:
+        return aciklama
+
+
+def atif_ekle(veri: dict, mp4: Path) -> str:
+    """MONTAJ paketinin yazdığı shorts_ciktilari/kaynak_atif_<damga>.json'daki hazır atıf
+    satırını açıklamanın EN SONUNA ekler (ilk satırlar izleyiciye kalsın).
+    ESA/ESO/Wikimedia CC BY malzemede atıf LİSANS ŞARTIDIR; satır AYNEN yazılır, kırpılmaz.
+    Yer kalmazsa abone/çalma listesi bloğu atılır, atıf atılmaz. Dosya yoksa (eski montaj /
+    acil durum akışı) hiçbir şey yapılmaz. Dönüş: eklenen metin ('' = eklenmedi)."""
+    try:
+        yol = SHORTS_KLASORU / f"kaynak_atif_{_damga(mp4)}.json"
+        if not yol.exists():
+            return ""
+        kayit = json.loads(yol.read_text(encoding="utf-8"))
+        parcalar = []
+        for alan in ("aciklama_satiri", "muzik_satiri"):
+            satir = re.sub(r"\s+", " ", str(kayit.get(alan) or "")).strip()
+            satir = satir.replace("<", "(").replace(">", ")")
+            if satir:
+                parcalar.append(satir)
+        ek = "\n".join(parcalar)
+        if not ek or ek in veri["description"]:
+            return ""
+        yeni = veri["description"].rstrip() + "\n\n" + ek
+        if len(yeni) > 4900 and "━━━━━━━━" in veri["description"]:
+            # YouTube açıklama sınırı 5000: zorunlu atıf, isteğe bağlı CTA bloğundan önce gelir
+            yeni = veri["description"].split("\n\n━━━━━━━━")[0].rstrip() + "\n\n" + ek
+        if len(yeni) > 4900:
+            return ""
+        veri["description"] = yeni
+        return ek
+    except Exception as _h:
+        print(f"[yukleyici] kaynak atfı eklenemedi ({str(_h)[:80]})", flush=True)
+        return ""
+
+
+def metadata_uret(senaryo: str, haber: dict | None = None) -> dict:
+    # 19 Ara: önce Gemini'siz yol. KONU paketi başlığı verdiyse (yayin_basligi) başlık odur;
+    # açıklama senaryonun kendi cümlelerinden, etiketler kategori + özneden kurulur.
+    # Başlık yoksa / kurulamazsa aşağıdaki eski Gemini yolu AYNEN çalışır.
+    haber = haber or {}
+    _hazir = hazir_baslik(haber)
+    if _hazir:
+        _det = gemini_siz_metadata(senaryo, haber, _hazir)
+        if _det:
+            _det["_baslik_kaynagi"] = "haberci"
+            _det["_kiyas_kapisi"] = "OLCULMEDI"
+            return _det
+    _yedek_baslik = str(haber.get("ozne_ad") or "")
     try:
         veri = None
         _son_red = None
@@ -227,7 +539,26 @@ def metadata_uret(senaryo: str) -> dict:
             aday.setdefault("title", "")
             aday.setdefault("description", "")
             aday.setdefault("tags", [])
-            aday = _metadata_dogrula(aday)
+            aday["_metadata_yolu"] = "gemini"
+            aday["_baslik_kaynagi"] = "gemini"
+            if _hazir:
+                # 19 Ara: açıklama Gemini'den geldi ama başlık haberci'nin (kalıp rotasyonu)
+                aday["title"] = _hazir
+                aday["_baslik_kaynagi"] = "haberci"
+            elif sayi_ihlalleri(str(aday.get("title") or ""), haber):
+                # 19 Ara: Gemini başlığındaki sayı olgu bloğunda yok ("Three Times Taller
+                # Than Everest", "Ten Thousand Times Brighter" vakaları) → senaryonun ilk
+                # cümlesi (sayı kapısından geçmiş metin) başlık olur.
+                _ilkc = (_cumleler(senaryo) or [""])[0].rstrip(".!")
+                print(f"[yukleyici] Gemini başlığı sayı kapısından geçmedi → senaryonun ilk "
+                      f"cümlesi kullanıldı: {aday['title'][:70]}", flush=True)
+                aday["title"] = _kelime_sinirinda_kes(_ilkc, 95)
+                aday["_baslik_kaynagi"] = "senaryo-ilk-cumle"
+            aday["description"] = aciklamadan_ihlalli_cumleleri_at(str(aday.get("description") or ""), haber)
+            aday = _metadata_dogrula(aday, yedek_baslik=_yedek_baslik)
+            if aday.get("_baslik_kaynagi") == "haberci":
+                aday["_kiyas_kapisi"] = "OLCULMEDI"   # G6/G7 kapısı haberci başlığına uygulanmaz
+                return aday
             _red = baslik_kapisi(aday["title"])
             if _red is None:
                 if _deneme:
@@ -246,8 +577,26 @@ def metadata_uret(senaryo: str) -> dict:
         return veri
     except Exception as _h:
         print(f"[yukleyici] metadata Gemini düştü ({str(_h)[:90]}) → senaryodan basit metadata", flush=True)
-        _ilk = (senaryo or "").strip().split("\n")[0].strip()[:90] or "Did You Know?"
-        _yedek = _metadata_dogrula({"title": _ilk, "description": (senaryo or "").strip()[:400], "tags": _METADATA_YEDEK})
+        # 19 Ara: yedek metadata sözcük ortasından kesiyordu ([:90] / [:400]) ve yedek
+        # başlık "Did You Know?" idi (istemde YASAK açılış). Artık: başlık = haberci
+        # başlığı, yoksa senaryonun ilk cümlesi (kelime sınırında); açıklama = senaryonun
+        # olgu cümleleri (aciklama_senaryodan), o da kurulamazsa tam cümle sınırında kesim.
+        _cum = _cumleler(senaryo)
+        _ilk = _hazir or _kelime_sinirinda_kes((_cum or [""])[0].rstrip(".!"), 95) or _yedek_baslik
+        _govde = aciklama_senaryodan(senaryo, _yedek_baslik)
+        if not _govde:
+            _govde, _n = "", 0
+            for _c in _cum:
+                if _n + len(_c) + 1 > 400:
+                    break
+                _govde += (" " if _govde else "") + _c; _n += len(_c) + 1
+        _yedek = _metadata_dogrula({"title": _ilk, "description": _govde, "tags": list(_METADATA_YEDEK)},
+                                   yedek_baslik=_yedek_baslik)
+        _yedek["_metadata_yolu"] = "yedek"
+        _yedek["_baslik_kaynagi"] = "haberci" if _hazir else "senaryo-ilk-cumle"
+        if _hazir:
+            _yedek["_kiyas_kapisi"] = "OLCULMEDI"
+            return _yedek
         _yr = baslik_kapisi(_yedek["title"])
         _yedek["_kiyas_kapisi"] = "GECTI" if _yr is None else f"RED:{_yr} (yedek metadata)"
         return _yedek
@@ -398,6 +747,61 @@ def yukleme_loguna_yaz(kayit: dict) -> None:
 
 
 # ---------------------------------------------------------------------------
+# 19 Ara — HOOK RET SAYACI (hook_ret.json) + karar
+# ---------------------------------------------------------------------------
+def _utc_simdi() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _hook_retleri_oku() -> list:
+    """hook_ret.json → ret kayıtları (eski → yeni). Yok/bozuk → boş liste."""
+    try:
+        ham = json.loads(HOOK_RET_DOSYASI.read_text(encoding="utf-8"))
+        liste = ham.get("retler", []) if isinstance(ham, dict) else ham
+        return [k for k in (liste or []) if isinstance(k, dict) and k.get("t")]
+    except Exception:
+        return []
+
+
+def _bugunku_hook_ret_sayisi(simdi: datetime | None = None) -> int:
+    gun = (simdi or _utc_simdi()).strftime("%Y-%m-%d")
+    return sum(1 for k in _hook_retleri_oku() if str(k.get("t", ""))[:10] == gun)
+
+
+def _hook_ret_yaz(kayit: dict) -> bool:
+    """Ret kaydını ekler (atomik). False = yazılamadı → çağıran ret YAPMAZ."""
+    try:
+        liste = _hook_retleri_oku()
+        liste.append(kayit)
+        govde = {"aciklama": "yukleyici.py hook QC retleri — gunde en cok "
+                             f"{HOOK_RET_GUNLUK_AZAMI} ret (UTC gunu); sonrasi private yukleme",
+                 "retler": liste[-60:]}
+        gecici = HOOK_RET_DOSYASI.with_suffix(".json.tmp")
+        gecici.write_text(json.dumps(govde, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.replace(gecici, HOOK_RET_DOSYASI)
+        return True
+    except Exception as h:
+        print(f"[yukleyici] hook ret sayacı yazılamadı ({str(h)[:80]})", flush=True)
+        return False
+
+
+def hook_karari(hook_skor, istenen_gizlilik: str, bugunku_ret: int) -> str:
+    """
+    'devam'   → hook yeterli / ölçülemedi / zaten private isteniyor: normal akış
+    'ret'     → eşik altı ve bugünkü ret hakkı var: YÜKLEME YOK, slot açık kalır
+    'private' → eşik altı ama günlük ret hakkı doldu: eski davranış (PRIVATE yükle)
+    Ölçülemeyen skor (None) 18 Tem kuralıyla override ETMEZ.
+    """
+    if hook_skor is None or hook_skor >= HOOK_ESIK:
+        return "devam"
+    if istenen_gizlilik == "private":
+        return "devam"
+    if bugunku_ret < HOOK_RET_GUNLUK_AZAMI:
+        return "ret"
+    return "private"
+
+
+# ---------------------------------------------------------------------------
 # Ana akış
 # ---------------------------------------------------------------------------
 def main() -> int:
@@ -422,15 +826,87 @@ def main() -> int:
         boyut_mb = mp4.stat().st_size / (1024 * 1024)
         _alt(f"Video:    {mp4.name} ({boyut_mb:.2f} MB)")
         _alt(f"Senaryo:  {len(senaryo.split())} kelime")
+        haber = _haber_oku()
+        # Önceki koşudan kalmış bayraklar bu koşunun sonucunu yanlış göstermesin.
+        for _bayrak in (YUKLEME_TAMAM_FLAG, HOOK_RET_FLAG):
+            try:
+                _bayrak.unlink(missing_ok=True)
+            except Exception:
+                pass
 
-        _adim(2, "Gemini ile başlık + açıklama + etiketler üretiliyor...")
-        veri = metadata_uret(senaryo)
-        _alt(f"Title:    {veri['title']}")
+        # FAZ 7: Pre-publish hook QC (Gemini Vision)
+        # 19 Ara: bu kontrol metadata + uygunluk denetiminden ÖNCEYE alındı. Eşik altı
+        # video artık yüklenmiyor; reddedilecek video için başlık/açıklama/denetim
+        # çağrısı harcamak boşa kotaydı (eski sıra: metadata → denetim → hook QC).
+        # QC'ye başlık olarak haberci'nin başlığı verilir (final başlık da odur).
+        _adim("1b", "Hook QC (ilk kare, Gemini Vision) — yüklemeden ÖNCE...")
+        hook_skor, hook_sebep, hook_uyari = None, "", None
+        try:
+            import pre_publish_qc
+            _qc_baslik = (str(haber.get("yayin_basligi") or "") or str(haber.get("baslik") or "")
+                          or (_cumleler(senaryo) or [""])[0])[:120]
+            hook_skor, hook_sebep = pre_publish_qc.hook_qc(mp4, _qc_baslik, str(haber.get("ozne_ad") or ""))
+            hook_sebep = str(hook_sebep or "")
+            if hook_skor is None:
+                # 18 Tem FIX: QC olculemedi (Gemini kota/503/parse hatasi) — eskiden
+                # bu durumda skor=10 donup "mukemmel" sayilip hic filtrelenmiyordu.
+                # Simdi: override YAPMA, mevcut gizlilik ayari (public) korunur.
+                # Zayif hook riski var ama en azindan kalite kapisi YANLIS YONE calismiyor.
+                _alt(f"Hook QC ölçülemedi ({hook_sebep[:80]}) — override yok, mevcut gizlilik korunuyor")
+            else:
+                _alt(f"Hook QC skor: {hook_skor}/10 — {hook_sebep[:80]}")
+        except Exception as h:
+            hook_skor = None
+            _alt(f"Pre-publish QC atlandı: {str(h)[:100]}")
+
+        _bugunku_ret = _bugunku_hook_ret_sayisi()
+        _karar = hook_karari(hook_skor, args.gizlilik, _bugunku_ret)
+        if _karar == "ret":
+            _kayit = {
+                "t": _utc_simdi().isoformat(timespec="seconds"),
+                "skor": hook_skor, "sebep": hook_sebep[:200],
+                "baslik": (str(haber.get("yayin_basligi") or "") or str(haber.get("baslik") or ""))[:120],
+                "ozne_anahtar": haber.get("ozne_anahtar"),
+                "kaynak_dosya": mp4.name,
+            }
+            if _hook_ret_yaz(_kayit):
+                _mesaj = (f"Hook QC {hook_skor}/10 (eşik {HOOK_ESIK}) — video YÜKLENMEDİ, "
+                          f"yuklemeler.json'a yazılmadı (slot açık). Bugünkü ret: "
+                          f"{_bugunku_ret + 1}/{HOOK_RET_GUNLUK_AZAMI}.\n"
+                          f"Konu: {_kayit['baslik'] or '—'}\nGerekçe: {hook_sebep[:300]}\n"
+                          f"Dosya: {mp4.name}")
+                try:
+                    HOOK_RET_FLAG.write_text(_mesaj, encoding="utf-8")
+                except Exception:
+                    pass
+                print(f"\n[yukleyici] ⛔ HOOK RET ({_bugunku_ret + 1}/{HOOK_RET_GUNLUK_AZAMI}): "
+                      f"skor {hook_skor}/10 < {HOOK_ESIK} → yükleme YOK, slot açık kaldı; "
+                      f"sonraki tetik yeni konuyla dener.", flush=True)
+                return 0
+            _karar = "private"    # sayaç yazılamadı → tavan garanti edilemez → eski davranış
+        if _karar == "private":
+            _alt(f"⚠️ Hook zayıf (skor {hook_skor}) → gizlilik PRIVATE'a override "
+                 f"(bugünkü ret hakkı doldu: {_bugunku_ret}/{HOOK_RET_GUNLUK_AZAMI})")
+            args.gizlilik = "private"
+            hook_uyari = f"Pre-publish QC: hook skor {hook_skor}/10 — {hook_sebep}"
+
+        _adim(2, "Başlık + açıklama + etiketler hazırlanıyor (haberci başlığı varsa Gemini yok)...")
+        veri = metadata_uret(senaryo, haber)
+        _sabit = veri["title"] if veri.get("_baslik_kaynagi") == "haberci" else ""
+        _alt(f"Title:    {veri['title']}  [kaynak: {veri.get('_baslik_kaynagi')}, "
+             f"kalıp: {haber.get('baslik_kalibi') or '-'}, yol: {veri.get('_metadata_yolu')}]")
         _alt(f"Tags:     {', '.join(veri['tags'])}")
+        _alt(f"Açıklama ilk satır: {veri['description'].splitlines()[0][:110] if veri['description'] else '—'}")
 
         _adim(3, "Metin paketi içerik denetimine gönderiliyor...")
         _kapi_oncesi = veri["title"]
         veri = metadatayi_denetlet(veri, senaryo)
+        if _sabit and veri["title"] != _sabit:
+            # 19 Ara: denetim revizesi başlığı değiştirdiyse haberci'nin başlığına dön
+            # (kalıp rotasyonunu konu motoru yönetiyor; revize 60-95 karakterlik,
+            # sayı kapısından geçmemiş bir başlık getirebilir).
+            _alt(f"Denetim başlığı değiştirmişti → haberci başlığı korundu: {_sabit}")
+            veri["title"] = _sabit
         _alt(f"Final title: {veri['title']}")
 
         # 10 Eyl A/B KARARI (issue #395): G6 sert şartı KALDIRILDI. 22 videoluk
@@ -447,14 +923,8 @@ def main() -> int:
         _adim("3b", "Yayın uygunluk denetimi (telif/clickbait/olgusal/politika/marka)...")
         # Kaynak haberi denetime ver — olgusal denetim 'senaryo kaynağa sadık mı'
         # diye yapılsın, 'haber gerçek mi' diye Gemini'nin bilgisinden DEĞİL.
-        kaynak_baslik, kaynak_url = "", ""
-        try:
-            _h = json.loads((PANEL_KOK / "haberler.json").read_text(encoding="utf-8"))
-            if _h.get("haberler"):
-                kaynak_baslik = _h["haberler"][0].get("baslik", "")
-                kaynak_url = _h["haberler"][0].get("url", "")
-        except (OSError, json.JSONDecodeError, KeyError, IndexError):
-            pass
+        kaynak_baslik = str(haber.get("baslik") or "")
+        kaynak_url = str(haber.get("url") or "")
         try:
             denetim = bridge.icerik_uygunluk_denetimi(
                 senaryo=senaryo,
@@ -467,7 +937,19 @@ def main() -> int:
         except Exception as _dh:  # 3 Tem: Gemini kota (429) vb. → çökme yerine güvenli PRIVATE
             print(f"[yukleyici] Uygunluk denetimi yapılamadı ({str(_dh)[:90]}) → güvenli SUPHELI/PRIVATE", flush=True)
             denetim = {"karar": "SUPHELI", "sebep": "Denetim yapılamadı (Gemini kota/hata) — güvenli tarafta PRIVATE", "risk_alanlari": ["denetim-yapilamadi"]}
-        _alt(f"Karar: {denetim['karar']} — {denetim['sebep']}")
+        if not isinstance(denetim, dict) or not denetim.get("karar"):
+            denetim = {"karar": "SUPHELI", "sebep": "Denetim sonucu okunamadı — güvenli tarafta PRIVATE",
+                       "risk_alanlari": ["denetim-yapilamadi"], "denetlendi": False}
+        denetim.setdefault("sebep", "")
+        # 19 Ara — DÜRÜST KAYIT. Ölçüm: yuklemeler.json'da 725/725 kayıt "UYGUN" ama
+        # denetim 81/81 koşuda ATLANMIŞTI (GEMINI_TASARRUF=1 → bridge "UYGUN — tasarruf
+        # modu" dönüyordu). Atlanan denetim kayda/issue'ya artık "DENETLENMEDI" diye geçer.
+        # bridge iki biçimi de dönebilir: (karar=UYGUN, kayit_karari=DENETLENMEDI,
+        # denetlendi=False) ya da doğrudan karar=DENETLENMEDI — ikisi de aynı işlenir.
+        kayit_karari = str(denetim.get("kayit_karari") or denetim["karar"])
+        if denetim.get("denetlendi") is False and denetim["karar"] in {"UYGUN", "DENETLENMEDI"}:
+            kayit_karari = "DENETLENMEDI"
+        _alt(f"Karar: {kayit_karari} — {denetim['sebep']}")
         if denetim.get("risk_alanlari"):
             _alt(f"Risk: {', '.join(denetim['risk_alanlari'])}")
 
@@ -477,6 +959,11 @@ def main() -> int:
             if args.gizlilik != "private":
                 _alt(f"⚠️ Şüpheli içerik → gizlilik PRIVATE'a override edildi (orijinal istek: {args.gizlilik})")
                 args.gizlilik = "private"
+            DENETIM_UYARI_FLAG.write_text(denetim_notu, encoding="utf-8")
+        if hook_uyari:
+            # 19 Ara: gizliye çevirme gerekçesi artık kayda da geçiyor (eskiden hook
+            # yolunda denetim_notu boş kalıyordu; "neden private?" sorusu yanıtsızdı).
+            denetim_notu = f"{denetim_notu} | {hook_uyari}" if denetim_notu else hook_uyari
             DENETIM_UYARI_FLAG.write_text(denetim_notu, encoding="utf-8")
 
         # FAZ 5: Affiliate link açıklama zenginleştirici (env'de tag yoksa no-op)
@@ -491,27 +978,14 @@ def main() -> int:
         except Exception as h:
             _alt(f"Affiliate zenginleştirme atlandı: {h}")
 
-        # FAZ 7: Pre-publish hook QC (Gemini Vision)
-        try:
-            import pre_publish_qc
-            hook_skor, hook_sebep = pre_publish_qc.hook_qc(
-                mp4, veri["title"], veri.get("tags", [""])[0] if veri.get("tags") else ""
-            )
-            if hook_skor is None:
-                # 18 Tem FIX: QC olculemedi (Gemini kota/503/parse hatasi) — eskiden
-                # bu durumda skor=10 donup "mukemmel" sayilip hic filtrelenmiyordu.
-                # Simdi: override YAPMA, mevcut gizlilik ayari (public) korunur.
-                # Zayif hook riski var ama en azindan kalite kapisi YANLIS YONE calismiyor.
-                _alt(f"Hook QC ölçülemedi ({hook_sebep[:80]}) — override yok, mevcut gizlilik korunuyor")
-            else:
-                _alt(f"Hook QC skor: {hook_skor}/10 — {hook_sebep[:80]}")
-                if hook_skor < 5:
-                    _alt(f"⚠️ Hook zayıf (skor {hook_skor}) → gizlilik PRIVATE'a override")
-                    args.gizlilik = "private"
-                    hook_uyari = f"Pre-publish QC: hook skor {hook_skor}/10 — {hook_sebep}"
-                    DENETIM_UYARI_FLAG.write_text(hook_uyari, encoding="utf-8")
-        except Exception as h:
-            _alt(f"Pre-publish QC atlandı: {str(h)[:100]}")
+        # (FAZ 7 hook QC bloğu 19 Ara'da yukarı, adım 1b'ye taşındı.)
+
+        # 19 Ara: KAYNAK ATFI — montaj artık ESA/ESO/NASA/Wikimedia klipleri kullanıyor;
+        # CC BY 4.0 malzemede atıf lisans şartı. Montajın yazdığı hazır satır açıklamanın
+        # EN SONUNA aynen eklenir (dosya yoksa atlanır).
+        _atif = atif_ekle(veri, mp4)
+        if _atif:
+            _alt(f"Kaynak atfı eklendi ({len(_atif)} karakter): {_atif[:90]}…")
 
         _adim(4, "OAuth: kimlik doğrulama / token yenileme...")
         youtube = youtube_istemcisi()
@@ -542,21 +1016,17 @@ def main() -> int:
         _alt(f"Video ID:    {video_id}")
         _alt(f"Watch:       {watch_url}")
         _alt(f"Studio:      {studio_url}")
-
-        # FAZ 4: A/B title test — aktif başlık A, Gemini'den B alternatifi üret + kayıt
         try:
-            import ab_title_test
-            alt_basliklar = ab_title_test.baslik_iki_uret(veri["title"])
-            if alt_basliklar and len(alt_basliklar) >= 2:
-                # Gemini A ve B üretir — biz A=aktif başlık (yayında), B=alternatif
-                B_baslik = alt_basliklar[1] or alt_basliklar[0]
-                ab_title_test.ab_kaydet(
-                    veri["title"][:80], video_id,
-                    veri["title"], B_baslik
-                )
-                _alt(f"A/B test kaydedildi — B alternatifi: {B_baslik[:50]}")
-        except Exception as ab_h:
-            _alt(f"A/B test kayıt atlandı: {str(ab_h)[:100]}")
+            YUKLEME_TAMAM_FLAG.write_text(video_id, encoding="utf-8")
+        except Exception:
+            pass
+
+        # 19 Ara: "FAZ 4: A/B title test" çağrısı KALDIRILDI. ab_title_test.baslik_iki_uret
+        # video başına 1 Gemini çağrısıyla B başlığı üretip yalnız ab_title_test.json'a
+        # yazıyordu; başlığı DEĞİŞTİREN kod yok, o dosya da state'e commit edilmiyor
+        # (her koşu "karşılaştırılacak test yok"). Ücretsiz kota günün 3-4. videosunda
+        # bittiği için bu çağrı senaryonun önünden kota yiyordu. main.yml'deki
+        # "8) A/B Title karşılaştır" adımı da kaldırıldı.
 
         # FAZ 4: Creator pinned comment (engagement bomba)
         try:
@@ -578,7 +1048,18 @@ def main() -> int:
             "watch_url": watch_url,
             "studio_url": studio_url,
             "denetim_notu": denetim_notu,
-            "denetim_karari": denetim["karar"],
+            # 19 Ara: atlanan denetim "UYGUN" değil "DENETLENMEDI" yazılır (dürüst kayıt)
+            "denetim_karari": kayit_karari,
+            "denetlendi": denetim.get("denetlendi"),
+            "hook_skor": hook_skor,
+            # 19 Ara (KONU paketi): soğuma/kalıp rotasyonu başlık eşlemesine gerek kalmadan
+            # bu alanlardan okunur. 'kategori' YouTube kategorisidir (hep 'tech'); konu
+            # kategorisi ayrı adla yazılır.
+            "ozne_anahtar": haber.get("ozne_anahtar"),
+            "konu_kategori": haber.get("konu_kategori"),
+            "baslik_kalibi": haber.get("baslik_kalibi"),
+            "baslik_kaynagi": veri.get("_baslik_kaynagi"),
+            "metadata_yolu": veri.get("_metadata_yolu"),
             # 15 Ağu: 25 Ağu'daki yeniden ölçüm için kapı sonucu kayda geçiyor —
             # "kıyas VAR/YOK" ayrımı artık regex'i sonradan çalıştırmaya kalmıyor.
             "kiyas_kapisi": veri.get("_kiyas_kapisi", "OLCULMEDI"),
@@ -592,7 +1073,15 @@ def main() -> int:
             )
 
         # Başarı bildirimi: yalnızca UYGUN denetim + public/unlisted yayında flag yaz
-        if denetim["karar"] == "UYGUN" and args.gizlilik in {"public", "unlisted"}:
+        # 19 Ara: DENETLENMEDI de (denetim atlandı, içerik riski bulunmadı) yayın sayılır —
+        # yoksa dürüst kayıt post_upload zincirini (altyazı vb.) keserdi. Bildirimdeki
+        # denetim satırı gerçeği söyler.
+        if (denetim["karar"] == "UYGUN" or kayit_karari == "DENETLENMEDI") \
+                and args.gizlilik in {"public", "unlisted"}:
+            _sebep_kisa = re.sub(r"^\s*DENETLENMED[İI]\s*[—–-]\s*", "", str(denetim["sebep"] or "")).strip()
+            _den_satiri = ("DENETLENMEDİ — " + (_sebep_kisa or "denetim atlandı")
+                           if kayit_karari == "DENETLENMEDI"
+                           else "UYGUN ✓ (Gemini denetimi yapıldı: telif/clickbait/olgusal/politika/marka)")
             BASARI_BILDIRIM_FLAG.write_text(
                 json.dumps({
                     "video_id": video_id,
@@ -602,6 +1091,12 @@ def main() -> int:
                     "gizlilik": args.gizlilik,
                     "tag_sayisi": len(veri["tags"]),
                     "aciklama_uzunluk": len(veri["description"]),
+                    "kaynak_dosya": mp4.name,
+                    "denetim_karari": kayit_karari,
+                    "denetim_satiri": _den_satiri,
+                    "hook_skor": hook_skor,
+                    "baslik_kaynagi": veri.get("_baslik_kaynagi"),
+                    "metadata_yolu": veri.get("_metadata_yolu"),
                 }, ensure_ascii=False),
                 encoding="utf-8",
             )
