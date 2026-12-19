@@ -1,17 +1,9 @@
 {
-  "uretim_zamani": "2026-12-18T21:16:15.718473+00:00",
+  "uretim_zamani": "2026-12-19T01:10:16.951044+00:00",
   "haberler": [
     {
-      "baslik": "Sagittarius A*: The Hidden Monster Weighing Four Million Suns",
-      "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
-      "kaynak": "gemini-fallback",
-      "skor": 1000,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "Arcturus Orange Giant Star Is One Hundred Seventy Times Brighter Than the Sun",
-      "url": "https://en.wikipedia.org/wiki/Arcturus",
+      "baslik": "TOI-849b survivor core is forty times denser than water",
+      "url": "https://en.wikipedia.org/wiki/TOI-849b",
       "kaynak": "gemini-fallback",
       "skor": 998,
       "yas_saat": 0,
