@@ -73,8 +73,23 @@ def thumbnail_b_uret(baslik: str, vurgu: str, cikti: Path) -> bool:
     return son.exists()
 
 
+# 19 Ara 2026 — PEXELS KAPAĞI KAPATILDI (acil).
+# Bu modül başlığın ilk/son 2 kelimesiyle Pexels'te arayıp çıkan İLK fotoğrafı hiçbir
+# alaka/uygunluk denetimi olmadan kapak yapıyordu. Ölçüm: 28 canlı kapağın en az 8'i
+# konuyla ilgisiz; "TOI-849b is a naked planetary core" (E9_hSrUR8ZQ) videosunun kapağı
+# bir yetişkin ürünü fotoğrafıydı. Shorts akışında kapak zaten videonun kendi karesidir.
+# YouTube'a giden TÜM kapak yazımları (A kapağı + 24 saat sonraki B değişimi) bu
+# fonksiyondan geçer; bayrak False kaldıkça hiçbiri yazılmaz.
+# Yayındaki bozuk kapağı onarmak için: kapak_onar.py (videonun kendi karesi).
+# ⛔ Denetimli bir kapak kaynağı gelmeden True YAPMA.
+PEXELS_KAPAK_YAZIMI_ACIK = False
+
+
 def thumbnail_yt_set(video_id: str, png_yolu: Path) -> bool:
     """YouTube'a thumbnails.set."""
+    if not PEXELS_KAPAK_YAZIMI_ACIK:
+        print("  Kapak yazılmadı: Pexels kapağı kapalı (19 Ara) — videonun kendi karesi kalır")
+        return False
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build

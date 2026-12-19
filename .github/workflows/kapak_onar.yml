@@ -1,0 +1,47 @@
+name: Kapak Onar (manuel)
+
+# 19 Ara 2026: yayındaki yanlış/uygunsuz kapağı videonun KENDİ karesiyle değiştirir.
+# Yalnız elle tetiklenir; üretim hattına (main.yml) bağlı DEĞİLDİR.
+# Kota: video başına 50 birim (thumbnails.set).
+
+on:
+  workflow_dispatch:
+    inputs:
+      videolar:
+        description: "Video ID'leri, boşlukla ayrılmış. Kare seçmek için id:3 (1|2|3|auto)"
+        required: true
+      kuru:
+        description: "Kuru çalıştır (YouTube'a yazma, yalnız kare seçimini göster)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+jobs:
+  onar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install google-auth google-auth-oauthlib google-api-python-client pillow
+      - name: Write token
+        env:
+          TOKEN_JSON: ${{ secrets.TOKEN_JSON }}
+        run: printf '%s' "$TOKEN_JSON" > token.json
+      - name: Kapağı onar
+        env:
+          VIDEOLAR: ${{ github.event.inputs.videolar }}
+          KURU: ${{ github.event.inputs.kuru }}
+        run: |
+          # Girdi kabukta kod olarak yorumlanmasın: yalnız izinli karakterler geçer.
+          if ! printf '%s' "$VIDEOLAR" | grep -Eq '^[A-Za-z0-9_: -]+$'; then
+            echo "Geçersiz girdi"; exit 1
+          fi
+          if [ "$KURU" = "true" ]; then
+            python kapak_onar.py $VIDEOLAR --kuru
+          else
+            python kapak_onar.py $VIDEOLAR
+          fi
