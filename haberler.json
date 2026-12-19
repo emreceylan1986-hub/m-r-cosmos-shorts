@@ -1,27 +1,11 @@
 {
-  "uretim_zamani": "2026-12-19T18:15:40.774424+00:00",
+  "uretim_zamani": "2026-12-19T19:20:59.222966+00:00",
   "haberler": [
     {
-      "baslik": "Kepler-138 d's Impossible Reality: Half Water and Double Earth's Volume",
-      "url": "https://en.wikipedia.org/wiki/Kepler-138_d",
+      "baslik": "Proxima Centauri b Vs Earth: Which World Wins the Life Battle?",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri_b",
       "kaynak": "gemini-fallback",
-      "skor": 997,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "TRAPPIST-1d vs Earth: Who Wins the Habitability War?",
-      "url": "https://en.wikipedia.org/wiki/TRAPPIST-1d",
-      "kaynak": "gemini-fallback",
-      "skor": 996,
-      "yas_saat": 0,
-      "yorum_sayisi": 0
-    },
-    {
-      "baslik": "K2-3d's Secret Ocean: A World Receiving Almost the Same Sunlight as Earth",
-      "url": "https://en.wikipedia.org/wiki/K2-3d",
-      "kaynak": "gemini-fallback",
-      "skor": 995,
+      "skor": 999,
       "yas_saat": 0,
       "yorum_sayisi": 0
     }
