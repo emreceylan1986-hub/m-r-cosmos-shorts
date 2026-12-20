@@ -1,7 +1,8 @@
 {
   "iskeletler": [
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
     {
@@ -29,6 +30,19 @@
       ],
       "kapi_tutmadi": [
         "acilis: OPENING: \"One orbit lasts eleven thousand years.\" is 6 spoken words (~2.9 s). The maximum is 5 spoken words (~2.4 s); nu"
+      ]
+    },
+    {
+      "zaman": "2026-12-20T21:06:09Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "Sixteen thousand Suns fit inside.",
+        "Arcturus is a red giant 36.7 light-years away, and the fourth-brightest star in the night sky.",
+        "You might expect a star that swollen to hold vast amounts of matter.",
+        "Yet this red giant has just 1.08 solar masses, stretched across 25.4 solar radii.",
+        "It spins slowly, taking 2.0 years to finish a single rotation.",
+        "Its age is estimated at 7.1 billion years.",
+        "Astronomers continue tracking this faint-spinning star, which holds sixteen thousand Suns."
       ]
     }
   ]

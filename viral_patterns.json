@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-20T19:16:37Z",
+  "uretim": "2026-12-20T21:09:17Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 95,
-    "ortalama_izlenme": 800.6,
+    "ortalama_izlenme": 800.6315789473684,
     "ortalama_baslik_uzunluk": 60.1,
     "top_kelimeler": [
       [
@@ -158,8 +158,8 @@
     ]
   },
   "orta": {
-    "video_sayisi": 363,
-    "ortalama_izlenme": 171.31955922865015,
+    "video_sayisi": 364,
+    "ortalama_izlenme": 171.76923076923077,
     "ortalama_baslik_uzunluk": 62.8,
     "top_kelimeler": [
       [
@@ -207,11 +207,11 @@
         26
       ],
       [
-        "solar",
-        25
+        "orbits",
+        26
       ],
       [
-        "orbits",
+        "solar",
         25
       ],
       [
@@ -227,6 +227,10 @@
         21
       ],
       [
+        "one",
+        21
+      ],
+      [
         "water",
         21
       ],
@@ -237,40 +241,36 @@
       [
         "wider",
         20
-      ],
-      [
-        "one",
-        20
       ]
     ],
     "top_tagler": [
       [
         "astronomy",
-        361
+        362
       ],
       [
         "shorts",
-        361
+        362
       ],
       [
         "space",
-        359
+        360
       ],
       [
         "spacefacts",
-        313
+        314
       ],
       [
         "science",
-        263
+        264
       ],
       [
         "universe",
-        195
+        196
       ],
       [
         "cosmos",
-        159
+        160
       ],
       [
         "fyp",
@@ -278,7 +278,7 @@
       ],
       [
         "solarsystem",
-        89
+        90
       ],
       [
         "exoplanet",
@@ -315,7 +315,7 @@
   },
   "dip": {
     "video_sayisi": 202,
-    "ortalama_izlenme": 25.707920792079207,
+    "ortalama_izlenme": 25.737623762376238,
     "ortalama_baslik_uzunluk": 63.0,
     "top_kelimeler": [
       [
@@ -347,12 +347,12 @@
         23
       ],
       [
-        "years",
+        "star",
         22
       ],
       [
-        "star",
-        21
+        "years",
+        22
       ],
       [
         "holds",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        201
+        202
       ],
       [
         "shorts",
-        201
+        202
       ],
       [
         "space",
-        201
+        202
       ],
       [
         "spacefacts",
-        177
+        178
       ],
       [
         "science",
-        156
+        157
       ],
       [
         "cosmos",
-        103
+        104
       ],
       [
         "universe",
-        97
+        98
       ],
       [
         "fyp",
@@ -464,9 +464,9 @@
     "ornek_basliklar": [
       "Cygnus X-1 Black Hole Consumes Star 7,200 Light-Years Away",
       "Bootes Void is three hundred thirty million light years wide",
+      "Supernova 1054 shone eight times brighter than Venus in daylight",
       "Sombrero Galaxy dust lane spans nearly half a million light years across",
-      "Deep field image reveals ten thousand galaxies on a sand grain",
-      "Europa holds twice as much liquid water as Earth combined"
+      "Deep field image reveals ten thousand galaxies on a sand grain"
     ]
   },
   "viral_ozel_kelimeler": [
@@ -526,7 +526,7 @@
     },
     "gezegen": {
       "n": 5,
-      "medyan": 29.0
+      "medyan": 30.0
     },
     "gorev": {
       "n": 2,
@@ -557,8 +557,8 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 27,
-      "medyan": 41.0
+      "n": 28,
+      "medyan": 40.5
     },
     "uydu": {
       "n": 22,
@@ -575,7 +575,7 @@
       "medyan": 33.0
     },
     "sayi": {
-      "n": 107,
+      "n": 108,
       "medyan": 39.0
     },
     "ustunluk": {
@@ -584,7 +584,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 146,
+  "olgun_video": 147,
   "eslesmeyen": 20,
   "asgari_gun": 3,
   "pencere_gun": 45,

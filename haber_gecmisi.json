@@ -619,7 +619,8 @@
     "https://en.wikipedia.org/wiki/TOI-849b",
     "https://en.wikipedia.org/wiki/Kepler-138_d",
     "https://en.wikipedia.org/wiki/PLATO_(spacecraft)#cb-2026-12-20T1811-nasil_neden",
-    "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)#cb-2026-12-20T1911-ustunluk"
+    "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)#cb-2026-12-20T1911-ustunluk",
+    "https://en.wikipedia.org/wiki/Arcturus#cb-2026-12-20T2104-soru"
   ],
   "ozneler": [
     {
@@ -637,6 +638,14 @@
       "kategori": "kucuk_cisim",
       "kalip": "ustunluk",
       "tarih": "2026-12-20T19:11:14+00:00"
+    },
+    {
+      "ozne": "arcturus",
+      "ad": "Arcturus",
+      "wiki": "Arcturus",
+      "kategori": "yildiz",
+      "kalip": "soru",
+      "tarih": "2026-12-20T21:04:31+00:00"
     }
   ]
 }
