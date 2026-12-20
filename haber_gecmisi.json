@@ -617,6 +617,17 @@
     "https://en.wikipedia.org/wiki/Centaurus_A",
     "https://en.wikipedia.org/wiki/Abell_2218",
     "https://en.wikipedia.org/wiki/TOI-849b",
-    "https://en.wikipedia.org/wiki/Kepler-138_d"
+    "https://en.wikipedia.org/wiki/Kepler-138_d",
+    "https://en.wikipedia.org/wiki/PLATO_(spacecraft)#cb-2026-12-20T1811-nasil_neden"
+  ],
+  "ozneler": [
+    {
+      "ozne": "plato (spacecraft)",
+      "ad": "PLATO",
+      "wiki": "PLATO (spacecraft)",
+      "kategori": "gorev",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-20T18:11:30+00:00"
+    }
   ]
 }

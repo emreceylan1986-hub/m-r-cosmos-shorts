@@ -1,13 +1,48 @@
 {
-  "uretim_zamani": "2026-12-19T21:17:37.428813+00:00",
+  "uretim_zamani": "2026-12-20T18:11:30.666974+00:00",
   "haberler": [
     {
-      "baslik": "WASP-121b exoplanet rains liquid gemstones twice as hot as molten steel",
-      "url": "https://en.wikipedia.org/wiki/WASP-121b",
-      "kaynak": "gemini-fallback",
-      "skor": 998,
+      "baslik": "ESA will launch the PLATO space telescope in April 2027 to search up to one million stars for rocky planets.",
+      "url": "https://en.wikipedia.org/wiki/PLATO_(spacecraft)",
+      "kaynak": "olgu-havuzu",
+      "skor": 1000,
       "yas_saat": 0,
-      "yorum_sayisi": 0
+      "yorum_sayisi": 0,
+      "yayin_basligi": "How PLATO Will Search One Million Stars",
+      "baslik_kalibi": "nasil_neden",
+      "baslik_kaynagi": "gemini",
+      "aci": "ESA will launch the PLATO space telescope in April 2027 to search up to one million stars for rocky planets.",
+      "kanca": "Can a space telescope search one million stars for rocky planets?",
+      "ozne_anahtar": "plato (spacecraft)",
+      "ozne_ad": "PLATO",
+      "wiki_baslik": "PLATO (spacecraft)",
+      "konu_kategori": "gorev",
+      "ozet": "PLAnetary Transits and Oscillations of stars (PLATO) is a space telescope under development by the European Space Agency for launch in April 2027. It is the third medium-class mission in ESA's Cosmic Vision programme and is named after the influential Greek philosopher Plato. The mission goals are to search for planetary transits across up to one million stars, and to discover and characterize rocky extrasolar planets around yellow dwarf stars (like the Sun), subgiant stars, and red dwarf stars. The emphasis of the mission is on Earth-like planets in the habitable zone around Sun-like stars where water can exist in a liquid state. A secondary objective of the mission is to study stellar oscillations or seismic activity in stars to measure stellar masses and evolution and enable the precise characterisation of the planet host star, including its age.",
+      "olgular": [
+        "launch mass: 2134 kg (4,700 lb) including 103 kg of propellant (Wikipedia)",
+        "launched: April 2027 (Wikipedia)",
+        "mission duration: 4 years (plus 4 years of possible mission extensions) (Wikipedia)",
+        "PLAnetary Transits and Oscillations of stars (PLATO) is a space telescope under development by the European Space Agency for launch in April 2027. (Wikipedia summary)",
+        "The mission goals are to search for planetary transits across up to one million stars, and to discover and characterize rocky extrasolar planets around yellow dwarf stars (like the Sun), subgiant stars, and red dwarf stars. (Wikipedia summary)",
+        "mission type: Space observatory (Wikipedia)",
+        "operator: ESA (Wikipedia)",
+        "launch rocket: Ariane 62 (Wikipedia)"
+      ],
+      "olgu_turleri": [
+        "kutle",
+        "tarih",
+        "sure",
+        "ozet",
+        "ozet",
+        "ad",
+        "ad",
+        "ad"
+      ],
+      "kaynaklar": [
+        "https://en.wikipedia.org/wiki/PLATO_(spacecraft)"
+      ],
+      "gemini_cagri": 1,
+      "ozne": "plato (spacecraft)"
     }
   ]
 }

@@ -1,29 +1,592 @@
 {
-  "guncelleme_tarihi": "2026-06-17",
+  "uretim": "2026-12-20T18:16:14Z",
+  "esik_izlenme": 500,
   "viral": {
+    "video_sayisi": 95,
+    "ortalama_izlenme": 800.578947368421,
+    "ortalama_baslik_uzunluk": 60.1,
+    "top_kelimeler": [
+      [
+        "star",
+        24
+      ],
+      [
+        "earth",
+        22
+      ],
+      [
+        "water",
+        12
+      ],
+      [
+        "ocean",
+        11
+      ],
+      [
+        "light",
+        11
+      ],
+      [
+        "years",
+        10
+      ],
+      [
+        "space",
+        9
+      ],
+      [
+        "sun",
+        9
+      ],
+      [
+        "million",
+        9
+      ],
+      [
+        "massive",
+        9
+      ],
+      [
+        "moon",
+        8
+      ],
+      [
+        "exoplanet",
+        7
+      ],
+      [
+        "jupiter",
+        7
+      ],
+      [
+        "orbit",
+        7
+      ],
+      [
+        "times",
+        7
+      ],
+      [
+        "galaxy",
+        7
+      ],
+      [
+        "system",
+        6
+      ],
+      [
+        "sized",
+        6
+      ],
+      [
+        "suns",
+        6
+      ],
+      [
+        "more",
+        5
+      ]
+    ],
+    "top_tagler": [
+      [
+        "astronomy",
+        95
+      ],
+      [
+        "shorts",
+        94
+      ],
+      [
+        "space",
+        93
+      ],
+      [
+        "spacefacts",
+        82
+      ],
+      [
+        "science",
+        78
+      ],
+      [
+        "universe",
+        49
+      ],
+      [
+        "cosmos",
+        32
+      ],
+      [
+        "exoplanet",
+        22
+      ],
+      [
+        "fyp",
+        20
+      ],
+      [
+        "solarsystem",
+        19
+      ],
+      [
+        "jupiter",
+        11
+      ],
+      [
+        "stars",
+        11
+      ],
+      [
+        "astrophysics",
+        11
+      ],
+      [
+        "galaxy",
+        10
+      ],
+      [
+        "milkyway",
+        10
+      ]
+    ],
     "ornek_basliklar": [
+      "The Milky Way's Secret: Sagittarius A*",
+      "TRAPPIST-1 System Has Seven Earth-Sized Planets Orbiting One Star",
       "Rogue Planets Drift Alone in Interstellar Space Without a Sun",
-      "Europa's Ocean: More Water Than Earth's",
-      "Sombrero Galaxy: A Cosmic Hat Hiding a Billion-Sun Black Hole",
-      "Pillars of Creation: Cosmic Nurseries Forming New Stars",
-      "Veil Nebula: A Cosmic Firework Expanding at 370,000 MPH"
-    ],
-    "ortak_paternler": [
-      "Yalnızlık/yalıtım — 'alone', 'drift', 'without a Sun', 'isolated'",
-      "Hayat ihtimali — 'water', 'ocean', 'habitable', 'life potential'",
-      "Görsel benzetme — 'hat', 'firework', 'nurseries', 'web', 'pillars'",
-      "Soy isim — Sombrero, Pillars of Creation, Veil — kolay hatırlanır",
-      "Süpersıfat + yer — 'cosmic', 'rogue', 'super-Earth', 'hellscape'"
-    ],
-    "yasak_paternler": [
-      "Pure technical jargon — 'event horizon', 'singularity', 'gravitational wave'",
-      "Cliche space collisions — 'milky way andromeda collision' (5 view)",
-      "Generic 'incredible' / 'amazing' başlangıçları — herkes kullanıyor"
+      "Kepler-22b: A Water World 600 Light-Years Away?",
+      "Europa's Ocean: More Water Than Earth's!"
     ]
   },
-  "metric": {
-    "top_5_ortalama_izlenme": 555,
-    "kanal_ortalama_izlenme": 200,
-    "carpan": 2.8
-  }
+  "orta": {
+    "video_sayisi": 363,
+    "ortalama_izlenme": 171.1900826446281,
+    "ortalama_baslik_uzunluk": 62.8,
+    "top_kelimeler": [
+      [
+        "earth",
+        88
+      ],
+      [
+        "star",
+        81
+      ],
+      [
+        "times",
+        55
+      ],
+      [
+        "sun",
+        38
+      ],
+      [
+        "ocean",
+        36
+      ],
+      [
+        "light",
+        33
+      ],
+      [
+        "planet",
+        31
+      ],
+      [
+        "years",
+        31
+      ],
+      [
+        "galaxy",
+        29
+      ],
+      [
+        "cosmic",
+        28
+      ],
+      [
+        "million",
+        26
+      ],
+      [
+        "solar",
+        25
+      ],
+      [
+        "orbits",
+        25
+      ],
+      [
+        "jupiter",
+        24
+      ],
+      [
+        "moon",
+        22
+      ],
+      [
+        "liquid",
+        21
+      ],
+      [
+        "water",
+        21
+      ],
+      [
+        "milky",
+        20
+      ],
+      [
+        "wider",
+        20
+      ],
+      [
+        "one",
+        20
+      ]
+    ],
+    "top_tagler": [
+      [
+        "astronomy",
+        361
+      ],
+      [
+        "shorts",
+        361
+      ],
+      [
+        "space",
+        359
+      ],
+      [
+        "spacefacts",
+        313
+      ],
+      [
+        "science",
+        263
+      ],
+      [
+        "universe",
+        195
+      ],
+      [
+        "cosmos",
+        159
+      ],
+      [
+        "fyp",
+        97
+      ],
+      [
+        "solarsystem",
+        89
+      ],
+      [
+        "exoplanet",
+        88
+      ],
+      [
+        "galaxy",
+        43
+      ],
+      [
+        "milkyway",
+        38
+      ],
+      [
+        "habitablezone",
+        35
+      ],
+      [
+        "saturn",
+        30
+      ],
+      [
+        "astrophysics",
+        30
+      ]
+    ],
+    "ornek_basliklar": [
+      "VY Canis Majoris: A Star So Big It Swallows Saturn's Orbit!",
+      "Juno's Close Flyby Reveals Europa's Icy Ocean Moon in Detail",
+      "Titan has liquid methane rivers and low gravity perfect for human flight",
+      "Boomerang Nebula is the coldest known place in the universe",
+      "Jupiter diamond rain forms deep inside the planet's atmosphere"
+    ]
+  },
+  "dip": {
+    "video_sayisi": 201,
+    "ortalama_izlenme": 25.611940298507463,
+    "ortalama_baslik_uzunluk": 63.1,
+    "top_kelimeler": [
+      [
+        "earth",
+        46
+      ],
+      [
+        "times",
+        46
+      ],
+      [
+        "light",
+        28
+      ],
+      [
+        "million",
+        25
+      ],
+      [
+        "ocean",
+        25
+      ],
+      [
+        "sun",
+        23
+      ],
+      [
+        "water",
+        23
+      ],
+      [
+        "years",
+        22
+      ],
+      [
+        "star",
+        21
+      ],
+      [
+        "holds",
+        17
+      ],
+      [
+        "moon",
+        15
+      ],
+      [
+        "ten",
+        15
+      ],
+      [
+        "four",
+        15
+      ],
+      [
+        "sagittarius",
+        14
+      ],
+      [
+        "solar",
+        13
+      ],
+      [
+        "galaxy",
+        13
+      ],
+      [
+        "thousand",
+        13
+      ],
+      [
+        "liquid",
+        13
+      ],
+      [
+        "more",
+        13
+      ],
+      [
+        "twice",
+        13
+      ]
+    ],
+    "top_tagler": [
+      [
+        "astronomy",
+        200
+      ],
+      [
+        "shorts",
+        200
+      ],
+      [
+        "space",
+        200
+      ],
+      [
+        "spacefacts",
+        176
+      ],
+      [
+        "science",
+        155
+      ],
+      [
+        "cosmos",
+        102
+      ],
+      [
+        "universe",
+        96
+      ],
+      [
+        "fyp",
+        56
+      ],
+      [
+        "exoplanet",
+        47
+      ],
+      [
+        "solarsystem",
+        43
+      ],
+      [
+        "blackhole",
+        29
+      ],
+      [
+        "saturn",
+        25
+      ],
+      [
+        "jupiter",
+        23
+      ],
+      [
+        "milkyway",
+        23
+      ],
+      [
+        "galaxy",
+        18
+      ]
+    ],
+    "ornek_basliklar": [
+      "Cygnus X-1 Black Hole Consumes Star 7,200 Light-Years Away",
+      "Bootes Void is three hundred thirty million light years wide",
+      "Sombrero Galaxy dust lane spans nearly half a million light years across",
+      "Deep field image reveals ten thousand galaxies on a sand grain",
+      "Europa holds twice as much liquid water as Earth combined"
+    ]
+  },
+  "viral_ozel_kelimeler": [
+    [
+      "space",
+      9,
+      0
+    ],
+    [
+      "massive",
+      9,
+      0
+    ],
+    [
+      "exoplanet",
+      7,
+      0
+    ],
+    [
+      "jupiter",
+      7,
+      0
+    ],
+    [
+      "orbit",
+      7,
+      0
+    ],
+    [
+      "system",
+      6,
+      0
+    ],
+    [
+      "sized",
+      6,
+      0
+    ],
+    [
+      "suns",
+      6,
+      0
+    ]
+  ],
+  "kategori_medyan": {
+    "bulutsu": {
+      "n": 9,
+      "medyan": 65.0
+    },
+    "buyuk_yapi": {
+      "n": 6,
+      "medyan": 27.5
+    },
+    "galaksi": {
+      "n": 8,
+      "medyan": 44.0
+    },
+    "gezegen": {
+      "n": 5,
+      "medyan": 29.0
+    },
+    "gorev": {
+      "n": 2,
+      "medyan": 62.5,
+      "yetersiz": true
+    },
+    "kalinti": {
+      "n": 2,
+      "medyan": 10.5,
+      "yetersiz": true
+    },
+    "kara_delik": {
+      "n": 12,
+      "medyan": 44.0
+    },
+    "kavram": {
+      "n": 1,
+      "medyan": 15.0,
+      "yetersiz": true
+    },
+    "kucuk_cisim": {
+      "n": 3,
+      "medyan": 52.0,
+      "yetersiz": true
+    },
+    "olusum": {
+      "n": 13,
+      "medyan": 26.0
+    },
+    "otegezegen": {
+      "n": 26,
+      "medyan": 42.5
+    },
+    "uydu": {
+      "n": 22,
+      "medyan": 35.0
+    },
+    "yildiz": {
+      "n": 16,
+      "medyan": 70.5
+    }
+  },
+  "kalip_medyan": {
+    "cumle": {
+      "n": 37,
+      "medyan": 33.0
+    },
+    "sayi": {
+      "n": 108,
+      "medyan": 39.0
+    },
+    "ustunluk": {
+      "n": 1,
+      "medyan": 88.0,
+      "yetersiz": true
+    }
+  },
+  "olgun_video": 146,
+  "eslesmeyen": 21,
+  "asgari_gun": 3,
+  "pencere_gun": 45,
+  "asgari_n": 5
 }
