@@ -51,7 +51,31 @@ def metin_cevir(metin: str, hedef: str) -> str:
             out.append(GoogleTranslator(source="en", target=hedef).translate(chunk))
         return "\n".join(out)
     except Exception as h:
-        print(f"[multilang] çeviri ({hedef}): {h}"); return ""
+        print(f"[multilang] çeviri ({hedef}): {str(h)[:120]}")
+    # 20 Ara (canlı ölçüm): Google'ın ücretsiz ucu GitHub koşucu IP'lerine "too many
+    # requests" dönüyor — 13 Ara'dan beri İspanyolca altyazı HİÇ yüklenmemiş (0/1 dil,
+    # her koşu). Yedek: MyMemory (anahtarsız, ücretsiz; istek başına ≤500 karakter).
+    # Satırlar korunur: zamanlı SRT satır sayısının tutmasına dayanıyor.
+    try:
+        from deep_translator import MyMemoryTranslator
+        mm = MyMemoryTranslator(source="en-US", target={"es": "es-ES", "pt": "pt-BR", "tr": "tr-TR"}.get(hedef, hedef))
+        satirlar, paket, out = metin.split("\n"), [], []
+        def _gonder():
+            if paket:
+                out.append((mm.translate("\n".join(paket)) or "").strip())
+                paket.clear()
+        for s in satirlar:
+            s = s[:480]
+            if paket and len("\n".join(paket + [s])) > 480:
+                _gonder()
+            paket.append(s)
+        _gonder()
+        sonuc = "\n".join(out)
+        if sonuc.strip():
+            print(f"[multilang] çeviri ({hedef}): yedek servis (MyMemory) kullanıldı")
+        return sonuc
+    except Exception as h:
+        print(f"[multilang] yedek çeviri ({hedef}): {str(h)[:120]}"); return ""
 
 
 def srt_uret(metin: str, sure_sn: float = 30) -> str:
