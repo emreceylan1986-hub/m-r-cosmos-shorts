@@ -1,6 +1,7 @@
 {
   "iskeletler": [
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
     {
@@ -14,6 +15,20 @@
         "It even listens to stellar seismic activity.",
         "Listening to a star's interior oscillations reveals its true age, mass, and evolution.",
         "Precision star tracking finds the rocky planets."
+      ]
+    },
+    {
+      "zaman": "2026-12-20T19:12:09Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "One orbit lasts eleven thousand years.",
+        "The dwarf planet Sedna travels on one of the widest paths in the Solar System.",
+        "Its farthest point reaches nineteen times farther from the Sun than Pluto.",
+        "Without a single known moon, its true mass remains entirely unknown.",
+        "Sedna takes roughly eleven thousand four hundred years to loop around our Sun just once."
+      ],
+      "kapi_tutmadi": [
+        "acilis: OPENING: \"One orbit lasts eleven thousand years.\" is 6 spoken words (~2.9 s). The maximum is 5 spoken words (~2.4 s); nu"
       ]
     }
   ]

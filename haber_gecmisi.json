@@ -618,7 +618,8 @@
     "https://en.wikipedia.org/wiki/Abell_2218",
     "https://en.wikipedia.org/wiki/TOI-849b",
     "https://en.wikipedia.org/wiki/Kepler-138_d",
-    "https://en.wikipedia.org/wiki/PLATO_(spacecraft)#cb-2026-12-20T1811-nasil_neden"
+    "https://en.wikipedia.org/wiki/PLATO_(spacecraft)#cb-2026-12-20T1811-nasil_neden",
+    "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)#cb-2026-12-20T1911-ustunluk"
   ],
   "ozneler": [
     {
@@ -628,6 +629,14 @@
       "kategori": "gorev",
       "kalip": "nasil_neden",
       "tarih": "2026-12-20T18:11:30+00:00"
+    },
+    {
+      "ozne": "sedna (dwarf planet)",
+      "ad": "Sedna",
+      "wiki": "Sedna (dwarf planet)",
+      "kategori": "kucuk_cisim",
+      "kalip": "ustunluk",
+      "tarih": "2026-12-20T19:11:14+00:00"
     }
   ]
 }
