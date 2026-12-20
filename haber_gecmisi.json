@@ -620,7 +620,8 @@
     "https://en.wikipedia.org/wiki/Kepler-138_d",
     "https://en.wikipedia.org/wiki/PLATO_(spacecraft)#cb-2026-12-20T1811-nasil_neden",
     "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)#cb-2026-12-20T1911-ustunluk",
-    "https://en.wikipedia.org/wiki/Arcturus#cb-2026-12-20T2104-soru"
+    "https://en.wikipedia.org/wiki/Arcturus#cb-2026-12-20T2104-soru",
+    "https://en.wikipedia.org/wiki/Lagoon_Nebula#cb-2026-12-20T2311-cumle"
   ],
   "ozneler": [
     {
@@ -646,6 +647,14 @@
       "kategori": "yildiz",
       "kalip": "soru",
       "tarih": "2026-12-20T21:04:31+00:00"
+    },
+    {
+      "ozne": "lagoon nebula",
+      "ad": "Lagoon Nebula",
+      "wiki": "Lagoon Nebula",
+      "kategori": "bulutsu",
+      "kalip": "cumle",
+      "tarih": "2026-12-20T23:11:55+00:00"
     }
   ]
 }

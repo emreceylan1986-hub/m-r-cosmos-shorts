@@ -2,7 +2,8 @@
   "iskeletler": [
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
     {
@@ -43,6 +44,18 @@
         "It spins slowly, taking 2.0 years to finish a single rotation.",
         "Its age is estimated at 7.1 billion years.",
         "Astronomers continue tracking this faint-spinning star, which holds sixteen thousand Suns."
+      ]
+    },
+    {
+      "zaman": "2026-12-20T23:17:15Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Faint light hits your eyes.",
+        "The Lagoon Nebula glows softly in the night sky within the constellation Sagittarius.",
+        "From mid-northern latitudes, you are looking at a rare sight: a star-forming nebula visible without a telescope, a distinction it shares only with the Orion Nebula.",
+        "Turn away from Earth, and you face a giant emission nebula spanning fifty-five by twenty light-years.",
+        "Home is now four thousand one hundred light-years behind you.",
+        "Do you focus on this distant star nursery, or look for the faint glow of Orion instead?"
       ]
     }
   ]

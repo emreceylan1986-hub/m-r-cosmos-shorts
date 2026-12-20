@@ -1,62 +1,46 @@
 {
-  "uretim_zamani": "2026-12-20T21:04:31.798783+00:00",
+  "uretim_zamani": "2026-12-20T23:11:55.459644+00:00",
   "haberler": [
     {
-      "baslik": "Arcturus: its radius is 25.4 solar radii.",
-      "url": "https://en.wikipedia.org/wiki/Arcturus",
+      "baslik": "The Lagoon Nebula is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes.",
+      "url": "https://en.wikipedia.org/wiki/Lagoon_Nebula",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Could 16,000 Suns Fit Inside This Star?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "A Star Nursery Visible Without a Telescope",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "Arcturus: its radius is 25.4 solar radii.",
-      "kanca": "Could 16,000 Suns fit inside this giant star?",
-      "ozne_anahtar": "arcturus",
-      "ozne_ad": "Arcturus",
-      "wiki_baslik": "Arcturus",
-      "konu_kategori": "yildiz",
-      "ozet": "Arcturus is a red giant star in the northern constellation of Boötes, and the brightest star in the constellation. It has the Bayer designation α Boötis, which is Latinized to Alpha Boötis and abbreviated Alpha Boo or α Boo. With an apparent visual magnitude of −0.05, it is the fourth-brightest star in the night sky and the brightest in the northern celestial hemisphere. Arcturus forms one corner of the Spring Triangle asterism. Located relatively close at 36.7 light-years from the Sun, Arcturus is a red giant of spectral type K1.5III—an aging star around 7.1 billion years old that has used up its core hydrogen and evolved off the main sequence. It is about the same mass as the Sun, but has expanded to 25 times its size (around 35 million kilometers) and is around 170 times as luminous.",
+      "aci": "The Lagoon Nebula is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes.",
+      "kanca": "You can faintly see a giant star nursery without a telescope.",
+      "ozne_anahtar": "lagoon nebula",
+      "ozne_ad": "Lagoon Nebula",
+      "wiki_baslik": "Lagoon Nebula",
+      "konu_kategori": "bulutsu",
+      "ozet": "The Lagoon Nebula (catalogued as Messier 8 or M8, NGC 6523, Sharpless 25, RCW 146, and Gum 72) is a giant emission nebula with an H II region located in the constellation Sagittarius. Discovered by Giovanni Hodierna in 1654, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes (the other being the Orion Nebula).",
       "olgular": [
-        "radius: 25.4 solar radii (Wikipedia)",
-        "mass: 1.08 solar masses (Wikipedia)",
-        "surface temperature: 4286 K (4,010 °C / 7,260 °F) (Wikipedia)",
-        "luminosity: 170 times the Sun's luminosity (Wikipedia)",
-        "rotation period: 2.0 years (Wikipedia)",
-        "rotational velocity: 2.4 ± 1.0 km/s (Wikipedia)",
-        "age: 7.1 (+1.5/-1.2) billion years (Wikipedia)",
-        "apparent magnitude: -0.05 (Wikipedia)",
-        "volume: 16,400 Suns could fit inside it (derived from radius)",
-        "With an apparent visual magnitude of −0.05, it is the fourth-brightest star in the night sky and the brightest in the northern celestial hemisphere. (Wikipedia summary)",
-        "Located relatively close at 36.7 light-years from the Sun, Arcturus is a red giant of spectral type K1.5III—an aging star around 7.1 billion years old that has used up its core hydrogen and evolved off the main sequence. (Wikipedia summary)",
-        "It is about the same mass as the Sun, but has expanded to 25 times its size (around 35 million kilometers) and is around 170 times as luminous. (Wikipedia summary)",
-        "constellation: Boötes (Wikipedia)",
-        "spectral type: K1.5 III Fe-0.5 (Wikipedia)",
-        "type: Red giant branch (Wikipedia)"
+        "radius: 55 × 20 light-years (Wikipedia)",
+        "distance from Earth: 4,100 light-years (Wikipedia)",
+        "apparent magnitude: 4.6 (Wikipedia)",
+        "The Lagoon Nebula (catalogued as Messier 8 or M8, NGC 6523, Sharpless 25, RCW 146, and Gum 72) is a giant emission nebula with an H II region located in the constellation Sagittarius. (Wikipedia summary)",
+        "Discovered by Giovanni Hodierna in 1654, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes (the other being the Orion Nebula). (Wikipedia summary)",
+        "type: H II region (Wikipedia)",
+        "constellation: Sagittarius (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "donus",
-        "hiz",
-        "yas",
+        "uzaklik",
         "kadir",
-        "hacim",
         "ozet",
         "ozet",
-        "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Arcturus"
+        "https://en.wikipedia.org/wiki/Lagoon_Nebula"
       ],
       "gemini_cagri": 1,
-      "ozne": "arcturus"
+      "ozne": "lagoon nebula"
     }
   ]
 }
