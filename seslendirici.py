@@ -86,6 +86,8 @@ HEDEF_SURE_SN = (30.0, 35.0)
 #   kırpmadan sonra medyan 2,56 kelime/sn (2,27-2,80) — ses medyan 28,57 sn (%15,3 kısa)
 # (Eski "2,06 kelime/sn" aynı seslerin str.split() sayımıyla ölçüsüdür.)
 # Sonuç: 30-35 sn'yi tutturmak için senaryo ~77-86 söylenen kelime olmalı (eski 60-75).
+# 19 Ara (denetim): bu satır ile _kelime_bandi'nin eski "82-92" değeri çelişiyordu; tek değer
+# artık _kelime_bandi'de (düz kelime 70-80, 0,45 sn cümle arası durakla ölçüldü).
 KELIME_HIZI_HAM = 2.14
 KELIME_HIZI_KIRPILMIS = 2.56
 
@@ -101,8 +103,13 @@ UZUN_VARYANT_AKTIF = False
 # Her videoda kırpma SONRASI hizalama yeniden ölçülür; tutmazsa özgün ses kullanılır.
 SESSIZLIK_KIRP = True
 SESSIZLIK_ESIK_DB = -45.0       # TTS sessizliği sayısal sıfır (-120 dB); konuşma p50 ≈ -28 dB
-SESSIZLIK_ASGARI_SN = 0.45      # bundan kısa duraklara (virgül vb.) dokunulmaz
-SESSIZLIK_HEDEF_SN = 0.30       # kırpılan durak bu kadar kalır
+# 19 Ara (denetim, yönetici kararı): cümle arası durak hedefi 0,30 → 0,45 sn. ÖLÇÜM (6 gerçek
+# Aria sesi): 0,30'a kırpınca cümle sonu durağı uzun virgül duraklarına (0,30-0,44 sn, n=16)
+# eşit ya da kısa kalıyordu — cümle sınırı duyulmuyordu. Asgari eşik 0,45 → 0,60: 0,46 sn'lik
+# doğal durak 0,01 sn kırpılmasın (kazancı yok, yalnız yeniden kodlama). Kelime ortası kesik
+# olamaz: yalnız -45 dB altı (TTS sessizliği) örnekler atılır; doğrulama tutmazsa özgün ses.
+SESSIZLIK_ASGARI_SN = 0.60      # bundan kısa duraklara (virgül vb.) dokunulmaz
+SESSIZLIK_HEDEF_SN = 0.45       # kırpılan durak bu kadar kalır
 SON_BOSLUK_SN = 0.30
 HIZALAMA_TOLERANS_SN = 0.04     # kırpmanın yol açtığı kayma bu değeri aşarsa kırpma geri alınır
 ORNEK_HIZI = 24000
@@ -114,6 +121,10 @@ SURE_TAVAN_SN = 58.0
 SURE_KAT_TAVAN = 1.6            # beklenen sürenin 1,6 katı
 SURE_KAT_TABAN = 0.5            # yarısından kısa = kesik ses
 SURE_YENIDEN_DENEME = 2
+# 19 Ara (denetim): METİNDEN BAĞIMSIZ mutlak alt sınır. _sure_kapisi beklenen süreyi aynı (kısa)
+# metinden hesapladığı için 13 kelimelik metnin 6,04 sn'lik sesi "geçti" diyordu (ölçüm:
+# denetçi t_kisa.py). Gerçek ses bunun altındaysa video üretilmez (kod 5, slot açık).
+SURE_MUTLAK_TABAN_SN = 20.0
 
 
 class SureKapisiHatasi(RuntimeError):
@@ -171,15 +182,19 @@ insane, crazy, mind-blowing). Filler adjectives (massive, giant, cosmic, bizarre
 incredible, mysterious) at most once in the whole script; prefer the concrete detail.
 
 === OPENING SENTENCE ===
-- At most 5 spoken words. Numbers count the way they are read aloud ("100,000" is
-  three words). It has to be finished in about 2.4 seconds.
+- At most 5 spoken words and at most 10 syllables in total. Numbers count the way they
+  are read aloud ("100,000" is three words). It has to be finished in about 2.4 seconds.
 - One concrete, startling image or claim that the viewer can picture at once, and
   that is about THIS topic's key fact. A statement, never a question.
 - No catalog designation and no unfamiliar object name in it (nothing shaped like
-  TOI-849b, PSO J318.5-22, Gliese 667 Cc, Stephenson 2-18). Say what the thing IS or
+  TOI-849b, PSO J318.5-22, Gliese 667 Cc, Stephenson 2-18) and no chemical formula
+  (say "water", not H2O; "carbon dioxide", not CO2). Say what the thing IS or
   DOES, then NAME the object in the SECOND sentence.
 - Banned openers: Did you know / Ever wonder / Have you ever / Meet the / Imagine /
-  Picture this / Scientists ... / Astronomers ... / The universe is / Space is.
+  Picture this / What if / Here's / Today we / In this video / Welcome / Let me tell you /
+  Scientists ... / Astronomers ... / Researchers ... / Experts ... / According to /
+  NASA says (or found, confirmed, announced...) / This is a, an, the ... / There is / There are /
+  The universe is / Our universe is / Space is / The cosmos is / In space, ...
 
 === BODY ===
 - Follow the STORY SHAPE given in the request, beat by beat.
@@ -205,6 +220,9 @@ ALT OPENINGS:
 1. <a different opening sentence that obeys every OPENING rule and connects to your second sentence>
 2. <another one>
 3. <another one>
+ON-SCREEN HOOK: <2 to 5 words, at most 30 characters, shown as big text over the first
+second; it must NOT repeat the opening sentence; no catalog designation; a number only if
+it is in SOURCE FACTS>
 """
 
 # 19 Ara — ANLATI İSKELETLERİ (şablon kırma). Her video sıradaki iskeleti kullanır;
@@ -307,16 +325,20 @@ def _durum_oku() -> dict:
     return {"iskeletler": [], "senaryolar": []}
 
 
-def _durum_yaz(iskelet_ad: str, senaryo: str) -> None:
-    """Son kullanılan iskelet + son 10 senaryonun cümleleri. Hata koşuyu durdurmaz."""
+def _durum_yaz(iskelet_ad: str, senaryo: str, kapi_tutmadi: list | None = None) -> None:
+    """Son kullanılan iskelet + son 10 senaryonun cümleleri. Hata koşuyu durdurmaz.
+    19 Ara (denetim): kapı tutmadan geçen metin kayda "kapi_tutmadi" ile yazılır."""
     try:
         d = _durum_oku()
         d["iskeletler"] = (d.get("iskeletler", []) + [iskelet_ad])[-12:]
-        d["senaryolar"] = (d.get("senaryolar", []) + [{
+        kayit = {
             "zaman": datetime.utcnow().isoformat(timespec="seconds") + "Z",
             "iskelet": iskelet_ad,
             "cumleler": kapi.cumlelere_bol(senaryo),
-        }])[-10:]
+        }
+        if kapi_tutmadi:
+            kayit["kapi_tutmadi"] = [str(x)[:160] for x in kapi_tutmadi][:8]
+        d["senaryolar"] = (d.get("senaryolar", []) + [kayit])[-10:]
         SENARYO_DURUM.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception as h:
         print(f"[seslendirici] durum dosyası yazılamadı ({str(h)[:80]}) — devam", flush=True)
@@ -370,10 +392,16 @@ def _kelime_bandi(uzun: bool = False) -> tuple[int, int, int, int]:
     uzunluk hedefidir. Asıl uzunluk kapısı kelimeyle değil TAHMİNİ SÜREYLE çalışır
     (_uzunluk_kapisi); buradaki kapı sınırları yalnız o kapı çalışmazsa kullanılır.
     ÖLÇÜM (19 Ara, 31 kırpılmış ses): 2,27-3,01 kelime/sn, medyan 2,57; sade/kısa
-    sözcüklü yeni tarz metinlerde 2,9-3,0 → 30-35 sn için hedef 82-92 kelime."""
+    sözcüklü yeni tarz metinlerde 2,9-3,0 → 30-35 sn için hedef 82-92 kelime.
+
+    # 19 Ara (denetim): hedef DÜZ kelimeyle (modelin saydığı) ve 0,45 sn cümle arası durakla
+    # yeniden ölçüldü. 6 gerçek Aria sesi (86-95 düz kelime) kırpılmış 34,95-41,94 sn çıktı;
+    # medyan 0,42 sn/düz kelime → 30-35 sn = ~71-83 düz kelime. Hedef 70-80 (sayı yoğun
+    # metinde alt uç); tavan 88. Kapı sınırları (yalnız süre kapısı çalışmazsa) söylenen kelime.
+    Dönüş: (hedef_alt, hedef_ust, kapı_alt, kapı_ust)."""
     if uzun:
         return 100, 115, 95, 125
-    return 82, 92, 59, 100
+    return 70, 80, 55, 88
 
 
 # 19 Ara — SÜRE TAHMİNİ. Kelime sayısı süreyi kötü öngörüyor: aynı ses ayarında
@@ -391,13 +419,35 @@ SURE_KAPI_SN = (23.0, 37.0)     # tahmini süre bu aralığın dışındaysa tas
 SURE_YUMUSAK_ALT_SN = 28.0
 
 
+_OKUNUS = [  # 19 Ara (denetim bulgu 28): TTS'in uzun okuduğu kısaltma/semboller (tahmin kısa kalıyordu)
+    (re.compile(r"(\d)\s*[×x]\s*10\^?(\d+)"), r"\1 times ten to the \2"),
+    (re.compile(r"\bkm/s\b"), "kilometers per second"), (re.compile(r"\bkm/h\b"), "kilometers per hour"),
+    (re.compile(r"\bmph\b"), "miles per hour"), (re.compile(r"\bkm\b"), "kilometers"),
+    (re.compile(r"°\s*C\b"), " degrees Celsius"), (re.compile(r"°\s*F\b"), " degrees Fahrenheit"),
+    (re.compile(r"\bK\b(?=[\s.,;]|$)"), "kelvin"), (re.compile(r"%"), " percent"),
+    (re.compile(r"\bAU\b"), "astronomical units"), (re.compile(r"\bly\b"), "light years"),
+]
+
+
+def _okunus(metin: str) -> str:
+    for desen, yerine in _OKUNUS:
+        metin = desen.sub(yerine, metin)
+    return metin
+
+
 def _tahmini_sure(metin: str, kirpilmis: bool = True) -> float:
-    soz = kapi.soylenen_kelimeler(metin)
+    try:
+        soz = kapi.soylenen_kelimeler(_okunus(metin))
+    except Exception:
+        soz = kapi.soylenen_kelimeler(metin)
     cumle = len(kapi.cumlelere_bol(metin)) or 1
     virgul = metin.count(",") + metin.count(":") + metin.count(";")
-    sure = 0.065 * sum(len(w) for w in soz) + 0.68 * cumle + 0.33 * virgul
+    # 19 Ara (denetim): cümle katsayısı 0,68 → 0,83 (durak hedefi 0,30 → 0,45: cümle başına
+    # +0,15 sn). Ölçüm (6 gerçek ses, 0,45 kırpma): eski katsayıyla ortalama hata +1,12 sn
+    # (hep kısa tahmin), en büyük +2,19. Kırpılmamış sesteki toplam değişmesin diye 0,78 → 0,63.
+    sure = 0.065 * sum(len(w) for w in soz) + 0.83 * cumle + 0.33 * virgul
     if not kirpilmis:
-        sure += 0.78 * (cumle - 1) + 0.66
+        sure += 0.63 * (cumle - 1) + 0.66
     return sure
 
 
@@ -405,7 +455,9 @@ def _uzunluk_kapisi(senaryo: str) -> list[str]:
     """Uzunluk kapısı tahmini SÜREYLE çalışır; modele düzeltme kelime cinsinden söylenir."""
     kirp = SESSIZLIK_KIRP
     sure = _tahmini_sure(senaryo, kirp)
-    n = kapi.kelime_say(senaryo)
+    # 19 Ara (denetim): modele DÜZ kelime sayısı söylenir (kendi saydığı); eskiden "söylenen
+    # kelime" (tarihler/sayılar açılmış) söyleniyordu: model 89 yazmışken "99 words" deniyordu.
+    n = len(senaryo.split())
     hiz = n / sure if sure > 0 else KELIME_HIZI_KIRPILMIS
     hedef = sum(HEDEF_SURE_SN) / 2
     if sure < SURE_KAPI_SN[0]:
@@ -446,16 +498,72 @@ def _senaryo_istegi(haber: dict, olgular: list[str], iskelet: dict, band: tuple)
                 + "). Treat them as wrong. Do not repeat them.")
     else:
         # Eski format (olgular alanı yok): eski davranış + sayısal iddiayı azaltan talimat.
+        # 19 Ara (denetim, yönetici kararı): OLGUSUZ konuda sayı YOK. Eski talimat ("en çok iki
+        # sayı, emin olduklarını") ölçümde 7 uydurma sayılı 100 kelimelik metni durduramadı ve
+        # kapı kapalıydı. Artık sayı kapısı "hiç sayı yok" kipinde çalışır.
         satirlar.append(
-            "\nNO SOURCE FACTS BLOCK is available for this topic. The headline was written "
-            "by a machine and its numbers are UNVERIFIED. Therefore: use at most TWO numbers "
-            "in the whole script, and only values you are certain are textbook-level and "
-            "widely published; do not repeat a headline number you are not sure of; prefer "
-            "comparisons in words; no invented precision; if unsure, leave the number out.")
+            "\nNO SOURCE FACTS BLOCK is available for this topic, so NOTHING numeric can be "
+            "verified. Therefore the script must contain NO numbers at all: no digits, no number "
+            "words (except 'one' or 'two' used as ordinary words, like 'one side'), no dates, no "
+            "'twice', 'double', 'half', 'dozens', 'millions'. Any figure in the headline is "
+            "UNVERIFIED — do not repeat it. Describe scale with plain comparisons in words. "
+            "Never invent a measurement.")
     satirlar.append(f"\nSTORY SHAPE — {iskelet['metin']}\n{ISKELET_ORTAK}")
-    satirlar.append(f"\nLENGTH: {band[0]}-{band[1]} words in total (never above {band[3]}). English only.")
+    # 19 Ara (denetim): uzunluk kapıyla AYNI ölçüyle söylenir. Eski satır "82-92 words" diyordu;
+    # 86-95 düz kelimelik 6 gerçek metnin Aria sesi (0,45 sn durakla kırpılmış) 34,9-41,9 sn çıktı (hedef 30-35, kapı 37).
+    satirlar.append(f"\nLENGTH: {band[0]}-{band[1]} words in total (never above {band[3]}) — about "
+                    f"{HEDEF_SURE_SN[0]:.0f}-{HEDEF_SURE_SN[1]:.0f} seconds when read aloud; numbers and "
+                    f"dates are read as several words, so a script with many figures needs fewer words; "
+                    f"at most 9 sentences. English only.")
     satirlar.append("Write the script now, in the OUTPUT FORMAT.")
     return "\n".join(satirlar)
+
+
+_RE_HOOK_YAZI = re.compile(r"(?:^|\n)\W*ON[- ]?SCREEN\s+HOOK\s*:\s*(.*?)\s*(?=\n\s*\n|\n\W*(?:SCRIPT|ALT)|$)",
+                           re.I | re.S)
+HOOK_YAZI_AZAMI_KARAKTER = 30
+
+
+def _hook_ayikla(ham: str) -> tuple[str, str]:
+    """Model çıktısından 'ON-SCREEN HOOK:' alanını ayırır → (kalan_metin, hook_yazısı).
+
+    # 19 Ara (denetim): montaj paketinin isteği — ilk saniyedeki büyük yazı için 2-5 kelime,
+    # ≤30 karakter, ilk cümleyi tekrar etmeyen metin; senaryo çağrısının ÇIKTISINDA alan
+    # olarak gelir (0 ek Gemini çağrısı). Alan yoksa '' (montaj özne adına düşer)."""
+    m = _RE_HOOK_YAZI.search(ham or "")
+    if not m:
+        return ham or "", ""
+    yazi = re.sub(r"\s+", " ", m.group(1)).strip().strip('"“”<>').strip()
+    return (ham[:m.start()] + "\n" + ham[m.end():]).strip(), yazi
+
+
+def _hook_yazisi_gecerli(yazi: str, senaryo: str, olgular: list[str], ozne: str) -> str:
+    """Hook yazısı kurallara uyuyorsa yazının kendisi, değilse ''."""
+    try:
+        y = re.sub(r"[.!?…]+$", "", (yazi or "").strip())
+        if not y or len(y) > HOOK_YAZI_AZAMI_KARAKTER or not 2 <= len(y.split()) <= 5:
+            return ""
+        ilk = (kapi.cumlelere_bol(senaryo) or [""])[0]
+        if kapi._normal(y) == kapi._normal(ilk) or kapi._normal(y) in kapi._normal(ilk):
+            return ""                                   # ilk cümleyi birebir tekrar ediyor
+        if kapi.katalog_kodu_bul(y) or _sayi_denetle(y, olgular, ozne):
+            return ""
+        return y
+    except Exception:
+        return ""
+
+
+def _sayi_denetle(metin: str, olgular: list[str], ozne: str) -> list:
+    """Sayı kapısı; olgu bloğu YOKSA 'hiç sayı yok' kipinde (19 Ara denetim, yönetici kararı:
+    olgusuz konuda model sayı uyduramasın). Eski hook_predictor imzası → eski davranış."""
+    try:
+        return kapi.sayi_kapisi(metin, olgular, ozne, sayisiz=not olgular)
+    except TypeError:
+        return kapi.sayi_kapisi(metin, olgular, ozne)
+
+
+class SenaryoYokHatasi(RuntimeError):
+    """Senaryo hiç üretilemedi (iki model de yanıt vermedi) — video yok, arıza değil."""
 
 
 _RE_ALT_BASLIK = re.compile(r"\bALT(?:ERNATIVE|ERNATE)?\s+OPENINGS?\s*:?|\bALTERNATIVES?\s*:", re.I)
@@ -488,13 +596,13 @@ def _acilis_sec(senaryo: str, alternatifler: list[str], ozne: str, olgular: list
     eski, kalan = cumleler[0], " ".join(cumleler[1:])
     ornek_n = {kapi._normal(o) for o in list(ornekler) + list(kapi.ESKI_ORNEK_CUMLELER)}
     kotu = (kapi.acilis_kapisi(senaryo) or kapi._normal(eski) in ornek_n
-            or (olgular and kapi.sayi_kapisi(eski, olgular, ozne)))
+            or _sayi_denetle(eski, olgular, ozne))
     if not kotu:
         return senaryo
     for alt in alternatifler:
         if kapi.acilis_kapisi(alt) or kapi._normal(alt) in ornek_n:
             continue
-        if olgular and kapi.sayi_kapisi(alt, olgular, ozne):
+        if _sayi_denetle(alt, olgular, ozne):
             continue
         # Nesne adı yalnız eski açılıştaysa onu 2. cümle olarak koru (ad kaybolmasın).
         ad_kaybolur = bool(ozne) and ozne.lower() in eski.lower() and ozne.lower() not in kalan.lower()
@@ -507,7 +615,7 @@ def _acilis_sec(senaryo: str, alternatifler: list[str], ozne: str, olgular: list
 def _kapilar(senaryo: str, olgular: list[str], ozne: str, iskelet: dict, band: tuple,
              ornekler: list[str], gecmis: list[str]) -> dict:
     """Tüm deterministik kapılar. Her kapı ayrı korunur: biri patlarsa yalnız o atlanır."""
-    sonuc = {"acilis": [], "kalip": [], "sayi": [], "kelime": [], "yumusak": []}
+    sonuc = {"acilis": [], "kalip": [], "sayi": [], "kelime": [], "yumusak": [], "olgusuz": not olgular}
     try:
         sonuc["acilis"] = kapi.acilis_kapisi(senaryo)
     except Exception as h:
@@ -517,7 +625,7 @@ def _kapilar(senaryo: str, olgular: list[str], ozne: str, iskelet: dict, band: t
     except Exception as h:
         print(f"[seslendirici] kalıp kapısı çalışmadı ({str(h)[:80]}) — atlandı", flush=True)
     try:
-        sonuc["sayi"] = kapi.sayi_kapisi(senaryo, olgular, ozne)
+        sonuc["sayi"] = _sayi_denetle(senaryo, olgular, ozne)
     except Exception as h:
         print(f"[seslendirici] sayı kapısı çalışmadı ({str(h)[:80]}) — atlandı", flush=True)
     try:
@@ -536,8 +644,7 @@ def _kapilar(senaryo: str, olgular: list[str], ozne: str, iskelet: dict, band: t
             sonuc["yumusak"].append(
                 f"LENGTH: a little short (about {tahmin:.0f} seconds; target {HEDEF_SURE_SN[0]:.0f}-"
                 f"{HEDEF_SURE_SN[1]:.0f}). Add one more concrete detail from the facts (no new numbers).")
-        if not olgular and kapi.sayi_adedi(senaryo, ozne) > 3:
-            sonuc["yumusak"].append("FACTS: too many numbers for a topic without SOURCE FACTS. Keep at most two.")
+        # (19 Ara denetim: olgusuz konuda sayı artık SERT kapıda — "hiç sayı yok" kipi)
     except Exception:
         pass
     return sonuc
@@ -561,9 +668,19 @@ def _geri_bildirim(k: dict, senaryo: str) -> str:
     Artık talimat yalnız burada, kapı sonuçlarından üretilir."""
     maddeler = list(k["acilis"]) + list(k["kalip"]) + list(k["kelime"])
     for s in k["sayi"]:
-        maddeler.append(
-            f'NUMBER NOT IN SOURCE FACTS: "{s["ifade"]}" in "{s["cumle"]}" — use a figure '
-            f"from the SOURCE FACTS block for that same property, or say it without any number.")
+        if s.get("ad"):
+            maddeler.append(f'NAME NOT IN SOURCE FACTS: "{s["ifade"]}" in "{s["cumle"]}" — use only names '
+                            f"that appear in SOURCE FACTS (or the OBJECT NAME), or drop that sentence.")
+        elif k.get("olgusuz"):
+            maddeler.append(f'NUMBER IN A TOPIC WITHOUT SOURCE FACTS: "{s["ifade"]}" in "{s["cumle"]}" — '
+                            f"this topic has no verified figures; say it without any number.")
+        elif s.get("yon"):
+            maddeler.append(f'CLAIM CONTRADICTS SOURCE FACTS: "{s["ifade"]}" in "{s["cumle"]}" — '
+                            f"check the direction/comparison against the facts and fix it.")
+        else:
+            maddeler.append(
+                f'NUMBER NOT IN SOURCE FACTS: "{s["ifade"]}" in "{s["cumle"]}" — use a figure '
+                f"from the SOURCE FACTS block for that same property, or say it without any number.")
     maddeler += list(k["yumusak"])
     return (
         "\n\nYOUR PREVIOUS DRAFT WAS REJECTED BY AUTOMATIC CHECKS. Fix exactly these "
@@ -606,23 +723,60 @@ def _kalip_temizle(senaryo: str, iskelet: dict) -> str:
     return " ".join(kalan) if len(kalan) >= 3 else senaryo
 
 
+# 19 Ara (denetim, yönetici kararı "~60 kelime"): onarım metni bunun altına düşüremez. 55 = yönetici
+# eşiğinin yeni hedefe (70-80 düz kelime; eski 82-92) oranlanmışı; ~23 sn tahmini süreye denk.
+ASGARI_KELIME_ONARIM = 55
+
+
+def _korunan_cumleler(cumleler: list[str], ozne: str) -> set[int]:
+    """Silinemez cümleler: açılış (0) ve nesneyi ADLANDIRAN tek cümle (adı başka yerde geçmiyorsa)."""
+    korunan = {0} if cumleler else set()
+    if ozne:
+        adli = [i for i, c in enumerate(cumleler) if ozne.lower() in c.lower()]
+        if len(adli) == 1:
+            korunan.add(adli[0])
+    return korunan
+
+
 def _sayisiz_onar(senaryo: str, olgular: list[str], ozne: str, gemini: bool = True) -> str:
     """Sayı kapısını yeniden üretimde de geçemeyen taslak: sayılı cümleler TEK
     hedefli çağrıyla sayısız yeniden yazdırılır; yine geçmezse (ya da çağrı payı
-    bittiyse: gemini=False) cümle silinir."""
-    eksik = kapi.sayi_kapisi(senaryo, olgular, ozne)
+    bittiyse: gemini=False) cümle silinir.
+
+    # 19 Ara (denetim): silmenin TABANI yok idi — açılış ve nesneyi adlandıran cümle dahil
+    # siliniyor; denetim (t_akis.py): eski kalıplı taslak 13 kelimeye (tahmini 5,6 sn), doğru
+    # 101 kelimelik taslak 56 kelimeye (20 sn) inip "kabul edildi" ile yayına gidiyordu. Artık: açılış ve adlandıran cümle SİLİNMEZ; silme metni
+    # ASGARI_KELIME_ONARIM'ın altına indirecekse silinmez. Silmeden önce TEK hedefli yeniden
+    # yazım (çağrı payı varsa) denenir; o da tutmazsa metin DEĞİŞMEDEN döner ve
+    # _SON_URETIM['kapi_tutmadi'] işaretlenir (çağıran en iyi taslağı kullanır)."""
+    eksik = _sayi_denetle(senaryo, olgular, ozne)
     if not eksik:
         return senaryo
     cumleler = kapi.cumlelere_bol(senaryo)
-    hedef = [i for i, c in enumerate(cumleler) if any(e["cumle"] == c.strip() for e in eksik)]
+    if not cumleler:
+        return senaryo
+
+    def _kalan_durum(cs: list[str]) -> tuple[list[int], bool]:
+        bozuk = [i for i, c in enumerate(cs) if _sayi_denetle(c, olgular, ozne)]
+        korunan = _korunan_cumleler(cs, ozne)
+        kalan = " ".join(c for i, c in enumerate(cs) if i not in bozuk)
+        silinebilir = (not (set(bozuk) & korunan)) and len(kalan.split()) >= ASGARI_KELIME_ONARIM
+        return bozuk, silinebilir
+
+    hedef = [i for i, c in enumerate(cumleler) if _sayi_denetle(c, olgular, ozne)
+             or any(e["cumle"] == c.strip() for e in eksik)]
+    # Hedefli yeniden yazım YALNIZ çağrı payı varsa (video başına en çok AZAMI_SENARYO_CAGRISI;
+    # kota darboğaz — pay aşılmaz). Pay yoksa silme ya da (taban tutmazsa) en iyi taslak.
     try:
         if not gemini:
             raise RuntimeError("çağrı payı doldu")
+        _SON_URETIM["hedefli_cagri"] = int(_SON_URETIM.get("hedefli_cagri", 0)) + 1
         istek = (
             "Rewrite each numbered sentence below so that it contains NO number of any kind "
-            "(no digits, no number words, no 'twice', 'double', 'half', 'dozens', 'millions'). "
+            "(no digits, no number words, no 'twice', 'double', 'half', 'dozens', 'millions') and "
+            "no name or comparison you are not sure of. "
             "Keep the meaning in plain qualitative words, keep it true, keep it about the same "
-            "length, keep any name. Answer with one line per sentence in the form 'N: sentence'.\n\n"
+            "length, keep any name of the main object. Answer with one line per sentence in the form 'N: sentence'.\n\n"
             + "\n".join(f"{i + 1}: {cumleler[i]}" for i in hedef))      # 1'den numaralı
         # ayrı, kısa sistem talimatı: senaryo prompt'unun "SCRIPT: / ALT OPENINGS:" biçimi
         # burada istenmez (numaralı alternatifler cümle numarası sanılmasın)
@@ -634,14 +788,35 @@ def _sayisiz_onar(senaryo: str, olgular: list[str], ozne: str, gemini: bool = Tr
             if m and int(m.group(1)) - 1 in hedef:
                 sira = int(m.group(1)) - 1
                 yeni = m.group(2).strip().strip('"“”')
-                if yeni and not kapi.sayi_kapisi(yeni, olgular, ozne):
+                if yeni and not _sayi_denetle(yeni, olgular, ozne):
                     print(f"[seslendirici] Sayılı cümle sayısız yazıldı: '{cumleler[sira]}' → '{yeni}'", flush=True)
                     cumleler[sira] = yeni if yeni[-1] in ".!?" else yeni + "."
     except Exception as h:
-        print(f"[seslendirici] sayısız yeniden yazım yapılamadı ({str(h)[:90]}) — cümle silinecek", flush=True)
+        print(f"[seslendirici] sayısız yeniden yazım yapılamadı ({str(h)[:90]})", flush=True)
+    bozuk, silinebilir = _kalan_durum(cumleler)
+    if not bozuk:
+        return " ".join(cumleler)
+    if not silinebilir:
+        # Hepsi silinemiyor: TABANI koruyarak silinebilecek kadarı silinir (korunan cümleler hariç,
+        # en çok ihlal taşıyandan başlayarak); kalan doğrulanamayan cümleler kayda KAPI TUTMADI yazılır.
+        # Yeniden yazılmış cümleler korunur (eskiden onarılan cümleler de atılıp ilk taslağa dönülüyordu).
+        korunan = _korunan_cumleler(cumleler, ozne)
+        sil: set[int] = set()
+        for i in sorted((i for i in bozuk if i not in korunan),
+                        key=lambda i: -len(_sayi_denetle(cumleler[i], olgular, ozne))):
+            kalan = " ".join(c for j, c in enumerate(cumleler) if j not in sil | {i})
+            if len(kalan.split()) >= ASGARI_KELIME_ONARIM:
+                sil.add(i)
+                print(f"[seslendirici] ⚠️ Doğrulanamayan sayı içeren cümle ÇIKARILDI: '{cumleler[i]}'", flush=True)
+        kalanlar = [i for i in bozuk if i not in sil]
+        print(f"[seslendirici] ⚠️ KAPI TUTMADI: {len(kalanlar)} doğrulanamayan cümle silinemedi (açılış/ad "
+              f"cümlesi ya da metin {ASGARI_KELIME_ONARIM} kelimenin altına inerdi)", flush=True)
+        _SON_URETIM.setdefault("kapi_tutmadi", []).append(
+            "sayi: " + "; ".join(cumleler[i][:80] for i in kalanlar))
+        return " ".join(c for j, c in enumerate(cumleler) if j not in sil)
     temiz: list[str] = []
-    for c in cumleler:
-        if kapi.sayi_kapisi(c, olgular, ozne):
+    for i, c in enumerate(cumleler):
+        if i in bozuk:
             print(f"[seslendirici] ⚠️ Doğrulanamayan sayı içeren cümle ÇIKARILDI: '{c}'", flush=True)
             continue
         temiz.append(c)
@@ -696,8 +871,8 @@ def senaryo_uret(haber: dict) -> str:
           f"hedef {band[0]}-{band[1]} kelime / {HEDEF_SURE_SN[0]:.0f}-{HEDEF_SURE_SN[1]:.0f} sn "
           f"(kapı: tahmini {SURE_KAPI_SN[0]:.0f}-{SURE_KAPI_SN[1]:.0f} sn)", flush=True)
     if not olgular:
-        print("[seslendirici] ⚠️ haberler.json'da 'olgular' yok — sayı kapısı ÇALIŞMIYOR, "
-              "yalnız 'en çok 2 sayı' talimatı verildi", flush=True)
+        print("[seslendirici] ⚠️ haberler.json'da 'olgular' yok — sayı kapısı 'HİÇ SAYI YOK' kipinde "
+              "(19 Ara denetim, yönetici kararı)", flush=True)
 
     try:
         temel_prompt = _senaryo_istegi(haber, olgular, iskelet, band)
@@ -739,6 +914,10 @@ def senaryo_uret(haber: dict) -> str:
     #   toplam çağrı video başına en çok 3 (AZAMI_SENARYO_CAGRISI) — hedefli sayı onarımı dahil;
     #   kısa/uzun taslak tek başına yeniden üretim sebebi değil, bant dışıysa sebep.
     adaylar: list[tuple[int, int, str, dict]] = []
+    hook_yazilari: dict[str, str] = {}
+    _SON_URETIM.pop("kapi_tutmadi", None)
+    _SON_URETIM.pop("hedefli_cagri", None)
+    _SON_URETIM.pop("hook_yazisi", None)
     geri = ""
     cagri = 0
     for tur in range(1 + AZAMI_YENIDEN_URETIM):
@@ -747,6 +926,13 @@ def senaryo_uret(haber: dict) -> str:
             cagri += 1
         except Exception as h:
             if not adaylar:
+                # 19 Ara (denetim): iki model de yanıt vermedi (kota/ağ) → Traceback + kod 1 yerine
+                # temiz "video yok" (main kod 5: slot açık, sonraki tetik telafi eder).
+                # Programlama hatası (TypeError, NameError…) maskelenmez, yine yükselir.
+                ag_ya_da_kota = (type(h).__module__.split(".")[0] in ("google", "httpx", "httpcore", "requests", "urllib3")
+                                 or isinstance(h, (RuntimeError, ConnectionError, TimeoutError, OSError)))
+                if ag_ya_da_kota and "API_KEY" not in str(h):     # anahtar yoksa yapılandırma hatası: sesli kalır
+                    raise SenaryoYokHatasi(f"{type(h).__name__}: {str(h)[:160]}") from h
                 raise
             print(f"[seslendirici] Yeniden üretim çağrısı başarısız ({str(h)[:90]}) — eldeki en iyi taslakla devam", flush=True)
             break
@@ -754,6 +940,7 @@ def senaryo_uret(haber: dict) -> str:
             _SON_URETIM.update({"iskelet": iskelet["ad"], "cagri": cagri})
             return ham.strip('"').strip()
         try:
+            ham, hook_ham = _hook_ayikla(ham)
             senaryo, alternatifler = _cikti_ayir(ham)
             if not senaryo:
                 raise ValueError("boş senaryo")
@@ -765,6 +952,7 @@ def senaryo_uret(haber: dict) -> str:
             _SON_URETIM.update({"iskelet": iskelet["ad"], "cagri": cagri})
             return re.sub(r"\s+", " ", re.sub(r"^\W*SCRIPT\s*:?", "", (ham or "").split("ALT OPENINGS")[0], flags=re.I)).strip().strip('"')
         adaylar.append((_ceza(k), tur, senaryo, k))
+        hook_yazilari[senaryo] = hook_ham
         puan, neden = kapi.hook_puani(senaryo)
         print(f"[seslendirici] Taslak {tur + 1}: {kapi.kelime_say(senaryo)} kelime (tahmini "
               f"{_tahmini_sure(senaryo, SESSIZLIK_KIRP):.1f} sn) · Hook skor: {puan}/10 — {neden[:80]}", flush=True)
@@ -783,25 +971,60 @@ def senaryo_uret(haber: dict) -> str:
             geri = _geri_bildirim(k, senaryo)
 
     _, _, senaryo, k = min(adaylar, key=lambda a: (a[0], a[1]))
+    en_iyi, en_iyi_k = senaryo, k
     if _sert_var(k):
         # Son çare onarımlar — sonsuz döngü yok, en çok 1 hedefli çağrı (yalnız sayı için).
+        # 19 Ara (denetim, yönetici kararı): TABAN. Her onarım adımından sonra metin ölçülür;
+        # adım metni kısaltıyorsa (< ASGARI_KELIME_ONARIM düz kelime ya da tahmini süre < kapı alt
+        # sınırı) ya da nesne adını düşürüyorsa O ADIM UYGULANMAZ (önceki hal korunur) ve kayda
+        # "KAPI TUTMADI" yazılır. Ölçüm (denetçi t_akis.py): eski kod 13 kelime / 5,6 sn'lik metni
+        # "kabul edildi" ile sese veriyordu.
+        def _kisa(m: str) -> bool:
+            try:
+                return (len(m.split()) < ASGARI_KELIME_ONARIM
+                        or _tahmini_sure(m, SESSIZLIK_KIRP) < SURE_KAPI_SN[0]
+                        or (bool(ozne) and ozne.lower() in en_iyi.lower() and ozne.lower() not in m.lower()))
+            except Exception:
+                return False
+
+        def _adim(ad: str, yeni: str) -> None:
+            nonlocal senaryo
+            if yeni == senaryo:
+                return
+            if _kisa(yeni) and len(yeni.split()) < len(senaryo.split()):
+                print(f"[seslendirici] ⚠️ KAPI TUTMADI: '{ad}' onarımı metni {len(yeni.split())} kelimeye "
+                      f"indirecekti (taban {ASGARI_KELIME_ONARIM}) → bu adım uygulanmadı", flush=True)
+                _SON_URETIM.setdefault("kapi_tutmadi", []).append(
+                    f"{ad} onarimi kisaltacakti ({len(yeni.split())} kelime) -> uygulanmadi")
+                return
+            senaryo = yeni
+
         try:
             if k["kalip"]:
-                senaryo = _kalip_temizle(senaryo, iskelet)
-            if k["sayi"]:
+                _adim("kalip", _kalip_temizle(senaryo, iskelet))
+            if _sayi_denetle(senaryo, olgular, ozne):
                 # video başına en çok AZAMI_SENARYO_CAGRISI çağrı: pay bittiyse çağrısız onarım
                 hedefli = cagri < AZAMI_SENARYO_CAGRISI
-                senaryo = _sayisiz_onar(senaryo, olgular, ozne, gemini=hedefli)
-                cagri += 1 if hedefli else 0
-            senaryo = _fazlayi_kirp(senaryo, band)
+                once_h = int(_SON_URETIM.get("hedefli_cagri", 0))
+                _adim("sayi", _sayisiz_onar(senaryo, olgular, ozne, gemini=hedefli))
+                cagri += int(_SON_URETIM.get("hedefli_cagri", 0)) - once_h
+            _adim("uzunluk", _fazlayi_kirp(senaryo, band))
             k = _kapilar(senaryo, olgular, ozne, iskelet, band, ornekler, gecmis)
         except Exception as h:
             print(f"[seslendirici] son çare onarım hata verdi ({str(h)[:90]}) — taslak olduğu gibi", flush=True)
         for ad in ("acilis", "kalip", "sayi", "kelime"):
             for s in k[ad]:
-                metin = s if isinstance(s, str) else f"sayı olgu bloğunda yok: {s['ifade']}"
-                print(f"[seslendirici] ⚠️ Kapı ({ad}) son denemede de geçilemedi, kabul edildi: {metin[:130]}", flush=True)
+                metin = s if isinstance(s, str) else f"olgu bloğunda karşılığı yok: {s['ifade']}"
+                print(f"[seslendirici] ⚠️ KAPI TUTMADI ({ad}) — son denemede de geçilemedi: {metin[:130]}", flush=True)
+                _SON_URETIM.setdefault("kapi_tutmadi", []).append(f"{ad}: {metin[:120]}")
     _SON_URETIM.update({"iskelet": iskelet["ad"], "cagri": cagri})
+    try:
+        hy = _hook_yazisi_gecerli(hook_yazilari.get(en_iyi, "") or next(
+            (v for v in hook_yazilari.values() if v), ""), senaryo, olgular, ozne)
+        if hy:
+            _SON_URETIM["hook_yazisi"] = hy
+    except Exception:
+        pass
     print(f"[seslendirici] Senaryo için Gemini çağrısı: {cagri}", flush=True)
     return senaryo
 
@@ -834,7 +1057,7 @@ def senaryoyu_denetlet(senaryo: str, haber: dict) -> str:
     try:
         olgular, ozne = kapi.olgu_satirlari(haber), _ozne(haber)
         def _ihlal(m: str) -> int:
-            return (len(kapi.acilis_kapisi(m)) + len(kapi.sayi_kapisi(m, olgular, ozne))
+            return (len(kapi.acilis_kapisi(m)) + len(_sayi_denetle(m, olgular, ozne))
                     + len(_uzunluk_kapisi(m)))
         if _ihlal(revize) > _ihlal(senaryo):
             print("[seslendirici] Revize kapıları bozuyor → taslak korundu", flush=True)
@@ -1409,7 +1632,8 @@ def _zaman_haritasi(kesikler: list[tuple[float, float]]):
 
 
 def _sessizlik_kirp(mp3_yolu: Path, cues: list[tuple[int, int, str]]) -> tuple[list, dict] | None:
-    """0,45 sn'den uzun sessizlikleri 0,30 sn'ye indirir; cue'ları aynı haritayla kaydırır.
+    """SESSIZLIK_ASGARI_SN'den (0,60) uzun sessizlikleri SESSIZLIK_HEDEF_SN'ye (0,45) indirir
+    (19 Ara denetim: eski 0,45 → 0,30); cue'ları aynı haritayla kaydırır.
 
     Dönen: (yeni_cues, bilgi) ya da None (kırpma yapılmadı/geri alındı — özgün ses
     ve özgün cue'lar geçerli). Sesin tınısı/hızı değişmez: yalnız sessiz örnekler
@@ -1548,6 +1772,8 @@ def _sure_kapisi(sure_sn: float, metin: str, kirpildi: bool) -> str | None:
         return f"ses {sure_sn:.1f} sn > beklenenin {SURE_KAT_TAVAN} katı ({beklenen:.1f} sn × {SURE_KAT_TAVAN})"
     if sure_sn < beklenen * SURE_KAT_TABAN:
         return f"ses {sure_sn:.1f} sn < beklenenin yarısı ({beklenen:.1f} sn) — kesik ses"
+    if sure_sn < SURE_MUTLAK_TABAN_SN:
+        return f"ses {sure_sn:.1f} sn < mutlak taban {SURE_MUTLAK_TABAN_SN:.0f} sn (metin çok kısa)"
     return None
 
 
@@ -1628,7 +1854,13 @@ def main() -> int:
         print(f"  → {haber['baslik']}")
 
         print("[seslendirici] Gemini ile senaryo üretiliyor...")
-        taslak = senaryo_uret(haber)
+        try:
+            taslak = senaryo_uret(haber)
+        except SenaryoYokHatasi as hata:
+            # 19 Ara (denetim): iki model de yanıt vermedi — arıza değil, bu koşuda video yok.
+            print(f"[seslendirici] ⛔ SENARYO ÜRETİLEMEDİ (Gemini kota/ağ) — bu koşuda video yok, "
+                  f"slot açık: {hata}", file=sys.stderr)
+            return 5
         print("─" * 60)
         print(taslak)
         print("─" * 60)
@@ -1644,6 +1876,18 @@ def main() -> int:
         mp3_yolu = CIKTI_KLASORU / f"seslendirme_{damga}.mp3"
         ass_yolu = CIKTI_KLASORU / f"altyazi_{damga}.ass"
         txt_yolu.write_text(final_metin, encoding="utf-8")
+        # 19 Ara (denetim): montaj paketinin hook yazısı (0 ek çağrı; senaryo çıktısının alanı)
+        hook_yolu = CIKTI_KLASORU / f"hook_{damga}.txt"
+        try:
+            hy = _hook_yazisi_gecerli(_SON_URETIM.get("hook_yazisi", ""), final_metin,
+                                      kapi.olgu_satirlari(haber), _ozne(haber))
+            if hy:
+                hook_yolu.write_text(hy, encoding="utf-8")
+                print(f"[seslendirici] Hook yazısı: “{hy}” → {hook_yolu.name}", flush=True)
+            else:
+                print("[seslendirici] Hook yazısı yok/kurala uymadı → montaj özne adını kullanır", flush=True)
+        except Exception as h:
+            print(f"[seslendirici] hook yazısı yazılamadı ({str(h)[:60]})", flush=True)
 
         _ses_kilidini_dogrula()
         print(f"[seslendirici] edge-tts ile ses + ASS altyazı üretiliyor ({SES})...")
@@ -1653,6 +1897,7 @@ def main() -> int:
             # Video ÜRETİLMEZ: metin dosyası da silinir ki montaj/yükleyici eski
             # çıktıya düşmesin; koşu hata koduyla durur (yayın olmaz).
             txt_yolu.unlink(missing_ok=True)
+            hook_yolu.unlink(missing_ok=True)
             print(f"[seslendirici] ⛔ SÜRE KAPISI — yayın durduruldu: {hata}", file=sys.stderr)
             return 5
 
@@ -1662,7 +1907,7 @@ def main() -> int:
         print(f"[seslendirici] ASS hazır: {ass_yolu.name} ({ass_dialog} altyazı bloğu, sarı vurgulu)")
         print(f"[seslendirici] TXT hazır: {txt_yolu.name}")
         if _SON_URETIM.get("iskelet"):
-            _durum_yaz(_SON_URETIM["iskelet"], final_metin)
+            _durum_yaz(_SON_URETIM["iskelet"], final_metin, _SON_URETIM.get("kapi_tutmadi"))
         return 0
     except (FileNotFoundError, ValueError) as hata:
         print(f"[seslendirici] Veri hatası: {hata}", file=sys.stderr)

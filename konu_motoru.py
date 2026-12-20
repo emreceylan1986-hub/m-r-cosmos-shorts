@@ -47,7 +47,10 @@ KATEGORI_AGIRLIK = {
 }
 # Kıyas hedefi olarak her başlıkta geçebilen adlar: başlıkta başka (güçlü) özne varsa bunlar özne sayılmaz
 _ZAYIF = {"earth", "sun", "moon", "mars", "jupiter", "saturn", "venus", "mercury (planet)", "uranus",
-          "neptune", "milky way", "pluto"}
+          "neptune", "milky way", "pluto",
+          # 19 Ara (denetim bulgu 30): birim/kavram adları ("31 Light-Years Away") özne sayılıp
+          # 'Light-year' konusunu kilitliyordu
+          "light-year", "parsec", "astronomical unit", "solar system", "escape velocity", "habitable zone"}
 # Gündelik İngilizce kelime olan adlar: yalnız büyük harfle ve cümle başı DIŞINDA geçerse özne sayılır
 _BELIRSIZ = {"spirit", "opportunity", "curiosity", "perseverance", "ingenuity", "hope", "dawn", "genesis",
              "stardust", "pan", "atlas", "insight", "phoenix", "deep impact", "corona", "aurora", "auroras",
@@ -303,8 +306,17 @@ def kullanim_gecmisi(havuz: list[dict], gecmis_yolu: Path | None = None,
     return kullanim
 
 
+YAYINSIZ_KILIT_SAAT = 6   # 19 Ara (denetim bulgu 16/27): seçilip YAYINLANMAYAN konunun kilit süresi
+
+
 def kilitli_ozneler(havuz: list[dict], kullanim: list[dict], simdi: datetime | None = None) -> dict[str, str]:
-    """anahtar → neden. Özne 45 gün, aynı gruptaki diğer özneler 14 gün kilitli."""
+    """anahtar → neden. Özne 45 gün, aynı gruptaki diğer özneler 14 gün kilitli.
+
+    # 19 Ara (denetim, yönetici kararı): soğuma YAYINA bağlandı. Haberci konuyu seçer seçmez
+    # haber_gecmisi.json'a yazıyordu; koşu sonra düşerse (senaryo/ses kapısı kod 5, hook QC
+    # reddi, Gemini kotası) konu 45 gün yanıyordu. Artık 'gecmis'/'url' kaydı (seçim) yalnız
+    # YAYINSIZ_KILIT_SAAT saat kilitler (eşzamanlı/aynı gün tekrar denemeyi önler); 45 günlük
+    # kilit yuklemeler.json kaydından ('yukleme': gerçekten yüklenen video) gelir."""
     simdi = simdi or _utc()
     grup = {k["anahtar"]: k.get("grup") for k in havuz}
     kilit: dict[str, str] = {}
@@ -313,6 +325,8 @@ def kilitli_ozneler(havuz: list[dict], kullanim: list[dict], simdi: datetime | N
         yas = (simdi - u["tarih"]).total_seconds() / 86400
         if yas < 0:
             yas = 0
+        if u.get("kaynak") in ("gecmis", "url") and yas * 24 >= YAYINSIZ_KILIT_SAAT:
+            continue   # seçilmiş ama yayın kaydı yok (yayınlandıysa 'yukleme' kaydı ayrıca kilitler)
         if yas < SOGUMA_GUN:
             kilit[u["anahtar"]] = f"özne {yas:.0f} gün önce işlendi (<{SOGUMA_GUN})"
         g = grup.get(u["anahtar"])
@@ -402,22 +416,37 @@ def kategori_agirliklari(yol: Path | None = None, simdi: datetime | None = None)
     return agirlik
 
 
+KULLANILMIS_CARPAN = 0.35   # 19 Ara (denetim bulgu 29): daha önce işlenmiş konunun ağırlık çarpanı
+
+
 def aday_sirasi(havuz: list[dict], kilit: dict[str, str], son_kat: list[str],
-                rng: random.Random | None = None, agirlik: dict[str, float] | None = None) -> list[dict]:
+                rng: random.Random | None = None, agirlik: dict[str, float] | None = None,
+                kullanilmis: set | None = None) -> list[dict]:
     """Kilitsiz konuların denenme sırası: önce son kategorilerin DIŞINDAKİLER (ağırlıklı karışık),
-    sonra — hepsi tükenirse — son kategorilerdekiler. Kilitli özne HİÇBİR koşulda listeye girmez."""
+    sonra — hepsi tükenirse — son kategorilerdekiler. Kilitli özne HİÇBİR koşulda listeye girmez.
+
+    # 19 Ara (denetim): (1) 'olgu_yok' işaretli konular (çevrimdışı ölçümde sayısal olgusu
+    # yetersiz; olgu çekimi her seferinde boşa gidip 90 sn bütçeyi yiyordu) EN SONA alınır.
+    # (2) kullanilmis verilirse daha önce işlenmiş konular KULLANILMIS_CARPAN ağırlıkla
+    # (soğuması bitmiş eski konu yerine hiç işlenmemiş olan önce gelsin)."""
     rng = rng or random.Random()
     agirlik = agirlik or KATEGORI_AGIRLIK
+    kullanilmis = kullanilmis or set()
     serbest = [k for k in havuz if k["anahtar"] not in kilit]
+
+    def _w(k):
+        w = max(agirlik.get(k["kategori"], 0.5), 0.05)
+        return w * (KULLANILMIS_CARPAN if k["anahtar"] in kullanilmis else 1.0)
 
     def karistir(liste):
         # ağırlıklı rastgele sıra (Efraimidis–Spirakis): anahtar = u^(1/w)
-        return [k for _, k in sorted(((rng.random() ** (1.0 / max(agirlik.get(k["kategori"], 0.5), 0.05)), k)
+        return [k for _, k in sorted(((rng.random() ** (1.0 / _w(k)), k)
                                       for k in liste), key=lambda x: -x[0])]
 
-    once = karistir([k for k in serbest if k["kategori"] not in son_kat])
-    sonra = karistir([k for k in serbest if k["kategori"] in son_kat])
-    return once + sonra
+    olgulu = [k for k in serbest if not k.get("olgu_yok")]
+    once = karistir([k for k in olgulu if k["kategori"] not in son_kat])
+    sonra = karistir([k for k in olgulu if k["kategori"] in son_kat])
+    return once + sonra + karistir([k for k in serbest if k.get("olgu_yok")])
 
 
 def gecmise_yaz(konu: dict, kalip: str | None = None, simdi: datetime | None = None,
@@ -583,7 +612,7 @@ def _ustunluk_destekli(baslik: str, kaynak_metin: str) -> str | None:
 
 
 def baslik_kapisi(baslik: str, olgular: list[str], ozet: str = "", adlar=(), eski_basliklar=(),
-                  azami: int = BASLIK_AZAMI, ek_kapi=None) -> str | None:
+                  azami: int = BASLIK_AZAMI, ek_kapi=None, ilk3_pencere: int = 30) -> str | None:
     """Başlık kapısı — None = geçti. 0 API çağrısı.
 
     Uzunluk · yasak tıklama tuzağı sözü · üstünlük ancak olguda varsa · SAYI KAPISI (olgu dışı
@@ -630,10 +659,10 @@ def baslik_kapisi(baslik: str, olgular: list[str], ozet: str = "", adlar=(), esk
         ne = re.sub(r"[^a-z0-9 ]", "", _norm(e))
         if ne == nb:
             return "birebir aynı başlık daha önce yayınlandı"
-    for e in list(eski_basliklar)[-30:]:
+    for e in (list(eski_basliklar)[-ilk3_pencere:] if ilk3_pencere > 0 else []):
         ne = re.sub(r"[^a-z0-9 ]", "", _norm(e))
         if ilk3 and " ".join(ne.split()[:3]) == ilk3:
-            return f"son 30 başlıktan biriyle aynı ilk 3 kelime ('{ilk3}')"
+            return f"son {ilk3_pencere} başlıktan biriyle aynı ilk 3 kelime ('{ilk3}')"
     return None
 
 
@@ -742,10 +771,14 @@ def sablon_basliklari(konu: dict, paket: dict) -> dict[str, list[str]]:
     c["nasil_neden"].append(f"How Do {ad} Really Work?" if cogul else f"How Much Do We Know About {tad}?")
     # SORU
     c["soru"].append(f"What Exactly {Fiil} {tad}?")
-    if _tur_var(tr, "kesif") and not genel:
-        c["soru"].append(f"Who Discovered {tad}?")
     if kat in ("uydu", "gezegen", "olusum", "otegezegen") and not genel and ad not in _YUZEYSIZ:
         c["soru"].append(f"What Would You See on {ad}?")
+    # 19 Ara (denetim bulgu 17): "Who Discovered X?" 56 başlığın 9'unu tutuyordu (TOI-715 b,
+    # GRB 221009A gibi ekip/uydu keşiflerinde anlamsız). Yalnız olguda KİŞİ adı ("discovered by")
+    # varsa ve tarihsel keşif ailelerinde; listede en sona.
+    if (not genel and kat in ("uydu", "gezegen", "kucuk_cisim", "bulutsu", "galaksi", "kume")
+            and any(o.startswith("discovered by:") for o in ol)):
+        c["soru"].append(f"Who Discovered {tad}?")
     # YA OLSAYDI — sahne olgu bloğundan kurulur
     if not genel:
         if kat in ("uydu", "olusum", "gezegen") and ad not in _YUZEYSIZ:
@@ -769,7 +802,10 @@ def sablon_basliklari(konu: dict, paket: dict) -> dict[str, list[str]]:
         if uz:
             c["sayi"].append(f"{Tad} {Fiil} {uz:,.0f} Light-Years Away")
         uzm = _ilk_deger(ol, tr, "uzaklik", r"\(([\d,]+\.?\d*) million light-years\)")
-        if uzm:
+        if uzm and uzm >= 1000:
+            # 19 Ara (denetim bulgu 17): "2,260 Million Light-Years" → "2.3 Billion Light-Years"
+            c["sayi"].append(f"{Tad} {Fiil} {uzm / 1000:.1f} Billion Light-Years Away".replace(".0 Billion", " Billion"))
+        elif uzm:
             c["sayi"].append(f"{Tad} {Fiil} {uzm:,.0f} Million Light-Years Away")
         per = _ilk_deger(ol, tr, "yorunge_suresi", r"orbital period[^:]*: ([\d,]+\.?\d*) (?:Earth )?days")
         if per and per >= 1.5 and kat in ("gezegen", "otegezegen", "kucuk_cisim"):
@@ -786,10 +822,30 @@ def sablon_basliklari(konu: dict, paket: dict) -> dict[str, list[str]]:
         c["ustunluk"].append(f"{Tad} {Fiil} {_baslik_harfi(obek)}")
         c["ustunluk"].append(f"{ad}: {_baslik_harfi(obek[0].upper() + obek[1:])}")
     # CÜMLE — Wikipedia kısa tanımı (editörlerin yazdığı tek satır)
+    # 19 Ara (denetim bulgu 17): "Boötes Void: Region of space", "WR 124: Star in the constellation
+    # Sagitta" gibi SÖZLÜK başlıkları 56'nın 13'üydü. Artık yalnız SON ÇARE ('_son_care'), genel
+    # tanımlar hiç kullanılmaz; yerine iddiasız ama okunur genel başlıklar eklendi.
     tanim = (paket.get("tanim") or konu.get("tanim") or "").strip().rstrip(".")
-    if tanim and len(tanim) <= 40 and not _SAYI_VAR.search(tanim):
-        (c["ustunluk"] if _USTUNLUK.match(tanim.lower()) else c["cumle"]).append(f"{ad}: {tanim[0].upper() + tanim[1:]}")
+    c["_son_care"] = []
+    if (tanim and len(tanim) <= 40 and not _SAYI_VAR.search(tanim)
+            and not _GENEL_TANIM.match(tanim)):
+        (c["ustunluk"] if _USTUNLUK.match(tanim.lower()) else c["_son_care"]).append(
+            f"{ad}: {tanim[0].upper() + tanim[1:]}")
+    if kat in ("gorev", "olay"):
+        c["cumle"].append(f"The Story of {tad}")
+    c["cumle"].append(f"A Closer Look at {tad}")
+    if kat in ("bulutsu", "galaksi", "kume", "buyuk_yapi", "kalinti", "gorev"):
+        c["cumle"].append(f"Inside {tad}")
+    c["_son_care"].append(f"What We Know About {tad}")
+    c["_son_care"].append(f"{Tad}, Explained")
     return c
+
+
+_GENEL_TANIM = re.compile(
+    r"^(?:an? )?(?:star|galaxy|pulsar|quasar|nebula|region of space|moon|planet|asteroid|comet|"
+    r"star cluster|globular cluster|open cluster|exoplanet|black hole|supernova remnant|"
+    r"(?:\w+ )?(?:star|galaxy|nebula|cluster|quasar|pulsar))"
+    r"(?: in the constellation [\w ]+| of \w+)?$", re.I)
 
 
 def sablon_baslik_sec(konu: dict, paket: dict, sira: list[str], eski_basliklar=(), ek_kapi=None,
@@ -804,29 +860,120 @@ def sablon_baslik_sec(konu: dict, paket: dict, sira: list[str], eski_basliklar=(
     izinli = list(sira)
     diger = [k for k in KALIPLAR if k not in izinli and k != son_kalip]
     son = [k for k in KALIPLAR if k not in izinli and k not in diger]
-    for grup in (izinli, diger, son):
-        for azami in (BASLIK_AZAMI, 60, 80):
-            for kalip in grup:
+
+    pencere = {"n": 30}
+
+    def _gecer(b, azami):
+        return baslik_kapisi(b, paket.get("olgular", []), ozet=paket.get("ozet", ""), adlar=adlar,
+                             eski_basliklar=eski_basliklar, azami=azami, ek_kapi=ek_kapi,
+                             ilk3_pencere=pencere["n"]) is None
+
+    # 19 Ara (denetim bulgu 17): "aynı ilk 3 kelime, son 30 başlık" kuralı şablon kalıplarını
+    # tüketiyordu (62 konuluk benzetimde 6-11 konu başlıksız). Önce 30'lu pencere; hiçbiri
+    # geçmezse 6'lı pencere (~1,5 gün) ile yeniden denenir.
+    # Aşamalar (her aşama önce 30'lu, sonra 6'lı ilk-3-kelime penceresiyle):
+    #   1) rotasyonun izin verdiği + diğer kalıplar ≤45 → ≤55
+    #   2) son çare genel başlıklar ≤45 → ≤55 (SON videonun kalıbıyla aynıysa atlanır)
+    #   3) son videonun kalıbı dahil her şey ≤45 → ≤55 → 80 (koşu başlıksız kalmasın)
+    # Uzunluk kalıp grubunun DIŞINDA: eskiden izinli kalıbın 76-79 karakterlik başlığı, öteki
+    # kalıpların 45'lik başlığından önce seçiliyordu.
+    def asama1():
+        for azami in (BASLIK_AZAMI, 55):
+            for kalip in izinli + diger:
                 for b in aday.get(kalip, []):
-                    if baslik_kapisi(b, paket.get("olgular", []), ozet=paket.get("ozet", ""), adlar=adlar,
-                                     eski_basliklar=eski_basliklar, azami=azami, ek_kapi=ek_kapi) is None:
+                    if _gecer(b, azami):
                         return b, kalip
+
+    def asama2():
+        for azami in (BASLIK_AZAMI, 55):
+            for b in aday.get("_son_care", []):
+                if baslik_kalibi(b) != son_kalip and _gecer(b, azami):
+                    return b, baslik_kalibi(b)
+
+    def asama3():
+        for azami in (BASLIK_AZAMI, 55, 80):
+            for kalip in izinli + diger + son:
+                for b in aday.get(kalip, []):
+                    if _gecer(b, azami):
+                        return b, kalip
+            for b in aday.get("_son_care", []):
+                if _gecer(b, azami):
+                    return b, baslik_kalibi(b)
+
+    for asama in (asama1, asama2, asama3):
+        for pencere["n"] in (30, 6):
+            r = asama()
+            if r:
+                return r
     return None
 
 
-def sablon_aci(konu: dict, paket: dict) -> str:
-    """Senaryoya 'Headline' olarak gidecek düz olgu cümlesi (okunur ilk sayısal olgu satırından)."""
+# 19 Ara (denetim bulgu 18/21/25): açı satırı ilk/yalın satırı alıyordu ("Dawn Spacecraft — launch
+# mass: 2684.6 lb", "Deep Impact — dimensions: 3.3 × 1.7 …") ve başlıktan BAĞIMSIZDI; özet yedeği
+# 140. karakterde sözcük ortasından kesiliyordu. Artık: (1) başlığın kalıbı/sözcükleri hangi olgu
+# türünü vaat ediyorsa o tür önce; (2) yoksa izleyiciye anlamlı tür sırası; (3) teknik/ham satırlar
+# (fırlatma kütlesi, boyutlar, kadir, kırmızıya kayma…) hiç; (4) özet yedeği cümle sınırında.
+_ACI_TUR_SIRASI = ["boyut", "uzaklik", "sicaklik", "kutle", "yorunge_suresi", "donus", "yas", "kesif",
+                   "tarih", "hiz", "parlaklik", "yaricap_au", "yogunluk", "cekim", "kacis_hizi"]
+_ACI_BASLIK_TUR = [
+    (re.compile(r"\b(big|wide|wider|size|radius|tall|large)\b", re.I), "boyut"),
+    (re.compile(r"\b(far|light-years|away|distance)\b", re.I), "uzaklik"),
+    (re.compile(r"\b(hot|cold|temperature)\b", re.I), "sicaklik"),
+    (re.compile(r"\b(heavy|mass|massive)\b", re.I), "kutle"),
+    (re.compile(r"\b(year|orbit)\b", re.I), "yorunge_suresi"),
+    (re.compile(r"\b(day|spin|spins|rotation)\b", re.I), "donus"),
+    (re.compile(r"\b(old|age)\b", re.I), "yas"),
+    (re.compile(r"\b(discovered|found)\b", re.I), "kesif"),
+    (re.compile(r"\b(left earth|launched|go)\b", re.I), "tarih"),
+]
+_ACI_TEKNIK = re.compile(r"^(launch mass|dry mass|dimensions|power|apparent magnitude|absolute magnitude|"
+                         r"redshift|epoch|right ascension|declination|spectral type|inclination|"
+                         r"eccentricity|argument|mean anomaly|surface pressure|albedo|cospar|norad)", re.I)
+
+
+def _cumle_sinirinda(metin: str, azami: int = 160) -> str:
+    """Metni sözcük ortasından kesmeden kısaltır (önce cümle, sonra sözcük sınırı)."""
+    metin = (metin or "").strip()
+    if len(metin) <= azami:
+        return metin
+    cumleler = re.split(r"(?<=[.!?])\s+", metin)
+    if cumleler and len(cumleler[0]) <= azami:
+        return cumleler[0]
+    kes = metin[:azami].rsplit(" ", 1)[0].rstrip(",;:–—- ")
+    return kes + "…"
+
+
+def sablon_aci(konu: dict, paket: dict, baslik: str | None = None) -> str:
+    """Senaryoya 'Headline' olarak gidecek düz olgu cümlesi; başlık verilirse başlığın vaat ettiği
+    olgu türü öncelikli (başlık ile açı aynı şeyi anlatsın)."""
     ad = konu["ad"]
+    tad = tanimlikli_ad(konu)
+    Tad = tad[0].upper() + tad[1:]
+    istenen = []
+    for rx, tur in _ACI_BASLIK_TUR:
+        if baslik and rx.search(baslik) and tur not in istenen:
+            istenen.append(tur)
+    sira = istenen + [t for t in _ACI_TUR_SIRASI if t not in istenen]
     adaylar = []
-    for s, t in zip(paket.get("olgular", []), paket.get("turler", [])):
+    for i, (s, t) in enumerate(zip(paket.get("olgular", []), paket.get("turler", []))):
         if t in ("ad", "not", "kadir", "kirmizi_kayma", "dismerkezlik", "egim", "basinc", "ozet"):
             continue
         govde = re.sub(r"\s*\((?:Wikipedia|NASA Exoplanet Archive|derived[^)]*)\)\s*$", "", s)
-        govde = govde.split(" = ")[0]
-        if len(govde) <= 100:
-            adaylar.append((("±" in govde) + ("×" in govde) + govde.count(";") + govde.startswith("dimensions"), govde))
+        govde = govde.split(" = ")[0].strip()
+        if len(govde) > (150 if t in istenen else 100) or ":" not in govde or _ACI_TEKNIK.match(govde):
+            continue
+        if not re.search(r"\d\s*(?:[A-Za-z°%☉⊕]|\(\d)", govde.split(":", 1)[1]) and t not in ("kesif", "tarih"):
+            continue      # birimsiz değer ("1.26–2.5×10^15", "2.726 (equatorial)") açı olamaz
+        oncelik = sira.index(t) if t in sira else len(sira)
+        karmasa = ("±" in govde) + ("×" in govde) + govde.count(";")
+        adaylar.append((oncelik, karmasa, i, govde))
     if adaylar:
-        adaylar.sort(key=lambda x: x[0])        # kararlı sıralama: en yalın satır, eşitlikte olgu sırası
-        return f"{ad} — {adaylar[0][1]}"
-    ilk = re.split(r"(?<=[.!?])\s+", paket.get("ozet", "").strip())[0]
-    return ilk[:140] if ilk else f"{ad}: {paket.get('tanim') or konu.get('tanim') or 'space fact'}"
+        adaylar.sort()
+        ozellik, deger = [x.strip() for x in adaylar[0][3].split(":", 1)]
+        deger = deger.split("; ")[0].strip()      # ikinci ölçüm/açıklama ("; (light-travel)") açıda gereksiz
+        ozellik = re.sub(r"\s*\(.*?\)\s*$", "", ozellik) or ozellik
+        if re.search(r"(ed|ed by|ed to earth)$", ozellik) or ozellik.startswith(("discovered", "launched", "returned")):
+            return f"{Tad} — {ozellik}: {deger}."          # "launched: 1 July 2023" fiildir, özellik değil
+        return f"{Tad}: its {ozellik} is {deger}."
+    ilk = _cumle_sinirinda(paket.get("ozet", ""), 160)
+    return ilk if ilk else f"{ad}: {paket.get('tanim') or konu.get('tanim') or 'space fact'}"

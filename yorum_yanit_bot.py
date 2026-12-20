@@ -250,6 +250,7 @@ def gemini_cevap_uret(yorum: str, video_baslik: str = "") -> str | None:
             sistem_promptu=SISTEM_PROMPTU,
             sicaklik=0.85,
             max_token=80,
+            oncelik="dusuk",   # 19 Ara (denetim): ana model senaryoya kalsın; yedek doluysa şablon
         ).strip()
         # Tırnak/format temizle
         cevap = cevap.strip('"').strip("'").strip()

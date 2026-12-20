@@ -64,11 +64,16 @@ jobs:
           printf '%s' "$CLIENT_SECRET_JSON" > client_secret.json
           printf '%s' "$TOKEN_JSON" > token.json
 
+      # 19 Ara (denetim): girdi `${{ … }}` ile kabuk metnine gömülüyordu (video_durum.yml
+      # ile aynı desen; orada komut çalıştığı ölçüldü). Artık env üzerinden. Cron ve
+      # üretim akışı DEĞİŞMEDİ.
       - name: Long-form üretim
+        env:
+          KONU: ${{ github.event.inputs.konu }}
+          KURU: ${{ github.event.inputs.kuru }}
         run: |
-          KONU="${{ github.event.inputs.konu }}"
           KURU_ARG=""
-          if [ "${{ github.event.inputs.kuru }}" = "true" ]; then
+          if [ "$KURU" = "true" ]; then
             KURU_ARG="--kuru"
           fi
           if [ -n "$KONU" ]; then

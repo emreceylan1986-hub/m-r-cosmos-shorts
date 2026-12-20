@@ -54,7 +54,12 @@ def medyan(degerler: list) -> float:
     return float(d[o]) if len(d) % 2 else (d[o - 1] + d[o]) / 2.0
 
 
-def kirilim_tablolari(public: dict, yuklemeler: list, asgari_gun: int = 3, simdi: datetime | None = None) -> dict:
+PENCERE_GUN = 45   # 19 Ara (denetim bulgu 20): kırılım yalnız son 45 günün olgun videolarından
+ASGARI_N = 5       # n<5 olan kategori/kalıp tabloya "yetersiz" işaretiyle girer, ağırlıkta kullanılmaz
+
+
+def kirilim_tablolari(public: dict, yuklemeler: list, asgari_gun: int = 3, simdi: datetime | None = None,
+                      pencere_gun: int = PENCERE_GUN, asgari_n: int = ASGARI_N) -> dict:
     """19 Ara: kategori ve başlık kalıbı bazında medyan izlenme (yalnız olgun videolar).
 
     public: {video_id: {"views", "title", …}} · yuklemeler: yuklemeler.json kayıtları
@@ -82,6 +87,10 @@ def kirilim_tablolari(public: dict, yuklemeler: list, asgari_gun: int = 3, simdi
             continue
         if (simdi - t).days < asgari_gun:
             continue                      # taze videonun izlenmesi henüz oturmadı
+        # 19 Ara (denetim): zaman penceresi YOKTU — 2025'teki eski tarz (farklı ses/başlık)
+        # videolar bugünkü kategori ağırlığını belirliyordu. Pencere dışı sayılmaz.
+        if pencere_gun and (simdi - t).days > pencere_gun:
+            continue
         olgun += 1
         kalip = k.get("baslik_kalibi") or km.baslik_kalibi(v["title"])
         kalip_izl.setdefault(kalip, []).append(v["views"])
@@ -92,10 +101,14 @@ def kirilim_tablolari(public: dict, yuklemeler: list, asgari_gun: int = 3, simdi
             kat_izl.setdefault(kat, []).append(v["views"])
         else:
             eslesmeyen += 1
+    def _tablo(d: dict) -> dict:
+        return {k: {"n": len(x), "medyan": medyan(x), **({} if len(x) >= asgari_n else {"yetersiz": True})}
+                for k, x in sorted(d.items())}
     return {
-        "kategori_medyan": {k: {"n": len(x), "medyan": medyan(x)} for k, x in sorted(kat_izl.items())},
-        "kalip_medyan": {k: {"n": len(x), "medyan": medyan(x)} for k, x in sorted(kalip_izl.items())},
+        "kategori_medyan": _tablo(kat_izl),
+        "kalip_medyan": _tablo(kalip_izl),
         "olgun_video": olgun, "eslesmeyen": eslesmeyen, "asgari_gun": asgari_gun,
+        "pencere_gun": pencere_gun, "asgari_n": asgari_n,
     }
 
 

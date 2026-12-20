@@ -403,6 +403,45 @@ def hazir_baslik(haber: dict) -> str:
         return ""
 
 
+def ozne_etiketleri(ozne: str) -> list[str]:
+    """Özne adından YouTube etiketleri: boşluklu biçim + bitişik biçim.
+    # 19 Ara (denetim): eski kod harf/rakam dışını silip tek etiket üretiyordu; iyelik eki
+    # etikete yapışıyordu (ölçüm: "Uranus's Rings" → 'uranussrings'). Artık iyelik eki
+    # atılır, tire/boşluk korunarak aranabilir biçim ('uranus rings') ve bitişik biçim
+    # ('uranusrings') birlikte verilir. YouTube etiketlerinde boşluk serbesttir."""
+    try:
+        t = str(ozne or "").lower().replace("−", "-").replace("–", "-").replace("—", "-")
+        t = re.sub(r"[’'`]s\b", "", t)
+        bosluklu = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\- ]", " ", t)).strip(" -")
+        bitisik = re.sub(r"[^a-z0-9]", "", bosluklu)
+        cikti = []
+        for e in (bosluklu, bitisik):
+            if 3 <= len(e) <= 30 and e not in cikti:
+                cikti.append(e)
+        return cikti
+    except Exception:
+        return []
+
+
+def ozneli_baslik(senaryo: str, ozne_ad: str) -> tuple[str, str]:
+    """Haberci başlığı YOKKEN kullanılan yedek başlık → (başlık, kaynak etiketi).
+    # 19 Ara (denetim): yedek başlık senaryonun ilk cümlesiydi; açılış cümlesi kural gereği
+    # kısa ve çoğu zaman ÖZNESİZ. Ölçüm (gerçek senaryo, Gemini 429, yayin_basligi boş):
+    # başlık 'One side of this planet suffers eternal day' — 'Gliese 581g' adı yok, aramada
+    # bulunamaz. Artık özne adı ilk cümlede geçmiyorsa başa eklenir: 'Gliese 581g: One side
+    # of this planet suffers eternal day'. İlk cümle senaryonun sayı kapısından geçmiş
+    # metnidir; yeni olgu girmez. 95 karakterde kelime sınırında kesilir."""
+    ozne = re.sub(r"\s+", " ", str(ozne_ad or "")).strip()
+    ilk = (_cumleler(senaryo) or [""])[0].rstrip(".!").strip()
+    if not ozne:
+        return _kelime_sinirinda_kes(ilk, 95), "senaryo-ilk-cumle"
+    if re.search(r"(?<![A-Za-z0-9])" + re.escape(ozne) + r"(?![A-Za-z0-9])", ilk, re.I):
+        return _kelime_sinirinda_kes(ilk, 95), "senaryo-ilk-cumle"
+    if not ilk:
+        return _kelime_sinirinda_kes(ozne, 95), "ozne"
+    return _kelime_sinirinda_kes(f"{ozne}: {ilk}", 95), "ozne+ilk-cumle"
+
+
 def gemini_siz_metadata(senaryo: str, haber: dict, baslik: str) -> dict | None:
     """Başlık (haberci) + açıklama (senaryonun kendi cümleleri) + etiketler (kategori +
     özne) — 0 Gemini çağrısı. 19 Ara GEREKÇE: ücretsiz kota günün 3-4. videosunda bitiyor
@@ -425,9 +464,7 @@ def gemini_siz_metadata(senaryo: str, haber: dict, baslik: str) -> dict | None:
                 return None
         kat_etiket, kat_hashtag = _KATEGORI_ETIKET.get(str(haber.get("konu_kategori") or ""), ([], ""))
         etiketler = ["space", "astronomy", "universe"]
-        ozne_etiket = re.sub(r"[^a-z0-9]", "", ozne.lower())
-        if 3 <= len(ozne_etiket) <= 30:
-            etiketler.append(ozne_etiket)
+        etiketler += ozne_etiketleri(ozne)   # 19 Ara (denetim): iyelik eki/tire düzeltmesi
         etiketler += kat_etiket + ["cosmos", "science", "spacefacts", "shorts"]
         hashtagler = ["#Shorts", "#space", "#astronomy"] + ([kat_hashtag] if kat_hashtag else []) + ["#science"]
         kaynak = _kaynak_satiri(haber)
@@ -482,19 +519,78 @@ def atif_ekle(veri: dict, mp4: Path) -> str:
             if satir:
                 parcalar.append(satir)
         ek = "\n".join(parcalar)
-        if not ek or ek in veri["description"]:
+        if not ek:
             return ""
+        if ek in veri["description"]:
+            # 19 Ara (denetim): atıf zaten açıklamadaysa bu "eklenemedi" DEĞİL; eskiden ''
+            # dönüyordu → çağıran "ATIF EKLENEMEDİ" sanıp videoyu gizliye çekebilirdi.
+            return ek
         yeni = veri["description"].rstrip() + "\n\n" + ek
         if len(yeni) > 4900 and "━━━━━━━━" in veri["description"]:
             # YouTube açıklama sınırı 5000: zorunlu atıf, isteğe bağlı CTA bloğundan önce gelir
             yeni = veri["description"].split("\n\n━━━━━━━━")[0].rstrip() + "\n\n" + ek
         if len(yeni) > 4900:
-            return ""
+            # 19 Ara (denetim): eskiden burada '' dönülüyor, CC BY malzemeli video ATIFSIZ
+            # yükleniyordu (ölçüm: 4700 karakterlik, CTA bloğu olmayan açıklama → eklenmedi,
+            # uyarı yok). Atıf lisans şartı: açıklamanın GÖVDESİ kelime sınırında kırpılır,
+            # atıf aynen eklenir.
+            yer = 4900 - len(ek) - 2
+            if yer < 0:
+                print("[yukleyici] ⚠️ kaynak atfı 4900 karakterden uzun — EKLENEMEDİ", flush=True)
+                return ""
+            taban = veri["description"].split("\n\n━━━━━━━━")[0].rstrip()[:yer]
+            _son = max(taban.rfind(" "), taban.rfind("\n"))
+            if _son > yer // 2:
+                taban = taban[:_son]
+            yeni = (taban.rstrip() + "\n\n" + ek) if taban.strip() else ek
+            print(f"[yukleyici] açıklama gövdesi atfa yer açmak için kırpıldı (→ {len(yeni)} karakter)", flush=True)
         veri["description"] = yeni
         return ek
     except Exception as _h:
         print(f"[yukleyici] kaynak atfı eklenemedi ({str(_h)[:80]})", flush=True)
         return ""
+
+
+def atif_bilgisi(mp4: Path) -> dict:
+    """kaynak_atif_<damga>.json'dan kayda geçecek özet (0 API). Hata/dosya yok → {}.
+    # 19 Ara (denetim): montaj vision kotası yokken "denetimsiz" kipte çalışıyor, hook QC de
+    # ölçülemeyince video HİÇBİR görsel denetimden geçmeden yayınlanıyor ve kayıtta bunu
+    # ayıran alan yoktu. Yönetici kararı: kota yokken video REDDEDİLMEZ; ama kayıt dürüst
+    # olsun. Montaj atıf dosyasına 'gorsel_denetim' yazarsa aynen alınır (şu an YAZMIYOR —
+    # alan o zamana dek None kalır); zorunlu atıflı klip sayısı da buradan."""
+    try:
+        yol = SHORTS_KLASORU / f"kaynak_atif_{_damga(mp4)}.json"
+        if not yol.exists():
+            return {"atif_dosyasi": False}
+        k = json.loads(yol.read_text(encoding="utf-8"))
+        klipler = [x for x in (k.get("klipler") or []) if isinstance(x, dict)]
+        return {
+            "atif_dosyasi": True,
+            "gorsel_denetim": k.get("gorsel_denetim"),
+            "klip_sayisi": len(klipler),
+            "atif_zorunlu_klip": sum(1 for x in klipler if x.get("atif_zorunlu")),
+            "klip_kaynaklari": sorted({str(x.get("kaynak") or "") for x in klipler if x.get("kaynak")}),
+        }
+    except Exception:
+        return {}
+
+
+def senaryo_iskeleti(senaryo: str) -> str | None:
+    """Bu senaryonun anlatı iskeleti (senaryo_durum.json son kayıtlarından, 0 API).
+    # 19 Ara (denetim): iskelet yalnız senaryo_durum.json'da, video kimliği olmadan
+    # duruyordu → haftalık rapor "hangi iskelet tuttu" sorusunu yanıtlayamıyordu. Kayıt,
+    # cümleleri bu senaryoyla ÖRTÜŞEN son senaryo kaydından alınır (yanlış koşunun
+    # iskeleti yazılmasın); bulunamazsa None."""
+    try:
+        d = json.loads((PANEL_KOK / "senaryo_durum.json").read_text(encoding="utf-8"))
+        duz = re.sub(r"\s+", " ", senaryo or "")
+        for k in reversed([x for x in (d.get("senaryolar") or []) if isinstance(x, dict)][-3:]):
+            cum = [re.sub(r"\s+", " ", str(c)).strip() for c in (k.get("cumleler") or []) if str(c).strip()]
+            if cum and sum(1 for c in cum if c in duz) >= max(1, len(cum) // 2):
+                return str(k.get("iskelet") or "") or None
+        return None
+    except Exception:
+        return None
 
 
 def metadata_uret(senaryo: str, haber: dict | None = None) -> dict:
@@ -549,11 +645,10 @@ def metadata_uret(senaryo: str, haber: dict | None = None) -> dict:
                 # 19 Ara: Gemini başlığındaki sayı olgu bloğunda yok ("Three Times Taller
                 # Than Everest", "Ten Thousand Times Brighter" vakaları) → senaryonun ilk
                 # cümlesi (sayı kapısından geçmiş metin) başlık olur.
-                _ilkc = (_cumleler(senaryo) or [""])[0].rstrip(".!")
-                print(f"[yukleyici] Gemini başlığı sayı kapısından geçmedi → senaryonun ilk "
-                      f"cümlesi kullanıldı: {aday['title'][:70]}", flush=True)
-                aday["title"] = _kelime_sinirinda_kes(_ilkc, 95)
-                aday["_baslik_kaynagi"] = "senaryo-ilk-cumle"
+                # 19 Ara (denetim): ilk cümle tek başına ÖZNESİZ kalıyordu → ozneli_baslik.
+                print(f"[yukleyici] Gemini başlığı sayı kapısından geçmedi → özne + senaryonun "
+                      f"ilk cümlesi kullanıldı: {aday['title'][:70]}", flush=True)
+                aday["title"], aday["_baslik_kaynagi"] = ozneli_baslik(senaryo, _yedek_baslik)
             aday["description"] = aciklamadan_ihlalli_cumleleri_at(str(aday.get("description") or ""), haber)
             aday = _metadata_dogrula(aday, yedek_baslik=_yedek_baslik)
             if aday.get("_baslik_kaynagi") == "haberci":
@@ -582,7 +677,22 @@ def metadata_uret(senaryo: str, haber: dict | None = None) -> dict:
         # başlığı, yoksa senaryonun ilk cümlesi (kelime sınırında); açıklama = senaryonun
         # olgu cümleleri (aciklama_senaryodan), o da kurulamazsa tam cümle sınırında kesim.
         _cum = _cumleler(senaryo)
-        _ilk = _hazir or _kelime_sinirinda_kes((_cum or [""])[0].rstrip(".!"), 95) or _yedek_baslik
+        # 19 Ara (denetim): haberci başlığı yokken yedek başlık özneyi taşır (ozneli_baslik)
+        # ve önce Gemini'siz yol denenir ki özne etiketi, kategori etiketi/hashtag ve
+        # Source satırı kota yokken de gelsin (ölçüm: eski yedekte etiketler yalnız 6
+        # genel sözcük, hashtag yalnız #Shorts, kaynak satırı yoktu). Kota normal çalışma
+        # koşulu; bu yol istisna değil. Kurulamazsa aşağıdaki eski yedek aynen çalışır.
+        _ozb, _ozk = ("", "")
+        if not _hazir:
+            _ozb, _ozk = ozneli_baslik(senaryo, _yedek_baslik)
+            _gs = gemini_siz_metadata(senaryo, haber, _ozb) if _ozb else None
+            if _gs:
+                _gs["_metadata_yolu"] = "yedek"
+                _gs["_baslik_kaynagi"] = _ozk
+                _yr = baslik_kapisi(_gs["title"])
+                _gs["_kiyas_kapisi"] = "GECTI" if _yr is None else f"RED:{_yr} (yedek metadata)"
+                return _gs
+        _ilk = _hazir or _ozb or _kelime_sinirinda_kes((_cum or [""])[0].rstrip(".!"), 95) or _yedek_baslik
         _govde = aciklama_senaryodan(senaryo, _yedek_baslik)
         if not _govde:
             _govde, _n = "", 0
@@ -593,7 +703,7 @@ def metadata_uret(senaryo: str, haber: dict | None = None) -> dict:
         _yedek = _metadata_dogrula({"title": _ilk, "description": _govde, "tags": list(_METADATA_YEDEK)},
                                    yedek_baslik=_yedek_baslik)
         _yedek["_metadata_yolu"] = "yedek"
-        _yedek["_baslik_kaynagi"] = "haberci" if _hazir else "senaryo-ilk-cumle"
+        _yedek["_baslik_kaynagi"] = "haberci" if _hazir else (_ozk or "senaryo-ilk-cumle")
         if _hazir:
             _yedek["_kiyas_kapisi"] = "OLCULMEDI"
             return _yedek
@@ -984,8 +1094,27 @@ def main() -> int:
         # CC BY 4.0 malzemede atıf lisans şartı. Montajın yazdığı hazır satır açıklamanın
         # EN SONUNA aynen eklenir (dosya yoksa atlanır).
         _atif = atif_ekle(veri, mp4)
+        _atif_b = atif_bilgisi(mp4)
         if _atif:
             _alt(f"Kaynak atfı eklendi ({len(_atif)} karakter): {_atif[:90]}…")
+        elif _atif_b.get("atif_zorunlu_klip"):
+            # 19 Ara (denetim): sessiz geçilmiyor. Atıf CC BY LİSANS ŞARTI: atıfsız herkese
+            # açık yayın lisans ihlalidir → video PRIVATE yüklenir + mevcut .denetim_uyari
+            # yolu (issue) çalışır; slot/adet mantığı değişmez. Atıf satırı gövdeyi kırpsa
+            # bile eklendiği için (yukarıda) bu dal yalnız gerçek arızada (bozuk/boş atıf
+            # satırı, 4900+ karakterlik atıf, istisna) çalışır.
+            _not = (f"ATIF EKLENEMEDİ: {_atif_b['atif_zorunlu_klip']} klip atıf zorunlu (CC BY) ama "
+                    "açıklamaya kaynak satırı girmedi — Studio'da açıklamaya atfı ekleyip Public yapın")
+            _alt(f"⚠️ {_not} → gizlilik PRIVATE")
+            if args.gizlilik != "private":
+                args.gizlilik = "private"
+            denetim_notu = f"{denetim_notu} | {_not}" if denetim_notu else _not
+            try:
+                DENETIM_UYARI_FLAG.write_text(denetim_notu, encoding="utf-8")
+            except Exception:
+                pass
+        elif _atif_b.get("atif_dosyasi") is False:
+            _alt("Kaynak atıf dosyası yok (eski montaj / acil durum akışı) — atıf satırı eklenmedi")
 
         _adim(4, "OAuth: kimlik doğrulama / token yenileme...")
         youtube = youtube_istemcisi()
@@ -1060,6 +1189,16 @@ def main() -> int:
             "baslik_kalibi": haber.get("baslik_kalibi"),
             "baslik_kaynagi": veri.get("_baslik_kaynagi"),
             "metadata_yolu": veri.get("_metadata_yolu"),
+            # 19 Ara (denetim): haftalık rapor kırılımı için. baslik_uretici = haberci'de
+            # başlığı kimin kurduğu (sablon/gemini; 'baslik_kaynagi' hep "haberci" yazıyordu),
+            # iskelet = anlatı iskeleti, hook_olculdu/gorsel_denetim = bu video görsel
+            # denetimden geçti mi (kota yokken geçmez; video yine yayınlanır).
+            "baslik_uretici": haber.get("baslik_kaynagi"),
+            "iskelet": senaryo_iskeleti(senaryo),
+            "hook_olculdu": hook_skor is not None,
+            "gorsel_denetim": _atif_b.get("gorsel_denetim"),
+            "atif_eklendi": bool(_atif),
+            "atif_zorunlu_klip": _atif_b.get("atif_zorunlu_klip"),
             # 15 Ağu: 25 Ağu'daki yeniden ölçüm için kapı sonucu kayda geçiyor —
             # "kıyas VAR/YOK" ayrımı artık regex'i sonradan çalıştırmaya kalmıyor.
             "kiyas_kapisi": veri.get("_kiyas_kapisi", "OLCULMEDI"),

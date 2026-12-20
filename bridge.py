@@ -133,7 +133,11 @@ _AKTIF_IDX = 0
 # Tüm defter işlemleri korumalıdır: okuma/yazma hatası çağrıyı ASLA etkilemez.
 KOTA_DEFTERI = Path(__file__).with_name("gemini_kota_defteri.json")
 ANA_MODEL_GUNLUK_KOTA = int(os.environ.get("GEMINI_ANA_KOTA", "20") or 20)   # anahtar başına (free-tier 20/gün/proje)
-SENARYO_REZERVI = int(os.environ.get("GEMINI_SENARYO_REZERVI", "6") or 0)    # 4 video × ~1,5 çağrı; 0 = kapalı
+# 19 Ara (denetim bulgu 19): 6 → 12. Senaryo video başına EN ÇOK 3 çağrı (AZAMI_SENARYO_CAGRISI)
+# × 4 video = 12. Ölçüm (denetçi t_kota.py benzetimi, 2 anahtar, 20/anahtar): rezerv 6 ile
+# "15 öncelikli olmayan + 3 senaryo" gününde 4. videonun senaryosu yedek modelde yazılıyordu;
+# 12 ile 4 videonun da senaryosu ana modelde (7/11/15 öncelikli olmayan çağrı senaryolarının hepsinde).
+SENARYO_REZERVI = int(os.environ.get("GEMINI_SENARYO_REZERVI", "12") or 0)   # 4 video × 3 çağrı; 0 = kapalı
 
 
 def _pasifik_gun() -> str:
@@ -233,7 +237,12 @@ def _generate_retry(model: str, contents, config, _denemeler: int = 9, oncelik: 
 
     istenen_model = model
     rezervden_yonlendi = False
-    if oncelik != "senaryo" and model == MODEL and _ana_pay_senaryoya_ayrildi():
+    # 19 Ara (denetim bulgu 19): oncelik="dusuk" (yorum yanıtı vb., şablon yedeği olan işler)
+    # ana modele HİÇ dokunmaz: doğrudan YEDEK; yedek de doluysa ana modele düşmeden hata verir
+    # (çağıran şablona düşer). Denetim bulgusu: yorum_yanit_bot ana modeli kullanıyordu (çağrı adedi ölçülmedi).
+    if oncelik == "dusuk" and model == MODEL:
+        model = YEDEK_MODEL
+    elif oncelik != "senaryo" and model == MODEL and _ana_pay_senaryoya_ayrildi():
         print(f"[bridge] ana model payı senaryoya ayrıldı → bu çağrı {YEDEK_MODEL} ile", flush=True)
         model = YEDEK_MODEL
         rezervden_yonlendi = True

@@ -182,6 +182,8 @@ def acilis_cumlesi(senaryo: str) -> str:
 # hece hece okunuyor). 29 açılışın yalnız 4'ü 2,4 sn'ye sığıyordu.
 ACILIS_AZAMI_KELIME = 5
 ACILIS_AZAMI_HECE = 10          # 5 kelime ama çok heceli açılışlar 2,7 sn'yi geçiyor
+# 19 Ara (denetim): hece sınırı HECE_TAVANI_OLCUM ile doğrulandı (bkz. seslendirici istemi:
+# kural artık istemde de yazıyor; önceden kapı istemde olmayan kuralı uyguluyordu).
 KELIME_HIZI_ACILIS = 2.06       # kelime/sn (kanal ölçümü; geri bildirim metni için)
 
 # 17 Haz 2026 — bot/spam detection riski: tipik yapay zekâ açılışları YASAK.
@@ -191,9 +193,14 @@ _YASAK_ACILIS = re.compile(
     r"what if)\b", re.I)
 # 19 Ara: somut görüntü yerine kaynak/genelleme ile başlayan açılışlar
 _SOLUK_ACILIS = re.compile(
-    r"^(scientists|astronomers|researchers|experts|nasa|according to|"
+    # 19 Ara (denetim): çıplak "nasa" yasağı "NASA crashed a probe deliberately." gibi SOMUT
+    # eylem açılışını da reddediyordu; yalnız kaynak gösteren kullanım ("NASA says…") soluk sayılır.
+    r"^(scientists|astronomers|researchers|experts|nasa (?:says|said|found|finds|confirms|confirmed|"
+    r"announced|reports?|reported|believes|thinks|scientists|researchers|data|just)|according to|"
     r"the universe is|space is|the cosmos is|our universe is|in space,|"
-    r"there is a|there are|this is (a|an|the))\b", re.I)
+    # 19 Ara (denetim): "in space," virgülle bitiyor; sondaki \b virgül+boşlukta eşleşmediği için
+    # "In space, metal welds itself." geçiyordu (istemde yasak, kapıda değildi).
+    r"there is a|there are|this is (a|an|the))(?:\b|(?<=,))", re.I)
 
 # Katalog adları (açılışta YASAK, sayı kapısında "sayı" sayılmaz)
 _KATALOG_ONEK = (
@@ -217,6 +224,10 @@ _RE_YILDIZLI = re.compile(r"\b[A-Z][A-Za-z]* ?[A-Z]\*")          # Sagittarius A
 _RE_ADLI_HARF = re.compile(r"\b[A-Z][a-z]+ (?:[A-Z][a-z]+ )?[b-h]\b(?! [a-z]*ing\b)")  # Proxima Centauri b
 
 
+# 19 Ara (denetim): kimya/teknik kısaltmalar katalog kodu değildir ("H2O covers this moon." RED oluyordu)
+_KOD_DEGIL = re.compile(r"^(?:H2O|CO2|O2|H2|N2|O3|CH4|NH3|SO2|H2S|D2O|He3|He4|C60|3D|4K|8K|5G|G2|R2)$", re.I)
+
+
 def katalog_kodu_bul(metin: str) -> str:
     """Metindeki ilk katalog adını döndürür ('' = yok). Görev adları (Apollo 11)
     katalog SAYILMAZ."""
@@ -227,7 +238,7 @@ def katalog_kodu_bul(metin: str) -> str:
 
     for desen in (_RE_KOD_ONEKLI, _RE_KOD_KARISIK, _RE_FLAMSTEED, _RE_YILDIZLI):
         for m in desen.finditer(metin):
-            if not _gorev_ici(*m.span()):
+            if not _gorev_ici(*m.span()) and not _KOD_DEGIL.match(m.group().strip()):
                 return m.group().strip()
     return ""
 
@@ -360,7 +371,7 @@ _BIRIM_DESEN: list[tuple[re.Pattern, str, str]] = [(re.compile(d, re.I), b, a) f
 # Boyut (hangi özellik?) — sayının çevresindeki kelimelerden
 _BOYUT_DESEN: list[tuple[str, re.Pattern]] = [(ad, re.compile(d, re.I)) for ad, d in [
     ("yogunluk", r"\bdens(?:e|er|ity|est)\b|g/cm"),
-    ("kutle", r"\bmass(?:es)?\b|\bheav(?:y|ier|iest)\b|\bweigh(?:s|t|ed|ing)?\b|\bas much as\b"),
+    ("kutle", r"\bmass(?:es|ive)?\b|\bheav(?:y|ier|iest)\b|\bweigh(?:s|t|ed|ing)?\b|\bas much as\b"),
     ("boyut", r"\bwid(?:e|er|th)\b|\bacross\b|\bdiameter\b|\bradi(?:us|i)\b|\btall(?:er)?\b|\bdimensions?\b|"
               r"\bhigh(?:er)?\b|\bheight\b|\blong(?:er)?\b|\blength\b|\blarger\b|\bbigger\b|"
               r"\bsize\b|\bspans?\b|\bthick\b|\bdeep\b|\bdepth\b"),
@@ -368,6 +379,8 @@ _BOYUT_DESEN: list[tuple[str, re.Pattern]] = [(ad, re.compile(d, re.I)) for ad, 
     ("sicaklik", r"\bdegrees?\b|°|\bcelsius\b|\bfahrenheit\b|\bkelvin\b|\bhott?(?:er)?\b|"
                  r"\bcold(?:er)?\b|\btemperatures?\b"),
     ("parlaklik", r"\bbright(?:er|ness)?\b|\blumino(?:us|sity)\b|\bshines?\b|\boutshines?\b"),
+    ("cekim", r"\bgravity\b|\bgravitational\b"),
+    ("isinim", r"\bstarlight\b|\bsunlight\b|\bradiation\b|\binsolation\b"),
     ("donem", r"\borbits?\b|\byear (?:lasts|is|on)\b|\bperiod\b|\bevery\b|\brotat\w+\b|\bspins?\b"),
     ("yas", r"\bold\b|\bage\b|\bago\b"),
     ("hiz", r"\bspeed\b|\bvelocity\b|\bper (?:hour|second)\b|\bmph\b|km/[hs]\b|\bfast(?:er)?\b|\bwinds?\b"),
@@ -425,6 +438,11 @@ def _taban_deger(deger: float, birim: str, aile: str) -> float:
     return deger
 
 
+def aile_on(sonrasi: str) -> str:
+    """Sayıdan sonra birim var mı (aile adı; yoksa '')."""
+    return _birim_oku(sonrasi)[1]
+
+
 def _boyutlar(baglam: str) -> set[str]:
     return {ad for ad, desen in _BOYUT_DESEN if desen.search(baglam)}
 
@@ -433,12 +451,14 @@ _SAYI_KELIME = r"(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven
                r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|" \
                r"forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|trillion)"
 _RE_SAYI = re.compile(
-    rf"(?P<rakam>(?<![\w.])\d[\d,]*(?:\.\d+)?)(?P<onyil>s\b)?(?:[ -](?P<rcarpan>(?:hundred|thousand|million|billion|trillion)\b(?:[ -](?:hundred|thousand|million|billion|trillion)\b)*))?"
+    rf"(?P<rakam>(?<![\w.])\d[\d,]*(?:\.\d+)?)(?P<us>\s?[×x]\s?10\^?[-−]?\d+)?(?P<onyil>s\b)?(?:[ -](?P<rcarpan>(?:hundred|thousand|million|billion|trillion)\b(?:[ -](?:hundred|thousand|million|billion|trillion)\b)*))?"
     rf"|(?P<yarim>\bhalf an?\s+(?:hundred|thousand|million|billion|trillion)\b)"
+    # 19 Ara (denetim): kesir "kelime"den ÖNCE denenir: "two thirds of the light" 2 + 1/3 diye
+    # iki sayı okunuyordu (0,667 olmalı).
+    rf"|(?P<kesir>\b(?:(?:one|two|three|four|an?) )?(?:half|thirds?|quarters?|fifths?|tenths?)\b(?= (?:of|the|as|its|a |an )))"
     rf"|(?P<kelime>\b(?:an?\s+(?=(?:hundred|thousand|million|billion|trillion|dozen)\b))?{_SAYI_KELIME}\b(?:(?:[ -]| and )(?:{_SAYI_KELIME}|a half)\b)*)"
     rf"|(?P<belirsiz>\b(?:(?:tens|hundreds|thousands) of )?(?:dozens|hundreds|thousands|millions|billions|trillions)\b)"
     rf"|(?P<coklu>\b(?:double[sd]?|twice|triple[sd]?|thrice|quadruple)\b)"
-    rf"|(?P<kesir>\b(?:(?:one|two|three|four|an?) )?(?:half|thirds?|quarters?|fifths?|tenths?)\b(?= (?:of|the|as|its|a |an )))"
     rf"|(?P<dozen>\ban? dozen\b)",
     re.I)
 
@@ -485,10 +505,15 @@ def sayilari_cikar(metin: str, ozne: str = "") -> list[dict]:
             sonrasi = m_cumle[m.end():m.end() + 40]
             deger: float | None = None
             aralik = None
+            us_carpan = 1.0
             if m.group("rakam"):
                 try:
                     deger = float(m.group("rakam").replace(",", ""))
-                except ValueError:
+                    if m.group("us"):
+                        # 19 Ara (denetim): "2.5×10^15" üç ayrı sayı (2,5 · 10 · 15) okunuyordu
+                        us_carpan = 10.0 ** int(re.sub(r"^.*10\^?", "", m.group("us")).replace("−", "-"))
+                        deger *= us_carpan
+                except (ValueError, OverflowError):
                     continue
                 for c in re.findall(r"[a-z]+", (m.group("rcarpan") or "").lower()):
                     deger *= _CARPAN[c]
@@ -507,6 +532,15 @@ def sayilari_cikar(metin: str, ozne: str = "") -> list[dict]:
                     # "one side", "no one", "one of" sayısal iddia değil; "one percent" öyle
                     if not _OLCU_SONRASI.match(sonrasi.lstrip(" -")):
                         continue
+                    # 19 Ara (denetim): "One day, it will explode." deyimdir (bir gün), süre değil
+                    if re.match(r"\s+day(?:\s*,|\s+(?:it|we|you|they|this|that|the|a|an|our|its|humans?|"
+                                r"someone|people|soon|may|might|will|could|in the)\b)", sonrasi, re.I):
+                        continue
+                    # 19 Ara (denetim): "One year there lasts 290 days" / "One day on Venus is…" —
+                    # birimin TANIMI; iddia arkadaki sayıdadır (yanlış RED: t3 'One year').
+                    if re.match(r"\s+(?:day|year|orbit|rotation)\s+(?:there|here|on\b|lasts|takes|is\b|equals|in\b|of\b)",
+                                sonrasi, re.I):
+                        continue
                 deger = _kelime_sayi_degeri(ifade)
                 if deger is None:
                     continue
@@ -523,9 +557,11 @@ def sayilari_cikar(metin: str, ozne: str = "") -> list[dict]:
                 k = re.findall(r"[a-z]+", ifade.lower())
                 pay = {"one": 1, "two": 2, "three": 3, "four": 4, "a": 1, "an": 1}.get(k[0], 1) if len(k) > 1 else 1
                 # "half the planet", "half of it" gibi bölüşümler ölçüm değildir
+                # 19 Ara (denetim): "half of Earth's mass" de ölçümdür (kaçıyordu: olgu 0,692)
                 if k[-1] == "half" and not re.match(
-                        r"\s+(?:of |the |as |its )?(?:size|mass|width|diameter|distance|age|speed|"
-                        r"radius|weight|gravity|brightness|as )", sonrasi, re.I):
+                        r"\s+(?:of |the |as |its )?(?:(?:the )?(?:earth|sun|moon|jupiter|mars)(?:'s|’s) )?"
+                        r"(?:size|mass|width|diameter|distance|age|speed|"
+                        r"radius|weight|gravity|brightness|light|sunlight|starlight|as )", sonrasi, re.I):
                     continue
                 deger = pay * _KESIR[k[-1]]
             elif m.group("dozen"):
@@ -543,8 +579,35 @@ def sayilari_cikar(metin: str, ozne: str = "") -> list[dict]:
             # boyut bağlamı: bu sayı ile komşu sayılar arasındaki kelimeler
             sol = eslesmeler[i - 1].end() if i > 0 else 0
             sag = eslesmeler[i + 1].start() if i + 1 < len(eslesmeler) else len(m_cumle)
+            # 19 Ara (denetim): cümlede iki sayı varsa bağlam YAN CÜMLE sınırında kesilir.
+            # Önceden "forty times heavier than Earth and forty times wider" içindeki ikinci
+            # sayının bağlamına "heavier" de giriyor, genişlik iddiası kütle olgusuyla doğrulanıyordu.
+            if i > 0:
+                ara = m_cumle[sol:m.start()]
+                kesim = [x.end() for x in re.finditer(r"[,;:—–]| and | but | while | yet | with | in | at ", ara)]
+                # önceki sayının birimi ("times", "Earth masses") ara metnin başındadır; atla
+                sol = sol + (kesim[-1] if kesim else min(len(ara), _birim_oku(ara)[2]))
+            if i + 1 < len(eslesmeler):
+                ara = m_cumle[m.end():sag]
+                kesim = re.search(r"[,;:—–]| and | but | while | yet ", ara)
+                if kesim:
+                    sag = m.end() + kesim.start()
             baglam = m_cumle[max(sol, m.start() - 45):min(sag, m.end() + 55)]
+            # 19 Ara (denetim): tarihteki gün sayısı ("September 5, 1977") ölçüm değildir; olgu
+            # satırındaki "5" metindeki "five times as massive" iddiasını doğruluyordu.
+            tarih_gunu = bool(m.group("rakam") and not aile_on(sonrasi) and (
+                re.search(_AY_ADI + r"\s+$", m_cumle[:m.start()]) or re.match(r"(?:st|nd|rd|th)?\s+" + _AY_ADI + r"\b", sonrasi)))
+            # 19 Ara (denetim): yuvarlama yönü ve payı sayının ÖNÜNDEKİ niteleyiciden okunur:
+            # "more than 250 years" (olgu 247,9) yanlış, "ten times heavier" (8,92) %12 sapma.
+            onu = m_cumle[max(0, m.start() - 22):m.start()].lower()
+            yon = ("alt" if re.search(r"(?:more than|over|above|at least|exceeds?|beyond|upwards of)\s+(?:an? )?$", onu)
+                   else "ust" if re.search(r"(?:less than|under|below|fewer than|at most|up to|nearly|almost|"
+                                           r"just under|not quite|short of)\s+(?:an? )?$", onu) else "")
+            yaklasik = bool(re.search(r"(?:about|around|roughly|some|approximately|nearly|almost|close to|"
+                                      r"~|≈|more than|over|less than|under|up to)\s+(?:an? )?$", onu))
             kayit = {"ifade": (ifade + " " + sonrasi[:tuketilen].strip(" -")).strip() if tuketilen else ifade,
+                     "yon": yon, "yaklasik": yaklasik,
+                     "tarih_gunu": tarih_gunu, "us_carpan": us_carpan,
                      "deger": deger, "aralik": aralik, "birim": birim, "aile": aile,
                      "boyut": _boyutlar(baglam), "cumle": cumle.strip(),
                      "bas": m.start(), "bit": m.end(),
@@ -563,7 +626,7 @@ def _tek_anlamli(v: float) -> bool:
     return abs(oran - round(oran)) < 1e-9
 
 
-def _yakin(v: float, f: float, yuvarlak: bool | None = None) -> bool:
+def _yakin(v: float, f: float, yuvarlak: bool | None = None, pay: float = 0.15) -> bool:
     """Yuvarlama payı: %5; tek anlamlı basamağa yuvarlanmış sayıda %15
     ("seven hundred" ↔ 730, "forty" ↔ 39,1, "three" ↔ 3,44).
     `yuvarlak`: birim çevrilmiş (taban) değerler karşılaştırılırken özgün sayının
@@ -573,10 +636,38 @@ def _yakin(v: float, f: float, yuvarlak: bool | None = None) -> bool:
     fark = abs(v - f) / abs(f)
     if yuvarlak is None:
         yuvarlak = _tek_anlamli(v)
-    return fark <= 0.05 or (fark <= 0.15 and yuvarlak)
+    return fark <= 0.05 or (fark <= pay and yuvarlak)
 
 
-_KATI_BOYUT = {"kutle", "yogunluk", "uzaklik", "boyut", "sicaklik", "parlaklik"}
+def _yildan_sure(s: dict, olgu_sayilari: list[dict]) -> bool:
+    """"almost fifty years" / "a thousand years ago" ↔ olgudaki YIL (1977, 1054): geçen süre.
+
+    # 19 Ara (denetim): olgu bloğuna dayanan "It has been flying for almost fifty years"
+    # (fırlatma 1977) ve "exploded almost a thousand years ago" (1054) yanlış RED oluyordu.
+    Yalnız geçmişe bakan bağlamda ("ago", "for", "since", "old"…) ve pay ±1,5 yıl / %5.
+    """
+    if s.get("aile") != "sure" or s.get("birim") != "yil" or s.get("deger") is None or s["deger"] < 5:
+        return False
+    if not re.search(r"\b(ago|since|for|over|old|been|past|last|later|after|earlier|before)\b", s.get("cumle", ""), re.I):
+        return False
+    try:
+        import datetime as _dt
+        simdi = _dt.date.today().year
+    except Exception:
+        return False
+    v = s["deger"]
+    for o in olgu_sayilari:
+        ov = o.get("deger")
+        if (ov is not None and not o.get("aile") and 800 <= ov <= simdi and float(ov).is_integer()
+                and re.fullmatch(r"\d{3,4}", o.get("ifade", "").strip().rstrip(",;"))   # "1977," (tarih içinde)
+                and abs((simdi - ov) - v) <= max(1.5, 0.05 * v)):
+            return True
+    return False
+
+
+_KATI_BOYUT = {"kutle", "yogunluk", "uzaklik", "boyut", "sicaklik", "parlaklik", "cekim", "isinim"}
+_AY_ADI = (r"(?:January|February|March|April|May|June|July|August|September|October|November|December|"
+           r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?")
 _FIZIKSEL_AILE = {"uzunluk", "sure", "hiz", "sicaklik", "yogunluk", "kutle", "alan"}
 _GORELI_NESNE = {"sun": r"\b(?:suns?|solar|sun's)\b", "earth": r"\bearth(?:s|'s)?\b",
                  "jupiter": r"\bjupiter(?:s|'s)?\b", "moon": r"\b(?:moons?|lunar)\b",
@@ -605,9 +696,30 @@ def _karsilik_var(s: dict, olgu_sayilari: list[dict], olgu_metni: str) -> bool:
         return any(o["deger"] is not None and alt <= o["deger"] < ust for o in olgu_sayilari)
     v = s["deger"]
     yuvarlak = _tek_anlamli(v)
+    # 19 Ara (denetim): tek anlamlı yuvarlak sayıda pay %15 → niteleyicisiz ("ten times heavier")
+    # %10; "about/roughly/nearly…" ile %15 kalır (t3: 8,92 ↔ "ten times heavier" geçiyordu).
+    pay = 0.15 if s.get("yaklasik") else 0.10
+
+    def _yk(a: float, b: float, y: bool | None = None) -> bool:
+        return _yakin(a, b, y, pay)
+    # 19 Ara (denetim): YÖN. "more than X" → olgu X'ten büyük olmalı; "nearly/less than X" → küçük.
+    # Aynı aile (ya da ikisi de birimsiz) olgularda yönü tutmayan değer aday olmaktan çıkar.
+    if s.get("yon") and not s.get("_yon_suzuldu"):
+        sv = s.get("taban", v)
+        kalan = []
+        for o in olgu_sayilari:
+            if o.get("deger") is not None and (o.get("aile") or "") == (s.get("aile") or ""):
+                ov = o.get("taban", o["deger"]) if s.get("aile") else o["deger"]
+                if s["yon"] == "alt" and ov < sv * 0.999:
+                    continue
+                if s["yon"] == "ust" and ov > sv * 1.001:
+                    continue
+            kalan.append(o)
+        return _karsilik_var(dict(s, _yon_suzuldu=True), kalan, olgu_metni)
     # Küçük sayma sözleri ("two sides", "three stars") ölçüm iddiası sayılmaz:
     # kapıyı boşuna yeniden üretime sokmasın (yeniden üretim = 1 Gemini çağrısı).
-    if not s["aile"] and v <= 3 and re.fullmatch(r"[A-Za-z]+", s["ifade"].strip()):
+    # 19 Ara (denetim): kesir ("half of Earth's mass" = 0,5) sayma sözü değildir, ölçümdür.
+    if not s["aile"] and v <= 3 and float(v).is_integer() and re.fullmatch(r"[A-Za-z]+", s["ifade"].strip()):
         return True
     # Yıl / on yıl ("1846", "the 1960s"): yüzde payı anlamsız → birebir (on yılda aynı on yıl)
     if _yil_gibi(s):
@@ -620,10 +732,34 @@ def _karsilik_var(s: dict, olgu_sayilari: list[dict], olgu_metni: str) -> bool:
             elif o["deger"] == v:
                 return True
         return False
+    if _yildan_sure(s, olgu_sayilari):
+        return True
     s_nesne = _goreli_nesne(s["ifade"]) if s["birim"] == "goreli" else ""
     for o in olgu_sayilari:
         if o["deger"] is None:
             continue
+        if bool(o.get("tarih_gunu")) != bool(s.get("tarih_gunu")):
+            continue
+        # 19 Ara (denetim): çap = 2 × yarıçap. Olgu "radius: ~5.5 light-years" iken "11 light-years
+        # across" doğrudur (yanlış RED'di); tersine "5.5 light-years across" YANLIŞTIR (kaçıyordu).
+        if s["aile"] == "uzunluk" and o["aile"] == "uzunluk" and "taban" in s and "taban" in o:
+            s_cap = bool(re.search(r"\b(?:across|wide|diameter|span|spans)\b", s.get("cumle", "")[max(0, s["bit"] - 5):s["bit"] + 60], re.I))
+            o_yaricap = bool(re.search(r"\bradius\b", o.get("etiket_ya_da_onu", ""), re.I))
+            o_cap = bool(re.search(r"\b(?:across|wide|diameter|span|spans|size|dimensions)\b", o.get("etiket_ya_da_onu", ""), re.I))
+            s_yaricap = bool(re.search(r"\bradius\b", s.get("cumle", "")[max(0, s["bas"] - 40):s["bit"] + 40], re.I))
+            if s_cap and o_yaricap and not o_cap:
+                if _yk(s["taban"], 2 * o["taban"], yuvarlak):
+                    return True
+                continue
+            if s_yaricap and o_cap and not o_yaricap:
+                if _yk(2 * s["taban"], o["taban"], yuvarlak):
+                    return True
+                continue
+        # yüzde ↔ oran: "80 percent of Earth's gravity" ↔ "surface gravity: 0.817 g"
+        if (s["birim"] == "yuzde" and not o["aile"] and 0 < o["deger"] < 10
+                and (s["boyut"] & o["boyut"] & {"cekim", "kutle", "boyut", "parlaklik", "yogunluk"})
+                and _yk(v / 100.0, o["deger"])):
+            return True
         # boyut uyumu: ikisi de belliyse kesişmeli (kütle ≠ yoğunluk, uzaklık ≠ çap).
         # Yalnız uzunluk ve oran/birimsiz sayılarda uygulanır: diğer ailelerde birim
         # özelliği zaten belirler ve bağlam sözcükleri yanlış RED üretir.
@@ -649,22 +785,22 @@ def _karsilik_var(s: dict, olgu_sayilari: list[dict], olgu_metni: str) -> bool:
         if s["aile"] and o["aile"]:
             if s["aile"] == o["aile"]:
                 if s["aile"] in ("uzunluk", "sure", "hiz"):
-                    if _yakin(s["taban"], o["taban"], yuvarlak):
+                    if _yk(s["taban"], o["taban"], yuvarlak):
                         return True
                 elif s["aile"] == "sicaklik":
                     if "derece" in (s["birim"], o["birim"]):
-                        if _yakin(v, o["deger"]):
+                        if _yk(v, o["deger"]):
                             return True
-                    elif _yakin(s["taban"], o["taban"], yuvarlak) and (
+                    elif _yk(s["taban"], o["taban"], yuvarlak) and (
                             s["birim"] == o["birim"] or abs(s["taban"] - o["taban"]) <= 0.03 * max(o["taban"], 1)):
                         return True
-                elif _yakin(v, o["deger"]):
+                elif _yk(v, o["deger"]):
                     return True
             elif (s["aile"] == "sure" and s["birim"] == "yil" and o["birim"] == "ly"
-                  and s["isik"] and _yakin(v, o["deger"])):
+                  and s["isik"] and _yk(v, o["deger"])):
                 return True      # ışığın yolculuk süresi = ışık yılı cinsinden uzaklık
             continue
-        if _yakin(v, o["deger"]):
+        if _yk(v, o["deger"]):
             return True
     return False
 
@@ -681,7 +817,11 @@ def olgu_satirlari(haber: dict) -> list[str]:
     o = haber.get("olgular")
     ozet_satirlari: list[str] = []
     try:
-        if haber.get("kaynak") != "gemini-fallback":      # modelin yazdığı özet kaynak değildir
+        # 19 Ara (denetim): özet YALNIZ kaynaktan çekilmişse olgudur. Evergreen listesindeki
+        # 'ozet' editör sloganıdır ("Raging for over 350 years", "Olympus Mons is three times
+        # Everest" — ikisi de YANLIŞ); "summary:" diye SOURCE FACTS bloğuna giriyor ve sayı
+        # kapısını bu yanlışlara göre açıyordu (15/15 evergreen). Reddit/HN özeti de kaynak değil.
+        if haber.get("kaynak") == "olgu-havuzu" or (o and haber.get("kaynak") != "gemini-fallback"):
             for c in cumlelere_bol(str(haber.get("ozet") or ""))[:8]:
                 c = re.sub(r"\s+", " ", c).strip()
                 if len(c) >= 20:
@@ -720,12 +860,90 @@ def olgu_satirlari(haber: dict) -> list[str]:
     return temiz + [o for o in ozet_satirlari if o[len("summary: "):][:60] not in birlesik]
 
 
-def sayi_kapisi(metin: str, olgular: list[str], ozne: str = "") -> list[dict]:
+def _sayisiz_ihlaller(metin: str, ozne: str = "") -> list[dict]:
+    """OLGUSUZ kip: doğrulanacak kaynak yok → metinde ölçüm sayısı OLMAMALI.
+    Küçük sayma sözleri ("two moons", "one side") ve sıfır serbesttir."""
+    eksik = []
+    for s in sayilari_cikar(metin, ozne):
+        if s["deger"] == 0:
+            continue
+        if (not s["aile"] and s["deger"] is not None and s["deger"] <= 3
+                and re.fullmatch(r"[A-Za-z]+", s["ifade"].strip())):
+            continue
+        eksik.append({"ifade": s["ifade"], "cumle": s["cumle"]})
+    return eksik
+
+
+def yon_ihlalleri(metin: str, olgular: list[str]) -> list[dict]:
+    """Sayı taşımayan yön/kıyas iddiaları (olgu_kaynak.yon_ihlalleri — tek doğruluk kaynağı).
+    FAIL-SOFT: olgu_kaynak yoksa/patlarsa [] (kapı eski davranışına döner)."""
+    try:
+        import olgu_kaynak as _ok
+        bulunan = _ok.yon_ihlalleri(metin, list(olgular))
+    except Exception:
+        return []
+    cumleler = cumlelere_bol(metin) or [metin]
+    cikti = []
+    for ifade, _neden in bulunan:
+        cumle = next((c for c in cumleler if ifade in c), metin)
+        cikti.append({"ifade": ifade, "cumle": cumle.strip(), "yon": True})
+    return cikti
+
+
+_RE_YUZEY_ADI = re.compile(r"\b[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:Mare|Mons|Montes|Lacus|Planitia|Patera|Chasma|"
+                           r"Regio|Vallis|Planum|Crater|Sinus|Rupes|Dorsum|Tholus)\b")
+
+
+def _ad_norm(x: str) -> str:
+    return re.sub(r"[\s\-–_.'’]", "", (x or "").lower())
+
+
+def ad_ihlalleri(metin: str, olgular: list[str], ozne: str = "") -> list[dict]:
+    """Olgu bloğunda ve özne adında GEÇMEYEN katalog adı / yüzey şekli adı → ihlal.
+
+    # 19 Ara (denetim): "Gliese 581g holds a permanent liquid ocean" (çürütülmüş başka gezegen)
+    # ve "Krao Mare is the largest sea on Titan" (ad hatası; doğrusu Kraken Mare) iki kapıdan
+    # da geçiyordu. Kural istemde zaten var ("SOURCE FACTS = ONLY numbers and NAMES").
+    Yalnız önekli katalog adları (TOI-, Gliese, HD, NGC…) ve Mare/Mons/Lacus… adları
+    denetlenir: genel özel adlar (Earth, NASA, Hubble) yanlış RED üretmesin diye dışarıda.
+    """
+    if not olgular or not metin:
+        return []
+    blok = _ad_norm(" ".join(olgular) + " " + (ozne or ""))
+    cumleler = cumlelere_bol(metin) or [metin]
+    cikti, gorulen = [], set()
+    gorevler = [m.span() for m in _RE_GOREV.finditer(metin)]
+    for desen in (_RE_KOD_ONEKLI, _RE_YUZEY_ADI):
+        for m in desen.finditer(metin):
+            ad = m.group().strip()
+            if any(ga <= m.start() and m.end() <= gb for ga, gb in gorevler) or _KOD_DEGIL.match(ad):
+                continue
+            n = _ad_norm(ad)
+            if not n or n in gorulen or n in blok:
+                continue
+            gorulen.add(n)
+            cumle = next((c for c in cumleler if ad in c), metin)
+            # nesnenin kendi takma adı ("Betelgeuse (HD 39801) is…") yanlış RED olmasın:
+            # özne adının HEMEN yanında (±25 karakter) geçen KATALOG adı denetlenmez.
+            # Yüzey adları (Krao Mare … on Titan) bu istisnaya girmez.
+            if (ozne and desen is _RE_KOD_ONEKLI
+                    and _ad_norm(ozne) in _ad_norm(metin[max(0, m.start() - 25):m.end() + 25])):
+                continue
+            cikti.append({"ifade": ad, "cumle": cumle.strip(), "ad": True})
+    return cikti
+
+
+def sayi_kapisi(metin: str, olgular: list[str], ozne: str = "", sayisiz: bool = False) -> list[dict]:
     """Metindeki sayıların olgu bloğunda karşılığı olmayanları döndürür
     ([] = geçti). Yazılı sayılar dahildir ("forty" = 40). Katalog adlarındaki
-    rakamlar sayı sayılmaz. Olgu bloğu boşsa kapı ÇALIŞMAZ ([] döner)."""
+    rakamlar sayı sayılmaz. Olgu bloğu boşsa kapı ÇALIŞMAZ ([] döner) —
+    `sayisiz=True` ise tersine HİÇBİR ölçüm sayısına izin verilmez (olgusuz konu).
+
+    # 19 Ara (denetim): yön/kıyas iddiaları ("less starlight than Earth", "barely larger",
+    # "past Jupiter's orbit") da burada denetlenir (olgu_kaynak.yon_ihlalleri ile ortak).
+    """
     if not olgular:
-        return []
+        return _sayisiz_ihlaller(metin, ozne) if sayisiz else []
     olgu_metni = "\n".join(olgular)
     olgu_sayilari: list[dict] = []
     for satir in olgular:
@@ -737,13 +955,24 @@ def sayi_kapisi(metin: str, olgular: list[str], ozne: str = "") -> list[dict]:
         for b1, b2 in zip(bulunan, bulunan[1:]):
             if (b1["cumle"] == b2["cumle"] and b1["deger"] is not None and b2["deger"] is not None
                     and b1["deger"] < b2["deger"]
-                    and re.fullmatch(r"\s*(?:[–—-]|to)\s*~?", b2["cumle"][b1["bit"]:b2["bas"]] or "x")):
+                    and re.fullmatch(r"\s*(?:[–—-]|to|and)\s*~?", b2["cumle"][b1["bit"]:b2["bas"]] or "x")
+                    and (b2["cumle"][b1["bit"]:b2["bas"]].strip() != "and"
+                         or re.search(r"\bbetween\s*$", b2["cumle"][:b1["bas"]]))):
+                # 19 Ara (denetim): "1.26–2.5×10^15" — üs aralığın İKİ ucuna da aittir; alt uç 1,26
+                # kalınca 1,26…2,5e15 aralığı her küçük sayıyı ("five times as massive") doğruluyordu.
+                if b2.get("us_carpan", 1.0) != 1.0 and b1.get("us_carpan", 1.0) == 1.0:
+                    b1["deger"] = b1["deger"] * b2["us_carpan"]
+                    if b1["deger"] >= b2["deger"]:
+                        continue
                 if not b1["aile"] and b2["aile"]:
                     b1.update(birim=b2["birim"], aile=b2["aile"])
                     b1["taban"] = _taban_deger(b1["deger"], b1["birim"], b1["aile"])
                 b2["menzil_alt"] = b1.get("taban", b1["deger"]) if b2["aile"] else b1["deger"]
                 b1["boyut"] = set(b1["boyut"]) | set(b2["boyut"])
         for b in bulunan:
+            # çap/yarıçap ayrımı için: etiketli satırda etiket, özet cümlesinde sayının ÖNÜNDEKİ sözler
+            b["etiket_ya_da_onu"] = etiket if etiket_boyut or (etiket and not etiket.lower().startswith("summary")) \
+                else b["cumle"][max(0, b["bas"] - 40):b["bit"] + 45]
             b["boyut"] = set(b["boyut"]) | etiket_boyut
             b["cumle"] = satir
         olgu_sayilari += bulunan
@@ -754,6 +983,11 @@ def sayi_kapisi(metin: str, olgular: list[str], ozne: str = "") -> list[dict]:
             continue
         if not _karsilik_var(s, olgu_sayilari, olgu_metni):
             eksik.append({"ifade": s["ifade"], "cumle": s["cumle"]})
+    eksik += [y for y in yon_ihlalleri(metin, olgular) if not any(y["cumle"] == e["cumle"] for e in eksik)]
+    try:
+        eksik += [y for y in ad_ihlalleri(metin, olgular, ozne) if not any(y["cumle"] == e["cumle"] for e in eksik)]
+    except Exception:
+        pass       # FAIL-SOFT: ad kapısı patlarsa sayı kapısı eski davranışıyla sürer
     return eksik
 
 

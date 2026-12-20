@@ -838,7 +838,11 @@ def _aci_baslik_sec(konu: dict, paket: dict, kalip_sira: list[str], eski_baslikl
             print(f"[haberci] şablon başlık hatası ({type(hata).__name__})", flush=True)
     if not sonuc["aci"]:
         try:
-            sonuc["aci"] = km.sablon_aci(konu, paket)
+            # 19 Ara (denetim bulgu 21): açı başlığın vaat ettiği olgudan kurulsun
+            try:
+                sonuc["aci"] = km.sablon_aci(konu, paket, baslik=sonuc["yayin_basligi"])
+            except TypeError:
+                sonuc["aci"] = km.sablon_aci(konu, paket)
         except Exception:
             sonuc["aci"] = f"{konu.get('ad', '')}: {paket.get('tanim') or konu.get('tanim') or ''}".strip(": ")
     return sonuc
@@ -873,8 +877,17 @@ def _olgu_yolu(ctx: dict) -> dict | None:
     """ANA YOL: kilitsiz havuz konusu + kaynaktan olgu + (≤1 Gemini) açı/başlık → haber sözlüğü."""
     import olgu_kaynak as ok
     km = ctx["km"]
-    sira = km.aday_sirasi(ctx["havuz"], ctx["kilit"], ctx["son_kat"], rng=ctx["rng"],
-                          agirlik=km.kategori_agirliklari())
+    # 19 Ara (denetim): hiç işlenmemiş konular önce (kullanılmış olanlar düşük ağırlıkla)
+    # (kullanım geçmişi + yuklemeler.json'daki TÜM özne kayıtları; tarihsiz eski URL'ler sayılmaz:
+    #  onların 3'te 2'si seçilip hiç yayınlanmamış konudur)
+    kullanilmis = {u["anahtar"] for u in ctx.get("kullanim", [])} | {
+        y["ozne_anahtar"] for y in ctx.get("yuklemeler", []) if isinstance(y, dict) and y.get("ozne_anahtar")}
+    try:
+        sira = km.aday_sirasi(ctx["havuz"], ctx["kilit"], ctx["son_kat"], rng=ctx["rng"],
+                              agirlik=km.kategori_agirliklari(), kullanilmis=kullanilmis)
+    except TypeError:
+        sira = km.aday_sirasi(ctx["havuz"], ctx["kilit"], ctx["son_kat"], rng=ctx["rng"],
+                              agirlik=km.kategori_agirliklari())
     print(f"[haberci] havuz {len(ctx['havuz'])} konu · soğumada {len(ctx['kilit'])} · "
           f"son kategoriler {ctx['son_kat']} · aday {len(sira)}", flush=True)
     bas = time.time()
@@ -883,11 +896,20 @@ def _olgu_yolu(ctx: dict) -> dict | None:
         if time.time() - bas > OLGU_SURE_BUTCESI:
             print(f"[haberci] olgu süre bütçesi ({OLGU_SURE_BUTCESI} sn) doldu", flush=True)
             break
-        hata_once = getattr(ok, "DURUM", {}).get("ag_hatasi", 0)
+        # 19 Ara (denetim bulgu 9): 429 (kısıtlama) da "ulaşılamadı" sayılır. Eskiden yalnız
+        # ag_hatasi sayılıyordu; Wikipedia 429 verirken 6 adayın her biri ayrı ayrı bekleyip
+        # süre bütçesini (90 sn) yiyordu.
+        def _ag_sayac() -> int:
+            d = getattr(ok, "DURUM", {}) or {}
+            return int(d.get("ag_hatasi", 0)) + int(d.get("kisit_429", 0))
+        hata_once = _ag_sayac()
         paket = ok.olgulari_topla(konu)
         if not paket:
-            # çekilemeyen konu YANMAZ: geçmişe yazılmadı
-            if getattr(ok, "DURUM", {}).get("ag_hatasi", 0) > hata_once:
+            # çekilemeyen konu YANMAZ: geçmişe yazılmadı. Yönetici kararı (19 Ara): olgusu
+            # çekilemeyen konuda SIRADAKİ konuya geçilir; hiçbirinde olgu yoksa sonraki halkalar
+            # (eski yol / evergreen / havuz-olgusuz) konuyu verir ve seslendirici SAYISIZ yazar.
+            print(f"[haberci] {konu['ad']}: olgu çekilemedi → sıradaki konu", flush=True)
+            if _ag_sayac() > hata_once:
                 ag_bos += 1
                 if ag_bos >= 2:
                     print("[haberci] Wikipedia/NASA'ya art arda 2 konuda ulaşılamadı → olgu aşaması kesildi", flush=True)

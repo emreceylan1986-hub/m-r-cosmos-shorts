@@ -8,8 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       videolar:
-        description: "Video ID'leri, boşlukla ayrılmış. Kare seçmek için id:3 (1|2|3|auto)"
-        required: true
+        description: "Video ID'leri, boşlukla ayrılmış. Kare seçmek için id:3 (1|2|3|auto). Boşsa 'son' kullanılır"
+        required: false
+        default: ""
+      son:
+        description: "Tarama: 19 Ara öncesi yüklenmiş en yeni N herkese açık video (yazarken en çok 20)"
+        required: false
+        default: ""
+      atla:
+        description: "Tarama: en yeni K videoyu geç (sayfa sayfa ilerlemek için)"
+        required: false
+        default: ""
       kuru:
         description: "Kuru çalıştır (YouTube'a yazma, yalnız kare seçimini göster)"
         required: false
@@ -34,14 +43,28 @@ jobs:
       - name: Kapağı onar
         env:
           VIDEOLAR: ${{ github.event.inputs.videolar }}
+          SON: ${{ github.event.inputs.son }}
+          ATLA: ${{ github.event.inputs.atla }}
           KURU: ${{ github.event.inputs.kuru }}
         run: |
           # Girdi kabukta kod olarak yorumlanmasın: yalnız izinli karakterler geçer.
-          if ! printf '%s' "$VIDEOLAR" | grep -Eq '^[A-Za-z0-9_: -]+$'; then
-            echo "Geçersiz girdi"; exit 1
+          # 19 Ara (denetim): eski süzgeç `grep -Eq` SATIR bazlıydı (çok satırlı girdi ilk
+          # satırıyla geçiyordu) ve $VIDEOLAR tırnaksız açılıyordu (sözcük bölme + '*' glob:
+          # sahte python ile ölçüldü, '*' çalışma dizinindeki dosya adlarına açıldı).
+          # Artık: bütün dizgeye uygulanan kalıp, glob kapalı, dizi ile tırnaklı aktarım,
+          # kimlikler '--' sonrasında (kimlik seçenek sanılmasın).
+          if ! [[ "$VIDEOLAR" =~ ^[A-Za-z0-9_:\ -]*$ ]]; then
+            echo "Geçersiz girdi (videolar)"; exit 1
           fi
-          if [ "$KURU" = "true" ]; then
-            python kapak_onar.py $VIDEOLAR --kuru
-          else
-            python kapak_onar.py $VIDEOLAR
+          if ! [[ "$SON" =~ ^[0-9]{0,3}$ && "$ATLA" =~ ^[0-9]{0,4}$ ]]; then
+            echo "Geçersiz girdi (son/atla sayı olmalı)"; exit 1
           fi
+          set -f
+          read -r -a DIZI <<< "$VIDEOLAR"
+          SECENEK=()
+          if [ "$KURU" = "true" ]; then SECENEK+=(--kuru); fi
+          if [ -n "$SON" ] && [ "$SON" != "0" ]; then SECENEK+=(--son "$SON" --atla "${ATLA:-0}"); fi
+          if [ "${#DIZI[@]}" -eq 0 ] && [ -z "$SON" ]; then
+            echo "videolar ya da son girilmeli"; exit 1
+          fi
+          python kapak_onar.py "${SECENEK[@]}" -- "${DIZI[@]}"

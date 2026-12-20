@@ -36,22 +36,78 @@ WIKI_REST = "https://en.wikipedia.org/api/rest_v1/page/summary/"
 NASA_TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 ZAMAN_ASIMI = 12          # sn — tek istek
 NASA_ZAMAN_ASIMI = 20     # sn — TAP daha yavaş (ölçüm 19 Ara: 1-4 sn)
-BEKLEME_TAVANI = 8        # sn — 429 Retry-After için üst sınır
-AZAMI_OLGU = 24           # haberler.json'a yazılacak en çok satır
-AZAMI_OZET_CUMLE = 4      # özetten olgu satırına alınacak sayılı cümle
+BEKLEME_TAVANI = 8        # sn — 429 Retry-After için üst sınır (eski değer; aşağıdaki not)
+# 19 Ara (denetim): Wikipedia 429'da "retry-after: 37" dönüyor (canlı ölçüm: 1 sn aralıkla
+# 3. istekte). Eski kod en çok 8 sn bekleyip PENCERE İÇİNDE 3 kez yeniden deniyordu →
+# konu başına ~42 sn yanıyor, 90 sn'lik bütçe 3 konuda bitiyor, koşu olgusuz konuya
+# düşüyordu. Yeni: Retry-After BİR kez, tam süre (tavan 40 sn) beklenir, sonra TEK deneme.
+BEKLEME_TAVANI_429 = 40
+AZAMI_OLGU = 26           # haberler.json'a yazılacak en çok satır
+AZAMI_OZET_CUMLE = 5      # özetten olgu satırına alınacak sayılı cümle
+OZET_AZAMI_KARAKTER = 1500   # 19 Ara (denetim): 650'de konuyu ünlü yapan olgu dışarıda kalıyordu (M87, Boomerang)
 
 # Çürütülmüş / aday / kuramsal nesne süzgeci (Gliese 581g vakası: Wikipedia ilk
 # cümle "was a candidate exoplanet"). İlk iki cümlede geçerse konu ALINMAZ.
 _SUPHELI = re.compile(
     r"\b(candidate|unconfirmed|hypothetical|hypothesi[sz]ed|disputed|refuted|retracted|"
-    r"doubtful|putative|purported|dubious|fictional)\b", re.I)
+    r"doubtful|putative|purported|dubious|fictional|claimed)\b", re.I)
+# 19 Ara (denetim): 912 konuluk havuzun canlı girişlerinde eski süzgeç 0 konu reddetti;
+# KBC Void ("Its existence is still disputed", 3. cümle), Huge-LQG ("pseudo-structure"),
+# Giant Arc ("a claimed large-scale structure"), Earendel ("more likely a star cluster")
+# paket üretiyordu. Nesnenin VARLIĞINI/kimliğini sorgulayan kalıplar özetin TAMAMINDA aranır.
+_SUPHELI_VARLIK = re.compile(
+    r"\b(?:its |their |whose )?existence\b[^.]{0,60}\b(?:disputed|doubt(?:ed|ful)?|questioned|controversial|"
+    r"unconfirmed|not (?:been )?confirmed|hypothetical)\b"
+    r"|\bpseudo-structure\b|\bmore likely (?:to be )?an? \w+ (?:cluster|galaxy|star|artifact|artefact)\b"
+    r"|\b(?:existence|detection|discovery|planet|signal|object) (?:was|has been|were) (?:subsequently |later )?"
+    r"(?:refuted|retracted|ruled out|disproven|disproved)\b"
+    r"|\b(?:may|might) not (?:actually )?exist\b|\bno longer (?:considered|believed) to (?:exist|be real)\b", re.I)
+
+
+def _cumle_bol(metin: str) -> list[str]:
+    """Özet metnini cümlelere böler; kısaltmada BÖLMEZ.
+
+    # 19 Ara (denetim): düz noktadan-sonra-boşluk bölmesi "discovered by Roy A." / "Michael E." /
+    # "30 June [O.S." / "et al." sonrasında cümleyi kesiyor, kırık parça olgu satırı oluyordu.
+    """
+    metin = re.sub(r"\s+", " ", (metin or "").strip())
+    if not metin:
+        return []
+    cikti, bas = [], 0
+    for m in re.finditer(r"[.!?]+[\"')\]”’]*\s+(?=[\"'“‘(\[]?[A-Z0-9ʻ])", metin):
+        once = metin[bas:m.start() + 1]
+        son_soz = once.split()[-1] if once.split() else ""
+        cekirdek = son_soz.strip("()[]\"'“”‘’,;")
+        if m.group().startswith("."):
+            if re.fullmatch(r"[A-Z]\.", cekirdek):                      # "Roy A." / "I.S."in son harfi
+                continue
+            if re.fullmatch(r"(?:[A-Za-z]\.){2,}", cekirdek):           # "O.S.", "U.S.", "e.g."
+                continue
+            if cekirdek.lower().rstrip(".") in ("al", "approx", "ca", "c", "cf", "dr", "mr", "mrs", "ms", "st",
+                                                 "vs", "no", "fig", "sr", "jr", "prof", "mt", "ft", "est"):
+                continue
+        parca = metin[bas:m.end()].strip()
+        if parca:
+            cikti.append(parca)
+        bas = m.end()
+    kalan = metin[bas:].strip()
+    if kalan:
+        cikti.append(kalan)
+    return cikti
 
 
 def supheli_mi(ozet: str) -> str | None:
-    """Özetin ilk iki cümlesinde aday/çürütülmüş/kuramsal ifadesi varsa o kelimeyi döner."""
-    ilk = " ".join(re.split(r"(?<=[.!?])\s+", (ozet or "").strip())[:2])
+    """Aday/çürütülmüş/kuramsal nesne süzgeci → eşleşen ifade (yoksa None).
+
+    İlk iki cümlede genel sözlük (candidate, hypothetical, claimed…); özetin TAMAMINDA
+    nesnenin varlığını sorgulayan kalıplar (existence … disputed, pseudo-structure…)."""
+    cumleler = _cumle_bol(ozet)
+    ilk = " ".join(cumleler[:2])
     m = _SUPHELI.search(ilk)
-    return m.group(0).lower() if m else None
+    if m:
+        return m.group(0).lower()
+    m = _SUPHELI_VARLIK.search(" ".join(cumleler))
+    return m.group(0).lower()[:60] if m else None
 
 
 # ---------------------------------------------------------------------------
@@ -62,9 +118,14 @@ def supheli_mi(ozet: str) -> str | None:
 DURUM = {"istek": 0, "ag_hatasi": 0, "kisit_429": 0}
 
 
+def _uyu(sn: float) -> None:
+    time.sleep(sn)          # ayrı işlev: sınamada beklemesiz ölçülebilsin
+
+
 def _get(url: str, params: dict | None, zaman_asimi: float, deneme: int = 3):
-    """Zaman aşımlı GET. 429'da Retry-After kadar (tavanlı) bekler. Hata → None."""
-    for d in range(deneme):
+    """Zaman aşımlı GET. 429'da Retry-After kadar (tavanlı) BİR kez bekler. Hata → None."""
+    bekledi_429 = False
+    for d in range(max(deneme, 2)):
         DURUM["istek"] += 1
         try:
             r = requests.get(url, params=params, headers=KULLANICI_AJANI, timeout=zaman_asimi)
@@ -79,7 +140,13 @@ def _get(url: str, params: dict | None, zaman_asimi: float, deneme: int = 3):
                 bekle = float(r.headers.get("retry-after", "3"))
             except ValueError:
                 bekle = 3.0
-            time.sleep(min(bekle + 1, BEKLEME_TAVANI))
+            # 19 Ara (denetim): pencere içinde yeniden deneme YOK. İlk 429'da Retry-After tam
+            # süre (tavan 40 sn) beklenir ve TEK deneme daha yapılır; o da 429 ise konu atlanır.
+            if bekledi_429:
+                return None
+            bekledi_429 = True
+            print(f"[olgu] 429 (retry-after {bekle:.0f} sn) {url[:50]} — bir kez beklenip tek deneme", flush=True)
+            _uyu(min(bekle + 1, BEKLEME_TAVANI_429))
             continue
         if r.status_code == 200:
             return r
@@ -132,6 +199,14 @@ def wiki_cek(baslik: str) -> dict | None:
 
 _NASA_SUTUN = ("pl_name,hostname,pl_rade,pl_bmasse,pl_orbper,pl_eqt,pl_dens,pl_insol,"
                "sy_dist,disc_year,discoverymethod,pl_orbsmax,sy_pnum,st_teff")
+# 19 Ara (denetim): pscomppars'ta 96 havuz gezegeninin 6'sında kütle/yoğunluk SINIR
+# (pl_bmasselim=±1), 9'unda Msini, 10'unda kütle-yarıçap bağıntısı, 17'sinde yarıçap ve
+# 33'ünde yoğunluk "Calculated Value" (ölçüm değil). Eski kod hepsini ölçüm gibi yazıyordu
+# ("Kepler-37b: density 140 g/cm³ = 140 times the density of water"). Bu sütunlar ölçüm
+# niteliğini verir; sorgu bu sütunlarla başarısız olursa eski sütunlara düşülür ve o
+# durumda yarıçap/kütle/yoğunluk satırı YAZILMAZ (niteliği bilinmeyen sayı bloğa girmez).
+_NASA_NITELIK = ("pl_radelim,pl_bmasselim,pl_denslim,pl_bmassprov,pl_rade_reflink,"
+                 "pl_bmasse_reflink,pl_dens_reflink,pl_orbperlim,pl_orbsmaxlim,pl_eqtlim")
 
 
 def nasa_cek(pl_name: str) -> dict | None:
@@ -139,15 +214,22 @@ def nasa_cek(pl_name: str) -> dict | None:
     ad = (pl_name or "").replace("'", "''")
     if not ad:
         return None
-    r = _get(NASA_TAP, {"query": f"select {_NASA_SUTUN} from pscomppars where pl_name='{ad}'",
-                        "format": "json"}, NASA_ZAMAN_ASIMI, deneme=2)
-    if r is None:
-        return None
-    try:
-        satirlar = r.json()
-    except ValueError:
-        return None
-    return satirlar[0] if isinstance(satirlar, list) and satirlar else None
+    for sutunlar, nitelikli in ((_NASA_SUTUN + "," + _NASA_NITELIK, True), (_NASA_SUTUN, False)):
+        r = _get(NASA_TAP, {"query": f"select {sutunlar} from pscomppars where pl_name='{ad}'",
+                            "format": "json"}, NASA_ZAMAN_ASIMI, deneme=2)
+        if r is None:
+            continue
+        try:
+            satirlar = r.json()
+        except ValueError:
+            continue
+        if isinstance(satirlar, list) and satirlar:
+            satir = dict(satirlar[0])
+            satir["_nitelikli"] = nitelikli
+            return satir
+        if isinstance(satirlar, list):
+            return None          # sorgu çalıştı, gezegen yok
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -270,6 +352,10 @@ _DONUSUM = {
 
 def _convert(konum: list[str], adli: dict[str, str]) -> str:
     sayilar, baglaclar, i = [], [], 0
+    # 19 Ara (denetim): {{cvt|16.4 ± 0.5|Mpc|Mly}} — hata payı İLK konumun içinde; eski kod
+    # sayı saymayıp tüm satırı düşürüyordu (M87'nin uzaklığı blokta yoktu). Pay atılır.
+    if konum and re.match(r"^\s*[~≈]?\s*\d[\d,.]*\s*(?:±|\+/-|\+-)\s*\d[\d,.]*\s*$", konum[0]):
+        konum = [re.split(r"±|\+/-|\+-", konum[0])[0].strip()] + list(konum[1:])
     while i < len(konum):
         t = konum[i].strip()
         if _sayi_mi(t):
@@ -306,11 +392,16 @@ def _convert(konum: list[str], adli: dict[str, str]) -> str:
         if ana is None:
             return f"{govde} {_birim(birim)}"
         if b_k in ("ly",):
-            return f"{govde} light-years"
+            # 19 Ara (denetim): 'olcek' düşüyordu → {{convert|3.5|e9ly|Gpc}} "3.5 light-years"
+            # oluyordu (PKS 1302−102, GN-z11, Messier 92 e3ly, Laniakea e6ly… 9 konu, 10^3-10^9 kat hata).
+            return f"{govde} {olcek}light-years"
         if baglaclar and baglaclar[0] in ("–", " × ", " and ", " or ") and len(sayilar) > 1 and _f(sayilar[1]) is not None:
             cev = baglaclar[0].join(_bicim(_f(s) * carpan) for s in sayilar if _f(s) is not None)
         else:
             cev = _bicim(ana * carpan)
+            # 19 Ara (denetim): "8,610 million light-years" → "8.61 billion light-years"
+            if not olcek and hedef == "million light-years" and ana * carpan >= 1000:
+                cev, hedef = _bicim(ana * carpan / 1000), "billion light-years"
         return f"{govde} {olcek}{_birim(birim)} ({cev} {olcek}{hedef})"
     return f"{govde} {olcek}{_birim(birim)}".strip()
 
@@ -324,11 +415,26 @@ def _val(konum: list[str], adli: dict[str, str]) -> str:
     while j + 1 < len(konum) and konum[j].strip().lower() in _BAGLAC and _sayi_mi(konum[j + 1]):
         govde += _BAGLAC[konum[j].strip().lower()] + konum[j + 1].strip()
         j += 2
+    # 19 Ara (denetim): kalan konumlar HATA PAYI. Eski kod payı atıp s=% ekini ana değere
+    # yapıştırıyordu: {{val|0.008098|0.6|s=%}} → "0.008098%" (Sirius B yarıçapı; % paya ait).
+    # Pay büyükse (ana değerin >%20'si) atılmaz, satıra yazılır (HD 106906 b: 15000 +17000/−6400).
+    paylar = [v for v in (_f(k) for k in konum[j:j + 2]) if v is not None]
+    ana = _f(konum[0])
+    pay_var = bool(paylar)
+    yuzde_pay = str(adli.get("s", "")).strip() == "%"      # pay yüzde cinsinden: ana değere eklenmez
+    if (pay_var and ana and not yuzde_pay and len(konum) == j + len(paylar)
+            and max(abs(x) for x in paylar) > 0.2 * abs(ana)):
+        if len(paylar) == 1:
+            govde += f" ± {konum[j].strip()}"
+        else:
+            govde += f" (+{konum[j].strip().lstrip('+')}/−{konum[j + 1].strip().lstrip('-−')})"
     if adli.get("e"):
         govde += f"×10^{adli['e'].strip()}"
     birim = adli.get("u") or adli.get("ul") or ""
     on = adli.get("p", "")
     son = adli.get("s", "")
+    if pay_var and son.strip() == "%":
+        son = ""
     return f"{on}{govde}{son}" + (f" {_birim(birim)}" if birim else "")
 
 
@@ -445,10 +551,15 @@ def _temizle(ham: str) -> str:
     return s
 
 
-def infobox_alanlari(wikitext: str) -> list[tuple[str, str, str]]:
-    """0. bölümdeki infobox/starbox şablonlarının (şablon_adı, alan, ham_değer) üçlüleri."""
+def infobox_bloklari(wikitext: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """0. bölümdeki infobox/starbox şablonları, ŞABLON ŞABLON: [(şablon_adı, [(alan, ham_değer)])].
+
+    # 19 Ara (denetim): çok bileşenli yıldız kutularında (Cygnus X-1: 'Starbox detail' ×2 —
+    # kara delik + süperdev) alanlar düz listede karışıyor, kara delik konusuna yoldaşın
+    # yarıçapı yazılıyordu. Bileşenler artık şablon sınırıyla ayrı tutulur.
+    """
     wt = _on_temizlik(wikitext or "")
-    sonuc: list[tuple[str, str, str]] = []
+    sonuc: list[tuple[str, list[tuple[str, str]]]] = []
     i, n = 0, len(wt)
     while i < n:
         j = wt.find("{{", i)
@@ -471,13 +582,19 @@ def infobox_alanlari(wikitext: str) -> list[tuple[str, str, str]]:
             k += 1
         govde = wt[j + 2:k - 2]
         ad = m.group(1).strip().lower()
-        parcalar = _ust_duzey_bol(govde)[1:]
-        for p in parcalar:
+        alanlar: list[tuple[str, str]] = []
+        for p in _ust_duzey_bol(govde)[1:]:
             mm = re.match(r"^\s*([A-Za-z_][\w \-]*?)\s*=(.*)$", p, re.S)
             if mm and mm.group(2).strip():
-                sonuc.append((ad, mm.group(1).strip().lower().replace(" ", "_"), mm.group(2).strip()))
+                alanlar.append((mm.group(1).strip().lower().replace(" ", "_"), mm.group(2).strip()))
+        sonuc.append((ad, alanlar))
         i = k
     return sonuc
+
+
+def infobox_alanlari(wikitext: str) -> list[tuple[str, str, str]]:
+    """0. bölümdeki infobox/starbox şablonlarının (şablon_adı, alan, ham_değer) üçlüleri."""
+    return [(ad, alan, ham) for ad, alanlar in infobox_bloklari(wikitext) for alan, ham in alanlar]
 
 
 # alan → (etiket, tür, çıplak sayıya eklenecek birim)
@@ -509,7 +626,10 @@ _ORTAK = {
     "location": ("location", "ad", ""), "type": ("type", "ad", ""),
     "constellation": ("constellation", "ad", ""), "constellation_name": ("constellation", "ad", ""),
     "constell": ("constellation", "ad", ""), "notes": ("note", "not", ""),
-    "launch_date": ("launched", "tarih", ""), "landing_date": ("landed", "tarih", ""),
+    # 19 Ara (denetim): landing_date mürettebatlı/numune dönüş görevlerinde DÜNYA'YA dönüş
+    # tarihidir (Apollo 8 Ay'a inmedi: "landed: December 27, 1968" yanlış okunuyordu; 14 görev).
+    # Etiket landing_site'a göre wiki_olgulari içinde belirlenir; Dünya değilse satır yazılmaz.
+    "launch_date": ("launched", "tarih", ""), "landing_date": ("returned to Earth", "tarih", ""),
     "mission_duration": ("mission duration", "sure", ""), "operator": ("operator", "ad", ""),
     "launch_rocket": ("launch rocket", "ad", ""), "mission_type": ("mission type", "ad", ""),
     "progenitor_type": ("progenitor star type", "ad", ""), "last_p": ("last perihelion", "tarih", ""),
@@ -533,6 +653,14 @@ def _kelvin_ek(v: float) -> str:
     return f"({_bicim(v - 273.15)} °C / {_bicim((v - 273.15) * 9 / 5 + 32)} °F)"
 
 
+def _birimsiz_mi(p: str) -> bool:
+    """Parçada birim yok mu? Parantez içi niteleme ("(equatorial)"), aralık bağlaçları
+    ("13.8 to 17.5") ve ×10^n birim sayılmaz."""
+    cekirdek = re.sub(r"\([^)]*\)", " ", re.sub(r"×10\^[-−]?\d+", "", p))
+    cekirdek = re.sub(r"\b(?:to|and|or|about|approx|over|under|up|at least|circa)\b", " ", cekirdek, flags=re.I)
+    return not re.search(r"[A-Za-z°%☉⊕]", cekirdek)
+
+
 def _birim_ekle(deger: str, birim: str) -> str:
     """';' ile ayrılmış her ÇIPLAK sayı parçasına varsayılan birimi ekler (K ise °C/°F de)."""
     if not birim:
@@ -540,7 +668,7 @@ def _birim_ekle(deger: str, birim: str) -> str:
     parcalar = []
     for parca in deger.split(";"):
         p = parca.strip()
-        if p and not re.search(r"[A-Za-z°%]", re.sub(r"×10\^", "", p)):
+        if p and re.search(r"\d", p) and _birimsiz_mi(p):
             if birim == "K":
                 v = _f(re.split(r"[–\s]", p.lstrip("~≈"))[0])
                 p = f"{p} K" + (f" {_kelvin_ek(v)}" if v is not None else "")
@@ -559,7 +687,18 @@ _SABLON_OZEL = {  # şablonun kendi tanımındaki varsayılan birim
     "infobox galaxy": {"mass": ("mass", "kutle", "solar masses")},
     "infobox globular cluster": {"mass": ("mass", "kutle", "solar masses")},
     "infobox open cluster": {"mass": ("mass", "kutle", "solar masses")},
+    # 19 Ara (denetim): küme/üstküme kutularında kütle birimsiz yazılıyor ("mass: 1.26–2.5×10^15")
+    "infobox galaxy cluster": {"mass": ("mass", "kutle", "solar masses")},
+    "infobox supercluster": {"mass": ("mass", "kutle", "solar masses")},
+    "infobox astronomical formation": {"mass": ("mass", "kutle", "solar masses")},
 }
+# Birimi olmayan değer yazılmaz (ölçü birimsiz anlamsız: "orbital period: 15000", "rotation period: 5.2")
+_BIRIM_SART = {"boyut", "kutle", "yogunluk", "sicaklik", "parlaklik", "uzaklik", "yorunge_suresi", "donus",
+               "yorunge_uzakligi", "hiz", "cekim", "basinc"}
+_DUNYA_INIS = re.compile(r"ocean|pacific|atlantic|indian|sea\b|kazakh|utah|woomera|australia|mongolia|"
+                         r"\bearth\b|steppe|dugway|white sands|edwards|kennedy|saratov|russia|soviet|"
+                         r"\d+\s*\|\s*[NS]\s*\|", re.I)
+_KOMPAKT_BILESEN = re.compile(r"black hole|neutron star|pulsar|white dwarf|compact", re.I)
 _GENEL_ETIKET = [  # {{infobox|labelN=…|dataN=…}} (ör. Sun) için etiket → tür
     (r"radius|diameter|circumference", "boyut"), (r"\bmass\b", "kutle"), (r"density", "yogunluk"),
     (r"temperature", "sicaklik"), (r"luminosity", "parlaklik"), (r"\bage\b", "yas"),
@@ -581,64 +720,136 @@ def _son_islem(tur: str, deger: str) -> str:
     return deger
 
 
-def wiki_olgulari(wikitext: str) -> list[dict]:
+def wiki_olgulari(wikitext: str, konu: dict | None = None) -> list[dict]:
     """Infobox alanlarından {tur, metin} olguları. Kaynak etiketi: (Wikipedia).
 
-    Her etiketten yalnız İLK değer alınır: çoklu yıldız kutularında (Rigel A/B/C) ilki
-    ana bileşendir; 'starbox orbit' (yoldaşın yörüngesi) hiç okunmaz.
+    Her etiketten yalnız İLK değer alınır; 'starbox orbit' (yoldaşın yörüngesi) hiç okunmaz.
+    # 19 Ara (denetim): çok bileşenli yıldız kutusunda ('Starbox detail' birden çok ya da
+    # component2 var) yalnız SEÇİLEN bileşenin alanları okunur ve satıra bileşen adı yazılır;
+    # konu kara delikse yalnız adı 'black hole' olan bileşen (yoksa yıldız ayrıntısı hiç
+    # yazılmaz: yoldaşın yarıçapı/sıcaklığı kara deliğe mal edilmesin). Çok bileşenli kutuda
+    # her olguya 'coklu' işareti konur → türetilmiş hacim/AU/ışık süresi üretilmez.
     """
+    konu = konu or {}
+    kat = konu.get("kategori")
+    konu_adi = str(konu.get("wiki") or konu.get("ad") or "").lower()
     olgular, gorulen_etiket = [], set()
-    alanlar = infobox_alanlari(wikitext)
+    bloklar = infobox_bloklari(wikitext)
+    alanlar = [(ad, alan, ham) for ad, al in bloklar for alan, ham in al]
+    # --- bileşen seçimi ---
+    detay = [(i, dict(al)) for i, (ad, al) in enumerate(bloklar) if ad.startswith("starbox detail")]
+
+    def _bilesen(d: dict) -> str:
+        return _temizle(d.get("component1") or d.get("component") or "")[:40]
+
+    coklu = len(detay) > 1 or any("component2" in d or "mass2" in d for _, d in detay)
+    secilen_detay: int | None = detay[0][0] if detay else None
+    bilesen_adi = _bilesen(detay[0][1]) if detay else ""
+    if detay and kat in ("kara_delik", "kalinti"):
+        kompakt = [(i, d) for i, d in detay if _KOMPAKT_BILESEN.search(_bilesen(d))]
+        if kompakt:
+            secilen_detay, bilesen_adi = kompakt[0][0], _bilesen(kompakt[0][1])
+        elif kat == "kara_delik":
+            secilen_detay, bilesen_adi = None, ""       # yıldız ayrıntısı kara deliğe ait değil
     # genel {{infobox}}: labelN/dataN çiftleri
     etiketler = {a[5:]: h for sb, a, h in alanlar if sb == "infobox" and a.startswith("label")}
-    for sablon, alan, ham in alanlar:
+    for blok_no, (sablon, blok_alanlari) in enumerate(bloklar):
         if sablon.startswith("starbox") and not sablon.startswith(_STARBOX_IZINLI):
             continue
-        if sablon == "infobox" and alan.startswith("data") and alan[4:] in etiketler:
-            etiket = _temizle(etiketler[alan[4:]]).lower()
-            tur = next((t for rx, t in _GENEL_ETIKET if re.search(rx, etiket)), None)
-            if not etiket or tur is None:
-                continue
-            birim = ""
-        else:
-            harita = dict(_ORTAK)
-            if sablon.startswith("starbox"):
-                harita.update(_YILDIZ)
-            harita.update(_SABLON_OZEL.get(sablon, {}))
-            if alan not in harita:
-                continue
-            etiket, tur, birim = harita[alan]
-        if etiket in gorulen_etiket:
+        if sablon.startswith("starbox detail") and blok_no != secilen_detay:
             continue
-        deger = _temizle(ham)
-        if not deger:
-            continue
-        # "(elapsed)" gibi çözülemeyen şablondan kalan boş parçaları at
-        deger = "; ".join(x.strip() for x in deger.split(";")
-                          if x.strip() and not re.match(r"^\(?(elapsed|total:?|planned)\)?:?$", x.strip(), re.I)
-                          and "elapsed" not in x.lower())
-        deger = _birim_ekle(deger, birim)
-        # aynı parçanın tekrarı ("274 m/s²; 274 m/s²") tek yazılır
-        deger = "; ".join(dict.fromkeys(x.strip() for x in deger.split(";") if x.strip()))
-        if tur == "sure":
-            # "Planetary mission:; 1em; Interstellar mission:" — süre birimi taşımayan parça çöp
-            deger = "; ".join(x for x in deger.split("; ")
-                              if re.search(r"\d[\d,.]*\s*(years?|yrs?|months?|days?|hours?|hrs?|minutes?|min|seconds?|[dh]\b)", x))
-        if not deger:
-            continue
-        if tur in ("ad", "not"):
-            if len(deger) > 70:
+        blok_sozluk = dict(blok_alanlari)
+        for alan, ham in blok_alanlari:
+            if sablon == "infobox" and alan.startswith("data") and alan[4:] in etiketler:
+                etiket = _temizle(etiketler[alan[4:]]).lower()
+                tur = next((t for rx, t in _GENEL_ETIKET if re.search(rx, etiket)), None)
+                if not etiket or tur is None:
+                    continue
+                birim = ""
+            else:
+                harita = dict(_ORTAK)
+                if sablon.startswith("starbox"):
+                    harita.update(_YILDIZ)
+                harita.update(_SABLON_OZEL.get(sablon, {}))
+                if alan not in harita:
+                    continue
+                etiket, tur, birim = harita[alan]
+            if etiket in gorulen_etiket:
                 continue
-        elif tur in _TARIHSEL:
-            if not re.search(r"\d", deger):
+            if alan == "landing_date" and not _DUNYA_INIS.search(blok_sozluk.get("landing_site", "")):
+                continue      # iniş yeri Dünya değil/bilinmiyor: "returned to Earth" denemez
+            if alan in ("dist_ly", "distance") and konu_adi.startswith("milky way"):
+                continue      # 19 Ara (denetim): Samanyolu kutusundaki dist_ly Güneş–merkez uzaklığıdır
+            deger = _temizle(ham)
+            if not deger:
                 continue
-        elif not _SAYISAL_BAS.match(deger):
-            continue   # sayıyla başlamayan sayısal alan = şablon çözülemedi; tahmin yürütme
-        if tur == "yas" and not re.search(r"year|yr|[MG]yr|million|billion", deger, re.I):
-            continue
-        deger = _son_islem(tur, deger)
-        gorulen_etiket.add(etiket)
-        olgular.append({"tur": tur, "metin": f"{etiket}: {deger} (Wikipedia)", "kaynak": "Wikipedia"})
+            # "(elapsed)" gibi çözülemeyen şablondan kalan boş parçaları at
+            deger = "; ".join(x.strip() for x in deger.split(";")
+                              if x.strip() and not re.match(r"^\(?(elapsed|total:?|planned)\)?:?$", x.strip(), re.I)
+                              and "elapsed" not in x.lower())
+            if tur == "donus" and re.search(r"spin|dimensionless", deger, re.I):
+                continue      # 19 Ara (denetim): Sgr A* "rotation period: 0.90 (dimensionless spin parameter)"
+            deger = _birim_ekle(deger, birim)
+            # aynı parçanın tekrarı ("274 m/s²; 274 m/s²") tek yazılır
+            deger = "; ".join(dict.fromkeys(x.strip() for x in deger.split(";") if x.strip()))
+            if tur == "sure":
+                # "Planetary mission:; 1em; Interstellar mission:" — süre birimi taşımayan parça çöp
+                deger = "; ".join(x for x in deger.split("; ")
+                                  if re.search(r"\d[\d,.]*\s*(years?|yrs?|months?|days?|hours?|hrs?|minutes?|min|seconds?|[dh]\b)", x))
+            if tur in _BIRIM_SART:
+                # 19 Ara (denetim): birimsiz parça yazılmaz (912 konuda 18 satır: "mass: 1×10^17",
+                # "orbital period: 15000", "luminosity: 500,000 to 790,000")
+                deger = "; ".join(x for x in deger.split("; ") if not (re.search(r"\d", x) and _birimsiz_mi(x)))
+                if not re.search(r"\d", deger):
+                    deger = ""
+            if not deger:
+                continue
+            if tur in ("ad", "not"):
+                if len(deger) > 70:
+                    continue
+            elif tur in _TARIHSEL:
+                if not re.search(r"\d", deger):
+                    continue
+            elif not _SAYISAL_BAS.match(deger):
+                continue   # sayıyla başlamayan sayısal alan = şablon çözülemedi; tahmin yürütme
+            if tur == "yas" and not re.search(r"year|yr|[MG]yr|million|billion", deger, re.I):
+                continue
+            if re.match(r"^\s*[-−]\s*\d", deger):
+                # 19 Ara (denetim): eksi değer — dönüşte "ters yön" demek (Venüs −116.75 gün),
+                # yörünge büyüklüğünde hiperbolik yörünge (ʻOumuamua yarı-büyük eksen −1.27 AU: yazılmaz)
+                if tur == "donus":
+                    deger = re.sub(r"^\s*[-−]\s*", "", deger)
+                    if "retrograde" not in deger.lower():
+                        deger += " (retrograde: it spins backwards)"
+                elif tur in ("yorunge_uzakligi", "yorunge_suresi", "boyut", "kutle", "yogunluk"):
+                    continue
+            if tur == "kesif" and re.search(r"\bago\b", deger):
+                # 19 Ara (denetim): olay kutularında "discovered: ~1.4 billion years ago; (detected
+                # 14 September 2015)" — olay o kadar önce OLDU, 2015'te SAPTANDI (GW150914 +5 olay)
+                for parca in [x.strip(" ()") for x in deger.split(";") if x.strip(" ()")]:
+                    if re.search(r"\bago\b", parca):
+                        olgular.append({"tur": "yas", "kaynak": "Wikipedia",
+                                        "metin": f"event occurred: {parca} (Wikipedia)"})
+                    elif re.search(r"\b(1[5-9]|20)\d{2}\b", parca):
+                        olgular.append({"tur": "kesif", "kaynak": "Wikipedia",
+                                        "metin": f"detected: {re.sub(r'^(detected|observed)[: ]*', '', parca, flags=re.I)} (Wikipedia)"})
+                gorulen_etiket.add(etiket)
+                continue
+            deger = _son_islem(tur, deger)
+            if tur == "yas":
+                # 19 Ara (denetim): Methuselah Star 14.2 ± 0.4 milyar yıl; pay düşünce "evrenden yaşlı" çıkıyordu
+                mm = re.match(r"^~?\s*(\d[\d.]*)\s*(?:billion years|Gyr)", deger)
+                if mm and (_f(mm.group(1)) or 0) > 13.8:
+                    deger += (" — this estimate has a large uncertainty; the star is NOT older than the "
+                              "universe (13.8 billion years)")
+            gorulen_etiket.add(etiket)
+            ek = ""
+            if coklu and sablon.startswith("starbox detail") and bilesen_adi:
+                ek = f" — component: {bilesen_adi}"
+            olgu = {"tur": tur, "metin": f"{etiket}: {deger}{ek} (Wikipedia)", "kaynak": "Wikipedia"}
+            if coklu and sablon.startswith("starbox detail"):
+                olgu["coklu"] = True
+            olgular.append(olgu)
     olgular.sort(key=lambda o: _SIRA.index(o["tur"]) if o["tur"] in _SIRA else 99)
     return olgular
 
@@ -655,17 +866,40 @@ def nasa_olgulari(s: dict) -> list[dict]:
         v = s.get(a)
         return float(v) if isinstance(v, (int, float)) else None
 
+    # 19 Ara (denetim): ölçüm niteliği. lim=+1 üst sınır, −1 alt sınır; pl_bmassprov
+    # 'Mass' | 'Msini' | 'M-R relationship'; *_reflink 'Calculated Value' ise değer ölçüm
+    # değil arşivin hesabıdır. Üst sınır ve hesap değerleri bloğa GİRMEZ; alt sınır/Msini
+    # "minimum mass" diye yazılır; "times as wide as Earth" / "times the density of water"
+    # kıyasları yalnız ÖLÇÜLMÜŞ değere eklenir.
+    nitelikli = bool(s.get("_nitelikli"))
+
+    def lim(a):
+        v = s.get(a)
+        return int(v) if isinstance(v, (int, float)) else 0
+
+    def hesap(a):
+        return "calculated" in str(s.get(a) or "").lower()
+
+    prov = str(s.get("pl_bmassprov") or "")
     r = sayi("pl_rade")
-    if r:
+    r_olcum = bool(r) and nitelikli and lim("pl_radelim") == 0 and not hesap("pl_rade_reflink")
+    if r_olcum:
         ekle("boyut", f"radius: {_bicim(r)} Earth radii = {_bicim(r)} times as wide as Earth")
     m = sayi("pl_bmasse")
-    if m:
-        ekle("kutle", f"mass: {_bicim(m)} Earth masses")
+    m_olcum = False
+    if m and nitelikli and not hesap("pl_bmasse_reflink"):
+        if lim("pl_bmasselim") == -1 or prov.lower() == "msini":
+            ekle("kutle", f"minimum mass: at least {_bicim(m)} Earth masses (a lower limit; the true mass may be higher)")
+        elif lim("pl_bmasselim") == 0 and prov.lower() == "mass":
+            ekle("kutle", f"mass: {_bicim(m)} Earth masses")
+            m_olcum = True
+        # üst sınır (lim=+1) ve 'M-R relationship' (yarıçaptan tahmin): yazılmaz
     d = sayi("pl_dens")
-    if d:
+    if d and nitelikli and lim("pl_denslim") == 0 and r_olcum and m_olcum:
+        # yoğunluk arşivde çoğu kez hesaplanır; ölçülmüş kütle + ölçülmüş yarıçaptan geliyorsa güvenilir
         ekle("yogunluk", f"density: {_bicim(d)} g/cm³ = {_bicim(d)} times the density of water")
     p = sayi("pl_orbper")
-    if p:
+    if p and lim("pl_orbperlim") == 0:
         ek = ""
         if p < 3:
             ek = f" = {_bicim(p * 24)} hours"
@@ -673,7 +907,7 @@ def nasa_olgulari(s: dict) -> list[dict]:
             ek = f" = {_bicim(p / 365.25)} Earth years"
         ekle("yorunge_suresi", f"orbital period (its year): {_bicim(p)} Earth days{ek}")
     t = sayi("pl_eqt")
-    if t:
+    if t and lim("pl_eqtlim") == 0:
         ekle("sicaklik", f"equilibrium temperature: {_bicim(t)} K ({_bicim(t - 273.15)} °C / "
                          f"{_bicim((t - 273.15) * 9 / 5 + 32)} °F)")
     f = sayi("pl_insol")
@@ -691,7 +925,7 @@ def nasa_olgulari(s: dict) -> list[dict]:
         # değerinin ışık yılı diye okunmasıydı — parsek değeri bloğa hiç girmez.
         ekle("uzaklik", f"distance from Earth: {_bicim(u * 3.26156)} light-years")
     a = sayi("pl_orbsmax")
-    if a:
+    if a and lim("pl_orbsmaxlim") == 0:
         ekle("yorunge_uzakligi", f"orbital distance from its star: {_bicim(a)} AU (Earth–Sun distance = 1 AU)")
     n = sayi("sy_pnum")
     if n and n > 1:
@@ -720,6 +954,8 @@ def turetilmis_olgular(olgular: list[dict]) -> list[dict]:
     Saf aritmetik; kaynak satırı yoksa hiçbir şey üretmez.
     """
     ek: list[dict] = []
+    if any(o.get("coklu") for o in olgular):
+        return ek      # 19 Ara (denetim): çok bileşenli kutuda hangi yıldızın yarıçapı olduğu karışabilir
     for o in olgular:
         m = re.match(r"radius: (.+?) solar radii", o["metin"])
         if not m:
@@ -754,13 +990,148 @@ def turetilmis_olgular(olgular: list[dict]) -> list[dict]:
     return ek
 
 
-def _ozet_kisalt(ozet: str, azami: int = 650) -> str:
+def _ozet_kisalt(ozet: str, azami: int = OZET_AZAMI_KARAKTER) -> str:
     ozet = re.sub(r"\s+", " ", ozet or "").strip()
     if len(ozet) <= azami:
         return ozet
     kes = ozet[:azami]
     son = max(kes.rfind(". "), kes.rfind("? "), kes.rfind("! "))
-    return kes[:son + 1] if son > 200 else kes
+    return kes[:son + 1] if son > 200 else kes[:kes.rfind(" ")] if " " in kes else kes
+
+
+# 19 Ara (denetim): düz metin özetinde <sup>/<sub>/kesir biçimi kayboluyor:
+# "2×1015 M☉" (10^15), "1.496×108 kilometres", "~109 to 1011 T", "only 143 the Earth's
+# distance" (1/43). Böyle bir cümle doğrulanmış olgu DEĞİLDİR; özetten ve bloktan atılır.
+_BOZUK_OZET = re.compile(
+    r"\d\s*[×x]\s*10\d|\b10\d{1,2}\s*(?:to|–|-)\s*10\d{1,2}\b|\b\d+ the (?:Earth|Sun|Moon|Jupiter)(?:'s|’s)? "
+    r"|\bM☉\d|\b\d+(?:\.\d+)?×10[−-]\d")
+_KIRIK_SON = re.compile(r"(?:\b[A-Z]\.|\bet al\.|\[O\.S\.|\bI\.S\.|\bc\.|\bca\.)\s*$")
+_OLCU_SOZ = re.compile(
+    r"light[- ]years?|parsecs?|kilomet|\bkm\b|miles?\b|\bAU\b|astronomical units?|solar mass|Earth mass|"
+    r"times (?:the|as|more|larger|bigger|wider|heavier)|percent|%|degrees|kelvin|°|\bK\b|billion|million|"
+    r"\bdays?\b|\bhours?\b|\bminutes?\b|\bseconds?\b|\bmeters?\b|\bmetres?\b|\btons?\b|diameter|radius|mass\b", re.I)
+_USTUN_SOZ = re.compile(r"\b(largest|biggest|smallest|closest|nearest|farthest|hottest|coldest|brightest|"
+                        r"oldest|fastest|densest|tallest|deepest|most \w+|only|first)\b", re.I)
+
+
+def _ozet_temizle(ozet: str) -> str:
+    """Bozuk (üs/kesir kalıntılı) ve kısaltmada kırılmış cümleleri özetten çıkarır."""
+    return " ".join(c for c in _cumle_bol(ozet) if not _BOZUK_OZET.search(c) and not _KIRIK_SON.search(c))
+
+
+def _ozet_satirlari(ozet: str, azami: int = AZAMI_OZET_CUMLE) -> list[dict]:
+    """Özetin sayı taşıyan cümlelerinden olgu satırları. Ölçü birimi/üstünlük taşıyan cümle
+    önceliklidir; yalnız yıl/kişi adı ayrıntısı taşıyanlar sona kalır (sıra özetteki sıradır)."""
+    adaylar = []
+    for i, cumle in enumerate(_cumle_bol(ozet)):
+        cumle = cumle.strip()
+        sayilar = _metin_sayilari(cumle)
+        if not (25 <= len(cumle) <= 300 and sayilar):
+            continue
+        yalniz_yil = all(1500 <= b["deger"] <= 2100 and float(b["deger"]).is_integer() for b in sayilar)
+        puan = (2 if _OLCU_SOZ.search(cumle) else 0) + (2 if _USTUN_SOZ.search(cumle) else 0) \
+            + (1 if i == 0 else 0) - (2 if yalniz_yil else 0)
+        adaylar.append((puan, i, cumle))
+    secilen = sorted(sorted(adaylar, key=lambda x: (-x[0], x[1]))[:azami], key=lambda x: x[1])
+    return [{"tur": "ozet", "metin": f"{c} (Wikipedia summary)", "kaynak": "Wikipedia"} for _, _, c in secilen]
+
+
+_ISIK_YILI_CARPAN = {"": 1.0, "thousand": 1e3, "million": 1e6, "billion": 1e9}
+
+
+def _isik_yili(metin: str) -> list[float]:
+    """Metindeki ışık yılı değerleri (ölçekli): '3.5 billion light-years' → 3.5e9."""
+    cikti = []
+    for m in re.finditer(r"(\d[\d,]*\.?\d*)\s*(thousand|million|billion)?[\s-]*light[- ]years?", metin or "", re.I):
+        v = _f(m.group(1))
+        if v:
+            cikti.append(v * _ISIK_YILI_CARPAN[(m.group(2) or "").lower()])
+    return cikti
+
+
+def _uzaklik_celiskisi(olgular: list[dict], ozet: str) -> list[dict]:
+    """'distance from Earth' satırı özetteki uzaklıkla 10 kattan fazla çelişiyorsa satırı atar.
+
+    # 19 Ara (denetim): ek güvenlik — ölçek hatası (e9ly) ya da başka bir uzaklığın
+    # (Samanyolu: Güneş–merkez) 'Dünya'dan uzaklık' diye yazılması yakalanır.
+    """
+    ozet_uz = []
+    for c in _cumle_bol(ozet):
+        if re.search(r"\b(away|from (?:Earth|the Sun|the Solar System|us)|distan(?:ce|t)|located|lies)\b", c, re.I):
+            ozet_uz += _isik_yili(c)
+    if not ozet_uz:
+        return olgular
+    kalan = []
+    for o in olgular:
+        if o["tur"] == "uzaklik" and o["metin"].startswith("distance from Earth"):
+            satir = _isik_yili(o["metin"])
+            if satir and all(max(a, b) / max(min(a, b), 1e-9) > 10 for a in satir for b in ozet_uz):
+                print(f"[olgu] uzaklık satırı özetle >10 kat çelişiyor → atıldı: {o['metin'][:70]}", flush=True)
+                continue
+        kalan.append(o)
+    return kalan
+
+
+# NASA ↔ Wikipedia aynı büyüklük için ortak birime çevirim
+_KANONIK = {
+    "boyut": [(r"Earth radii", 1.0), (r"Jupiter radii", 11.209)],
+    "kutle": [(r"Earth masses", 1.0), (r"Jupiter masses", 317.83)],
+    "yogunluk": [(r"g/cm³", 1.0)],
+    "sicaklik": [(r"K\b", 1.0)],
+    "uzaklik": [(r"light-years", 1.0)],
+    "yorunge_uzakligi": [(r"AU\b", 1.0)],
+    "yorunge_suresi": [(r"(?:Earth )?days", 1.0)],
+}
+_KANONIK_BIRIM = {"boyut": "Earth radii", "kutle": "Earth masses", "yogunluk": "g/cm³", "sicaklik": "K",
+                  "uzaklik": "light-years", "yorunge_uzakligi": "AU", "yorunge_suresi": "Earth days"}
+
+
+def _kanonik(metin: str, tur: str) -> float | None:
+    """Satırın BAŞTAKİ değeri ortak birimde (aralık/sınır satırı ya da başka birim → None)."""
+    govde = metin.split(":", 1)[1] if ":" in metin else metin
+    if re.match(r"\s*[~≈]?\s*[\d.,]+\s*(?:[–-]|to)\s*\d|.*?(≤|≥|<|>|at least|less than|between)", govde.split(";")[0][:40]):
+        return None
+    for birim, carpan in _KANONIK.get(tur, []):
+        m = re.match(r"\s*[~≈]?\s*(\d[\d.,]*)\s*(?:\([^)]*\)\s*)?" + birim, govde)
+        if m and _f(m.group(1)):
+            return _f(m.group(1)) * carpan
+    return None
+
+
+def _celiski_uzlastir(olgular: list[dict]) -> list[dict]:
+    """Aynı büyüklükte NASA ile Wikipedia %15'ten fazla ayrışıyorsa iki satır TEK aralık satırı olur.
+
+    # 19 Ara (denetim): TOI-700 d kütle 1.58 (NASA) / 2.40 (Wikipedia), K2-18b yarıçap 2.37 /
+    # 2.61, Poltergeist 1,960 / 2,300 ışık yılı aynı blokta 'verified' duruyordu; senaryo
+    # hangisini seçerse doğru sayılıyordu. Artık: "between X and Y … (sources differ)".
+    Karşılaştırılamayan (aralık, sınır, farklı birim) satırlara dokunulmaz.
+    """
+    K = "NASA Exoplanet Archive"
+    sonuc = list(olgular)
+    for tur in _KANONIK:
+        nasa = [o for o in sonuc if o["tur"] == tur and o.get("kaynak") == K and not o["metin"].startswith("minimum")]
+        wiki = [o for o in sonuc if o["tur"] == tur and o.get("kaynak") == "Wikipedia"]
+        if not nasa or not wiki:
+            continue
+        n, w = nasa[0], wiki[0]
+        nv, wv = _kanonik(n["metin"], tur), _kanonik(w["metin"], tur)
+        if nv is None or wv is None or min(nv, wv) <= 0:
+            continue
+        if abs(nv - wv) / max(nv, wv) <= 0.15:
+            continue
+        lo, hi = sorted((nv, wv))
+        etiket = n["metin"].split(":", 1)[0]
+        yeni = {"tur": tur, "kaynak": "NASA+Wikipedia",
+                "metin": f"{etiket}: between {_bicim(lo)} and {_bicim(hi)} {_KANONIK_BIRIM[tur]} "
+                         f"(sources differ: NASA Exoplanet Archive vs Wikipedia — give it as a range or leave it out)"}
+        print(f"[olgu] kaynak çelişkisi ({tur}): {_bicim(nv)} / {_bicim(wv)} → aralık satırı", flush=True)
+        i = sonuc.index(n)
+        sonuc = [x for x in sonuc if x is not n and x is not w]
+        sonuc.insert(min(i, len(sonuc)), yeni)
+    return sonuc
+
+
+_INFOBOXLI_KATEGORI = {"gezegen", "uydu", "yildiz", "otegezegen", "gorev", "kucuk_cisim", "kalinti", "kara_delik"}
 
 
 def olgulari_topla(konu: dict) -> dict | None:
@@ -779,6 +1150,11 @@ def olgulari_topla(konu: dict) -> dict | None:
         if s:
             print(f"[olgu] {konu.get('ad')}: özet '{s}' diyor (aday/çürütülmüş) → atla", flush=True)
             return None
+        if not w.get("wikitext") and konu.get("kategori") in _INFOBOXLI_KATEGORI:
+            # 19 Ara (denetim): REST yedeğinde wikitext yok → infobox'lı konuda 2 cümlelik blok
+            # eşikten geçiyordu (Titan: 2 satır). Eksik paketle yayın yerine sıradaki konu.
+            print(f"[olgu] {konu.get('ad')}: infobox alınamadı (yalnız özet yedeği) → atla", flush=True)
+            return None
         olgular: list[dict] = []
         kaynaklar = [f"https://en.wikipedia.org/wiki/{w['baslik'].replace(' ', '_')}"]
         if konu.get("nasa"):
@@ -792,14 +1168,23 @@ def olgulari_topla(konu: dict) -> dict | None:
                 print(f"[olgu] {konu.get('ad')}: NASA satırı yok → atla", flush=True)
                 return None
         try:
-            olgular += wiki_olgulari(w.get("wikitext", ""))
+            olgular += wiki_olgulari(w.get("wikitext", ""), konu)
         except Exception as hata:  # ayrıştırıcı hatası olguyu öldürmesin
             print(f"[olgu] infobox ayrıştırılamadı ({type(hata).__name__}: {str(hata)[:60]})", flush=True)
+        try:
+            ozet = _ozet_kisalt(_ozet_temizle(w["ozet"]))
+        except Exception:
+            ozet = _ozet_kisalt(w["ozet"], 650)
+        for ad_, adim in (("uzaklık çelişkisi", lambda o: _uzaklik_celiskisi(o, ozet)),
+                          ("kaynak uzlaştırma", _celiski_uzlastir)):
+            try:
+                olgular = adim(olgular)
+            except Exception as hata:      # FAIL-SOFT: yeni denetim patlarsa eski liste
+                print(f"[olgu] {ad_} atlandı ({type(hata).__name__})", flush=True)
         try:
             olgular += turetilmis_olgular(olgular)
         except Exception:
             pass
-        ozet = _ozet_kisalt(w["ozet"])
         sayisal = [o for o in olgular if o["tur"] not in ("ad", "not") and re.search(r"\d", o["metin"])]
         ozet_sayi = len(_metin_sayilari(ozet))
         if not (len(sayisal) >= 3 or (len(sayisal) >= 1 and ozet_sayi >= 2) or ozet_sayi >= 3):
@@ -809,14 +1194,18 @@ def olgulari_topla(konu: dict) -> dict | None:
         # Özetin SAYI taşıyan cümleleri de olgu satırıdır (kaynak metni aynen): infobox'ı
         # olmayan konularda (Boötes Void, Vega program…) blok boş kalmasın; infobox'ı
         # olanlarda da en iyi kıyas çoğu kez özettedir ("about 2.5 times the elevation of Everest").
-        ozet_satir = []
-        for cumle in re.split(r"(?<=[.!?])\s+", ozet):
-            cumle = cumle.strip()
-            if 25 <= len(cumle) <= 280 and _metin_sayilari(cumle):
-                ozet_satir.append({"tur": "ozet", "metin": f"{cumle} (Wikipedia summary)", "kaynak": "Wikipedia"})
+        try:
+            ozet_satir = _ozet_satirlari(ozet)
+        except Exception:
+            ozet_satir = []
         sayili = [o for o in olgular if o["tur"] not in ("ad", "not")]
         adli = [o for o in olgular if o["tur"] in ("ad", "not")]
-        olgular = (sayili + ozet_satir[:AZAMI_OZET_CUMLE] + adli)[:AZAMI_OLGU]
+        # Havuzdaki elle yazılmış uyarı (tartışmalı iddia vb.) bloğun BAŞINA yazılır.
+        dikkat = []
+        if str(konu.get("dikkat") or "").strip():
+            dikkat = [{"tur": "not", "kaynak": "editor",
+                       "metin": f"caution: {str(konu['dikkat']).strip()[:260]} (editor note — obey it)"}]
+        olgular = (dikkat + sayili + ozet_satir + adli)[:AZAMI_OLGU]
         return {
             "ozet": ozet,
             "olgular": [o["metin"] for o in olgular],
@@ -1016,7 +1405,31 @@ def _tur_bul(metin: str, bas: int, son: int) -> str | None:
 
 
 def sayi_kapisi(metin: str, olgular: list[str], ozet: str = "", adlar=(), turler: list[str] | None = None) -> list[str]:
-    """Metindeki sayısal iddiaları olgu bloğuyla karşılaştırır. [] = geçti.
+    """Başlık/açı sayı kapısı (G2) — 19 Ara (denetim, yayın paketi isteği: "iki kapıyı birleştir ya
+    da eşit olduklarını sına"): artık senaryo kapısı hook_predictor.sayi_kapisi (G1) ile AYNI
+    denetim yapılır. Ölçüm (denetçi t3_sayi_kapisi.py, 16 yanlış + 26 sınır + 35 doğru cümle):
+    G2 eski: kaçırılan 2/16 + 10/26, doğruya RED 7/35 · G1: 0/16 + 1/26, doğruya RED 0/35.
+    yukleyici.hazir_baslik zaten G1 kullandığı için başlık iki ayrı ölçüyle denetleniyordu.
+    G1 yüklenemezse eski G2 (_sayi_kapisi_g2) çalışır (FAIL-SOFT). Dönüş biçimi değişmedi: list[str].
+    """
+    try:
+        import hook_predictor as _hp
+        bl = [str(x) for x in (olgular or [])]
+        for c in _hp.cumlelere_bol(str(ozet or ""))[:8]:
+            c = re.sub(r"\s+", " ", c).strip()
+            if len(c) >= 20:
+                bl.append("summary: " + c[:300])
+        ozne = next((a for a in adlar if a), "")
+        if not bl:
+            return []
+        return [f"'{x.get('ifade', '')}' olgu bloğunda yok/çelişiyor ({str(x.get('cumle', ''))[:70]})"
+                for x in (_hp.sayi_kapisi(metin or "", bl, ozne) or [])]
+    except Exception:
+        return _sayi_kapisi_g2(metin, olgular, ozet=ozet, adlar=adlar, turler=turler)
+
+
+def _sayi_kapisi_g2(metin: str, olgular: list[str], ozet: str = "", adlar=(), turler: list[str] | None = None) -> list[str]:
+    """(19 Ara öncesi G2 — yalnız hook_predictor yüklenemezse.) Metindeki sayısal iddiaları olgu bloğuyla karşılaştırır. [] = geçti.
 
     # 19 Ara: Gemini'ye "yalnız bu sayıları kullan" demek yetmez (TITLE GATE dersi:
     # model kuralı %83 yok saydı). Bu kapı Python'da, 0 API çağrısıyla denetler.
@@ -1081,32 +1494,50 @@ def sayi_kapisi(metin: str, olgular: list[str], ozet: str = "", adlar=(), turler
         if not any(destekli(x, kip, hepsi_deger, hepsi_aralik) for x in adaylar):
             ihlal.append(f"'{b['ham'].strip()}' olgu bloğunda yok")
 
-    # yön / yörünge iddiaları
-    isinim = tur_deger.get("isinim", [])
+    # yön / yörünge iddiaları (senaryo kapısıyla ORTAK: bkz. yon_ihlalleri)
+    ihlal += [f"'{ifade}': {neden}" for ifade, neden in yon_ihlalleri(temiz, olgular, turler)]
+    return ihlal
+
+
+def yon_ihlalleri(metin: str, olgular: list[str], turler: list[str] | None = None) -> list[tuple[str, str]]:
+    """Sayı taşımayan YÖN/KIYAS iddiaları olguyla çelişiyor mu? → [(ifade, neden)].
+
+    # 19 Ara (denetim): bu denetimler yalnız başlık/açı kapısındaydı; SENARYOYA uygulanan
+    # kapı (hook_predictor.sayi_kapisi) bunları kaçırıyordu: "barely larger than our home
+    # planet" (olgu 3,64 R⊕), "stretches past Jupiter's orbit" (olgu en çok 3,55 AU),
+    # "receives less stellar radiation than Earth" (olgu %38 FAZLA). Tek doğruluk kaynağı
+    # olsun diye ayrı işleve alındı; iki kapı da bunu çağırır.
+    """
+    ihlal: list[tuple[str, str]] = []
+    if not metin or not olgular:
+        return ihlal
+    if turler is None or len(turler) != len(olgular):
+        turler = [_satir_turu(s) for s in olgular]
+    isinim = [v for s, t in zip(olgular, turler) if t == "isinim" for v in _olgu_degerleri(s)[0][:1]]
     if isinim:
         oran = isinim[0]
-        for m in _RX_ISINIM_YON.finditer(temiz):
+        for m in _RX_ISINIM_YON.finditer(metin):
             yon = (m.group(1) or m.group(4) or "").lower()
             if yon in ("less", "fewer", "weaker", "dimmer") and oran >= 1:
-                ihlal.append(f"'{m.group(0)}': yön yanlış — olgu: Dünya'nın {_bicim(oran)} katı ışınım (DAHA FAZLA)")
+                ihlal.append((m.group(0), f"yön yanlış — olgu: Dünya'nın {_bicim(oran)} katı ışınım (DAHA FAZLA)"))
             if yon in ("more", "stronger") and oran < 1:
-                ihlal.append(f"'{m.group(0)}': yön yanlış — olgu: Dünya'nın {_bicim(oran)} katı ışınım (DAHA AZ)")
-    m = _RX_BOYUT_YON.search(temiz)
+                ihlal.append((m.group(0), f"yön yanlış — olgu: Dünya'nın {_bicim(oran)} katı ışınım (DAHA AZ)"))
+    m = _RX_BOYUT_YON.search(metin)
     if m:
         dunya = [float(x) for s, t in zip(olgular, turler) if t == "boyut"
                  for x in re.findall(r"([\d.]+) Earth radii", s)]
         if dunya and min(dunya) > 1.3:
-            ihlal.append(f"'{m.group(0)}': olgu {_bicim(min(dunya))} Dünya yarıçapı — 'biraz büyük' değil")
-    for m in _RX_YORUNGE.finditer(temiz):
+            ihlal.append((m.group(0), f"olgu {_bicim(min(dunya))} Dünya yarıçapı — 'biraz büyük' değil"))
+    for m in _RX_YORUNGE.finditer(metin):
         gezegen = (m.group(2) or m.group(3)).lower()
         au = [x for s, t in zip(olgular, turler) if t == "yaricap_au"
               for x in (_f(y) for y in re.findall(r"([\d.]+)(?=[–\s]*AU| AU)", s.split(";")[0])) if x]
         au += [hi for s, t in zip(olgular, turler) if t == "yaricap_au" for _, hi in _olgu_degerleri(s.split(";")[0])[1]]
         if not au:
-            ihlal.append(f"'{m.group(0)}': yörünge kıyası olgu bloğunda yok")
+            ihlal.append((m.group(0), "yörünge kıyası olgu bloğunda yok"))
         elif _GEZEGEN_AU_D[gezegen] > max(au):
-            ihlal.append(f"'{m.group(0)}': yanlış — yarıçap en çok {_bicim(max(au))} AU, "
-                         f"{gezegen.title()} yörüngesi {_GEZEGEN_AU_D[gezegen]} AU")
+            ihlal.append((m.group(0), f"yanlış — yarıçap en çok {_bicim(max(au))} AU, "
+                                      f"{gezegen.title()} yörüngesi {_GEZEGEN_AU_D[gezegen]} AU"))
     return ihlal
 
 
@@ -1119,8 +1550,9 @@ _ETIKET_TUR = [
     (r"^(orbital distance|closest approach|farthest point)", "yorunge_uzakligi"),
     (r"^(mean |surface |equilibrium )?temperature", "sicaklik"), (r"^luminosity", "parlaklik"),
     (r"^starlight received", "isinim"), (r"^distance from Earth", "uzaklik"), (r"^age", "yas"),
-    (r"^(known moons|number of stars|known planets)", "sayi"), (r"^discovered:", "kesif"),
-    (r"^(launched|landed|last perihelion|next perihelion)", "tarih"),
+    (r"^(known moons|number of stars|known planets)", "sayi"), (r"^(discovered|detected):", "kesif"),
+    (r"^event occurred", "yas"), (r"^minimum mass", "kutle"), (r"^caution:", "not"),
+    (r"^(launched|landed|returned to Earth|last perihelion|next perihelion)", "tarih"),
     (r"^(mission duration|observation arc)", "sure"), (r"^surface pressure", "basinc"),
     (r"^axial tilt", "egim"), (r"^orbital eccentricity", "dismerkezlik"), (r"^redshift", "kirmizi_kayma"),
     (r"^apparent magnitude", "kadir"),

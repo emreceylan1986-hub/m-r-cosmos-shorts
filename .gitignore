@@ -32,3 +32,13 @@ token*.json*
 .ab_karar
 .denetim_uyari
 .basarili_yayin
+
+# 19 Ara (denetim): yukleyici/main.yml'nin koşu anı bayrak ve gövde dosyaları
+# (git check-ignore ile ölçüldü: dördü de yok sayılmıyordu)
+.hook_ret
+.yukleme_tamam
+.hook_ret_govde
+.basarili_govde
+*.json.tmp
+_thumb_*.png
+_altyazi_*.srt

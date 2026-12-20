@@ -4,8 +4,8 @@ pinned_comment.py — Creator Comment Bomba (Faz 4 turbo).
 Yeni yayın sonrası kanalımız adına TOP-LEVEL yorum atar — "creator's badge"
 alır → UI'da üst sıralarda görünür → zincir reaksiyon başlatır.
 
-Yorum şablonu video konusuna uyarlanır (Gemini ile 1 satır):
-    "Which fact shocked you most? Drop a 🤯 below!"
+Yorum şablonu video konusuna uyarlanır (19 Ara: Gemini YOK, uzay şablonu + nesne adı):
+    "Which part about Betelgeuse surprised you most? 👇"
 
 NOT: YouTube API ile pinleme yok — pin sadece UI'dan yapılır. AMA creator
 comment zaten "Pinned by creator" alanına manuel pin yapılana kadar bile
@@ -21,52 +21,59 @@ from pathlib import Path
 PANEL_KOK = Path(__file__).parent
 
 # Hazır soru havuzu — Gemini fail olursa düşülecek fallback
-SORULAR = [
+# 19 Ara (denetim bulgu 8/31, yönetici kararı): bu havuz kardeş kanaldan (doğa/hayvan) kopyaydı:
+# uzay kanalında "Comment your favorite animal fact" ve "Nature is wild" yorumları atılıyordu.
+# Uzaya uygun şablonlara geçildi ve Gemini çağrısı KALDIRILDI (0 çağrı: ücretsiz kota senaryo
+# için korunur). Seçim deterministik (video_id'den): art arda aynı kalıp tekrarlanmaz.
+SORULAR_ESKI_KARDES_KANAL = [   # (hafıza için duruyor — KULLANILMAZ)
     "Which fact shocked you most? Drop a 🤯 below!",
-    "Did you know this? Tell me in comments 👇",
-    "Wait, was this new to you? Let me know!",
-    "Nature is wild. What's the weirdest fact YOU know?",
-    "This blew my mind. Yours too? 👇",
-    "Drop a 🌍 if you learned something new today!",
     "Comment your favorite animal fact 👇",
-    "Did this surprise you as much as me?",
 ]
+SORULAR = [   # {ozne}: videonun nesnesi; yoksa ÖZNESİZ şablonlar kullanılır
+    "Would you rather see {ozne} up close or from a safe distance? 👇",
+    "What should we cover after {ozne}? Name a planet, star or galaxy 👇",
+    "Which part about {ozne} surprised you most? 👇",
+    "If you could send one probe to {ozne}, what would it measure? 🔭",
+    "Did you know about {ozne} before this video? 👇",
+    "Which object in the night sky should be next? 🌌",
+    "What's the strangest thing you know about space? 👇",
+    "Planet, star or galaxy: which should we explore next? 🔭",
+]
+OZNESIZ = [s for s in SORULAR if "{ozne}" not in s]
 
 
 def gemini_soru_uret(baslik: str, senaryo: str = "") -> str | None:
-    """Video konusuna uygun, kısa engagement sorusu üret."""
-    try:
-        import bridge
-    except ImportError:
-        return None
-    sistem = (
-        "You are a YouTube Shorts creator about to write a PINNED COMMENT under "
-        "your own video. Goal: trigger replies. Output ONE engaging question "
-        "(max 12 words, English). NO hashtags, NO links, NO 'subscribe'. End "
-        "with an emoji or 👇."
-    )
-    prompt = (
-        f"Video title: {baslik}\n"
-        f"Script context: {senaryo[:250]}\n\n"
-        f"Your pinned comment (1 line, max 12 words):"
-    )
-    try:
-        c = bridge.gemini_metin_uret(prompt=prompt, sistem_promptu=sistem,
-                                      sicaklik=0.9, max_token=60).strip()
-        c = c.strip('"').strip("'").strip()
-        if "#" in c or "http" in c.lower():
-            c = c.split("#")[0].split("http")[0].strip()
-        if 5 < len(c) < 140:
-            return c
-    except Exception as h:
-        print(f"  Gemini soru üretemedi: {str(h)[:120]}")
+    """19 Ara (denetim): Gemini çağrısı kaldırıldı (0 çağrı). Geriye uyum için duruyor."""
     return None
 
 
-def creator_comment_at(yt, video_id: str, baslik: str = "", senaryo: str = "") -> str | None:
-    """Creator olarak top-level comment at. Comment ID döner."""
-    import random
-    soru = gemini_soru_uret(baslik, senaryo) or random.choice(SORULAR)
+def _ozne_bul(baslik: str) -> str:
+    """Başlıktan nesne adı (konu_motoru ile; bulunamazsa ''). Ağ/çağrı yok."""
+    try:
+        import konu_motoru as km
+        havuz = km.havuzu_yukle()
+        oz = km.basliktan_ozneler(baslik or "", havuz)
+        if oz:
+            k = next((h for h in havuz if h.get("anahtar") == oz[0]), None)
+            if k and k.get("ad"):
+                return k["ad"]
+    except Exception:
+        pass
+    return ""
+
+
+def soru_sec(baslik: str = "", video_id: str = "", ozne: str = "") -> str:
+    """Deterministik soru: aynı video için hep aynı, ardışık videolarda farklı kalıp."""
+    import hashlib
+    ozne = (ozne or _ozne_bul(baslik)).strip()
+    havuz = [s for s in SORULAR if "{ozne}" in s] if ozne and len(ozne) <= 40 else OZNESIZ
+    sira = int(hashlib.sha1((video_id or baslik or "x").encode("utf-8")).hexdigest(), 16) % len(havuz)
+    return havuz[sira].format(ozne=ozne)
+
+
+def creator_comment_at(yt, video_id: str, baslik: str = "", senaryo: str = "", ozne: str = "") -> str | None:
+    """Creator olarak top-level comment at. Comment ID döner. (19 Ara: 0 Gemini çağrısı.)"""
+    soru = soru_sec(baslik, video_id, ozne)
     try:
         r = yt.commentThreads().insert(
             part="snippet",

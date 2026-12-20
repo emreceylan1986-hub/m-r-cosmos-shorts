@@ -49,28 +49,75 @@ from mutagen.mp3 import MP3
 _GECICI_KODLAR = (429, 500, 502, 503, 504)
 
 
+def _ag():
+    """gorsel_kaynak'taki ağ bütçesi/devre kesici defteri (yüklenemezse None →
+    istek_yap 19 Ara öncesi gibi çalışır; koşu bu yüzden ölmez)."""
+    try:
+        import gorsel_kaynak as _gk
+        return _gk
+    except Exception:
+        return None
+
+
+def _ag_butce_bitti() -> bool:
+    """19 Ara (denetim): akış (stream) indirmesi sürerken görsel toplama bütçesi doldu mu?
+    istek_yap yalnız BAĞLANTI/sessizlik zaman aşımını sınırlar; damla damla gelen (yavaş
+    ama kopmayan) bir indirme okuma zaman aşımına hiç düşmeden bütçeyi aşabilirdi.
+    Bütçe kurulu değilse (None) her zaman False — 19 Ara öncesi davranış."""
+    gk = _ag()
+    try:
+        kalan = gk.ag_kalan() if gk is not None else None
+    except Exception:
+        return False
+    return kalan is not None and kalan <= 0
+
+
 def istek_yap(*a, _denemeler: int = 4, **kw):
     """requests.get + geçici hatalarda artan bekleme (3·6·12·20 sn).
     Kalıcı hatada (404, 401…) beklemeden döner. Denemeler bitince son yanıtı
     OLDUĞU GİBİ döndürür — çağıran raise_for_status() ile kendi hatasını üretir,
-    yani mevcut akış değişmez, araya yalnız yeniden denemeler girer."""
+    yani mevcut akış değişmez, araya yalnız yeniden denemeler girer.
+
+    # 19 Ara (denetim): AĞ BÜTÇESİ + DEVRE KESİCİ (gorsel_kaynak.ag_*).
+    # NE: (a) görsel toplama için tek son tarih — dolunca ağ çağrısı yapılmadan
+    #     hata döner, zaman aşımı kalan süreye kırpılır; (b) aynı sunucu art arda
+    #     2 kez zaman aşımına/bağlantı hatasına düşerse o koşuda kapatılır.
+    # NEDEN: Pexels asılıyken görsel toplama 44,6 dk sürüyordu (iş sınırı 35 dk):
+    #     6 yuva × 3 sorgu × (4 deneme × 30 sn + 21 sn bekleme), toplam sınır yoktu.
+    # ÖLÇÜM (sanal saat, düzeltme sonrası; duzelt_CB_montaj/log/d04_*.log):
+    #     pexels_asili 44,6 dk → 0,6 dk · pexels_cdn_asili 62,6 → 0,5 ·
+    #     hepsi_asili 67,9 → 5,1 · arsiv_asili 23,2 → 4,6 · uzak ffmpeg asılı 4,0 dk."""
     import time as _t
+    gk = _ag()
+    url = a[0] if a else kw.get("url", "")
     son = None
     for d in range(_denemeler):
+        if gk is not None:
+            engel = gk.ag_izin(url)
+            if engel:
+                raise requests.ConnectionError(f"{engel} — istek yapılmadı")
+            if "timeout" in kw:
+                kw["timeout"] = gk.ag_zaman_asimi(url, kw["timeout"])
         try:
             y = requests.get(*a, **kw)
             if y.status_code in _GECICI_KODLAR:
                 son = requests.HTTPError(f"{y.status_code} geçici", response=y)
-                if d < _denemeler - 1:
+                if gk is not None:
+                    gk.ag_sonuc(url, "sunucu")
+                if d < _denemeler - 1 and not (gk is not None and gk.ag_izin(url)):
                     bekle = min(2 ** d * 3, 20)
                     print(f"  [istek] {y.status_code} geçici — {bekle}sn sonra yeniden "
                           f"({d + 1}/{_denemeler})", flush=True)
                     _t.sleep(bekle)
                     continue
+            elif gk is not None:
+                gk.ag_sonuc(url, "ok")
             return y
         except requests.RequestException as h:   # ağ kopması da geçicidir
             son = h
-            if d < _denemeler - 1:
+            if gk is not None:
+                gk.ag_sonuc(url, "zaman")
+            if d < _denemeler - 1 and not (gk is not None and gk.ag_izin(url)):
                 bekle = min(2 ** d * 3, 20)
                 print(f"  [istek] ağ hatası ({str(h)[:50]}) — {bekle}sn sonra yeniden "
                       f"({d + 1}/{_denemeler})", flush=True)
@@ -104,6 +151,9 @@ KLIP_AZAMI = 8
 HOOK_ASGARI_SN = 1.8
 HOOK_AZAMI_SN = 3.0
 HOOK_HEDEF_SN = 2.5
+# 19 Ara (denetim): iki altyazı bloğu arasında bu kadar sessizlik = cümle/duraklama
+# sınırı (klip_plani kesmeyi buraya oturtur). Ölçüm: Aria ASS'lerinde 0,19-0,29 sn.
+CUMLE_DURAK_SN = 0.12
 KLIP_ASGARI_SN = 2.2      # hiçbir klip bundan kısa olmasın (göz kesmeyi okuyamaz)
 ISTEK_ZAMAN_ASIMI = 30
 INDIRME_ZAMAN_ASIMI = 90
@@ -287,8 +337,15 @@ def muzik_gecmisi_oku() -> list:
 
 
 def muzik_gecmisi_ekle(kayit: dict) -> None:
+    """19 Ara (denetim / yönetici kararı): aynı parça yeniden kullanıldıysa yeni satır
+    AÇILMAZ — eski kaydı silinip güncel `t` ile SONA yazılır (parça başına tek kayıt,
+    son kayıt = son videonun parçası). Çağrı yeri de değişti: kayıt artık indirme
+    anında değil, müzikli final video ÜRETİLDİKTEN sonra yazılır (main, adım 9) —
+    müziksiz biten videoda deftere hiçbir şey yazılmaz."""
     try:
-        gecmis = muzik_gecmisi_oku()
+        if not kayit.get("id"):
+            return
+        gecmis = [k for k in muzik_gecmisi_oku() if str(k.get("id")) != str(kayit["id"])]
         gecmis.append(kayit)
         gecici = MUZIK_GECMIS_DOSYA.with_suffix(".json.tmp")
         gecici.write_text(json.dumps(gecmis[-MUZIK_GECMIS_AZAMI:], ensure_ascii=False,
@@ -331,7 +388,9 @@ def jamendo_muzik_indir(arama: str, hedef_mp3: Path, client_id: str,
             p["fuzzytags"] = etiket               # 19 Ara: VEYA'lı etiket (belge doğrulandı)
         if enstrumantal:
             p["vocalinstrumental"] = "instrumental"
-        r = requests.get(JAMENDO_URL, params=p, timeout=ISTEK_ZAMAN_ASIMI)
+        # 19 Ara (denetim): devre kesiciye bağlı tek deneme — Jamendo asılıysa
+        # 3 kademe × 4 terim × 2 tur × 30 sn (12 dk) beklenmesin, 2. zaman aşımında kapanır
+        r = istek_yap(JAMENDO_URL, params=p, timeout=ISTEK_ZAMAN_ASIMI, _denemeler=1)
         r.raise_for_status()
         govde = r.json() or {}
         uyari = str(((govde.get("headers") or {}).get("warnings")) or "")
@@ -349,9 +408,31 @@ def jamendo_muzik_indir(arama: str, hedef_mp3: Path, client_id: str,
             # 19 Ara: tür süzgeci — uzay videosuna meditasyon/rahatlama parçası girmesin
             if any(k in ad for k in MUZIK_TUR_KARA_LISTE):
                 continue
-            lic = tr.get("licenses") or {}
+            lic = tr.get("licenses")
             # ccnc=true → NonCommercial → monetize edilen kanalda KULLANILAMAZ
-            if str(lic.get("ccnc", "")).lower() == "true":
+            # 19 Ara (denetim): KAPALI BAŞARISIZLIK. Eski süzgeç yalnız ccnc=='true'yu
+            # eliyordu; ölçüm (sahte API, 30'ar seçim): yalnız ND parça → 30/30 ND
+            # seçildi, ShareAlike → 30/30, lisans alanı HİÇ yok → 30/30 kabul. Video
+            # müziği kırpıp sese karıştırıyor = türev; ND buna izin vermez, SA videoyu
+            # aynı lisansa zorlar. Artık üç bayrağın üçü de AÇIKÇA 'false' olmalı
+            # (yalnız CC BY / CC0); alan yoksa ya da okunamıyorsa parça reddedilir.
+            # Uygun parça kalmazsa video müziksiz çıkar (ND'ye düşülmez).
+            # 19 Ara (denetim, düzeltici): bayrak `licenses` alanında yoksa parçanın
+            # license_ccurl'ünden okunur ('…/licenses/by-nc-sa/3.0/' → nc, sa); iki kaynak
+            # çelişirse KISITLAYICI olan geçerlidir. İkisinden de okunamayan bayrak → red.
+            _url_m = re.search(r"creativecommons\.org/licenses/([a-z\-]+)/",
+                               str(tr.get("license_ccurl") or "").lower())
+            _url_p = set(_url_m.group(1).split("-")) if _url_m else None
+            _serbest = True
+            for _b in ("nc", "nd", "sa"):
+                _v = (str(lic.get("cc" + _b, "")).strip().lower()
+                      if isinstance(lic, dict) else "")
+                if _v not in ("true", "false"):
+                    _v = "" if _url_p is None else ("true" if _b in _url_p else "false")
+                if _v != "false" or (_url_p is not None and _b in _url_p):
+                    _serbest = False
+                    break
+            if not _serbest:
                 continue
             if not (tr.get("audio") or tr.get("audiodownload")):
                 continue
@@ -387,8 +468,8 @@ def jamendo_muzik_indir(arama: str, hedef_mp3: Path, client_id: str,
         # ccnd=false (türev serbest) olanlar öncelikli; tekdüzelik olmasın diye ilk
         # MUZIK_HAVUZ'dan rastgele (19 Ara: 5 → 20)
         import random as _random
-        tercih = [a for a in adaylar if str((a.get("licenses") or {}).get("ccnd", "")).lower() != "true"]
-        havuz = (tercih or adaylar)[:MUZIK_HAVUZ]
+        # 19 Ara (denetim): 'ccnd tercih' kaldırıldı — ND/SA artık _uygun'da eleniyor
+        havuz = adaylar[:MUZIK_HAVUZ]
         sec = _random.choice(havuz)
 
         mp3_url = sec.get("audio") or sec.get("audiodownload")
@@ -409,8 +490,7 @@ def jamendo_muzik_indir(arama: str, hedef_mp3: Path, client_id: str,
             "sayfa": sec.get("shareurl", ""),
             "t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         })
-        if _SON_MUZIK["id"]:
-            muzik_gecmisi_ekle(dict(_SON_MUZIK))
+        # 19 Ara (denetim): geçmiş kaydı burada DEĞİL, final video çıktıktan sonra yazılır
         return True
     except (requests.RequestException, KeyError, ValueError, OSError) as e:
         print(f"   ↳ Jamendo müzik indirilemedi: {e}")
@@ -483,6 +563,24 @@ def _klip_parlaklik(klip: Path, sure: float = 2.0, bas: float = 0.0) -> float:
     except Exception:
         return -1.0
 
+
+
+# 19 Ara (denetim): İNEN DOSYA DOĞRULAMASI.
+# NE: indirilen klipten bir kare çözülebiliyor mu diye bakılır (boyut tabanı + kare).
+# NEDEN: Pexels CDN'i HTML hata sayfası ya da moov'suz/yarım dosya döndürdüğünde
+# dosya 'skor 8' ile kabul edilip adım 5'te ffmpeg 'moov atom not found' ile koşuyu
+# öldürüyordu (rc=4, video yok; denetim: d03 S6 ve S6c). Kusur origin/main'de de vardı;
+# klip sayısı 3 → 5-8 olunca olasılık arttı.
+VIDEO_ASGARI_BAYT = 20_000
+
+
+def _video_dosyasi_saglam_mi(yol: Path, bas: float = 0.0) -> bool:
+    try:
+        if not Path(yol).exists() or Path(yol).stat().st_size < VIDEO_ASGARI_BAYT:
+            return False
+        return _klip_parlaklik(Path(yol), 1.0, bas) >= 0
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------------
@@ -634,6 +732,35 @@ _KULLANILAN_PEXELS_IDLER = set()
 _KULLANILAN_NASA_IDLER = set()
 
 
+def _sema_mi(baslik: str) -> bool:
+    """Başlık şema/grafik/harita/infografik mi? NASA_SEMA_SOZCUKLERI + 19 Ara
+    (denetim) gorsel_kaynak.SEMA_SOZ_RE (spectrum, per year, position, chart…)."""
+    b = (baslik or "").lower()
+    if any(w in b for w in NASA_SEMA_SOZCUKLERI):
+        return True
+    try:
+        import gorsel_kaynak as _gk
+        return _gk.sema_mi(baslik)
+    except Exception:
+        return False
+
+
+# 19 Ara (denetim, düzeltici): başlığı şema demeyen grafik. Gerçek uçtan uca koşuda
+# (canlı NASA, vision yok) PIA09715 'Exoplanet Forecast: Hot and Wet' — 'Wavelength
+# (microns)' eksenli spektrum grafiği — iki klipte kullanıldı; başlık süzgeci kaçırdı,
+# zemini koyu olduğu için beyaz zemin süzgeci de. Açıklamanın İLK cümlesi ele veriyor:
+# "This plot of data from NASA Spitzer…". Yalnız ilk cümleye bakılır (gövdede geçen
+# 'spectrum' gibi sözcükler gerçek fotoğrafı yanlışlıkla elemesin).
+_ACIKLAMA_SEMA_RE = re.compile(
+    r"\b(plot|graph|chart|diagram|schematic|infographic|light curve|data points?|"
+    r"spectrum|spectra|histogram|timeline|map of)\b", re.I)
+
+
+def _aciklama_sema_mi(aciklama: str) -> bool:
+    ilk = re.split(r"(?<=[.!?])\s", (aciklama or "").strip(), maxsplit=1)[0][:240]
+    return bool(_ACIKLAMA_SEMA_RE.search(ilk))
+
+
 def _nasa_kirpma_kalitesi(w: int, h: int) -> float:
     """Görsel 9:16'ya ortadan kırpıldığında kalan genişliğin 1080'e oranı.
     Geniş panoramalar (1594×797) burada düşük puan alır: dikey kadrajda
@@ -722,6 +849,14 @@ def nasa_foto_adaylari(keyword: str, azami: int = 1, haric: set | None = None) -
         puan = _nasa_gokbilim_puani(veri["nasa_id"], veri.get("center") or "")
         if puan < NASA_ASGARI_PUAN:
             continue
+        # 19 Ara (denetim): asıl kredi (secondary_creator) + telif işaretli kayıt elenir
+        try:
+            _atif, _atif_zorunlu, _telifli = _gk.nasa_kredi(veri)
+        except Exception:
+            _atif, _atif_zorunlu, _telifli = (
+                f"NASA/{veri.get('center')}" if veri.get("center") else "NASA"), False, False
+        if _telifli:
+            continue
         _kucuk = [l.get("href") for l in (oge.get("links") or [])
                   if "~medium." in (l.get("href") or "")
                   or "~small." in (l.get("href") or "")]
@@ -729,8 +864,9 @@ def nasa_foto_adaylari(keyword: str, azami: int = 1, haric: set | None = None) -
                         "title": veri.get("title") or veri["nasa_id"],
                         "center": veri.get("center") or "", "puan": puan,
                         "onizleme_url": (_kucuk[0] if _kucuk else None),
-                        "sema": any(w in (veri.get("title") or "").lower()
-                                    for w in NASA_SEMA_SOZCUKLERI),
+                        "atif": _atif, "atif_zorunlu": _atif_zorunlu,
+                        "sema": (_sema_mi(veri.get("title") or "")
+                                 or _aciklama_sema_mi(veri.get("description") or "")),
                         "kullanilmis": (veri["nasa_id"] in _KULLANILAN_NASA_IDLER
                                         or f"nasa:{veri['nasa_id']}" in haric)})
     if not adaylar:
@@ -797,7 +933,12 @@ def nasa_foto_indir(keyword: str, foto_hedef: Path) -> dict:
     _KULLANILAN_NASA_IDLER.add(en_iyi["nasa_id"])
     return {"keyword": keyword, "url": en_iyi["url"],
             "boyut": (en_iyi["w"], en_iyi["h"]), "kaynak": "nasa",
-            "title": en_iyi["title"], "nasa_id": en_iyi["nasa_id"]}
+            "title": en_iyi["title"], "nasa_id": en_iyi["nasa_id"],
+            # 19 Ara (denetim): acil durum akışında atıf kayda taşınsın
+            "atif": en_iyi.get("atif") or "NASA",
+            "atif_zorunlu": bool(en_iyi.get("atif_zorunlu")),
+            "lisans": "Public domain (NASA media usage guidelines)",
+            "sayfa": f"https://images.nasa.gov/details/{en_iyi['nasa_id']}"}
 
 
 
@@ -874,12 +1015,19 @@ def wikimedia_foto_adaylari(keyword: str, azami: int = 1, haric: set | None = No
         if not ii:
             continue
         mime = ii.get("mime", "")
-        if mime not in ("image/jpeg", "image/png"):
+        # 19 Ara (denetim): PNG artık ALINMAZ. Commons'ta PNG çoğunlukla çizim/şema/
+        # konum haritası (canlı: 'File:Wolf 359 star position ru lite.png',
+        # 'File:Number 2 Watermark.jpg' türü adaylar vision yokken videoya girebiliyordu).
+        if mime != "image/jpeg":
             continue
         w, h = ii.get("width", 0), ii.get("height", 0)
         baslik = s.get("title", "")
         bl = baslik.lower()
         if any(k in bl for k in WIKIMEDIA_RED_SOZCUKLERI):
+            continue
+        # 19 Ara (denetim): şema/grafik/harita adı taşıyan dosya vision'a bırakılmaz,
+        # burada elenir (eskiden yalnız sıralamada sona atılıyordu)
+        if _sema_mi(baslik):
             continue
         if not _alaka(_anlamli, bl.replace("_", " ")):
             continue
@@ -898,6 +1046,11 @@ def wikimedia_foto_adaylari(keyword: str, azami: int = 1, haric: set | None = No
         _lis = lisans.lower()
         if (not _lis or not any(k in _lis for k in WIKIMEDIA_SERBEST_LISANS)
                 or re.search(r"\b(sa|nc|nd)\b|gfdl|sharealike|share alike", _lis)):
+            continue
+        # 19 Ara (denetim): CC BY atıf şartı YAZAR adı ister; Artist alanı boşsa atıf
+        # 'Wikimedia Commons' diye eksik kalıyordu → böyle CC BY dosyası alınmaz
+        # (kamu malı / CC0 yazarsız da kullanılabilir).
+        if re.search(r"\bcc[ \-]?by\b", _lis) and not sanatci:
             continue
         kimlik = f"wiki:{baslik}"
         adaylar.append({
@@ -928,6 +1081,8 @@ def _foto_dosya_indir(url: str, foto_hedef: Path, azami_bayt: int = 0) -> None:
             yazilan += len(parca)
             if azami_bayt and yazilan > azami_bayt:
                 raise RuntimeError("görsel fazla büyük (akış kesildi).")
+            if _ag_butce_bitti():              # 19 Ara (denetim): yavaş akış bütçeyi aşmasın
+                raise RuntimeError("görsel toplama bütçesi doldu (indirme kesildi).")
             f.write(parca)
 
 
@@ -935,7 +1090,10 @@ def wikimedia_foto_indir(keyword: str, foto_hedef: Path) -> dict:
     """Wikimedia Commons'tan keyword için en alakalı, dikey kadraja yeten fotoğrafı indir."""
     aday = wikimedia_foto_adaylari(keyword, azami=1)[0]
     _foto_dosya_indir(aday["url"], foto_hedef)
-    return {"keyword": keyword, "url": aday["url"], "boyut": (aday["w"], aday["h"]), "kaynak": "wikimedia", "title": aday["title"]}
+    return {"keyword": keyword, "url": aday["url"], "boyut": (aday["w"], aday["h"]), "kaynak": "wikimedia", "title": aday["title"],
+            # 19 Ara (denetim): acil durum akışında CC BY atfı yazarsız kalıyordu
+            "atif": aday.get("atif", "Wikimedia Commons"), "lisans": aday.get("lisans", ""),
+            "sayfa": aday.get("sayfa", "")}
 
 
 # 🔴 19 Ara 2026 — KEN BURNS ONARIMI (foto klipler TAMAMEN donuktu).
@@ -1189,6 +1347,11 @@ def pexels_video_indir(keyword: str, hedef: Path, api_key: str) -> dict:
     with open(hedef, "wb") as f:
         for parca in indirme.iter_content(chunk_size=1 << 15):
             f.write(parca)
+    # 19 Ara (denetim): inen dosya gerçekten video mu? (HTML hata sayfası / moov'suz
+    # dosya adım 5'te koşuyu rc=4 ile öldürüyordu — bkz. _video_dosyasi_saglam_mi)
+    if not _video_dosyasi_saglam_mi(hedef):
+        hedef.unlink(missing_ok=True)
+        raise RuntimeError(f"'{keyword}' için inen Pexels dosyası bozuk (video okunamadı).")
     if en_iyi_video.get("id") is not None:
         _KULLANILAN_PEXELS_IDLER.add(en_iyi_video["id"])
 
@@ -1273,7 +1436,13 @@ def klip_plani(sure_sn: float, ass_yolu: Path | None = None) -> list:
             if i == 0:
                 continue
             blok_bas.append(bas)
-            if re.search(r"[.!?…][\"')\]]*$", satirlar[i - 1][2]):
+            # 19 Ara (denetim): yeni ASS kenar noktalamasını sildiği için '.?!' ile
+            # biten blok hiç bulunmuyordu (cümle sınırı 0). Anlatıcının DURAKLAMASI
+            # (önceki bloğun bitişi ile bu bloğun başı arasındaki boşluk) da sınırdır:
+            # ölçüm — Aria ASS'lerinde cümle/yan cümle arası 0,19-0,29 sn, cümle içi
+            # bloklar 0 sn (bitişik). Eski biçimli ASS'te noktalama kuralı aynen çalışır.
+            if (re.search(r"[.!?…][\"')\]]*$", satirlar[i - 1][2])
+                    or bas - satirlar[i - 1][1] >= CUMLE_DURAK_SN):
                 cumle_bas.append(bas)
     except Exception:
         cumle_bas, blok_bas = [], []
@@ -1333,37 +1502,100 @@ def dilim_metinleri(sureler: list, ass_yolu: Path | None, senaryo: str) -> list:
 _OZNE_DURAK = {"the", "a", "an", "is", "are", "was", "has", "have", "this", "that",
                "it", "its", "why", "how", "what", "when", "where", "and", "but",
                "of", "in", "on", "at", "to", "for", "with", "from", "by", "if",
-               "scientists", "astronomers", "nasa", "one", "every", "there"}
+               "scientists", "astronomers", "nasa", "one", "every", "there",
+               # 19 Ara (denetim): soru/şablon başlık kelimeleri özne sanılıyordu —
+               # 'Did you know Betelgeuse…' → 'Did' (hook yazısı 'DID'), 'How Big Is
+               # Copernicus Crater Really?' → 'Big', 'What Makes TOI-715 b…' → 'Makes TOI-715'
+               "did", "do", "does", "you", "know", "big", "makes", "make", "truth",
+               "about", "really", "so", "can", "could", "would", "will", "meet",
+               "inside", "here", "these", "those", "who", "which", "just", "not",
+               "no", "only", "even", "ever", "never", "light", "strange", "secret",
+               "real", "reason", "happens", "happen", "we", "our", "your", "i",
+               "imagine", "look", "watch", "see", "new", "first", "some", "most",
+               "all", "any", "on", "as", "be", "than", "then", "now", "day", "year"}
 
 
 def _ozne_tahmin(*metinler: str) -> str:
     """Gemini yokken özne adı: metnin başındaki özel ad öbeği.
-    'TOI-849b survivor core is…' → 'TOI-849b' · 'Bootes Void spans…' → 'Bootes Void'."""
+    'TOI-849b survivor core is…' → 'TOI-849b' · 'Bootes Void spans…' → 'Bootes Void'.
+    ⚠️ 19 Ara (denetim): bu bir TAHMİNDİR ve yalnız haberler.json'da ozne_ad YOKSA
+    kullanılır (bkz. _haber_oku / cekim_sorgulari_uret). 'Ad — etiket: değer' biçimli
+    başlıkta ad kısmı aynen alınır; ondalıklı katalog adı ('PSO J318.5-22') ve gezegen
+    harfi ('51 Pegasi b') bölünmez."""
     for metin in metinler:
-        kelimeler = re.findall(r"[A-Za-z0-9*'\-]+", metin or "")
+        m = re.match(r"^\s*(.{2,60}?)\s+[—–]\s+\S", metin or "")
+        if m and not re.search(r"[!?]|\.\s", m.group(1)):
+            return re.sub(r"\s+", " ", m.group(1)).strip()
+        kelimeler = re.findall(r"[A-Za-z0-9*'\-]+(?:\.\d[\w\-]*)?", metin or "")
         obek = []
-        for i, k in enumerate(kelimeler[:8]):
+        for i, k in enumerate(kelimeler[:10]):
             ozel = k[0].isupper() or any(c.isdigit() for c in k)
             if k.lower() in _OZNE_DURAK:
                 if obek:
                     break
                 continue
+            if ozel and not obek and k.isdigit():
+                continue                    # öbek çıplak sayıyla başlamaz ('8 minutes')
             if ozel:
                 obek.append(k.rstrip("'s") if k.endswith("'s") else k)
                 if len(obek) >= 3:
                     break
             elif obek:
+                # ötegezegen harfi: '51 Pegasi b', 'TOI-715 b'
+                if (len(k) == 1 and k in "bcdefgh"
+                        and any(c.isdigit() for c in " ".join(obek))):
+                    obek.append(k)
                 break
         if obek:
             return " ".join(obek)
     return ""
 
 
-def cekim_sorgulari_uret(senaryo: str, metinler: list, konu_basligi: str = "") -> dict:
-    """TEK Gemini çağrısı → {"ozne", "kategori", "sorgular"[N]}. Gemini düşerse
-    niş yedek sorgular + başlıktan tahmin edilen özne (koşu ölmez)."""
+# 19 Ara (denetim): KONU paketinin haberler.json[0]'a yazdığı hazır alanlar.
+# NE: ozne_ad ('Herschel Crater'), konu_kategori (15 aile), wiki_baslik okunur.
+# NEDEN: montaj özneyi başlıktan TAHMİN ediyordu; 18 gerçek konunun 9'unda ozne_ad'dan
+# farklı çıktı ('Herschel Crater'→'Herschel' → NASA'dan Herschel UZAY TELESKOBU
+# görüntüleri geldi, hook yazısı 'HERSCHEL'; 'Ice Giants'→''; 'TOI-1452 b'→'TOI-1452').
+# 'baslik' artık açı cümlesi ya da 'Ad — etiket: değer' olabiliyor; nesne adı için
+# kaynak ozne_ad'dır. Kategori sözlüğü arşiv aramasında yalnız YEDEK sorgudur.
+_KONU_KATEGORI_SORGU = {
+    "gezegen": "planet", "uydu": "moon", "yildiz": "star", "otegezegen": "exoplanet",
+    "galaksi": "galaxy", "bulutsu": "nebula", "kalinti": "supernova remnant",
+    "kume": "star cluster", "kara_delik": "black hole", "gorev": "spacecraft",
+    "buyuk_yapi": "galaxy cluster", "kucuk_cisim": "asteroid",
+    # olusum / kavram / olay: tek bir görsel karşılığı yok → kategori sorgusu yapılmaz
+}
+
+
+def _haber_oku() -> dict:
+    """haberler.json[0] → {"baslik","ozne","kategori","wiki"} (yalnız OKUR; yoksa boş)."""
+    bos = {"baslik": "", "ozne": "", "kategori": "", "wiki": ""}
+    try:
+        veri = json.loads((PANEL_KOK / "haberler.json").read_text(encoding="utf-8"))
+        h = (veri.get("haberler") or [{}])[0]
+        if not isinstance(h, dict):
+            return bos
+        ozne = re.sub(r"\s+", " ", str(h.get("ozne_ad") or "")).strip()
+        kat = str(h.get("konu_kategori") or "").strip().lower()
+        sorgu = _KONU_KATEGORI_SORGU.get(kat, "")
+        if kat == "kucuk_cisim" and "comet" in ozne.lower():
+            sorgu = "comet"
+        return {"baslik": str(h.get("baslik") or "").strip(), "ozne": ozne[:60],
+                "kategori": sorgu, "wiki": str(h.get("wiki_baslik") or "").strip()}
+    except Exception:
+        return bos
+
+
+def cekim_sorgulari_uret(senaryo: str, metinler: list, konu_basligi: str = "",
+                         ozne_ad: str = "", konu_kategori: str = "") -> dict:
+    """TEK Gemini çağrısı → {"ozne", "kategori", "sorgular"[N], "ozne_kaynak"}.
+    Gemini düşerse niş yedek sorgular (koşu ölmez).
+    19 Ara (denetim): özne önceliği ozne_ad (haberler.json) → Gemini 'subject' →
+    başlıktan tahmin; kategori önceliği Gemini 'category' → konu_kategori sözlüğü.
+    Gemini çağrı sayısı DEĞİŞMEDİ (1)."""
     n = len(metinler)
     import random as _r
+    ozne_ad = re.sub(r"\s+", " ", ozne_ad or "").strip()
 
     def _tamamla(sorgular: list, kategori: str) -> list:
         temiz, goren = [], set()
@@ -1382,10 +1614,19 @@ def cekim_sorgulari_uret(senaryo: str, metinler: list, konu_basligi: str = "") -
                 temiz.append(q)
         return temiz[:n]
 
+    def _ozne(gemini_ozne: str = "") -> tuple:
+        if ozne_ad:
+            return ozne_ad, "haber"
+        if gemini_ozne:
+            return gemini_ozne, "gemini"
+        return _ozne_tahmin(konu_basligi, senaryo), "tahmin"
+
     try:
         cekimler = "\n".join(f'{i}. "{m or "(pause)"}"' for i, m in enumerate(metinler, 1))
         yanit = bridge.gemini_metin_uret(
-            prompt=(f"Topic title: {konu_basligi or '-'}\n\nScript:\n{senaryo}\n\n"
+            prompt=(f"Topic title: {konu_basligi or '-'}\n"
+                    + (f"Primary subject: {ozne_ad}\n" if ozne_ad else "")
+                    + f"\nScript:\n{senaryo}\n\n"
                     f"SHOTS ({n}):\n{cekimler}\n\n"
                     f'Return the JSON object with exactly {n} entries in "shots".'),
             sistem_promptu=CEKIM_SISTEM_PROMPTU,
@@ -1404,14 +1645,17 @@ def cekim_sorgulari_uret(senaryo: str, metinler: list, konu_basligi: str = "") -
         if len(sorgular) != n:
             print(f"[montajci] Gemini {len(sorgular)} çekim döndürdü, {n} bekleniyordu "
                   f"→ kırpıldı/tamamlandı", flush=True)
-        return {"ozne": ozne or _ozne_tahmin(konu_basligi, senaryo),
-                "kategori": kategori, "sorgular": _tamamla(sorgular, kategori),
+        _o, _kaynak = _ozne(ozne)
+        return {"ozne": _o, "ozne_kaynak": _kaynak,
+                "kategori": kategori or konu_kategori,
+                "sorgular": _tamamla(sorgular, kategori or konu_kategori),
                 "gemini": True}
     except Exception as _h:
         print(f"[montajci] çekim sorgusu Gemini düştü ({str(_h)[:90]}) → niş yedek sorgular",
               flush=True)
-        return {"ozne": _ozne_tahmin(konu_basligi, senaryo), "kategori": "",
-                "sorgular": _tamamla([], ""), "gemini": False}
+        _o, _kaynak = _ozne("")
+        return {"ozne": _o, "ozne_kaynak": _kaynak, "kategori": konu_kategori,
+                "sorgular": _tamamla([], konu_kategori), "gemini": False}
 
 
 # --- Pexels adayları (indirmeden) -------------------------------------------
@@ -1426,12 +1670,13 @@ PEXELS_ADAY_DIGER = 2
 
 def pexels_adaylari(keyword: str, api_key: str, per_page: int = PEXELS_SAYFA) -> list:
     """Pexels'te keyword için dikey video adayları (dosya indirilmez)."""
+    # 19 Ara (denetim): 4 deneme × 30 sn → 2 deneme × 15 sn (bkz. istek_yap notu)
     yanit = istek_yap(
         PEXELS_ARAMA_URL,
         params={"query": keyword, "orientation": "portrait", "size": "medium",
                 "per_page": per_page},
         headers={"Authorization": api_key},
-        timeout=ISTEK_ZAMAN_ASIMI,
+        timeout=15, _denemeler=2,
     )
     yanit.raise_for_status()
     videolar = (yanit.json() or {}).get("videos") or []
@@ -1505,14 +1750,19 @@ def _onizleme_hazirla(ornek: dict, hedef_jpg: Path) -> Path | None:
         ham = hedef_jpg.with_suffix(".ham")
         # istek_yap: 429/5xx'te bekleyip yeniden dener (canlı denemede Wikimedia
         # küçük resmi bir kez geçici hatayla düşüp aday puansız kalmıştı)
-        y = istek_yap(url, timeout=25, stream=True, _denemeler=3,
+        # 19 Ara (denetim): Pexels CDN asılıyken 13 önizleme × (3 × 25 sn + bekleme)
+        # ≈ 18 dk gidiyordu → Pexels'te 2 deneme × 12 sn (devre kesici 2. zaman
+        # aşımında sunucuyu kapatır; kalan önizlemeler anında atlanır)
+        _pex = aday.get("kaynak") == "pexels"
+        y = istek_yap(url, timeout=(12 if _pex else 20), stream=True,
+                      _denemeler=(2 if _pex else 3),
                       headers={"User-Agent": "MR-Studio-Montajci/1.0"})
         y.raise_for_status()
         yazilan = 0
         with open(ham, "wb") as f:
             for parca in y.iter_content(chunk_size=1 << 15):
                 yazilan += len(parca)
-                if yazilan > 25 * 1024 * 1024:
+                if yazilan > 25 * 1024 * 1024 or _ag_butce_bitti():  # 19 Ara (denetim)
                     return None
                 f.write(parca)
         tamam = _kucuk_resim_yap(ham, hedef_jpg, dikey_kirp=(aday["tur"] == "foto"))
@@ -1536,6 +1786,60 @@ HAVUZ_SURE_BUTCESI_SN = 240   # havuz toplama bu süreyi aşarsa kalan kaynaklar
 # aday yoksa kullanılır (ESA/ESO adayları başlık süzgeciyle yalnız B-roll).
 QC_SOZDE_PUAN = {"nasa_video": 5, "esa_webb": 7, "esa_hubble": 7, "eso": 7,
                  "nasa": 6, "wikimedia": 6}
+# 🔴 19 Ara (denetim): DENETİMSİZ KİPTE ARŞİV PUANI ARAMANIN NASIL EŞLEŞTİĞİNE BAĞLI.
+# NE: yukarıdaki puanları yalnız TAM özne adıyla bulunan VE başlığında öznenin tüm
+# ayırt edici parçaları (sayı/harf dahil) geçen aday alır ('tam'). Kategoriyle ya da
+# başlığı özneyi taşımadan gelen aday QC_SOZDE_ZAYIF alır: Pexels ilk adayının (6)
+# altında, hook eşiğinde (4) — yalnız yedek. Şema başlıklı foto 3 (kullanılmaz).
+# NEDEN (denetim, canlı arşiv + zincir): vision yokken 'Wolf 359' için 'Wolf-Rayet
+# 124' (ESA, sözde 7) hook dahil ilk 4 klibi doldurdu; 'Phoenix Cluster' → Mars
+# aracı 'Phoenix Workspace', 'Saturn V' → 'Pan Over Saturn'; ötegezegen videosuna
+# spektrum grafiği ve beyaz zeminli çubuk grafik girdi. Vision kotası koşuların
+# %46-66'sında bittiği için bu kip NORMAL çalışma koşulu.
+QC_SOZDE_ZAYIF = 4
+QC_SOZDE_SEMA = 3
+# vision'dan bağımsız 'beyaz zemin' süzgeci (grafik/tablo/belge taraması): foto
+# önizlemesinin (9:16 kırpılmış) ortalama parlaklığı (_klip_parlaklik, 0-255) YA DA
+# neredeyse-beyaz (R,G,B ≥ 225) piksel payı.
+# ÖLÇÜM (19 Ara denetim düzeltmesi, duzelt_CB_montaj/log2/p_parlak.log): denetimdeki
+# 'Counts vs Discovery Year' çubuk grafiği ort 244, beyaz pay %94; 20 gerçek NASA
+# fotoğrafının (Europa buzu, Enceladus, Venüs, Ay yüzeyi, Mars, SDO Güneş, Mavi Bilye)
+# en parlağı ort 139, en yüksek beyaz pay %10 (Venüs). Eşikler ikisinin arasında.
+FOTO_BEYAZ_ZEMIN_ESIK = 170.0
+FOTO_BEYAZ_PAY_ESIK = 0.40
+
+
+def _beyaz_zemin_mi(jpg: Path, parlaklik: float | None = None) -> bool:
+    """Foto (önizleme ya da indirilmiş dosya) beyaz zeminli grafik/belge gibi mi?
+    Ölçülemezse False (fail-soft: eski davranış — foto elenmez)."""
+    try:
+        if parlaklik is not None and parlaklik > FOTO_BEYAZ_ZEMIN_ESIK:
+            return True
+        from PIL import Image
+        with Image.open(jpg) as im:
+            im = im.convert("RGB")
+            im.thumbnail((270, 480))
+            w, h = im.size
+            hw = int(h * 9 / 16)
+            if hw < w:                                  # dikey kadrajda görünecek orta bant
+                im = im.crop(((w - hw) // 2, 0, (w - hw) // 2 + hw, h))
+            pikseller = list(im.getdata())
+        if not pikseller:
+            return False
+        beyaz = sum(1 for r, g, b in pikseller if min(r, g, b) >= 225)
+        return beyaz / len(pikseller) >= FOTO_BEYAZ_PAY_ESIK
+    except Exception:
+        return False
+# 🔴 19 Ara (denetim): AĞ SÜRE BÜTÇELERİ (gorsel_kaynak.ag_butce_baslat).
+GORSEL_TOPLAM_BUTCE_SN = 480      # görsel toplamanın TAMAMI (arama+önizleme+indirme)
+PEXELS_ARAMA_BUTCE_SN = 120       # Pexels arama aşaması; dolunca kalan yuvalar havuza kalır
+ACIL_DURUM_BUTCE_SN = 150         # yeni zincir çökerse eski akışa tanınan ağ süresi
+# 🔴 19 Ara (denetim): BİR KAYNAK VİDEODA EN ÇOK KAÇ KEZ (kip ayırmadan).
+# ÖLÇÜM: tek onaylı klip 6/6 yuvayı dolduruyordu; gerçek kaynaklı koşuda ESA klibi
+# 7 klibin 4'ünde, bu sırada kullanılmamış NASA fotoğrafı duruyordu. Tavan dolunca
+# önce kullanılmamış onaylı adaylar, sonra 4-5 puanlı (genel uzay) adaylar denenir;
+# tavan yalnız BAŞKA HİÇBİR 4+ puanlı aday kalmadıysa aşılır ('zorunlu' kipi).
+KAYNAK_AZAMI_KULLANIM = 3
 # 🔴 19 Ara — AŞIRI KARANLIK KLİP (hook dışı klipler dahil).
 # ÖLÇÜM: 243 klibin 174'ü 75/255 tabanının altında — uzay içeriği doğal olarak
 # karanlık, 41/255 karesi 8/10 hook puanı alabiliyor (19 Kas notu), o yüzden taban
@@ -1551,9 +1855,13 @@ KARANLIK_RED = 19.5
 KARANLIK_TABAN = 30.0
 
 
-def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set) -> list:
+def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set,
+                 wiki_baslik: str = "") -> list:
     """Özne düzeyinde gerçek görüntü havuzu: NASA video → ESA/ESO video → NASA foto
-    → Wikimedia foto. Her kaynak önce sade özne adıyla, boşsa kategoriyle sorulur."""
+    → Wikimedia foto. Her kaynak önce özne adıyla, boşsa kategoriyle sorulur.
+    19 Ara (denetim): özne adı KISALTILMAZ (gorsel_kaynak.ozne_sorgulari); her adaya
+    'eslesme' yazılır: 'tam' (özne adıyla bulundu + başlıkta öznenin tüm parçaları
+    var) | 'ad' (özne adıyla bulundu, başlık tutmuyor) | 'kategori'."""
     import time as _t
     havuz: list = []
     if not ozne and not kategori:
@@ -1564,10 +1872,11 @@ def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set) -> list:
         print(f"   ↳ gorsel_kaynak yüklenemedi ({str(h)[:60]}) — havuz boş", flush=True)
         return havuz
     sorgular = []
-    for q in ([ozne] + _gk.sorgu_sadelestir(ozne)[:2] if ozne else []) + \
-            ([kategori] if kategori else []):
+    ozne_sorgu = _gk.ozne_sorgulari(ozne, wiki_baslik)[:3] if ozne else []
+    for q in ozne_sorgu + ([kategori] if kategori else []):
         if q and q.lower() not in [x.lower() for x in sorgular]:
             sorgular.append(q)
+    _ozne_kume = {q.lower() for q in ozne_sorgu}
     t0 = _t.time()
 
     def _sure_var():
@@ -1585,7 +1894,14 @@ def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set) -> list:
                 print(f"   ↳ {ad} '{q}' yok ({str(h)[:70]})", flush=True)
                 bulunan = []
             if bulunan:
-                print(f"   ↳ {ad} '{q}' → {len(bulunan)} aday", flush=True)
+                for a in bulunan:
+                    if q.lower() not in _ozne_kume:
+                        a["eslesme"] = "kategori"
+                    else:
+                        a["eslesme"] = ("tam" if _gk.ozne_tam_eslesir(
+                            ozne, a.get("baslik") or a.get("title") or "") else "ad")
+                print(f"   ↳ {ad} '{q}' → {len(bulunan)} aday "
+                      f"({', '.join(a['eslesme'] for a in bulunan)})", flush=True)
                 break
         return bulunan
 
@@ -1599,7 +1915,8 @@ def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set) -> list:
             "kimlik": f"nasa:{x['nasa_id']}", "tur": "foto", "kaynak": "nasa",
             "url": x["url"], "onizleme_url": x.get("onizleme_url") or x["url"],
             "boyut": (x["w"], x["h"]), "baslik": x["title"],
-            "atif": f"NASA/{x['center']}" if x.get("center") else "NASA",
+            "atif": x.get("atif") or (f"NASA/{x['center']}" if x.get("center") else "NASA"),
+            "atif_zorunlu": bool(x.get("atif_zorunlu")),
             "lisans": "Public domain (NASA media usage guidelines)",
             "sayfa": f"https://images.nasa.gov/details/{x['nasa_id']}",
             "sema": x.get("sema", False),
@@ -1623,7 +1940,11 @@ def _havuz_topla(ozne: str, kategori: str, dilim: float, yakin: set) -> list:
 # aynı klibin AYNI bölümü yeniden kullanılmak zorundaysa sırayla uygulanan
 # (yakınlaştırma, yatay ayna) çiftleri — art arda aynı görüntü gibi durmasın.
 # Ayna güvenli: onaylı kliplerde yazı/logo olmaz (vision QC onları reddediyor).
-_TEKRAR_KADRAJ = ((1.12, False), (1.0, True), (1.18, True), (1.25, False))
+# 19 Ara (denetim): AYNA KALDIRILDI. Yukarıdaki varsayım vision yokken (koşuların
+# yarısı) geçersiz ve gök cisimlerini ters gösteriyor: denetim karelerinde klip
+# üzerindeki yazı ters, ESA 'Fomalhaut' görüntüsü aynalı çıktı. Artık yalnız farklı
+# yakınlık (1,12 / 1,25 / 1,18 / 1,06); ikinci öge (ayna) her zaman False.
+_TEKRAR_KADRAJ = ((1.12, False), (1.25, False), (1.18, False), (1.06, False))
 
 
 def _yeni_ofset(aday: dict, kullanilan: list, dilim: float) -> float | None:
@@ -1650,7 +1971,27 @@ def _yeni_ofset(aday: dict, kullanilan: list, dilim: float) -> float | None:
 
 
 def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
-                     sureler: list, api_key: str, damga: str) -> list:
+                     sureler: list, api_key: str, damga: str,
+                     wiki_baslik: str = "") -> list:
+    """19 Ara (denetim): ağ süre bütçesini kurup _gorselleri_topla_ic'i çağırır.
+    Bütçe (GORSEL_TOPLAM_BUTCE_SN) dolunca ağ çağrıları anında hata döner; o ana
+    kadar inmiş dosyalarla seçim tamamlanır ya da RuntimeError ile acil akışa düşülür."""
+    try:
+        import gorsel_kaynak as _gk
+        _gk.ag_butce_baslat(GORSEL_TOPLAM_BUTCE_SN)
+    except Exception:
+        _gk = None
+    try:
+        return _gorselleri_topla_ic(sorgular, ozne, kategori, konu, sureler, api_key,
+                                    damga, wiki_baslik)
+    finally:
+        if _gk is not None:
+            _gk.ag_butce_baslat(None)
+
+
+def _gorselleri_topla_ic(sorgular: list, ozne: str, kategori: str, konu: str,
+                         sureler: list, api_key: str, damga: str,
+                         wiki_baslik: str = "") -> list:
     """N klip için görsel seç + indir. Dönüş: klip kayıtları listesi (sıra = anlatı).
 
     Kayıt: {ham: Path, foto_jpg: Path|None, hareket, bas, yakinlas, foto: bool,
@@ -1677,15 +2018,31 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
     ornekler: list = []
 
     # --- A) Pexels: yuva başına adaylar ------------------------------------
+    # 19 Ara (denetim): Pexels araması süre bütçeli + devre kesicili. Sunucu
+    # kapandıysa ya da PEXELS_ARAMA_BUTCE_SN dolduysa kalan yuvalar için arama
+    # YAPILMAZ (havuz / onaylı klibin tekrarı / acil akış devralır).
+    import time as _t
     goren = set()
+    _pex_t0 = _t.time()
+    _pex_acik = True
     for i, sorgu in enumerate(sorgular):
         adaylar, kullanilan_sorgu = [], sorgu
-        for q in [sorgu] + _gk.sorgu_sadelestir(sorgu)[:2]:
+        if _pex_acik:
+            _neden = ("sunucu yanıt vermiyor" if _gk.ag_kapali_mi(PEXELS_ARAMA_URL)
+                      else f"arama bütçesi {PEXELS_ARAMA_BUTCE_SN} sn doldu"
+                      if _t.time() - _pex_t0 > PEXELS_ARAMA_BUTCE_SN else "")
+            if _neden:
+                _pex_acik = False
+                _alt(f"⚡ Pexels araması bu koşuda kapatıldı ({_neden}) → kalan "
+                     f"{len(sorgular) - i} yuva havuzdan/tekrardan dolacak")
+        for q in ([sorgu] + _gk.sorgu_sadelestir(sorgu)[:2]) if _pex_acik else []:
             try:
                 adaylar = [a for a in pexels_adaylari(q, api_key) if a["kimlik"] not in goren]
             except Exception as h:
                 print(f"   ↳ Pexels '{q}' aranamadı ({str(h)[:70]})", flush=True)
                 adaylar = []
+                if _gk.ag_kapali_mi(PEXELS_ARAMA_URL) or _gk.ag_izin(PEXELS_ARAMA_URL):
+                    break
             if adaylar:
                 kullanilan_sorgu = q
                 break
@@ -1704,7 +2061,7 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
     # --- B) özne havuzu: NASA/ESA video + NASA/Wikimedia foto ----------------
     hedef_metin = " — ".join(x for x in (ozne, kategori) if x) or konu[:80]
     try:
-        for a in _havuz_topla(ozne, kategori, azami_sure, yakin):
+        for a in _havuz_topla(ozne, kategori, azami_sure, yakin, wiki_baslik):
             if a["tur"] == "video":
                 for o in a.get("ofsetler") or [0.0]:
                     ornekler.append({"aday": a, "ofset": o, "yuva": None, "hedef": hedef_metin,
@@ -1724,7 +2081,6 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
     # Tek kare (dilimin 1. saniyesi) bunları kaçırıyordu. Artık arşiv dilimi ÖNCE
     # indirilir (zaten kullanılacak dosya — ikinci kez inmez) ve vision'a dilimin
     # %20 ve %80'inden İKİ kare yan yana tek görsel olarak gider (ek çağrı/görsel yok).
-    import time as _t
     _t0 = _t.time()
     for k, o in enumerate(ornekler):
         a = o["aday"]
@@ -1745,6 +2101,22 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
             o["onizleme"] = _serit_onizleme(ham, azami_sure, onizleme_klasor / f"o_{k:02d}.jpg")
         else:
             o["onizleme"] = _onizleme_hazirla(o, onizleme_klasor / f"o_{k:02d}.jpg")
+    # 19 Ara (denetim): önizleme parlaklığı — (a) fotoğrafta 'beyaz zemin' süzgeci
+    # (grafik/tablo; vision'dan bağımsız), (b) hook seçiminde 'aydınlık' ölçüsü.
+    for o in ornekler:
+        o["onizleme_parlaklik"] = -1.0
+        if not o.get("onizleme"):
+            continue
+        try:
+            o["onizleme_parlaklik"] = _klip_parlaklik(Path(o["onizleme"]), 1.0)
+        except Exception:
+            pass
+        if (o["aday"]["tur"] == "foto"
+                and _beyaz_zemin_mi(Path(o["onizleme"]), o["onizleme_parlaklik"])):
+            o["bozuk"] = True
+            o["onizleme"] = None
+            _alt(f"foto elendi (beyaz zemin {o['onizleme_parlaklik']:.0f}/255 — grafik/"
+                 f"belge görünümü): {str(o['aday'].get('baslik', ''))[:40]}")
     puanlanacak = [o for o in ornekler if o["onizleme"]]
     skorlar = []
     if puanlanacak:
@@ -1758,18 +2130,37 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
         o["skor"] = sk
     denetimli = any(o["skor"] is not None for o in ornekler)
     if not denetimli:
-        _alt("⚠️ vision denetimi YAPILAMADI (kota/anahtar) → denetimsiz kip: arşiv "
-             "kaynakları öncelikli, Pexels yalnız ilk aday")
+        _alt("⚠️ vision denetimi YAPILAMADI (kota/anahtar) → denetimsiz kip: yalnız "
+             "başlığı özneyle TAM eşleşen arşiv adayı öncelikli, diğer arşiv adayları "
+             "yedek; Pexels yalnız ilk aday")
         for o in ornekler:
-            k = o["aday"]["kaynak"]
-            o["skor"] = (QC_SOZDE_PUAN.get(k, 6) if k != "pexels"
-                         else (6 if o["yuva_sira"] == 0 else 3))
+            _a = o["aday"]
+            k = _a["kaynak"]
+            if k == "pexels":
+                o["skor"] = 6 if o["yuva_sira"] == 0 else 3
+            elif _a.get("sema") or _sema_mi(str(_a.get("baslik") or "")):
+                # 19 Ara (denetim): kaynak süzgecinden geçse de başlığı şema/grafik/konum
+                # haritası diyen arşiv adayı denetimsiz kipte kullanılmaz (sözde 3 < eşik)
+                o["skor"] = QC_SOZDE_SEMA
+            elif _a.get("eslesme") == "tam":
+                o["skor"] = QC_SOZDE_PUAN.get(k, 6)
+            elif k == "nasa_video":
+                # 19 Ara (denetim, düzeltici): NASA videoları anlatımlı yapım — gerçek
+                # koşuda 'TESS Rounds Up its First Planets' klibi başka gezegenin veri
+                # panelini ('Planet: Pi Mensae c · Size 2.04 Earth radii') ekrana getirdi.
+                # Özneyle TAM eşleşmeyen NASA videosu denetimsiz kipte kullanılmaz (3);
+                # ESA/ESO B-roll'u (yazısız) yedek olarak kalır.
+                o["skor"] = QC_SOZDE_SEMA
+            else:
+                o["skor"] = min(QC_SOZDE_ZAYIF, QC_SOZDE_PUAN.get(k, 6))
             o["denetimsiz"] = True
     for o in ornekler:
         a = o["aday"]
         _alt(f"aday [{a['kaynak']:10}] {'#'+str(o['yuva']+1) if o['yuva'] is not None else 'havuz'} "
              f"skor {o['skor'] if o['skor'] is not None else '—'}"
-             f"{'*' if o.get('denetimsiz') else ''} · {str(a.get('baslik',''))[:38]}"
+             f"{'*' if o.get('denetimsiz') else ''}"
+             f"{' [' + a['eslesme'] + ']' if a.get('eslesme') else ''}"
+             f"{' ELENDİ' if o.get('bozuk') else ''} · {str(a.get('baslik',''))[:38]}"
              + (f" @{o['ofset']:.0f}sn" if o.get("ofset") else ""))
 
     # --- E) seçim + indirme --------------------------------------------------
@@ -1799,25 +2190,30 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
         onceki_kim = onceki["aday"]["kimlik"] if onceki else None
         onceki_foto = bool(onceki and onceki.get("foto"))
         serbest = [o for o in ornekler if not o["kullanildi"] and not o.get("bozuk")]
+        # 20 Ara (son doğrulama): yakın zamanda (HAFIZA_GUN) kullanılmış klip, ONAYLI
+        # kullanılmamış aday varken seçilmez — önceden yalnız eşitlik bozucuydu ve
+        # 1 saat arayla iki videoda 8 klipten 2'si aynı çıktı (8 puanlı eski > 7 puanlı yeni).
+        # Onaylı yeni aday yoksa eski klip yine kullanılabilir (fail-soft).
         kendi = sorted([o for o in serbest if o["yuva"] == i and _onayli(o, i)],
-                       key=lambda o: (-o["skor"], o["yuva_sira"]))
+                       key=lambda o: (_kim(o) in yakin, -o["skor"], o["yuva_sira"]))
         hv = [o for o in serbest if o["yuva"] is None and _video(o) and _onayli(o, i)
               and len(kullanim.get(_kim(o), [])) < HAVUZ_VIDEO_AZAMI_DILIM
               and all(abs((o["ofset"] or 0) - k) >= sureler[i] for k in kullanim.get(_kim(o), []))]
-        hv.sort(key=lambda o: (len(kullanim.get(_kim(o), [])), _kim(o) == onceki_kim,
-                               -o["skor"], _kim(o) in yakin))
+        hv.sort(key=lambda o: (len(kullanim.get(_kim(o), [])), _kim(o) in yakin,
+                               _kim(o) == onceki_kim, -o["skor"]))   # 20 Ara: yakin öne alındı
         bir = []
         # gerçek görüntü önceliği: havuz videosu ≥1 puan üstünse öne geçer
-        if kendi and hv and hv[0]["skor"] >= kendi[0]["skor"] + 1 and _kim(hv[0]) != onceki_kim:
+        if (kendi and hv and hv[0]["skor"] >= kendi[0]["skor"] + 1 and _kim(hv[0]) != onceki_kim
+                and (_kim(hv[0]) not in yakin or _kim(kendi[0]) in yakin)):
             bir.append(hv[0])
         bir += kendi + [o for o in hv if o not in bir]
         fotolar = sorted([o for o in serbest if o["yuva"] is None and not _video(o)
                           and _onayli(o, i)],
-                         key=lambda o: (o["aday"]["kaynak"] != "nasa",
+                         key=lambda o: (_kim(o) in yakin, o["aday"]["kaynak"] != "nasa",
                                         o["aday"].get("sema", False), -o["skor"]))
         fazla = sorted([o for o in serbest if o["yuva"] not in (None, i) and _onayli(o, i)
                         and (rezerve.get(o["yuva"]) is not o or o["yuva"] < i)],
-                       key=lambda o: -o["skor"])
+                       key=lambda o: (_kim(o) in yakin, -o["skor"]))
         # tekrar: videoda zaten kullanılmış ONAYLI kaynağın farklı bölümü
         tekrar = []
         for o in ornekler:
@@ -1825,6 +2221,8 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                 continue
             if any(_kim(o) == _kim(t) for t in tekrar):
                 continue
+            if len(kullanim.get(_kim(o), [])) >= KAYNAK_AZAMI_KULLANIM:
+                continue                      # 19 Ara (denetim): kaynak tavanı
             tekrar.append(o)
         tekrar.sort(key=lambda o: (_kim(o) == onceki_kim, len(kullanim.get(_kim(o), [])),
                                    not _video(o), -o["skor"]))
@@ -1838,9 +2236,20 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
         if i == 0:
             # HOOK: hareketli + onaylı şart. Kendi adayı yoksa başka yuvanın onaylı
             # videosu başa alınır (18 Eki "hook kurtarma" takasının seçim anındaki hali).
-            kurtarma = sorted([o for o in serbest if _video(o) and _onayli(o, 0)
-                               and o not in bir], key=lambda o: -o["skor"])
-            sira += [(o, "yeni") for o in kurtarma]
+            # 19 Ara (denetim / yönetici kararı): hook = TÜM onaylı VİDEO adayları
+            # içinde EN YÜKSEK puanlı; eşitlikte daha AYDINLIK (önizleme parlaklığı,
+            # 25'lik basamak), sonra yuvanın kendi adayı. Ek Gemini çağrısı YOK —
+            # puan zaten toplu vision'dan geliyor. Eski sıra yuvanın kendi adayını
+            # (puanı düşük olsa da) öne koyuyordu; hook QC reddi bunu cezalandırıyor.
+            # Denetimsiz kipte puanlar sözde olduğu için yuvanın kendi adayı korunur.
+            def _hook_anahtar(o):
+                pp = o.get("onizleme_parlaklik", -1.0)
+                basamak = min(int(pp // 25), 4) if pp >= 0 else 1
+                return (-o["skor"], bool(o.get("denetimsiz")) and o["yuva"] != 0,
+                        -basamak, o["yuva"] != 0, o["yuva_sira"])
+            hook_aday = sorted([o for o in serbest if _video(o) and _onayli(o, 0)],
+                               key=_hook_anahtar)
+            sira = [(o, "yeni") for o in hook_aday]
             sira += [(o, "yeni") for o in fotolar]
         elif onceki_foto:
             # art arda iki fotoğraf olmasın: önce hareketli seçenekler (gerekirse
@@ -1871,6 +2280,12 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                    for o in ornekler):
             red = sorted([o for o in serbest], key=lambda o: (not _video(o), -(o["skor"] or 0)))
             sira += [(o, "red") for o in red]
+            sira += [(o, "zorunlu") for o in _az_kullanilan(
+                [o for o in ornekler if o["kullanildi"] and not o.get("bozuk")])]
+        # 19 Ara (denetim): KAYNAK_AZAMI_KULLANIM tavanı yalnız burada aşılır —
+        # yukarıdaki bütün seçenekler (yeni onaylı, 4-5 puanlı, tavan altı tekrar)
+        # tükendiyse. Reddedilmiş (yanlış özne) klip koymaktan iyidir.
+        sira += [(o, "zorunlu") for o in _az_kullanilan(genel_tekrar)]
         return sira
 
     def _uret(o: dict, i: int, kip: str) -> dict | None:
@@ -1883,15 +2298,25 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                  "ayna": False,
                  "foto_jpg": None, "hareket": None, "kip": kip, "ornek": o,
                  "denetimsiz": bool(o.get("denetimsiz"))}
+        # 19 Ara (denetim): kaynak tavanı — 'zorunlu' ve 'red' dışında hiçbir kip aşamaz
+        if kip not in ("zorunlu", "red") and len(kullanim.get(kim, [])) >= KAYNAK_AZAMI_KULLANIM:
+            return None
+        zorla = kip in ("tekrar_son", "zorunlu")
         try:
             if a["tur"] == "foto":
                 kullanilan = kullanim.get(kim, [])
-                if len(kullanilan) >= FOTO_AZAMI_KULLANIM and kip not in ("red", "tekrar_son"):
+                if len(kullanilan) >= FOTO_AZAMI_KULLANIM and kip not in ("red", "zorunlu"):
                     return None
                 jpg = dosya_onbellek.get(kim)
                 if jpg is None:
                     jpg = GECICI_KLASOR / f"foto_{damga}_{len(dosya_onbellek)}.jpg"
                     _foto_dosya_indir(a["url"], jpg, NASA_AZAMI_BAYT)
+                    # 19 Ara (denetim): inen foto çözülebiliyor mu + beyaz zemin mi
+                    _fp = _klip_parlaklik(jpg, 1.0)
+                    if _fp < 0 or _beyaz_zemin_mi(jpg, _fp):
+                        jpg.unlink(missing_ok=True)
+                        raise RuntimeError("inen foto bozuk" if _fp < 0 else
+                                           f"foto beyaz zeminli ({_fp:.0f}/255)")
                     dosya_onbellek[kim] = jpg
                 # hareket: bu fotoğrafta ve bir önceki foto klibinde kullanılmamış olan
                 onceki_h = next((k["hareket"] for k in reversed(kayitlar) if k["foto"]), None)
@@ -1918,11 +2343,23 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                 ham = dosya_onbellek.get(kim)
                 if ham is None:
                     ham = GECICI_KLASOR / f"pex_{damga}_{a['pexels_id']}.mp4"
-                    indirme = istek_yap(a["url"], stream=True, timeout=INDIRME_ZAMAN_ASIMI)
+                    # 19 Ara (denetim): 4 deneme × 90 sn bütçesizdi → 2 deneme,
+                    # bağlanma 10 sn / okuma sessizliği 30 sn; devre kesiciye bağlı
+                    indirme = istek_yap(a["url"], stream=True, timeout=(10, 30),
+                                        _denemeler=2)
                     indirme.raise_for_status()
                     with open(ham, "wb") as f:
                         for parca in indirme.iter_content(chunk_size=1 << 15):
+                            if _ag_butce_bitti():      # 19 Ara (denetim): yavaş akış
+                                raise RuntimeError("görsel toplama bütçesi doldu (indirme kesildi)")
                             f.write(parca)
+                    # 19 Ara (denetim): inen dosya gerçekten video mu? (HTML hata
+                    # sayfası / moov'suz dosya 'skor 8' ile kabul edilip adım 5'te
+                    # koşuyu öldürüyordu) → bozuksa silinir, sıradaki aday denenir
+                    if not _video_dosyasi_saglam_mi(ham):
+                        _boyut = ham.stat().st_size if ham.exists() else 0
+                        ham.unlink(missing_ok=True)
+                        raise RuntimeError(f"inen dosya bozuk ({_boyut // 1024} KB, kare okunamadı)")
                     dosya_onbellek[kim] = ham
                     _KULLANILAN_PEXELS_IDLER.add(a["pexels_id"])
                 kayit.update({"ham": ham, "bas": bas})
@@ -1934,12 +2371,13 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                 if kip == "tekrar" and len(kullanilan) >= HAVUZ_VIDEO_AZAMI_DILIM:
                     return None
                 ham = o.get("ham_hazir")            # vision'ın gördüğü dilim (indirilmiş)
-                if kip.startswith("tekrar") or any(abs(ofset - k) < dilim for k in kullanilan):
+                if kip in ("tekrar", "tekrar_son", "zorunlu") or any(
+                        abs(ofset - k) < dilim for k in kullanilan):
                     # NASA videoları anlatımlı yapım: vision'ın GÖRMEDİĞİ bölümü
                     # kullanılmaz (yazı/sunucu çıkabilir). ESA/ESO B-roll'da serbest.
                     yeni = (None if a["kaynak"] == "nasa_video"
                             else _yeni_ofset(a, kullanilan, azami_sure))
-                    if yeni is None and kip != "tekrar_son":
+                    if yeni is None and not zorla:
                         return None
                     if yeni is None:               # aynı bölüm, farklı kadraj
                         kayit["yakinlas"], kayit["ayna"] = _TEKRAR_KADRAJ[
@@ -1953,13 +2391,15 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
                         return None
                 kayit.update({"ham": ham, "bas": 0.0, "uzak_ofset": ofset})
                 kayit["parlaklik"] = _klip_parlaklik(ham, min(dilim, 3.0))
+                if kayit["parlaklik"] < 0:           # 19 Ara (denetim): kare okunamadı
+                    raise RuntimeError("uzak dilim bozuk (kare okunamadı)")
                 kullanim.setdefault(kim, []).append(ofset)
         except Exception as h:
             print(f"   ↳ #{i+1} {a['kaynak']} indirilemedi ({str(h)[:80]})", flush=True)
             return None
         # aşırı karanlık: fiilen siyah kare → bu dilim kullanılmaz
         p = kayit.get("parlaklik", -1)
-        if 0 <= p < KARANLIK_RED and kip not in ("red", "tekrar_son"):
+        if 0 <= p < KARANLIK_RED and kip not in ("red", "tekrar_son", "zorunlu"):
             print(f"   ↳ #{i+1} {a['kaynak']} dilimi fiilen siyah ({p:.0f}/255) → başka aday",
                   flush=True)
             kullanim[kim].pop()
@@ -1975,7 +2415,12 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
         secilen = None
         denenen = 0
         for o, kip in _sirala(i, onceki):
-            if denenen >= 10:
+            # 19 Ara (denetim): tavanı dolmuş kaynak denenmeden geçilir (deneme
+            # sayılmaz, 'bozuk' işaretlenmez) — yalnız 'zorunlu'/'red' kipi aşabilir
+            if (kip not in ("zorunlu", "red")
+                    and len(kullanim.get(_kim(o), [])) >= KAYNAK_AZAMI_KULLANIM):
+                continue
+            if denenen >= 12:
                 break
             denenen += 1
             kayit = _uret(o, i, kip)
@@ -1994,7 +2439,7 @@ def gorselleri_topla(sorgular: list, ozne: str, kategori: str, konu: str,
             ek = " · ⚠️ QC-red (onaylı klip YOK)"
         elif secilen["yakinlas"] > 1.001 or secilen["ayna"]:
             ek = " · aynı bölüm, farklı kadraj (tekrar)"
-        elif secilen["kip"] in ("tekrar", "tekrar_son"):
+        elif secilen["kip"] in ("tekrar", "tekrar_son", "zorunlu"):
             ek = (" · farklı hareket (tekrar)" if secilen["foto"] else " · farklı bölüm (tekrar)")
         else:
             ek = ""
@@ -2116,14 +2561,45 @@ def _hook_metni_hazirla(ham: str) -> list:
     return [" ".join(kelimeler[:en_iyi]), " ".join(kelimeler[en_iyi:])]
 
 
+def _libass_olcegi(font_yolu: Path) -> float:
+    """libass'ın ASS `Fontsize`ını piksele çevirme oranı: unitsPerEm / (usWinAscent +
+    usWinDescent). libass Fontsize'ı em değil SATIR YÜKSEKLİĞİ sayar (FT_SIZE_REQUEST_
+    TYPE_REAL_DIM + OS/2 win yüksekliği); Pillow `truetype(punto)` ise em boyutudur.
+    Bağımlılıksız: TTF tablo dizini struct ile okunur. Okunamazsa Anton için ölçülen
+    0,577 (2048 / (2876 + 674)) döner."""
+    import struct
+    try:
+        veri = Path(font_yolu).read_bytes()
+        tablo_say = struct.unpack(">H", veri[4:6])[0]
+        tablolar = {}
+        for k in range(tablo_say):
+            kayit = veri[12 + 16 * k: 28 + 16 * k]
+            tablolar[kayit[:4]] = struct.unpack(">I", kayit[8:12])[0]
+        upm = struct.unpack(">H", veri[tablolar[b"head"] + 18: tablolar[b"head"] + 20])[0]
+        os2 = tablolar[b"OS/2"]
+        win_ust, win_alt = struct.unpack(">HH", veri[os2 + 74: os2 + 78])
+        oran = upm / float(win_ust + win_alt)
+        return oran if 0.3 <= oran <= 1.2 else 0.577
+    except Exception:
+        return 0.577
+
+
+# 19 Ara (denetim): hook genişliği libass ölçeğinde. NEDEN: Pillow em boyutuyla ölçülen
+# genişlik libass'ın çizdiğinden ~1,7 kat büyüktü (Anton: upm 2048, winAscent+winDescent
+# 3550 → 0,577); 'MAGNETOHYDRODYNAMICS' 796 px'lik alana 456 px (harf yüksekliği ~40 px)
+# çiziliyordu. ÖLÇÜM (düzeltme sonrası, siyah zemine yakıp bbox): duzelt_CB_montaj/log2/d02*.log
+_LIBASS_OLCEK = _libass_olcegi(FONT_KLASORU / "Anton-Regular.ttf")
+
+
 def _metin_genisligi(metin: str, punto: int) -> float:
-    """Anton ile metnin piksel genişliği (Pillow varsa ölçer, yoksa oranla tahmin)."""
+    """Anton ile metnin libass'ta çizileceği piksel genişliği (Pillow varsa ölçer,
+    yoksa oranla tahmin) — 19 Ara (denetim): libass ölçeğine çevrilir (bkz. yukarı)."""
     try:
         from PIL import ImageFont
         font = ImageFont.truetype(str(FONT_KLASORU / "Anton-Regular.ttf"), punto)
-        return float(font.getlength(metin))
+        return float(font.getlength(metin)) * _LIBASS_OLCEK
     except Exception:
-        return len(metin) * punto * _ANTON_EN_ORANI
+        return len(metin) * punto * _ANTON_EN_ORANI * _LIBASS_OLCEK
 
 
 def _hook_ass_satiri(hook_ham: str, sure_sn: float, ilk_altyazi: str = "") -> tuple:
@@ -2289,7 +2765,11 @@ MUZIK_KAZANC_YEDEK_DB = -16.0   # ölçüm yapılamazsa müziğe uygulanacak kaz
 # oran 3 müziği konuşmada 14 dB kısıp anlatıcının 27 dB altına gömüyordu (duyulmaz);
 # eşik 0,05 / oran 2 → konuşmada ~7 dB kısar: müzik konuşurken anlatıcının ~20 dB,
 # cümle aralarında ~12,5 dB altında.
-MUZIK_DUCK = "threshold=0.05:ratio=2:attack=15:release=400:makeup=1"
+# 19 Ara (denetim): zarf yavaşlatıldı — attack 15 → 100 ms, release 400 → 1000 ms.
+# ÖLÇÜM (d06_ses.py, 4 sentetik müzik, 27,6 sn): eski ayarda müzik seviyesi 50 ms
+# içinde 3 dB'den fazla 24-26 kez sıçrıyordu (azami 6,6-7,1 dB) = pompalama riski.
+# Yeni ayarın ölçümü: duzelt_CB_montaj/log/d06_sonra.log. Dinlenerek SINANAMADI.
+MUZIK_DUCK = "threshold=0.05:ratio=2:attack=100:release=1000:makeup=1"
 
 
 def _lufs_olc(dosya: Path, sure: float = 0.0) -> float | None:
@@ -2360,11 +2840,13 @@ def _ses_mux_eski(video: Path, mp3: Path, hedef: Path, muzik: Path | None = None
         )
 
 
-def ses_mux(video: Path, mp3: Path, hedef: Path, muzik: Path | None = None) -> None:
+def ses_mux(video: Path, mp3: Path, hedef: Path, muzik: Path | None = None) -> bool:
     """
     Video + TTS sesi (+ varsa arka plan müziği) → final MP4.
     19 Ara: anlatıcı kısılmaz; müzik konuşma altında duck'lanır; çıkış ~-14 LUFS,
     gerçek tepe ≤ -1,5 dBTP. Hata olursa eski karışıma (_ses_mux_eski) düşer.
+    19 Ara (denetim): çıkışa yalnız DOĞRUSAL kazanç uygulanır (aşağıdaki not);
+    dönüş = müzik videoya gerçekten karıştı mı (müzik geçmişi buna göre yazılır).
     """
     try:
         girdiler = ["-i", str(video), "-i", str(mp3)]
@@ -2388,14 +2870,28 @@ def ses_mux(video: Path, mp3: Path, hedef: Path, muzik: Path | None = None) -> N
         else:
             kazanc = None
             zincir = "[1:a]aresample=48000[mix]"
-        olcum = _loudnorm_olc(girdiler, zincir, "mix")
-        if olcum:
-            son = (f"loudnorm=I={SES_HEDEF_LUFS}:TP={SES_TEPE_DB}:LRA={SES_LRA}:"
-                   f"measured_I={olcum['input_i']}:measured_TP={olcum['input_tp']}:"
-                   f"measured_LRA={olcum['input_lra']}:measured_thresh={olcum['input_thresh']}:"
-                   f"offset={olcum.get('target_offset', '0.0')}:linear=true")
-        else:
-            son = f"loudnorm=I={SES_HEDEF_LUFS}:TP={SES_TEPE_DB}:LRA={SES_LRA}"
+        # 🔴 19 Ara (denetim / yönetici kararı): ANLATICIYA YALNIZ DOĞRUSAL KAZANÇ.
+        # NE: loudnorm artık yalnız ÖLÇER (1. geçiş); uygulama tek bir sabit kazançtır:
+        #     kazanç = min(hedef − ölçülen I, tepe tavanı − ölçülen gerçek tepe).
+        # NEDEN: 2. geçişteki `loudnorm … linear=true` fiilen DİNAMİK kipte çalışıyordu
+        #     (özet: 'Normalization Type: Dynamic'). −14 LUFS için +6,35 dB gerekiyor,
+        #     bu tepeyi +3,6 dBTP'ye çıkarır; ffmpeg doğrusal kipten kendiliğinden
+        #     çıkıp anlatıcının tepelerini ~4,5 dB sınırlıyor ve hece bazında kazancı
+        #     +1,4 … +7,6 dB oynatıyordu (denetim ölçümü, gerçek Aria mp3). Bu bir
+        #     sınırlayıcı + sıkıştırıcıdır; karar: tını değiştiren işlem UYGULANMAZ.
+        # SONUÇ (ölçüm: duzelt_CB_montaj/log/d06_sonra.log): çıkış −14/−15 değil,
+        #     tepe tavanının izin verdiği yerde kalır (Aria örneğinde ≈ −19 LUFS;
+        #     eski yayınlar −26,2 idi). 100 ms pencerelerde kazanç sapması 0 dB.
+        # Ölçüm yapılamazsa kazanç 0 dB (dinamik loudnorm'a DÜŞÜLMEZ).
+        ses_kazanc = 0.0
+        if olcum := _loudnorm_olc(girdiler, zincir, "mix"):
+            try:
+                ses_kazanc = min(SES_HEDEF_LUFS - float(olcum["input_i"]),
+                                 SES_TEPE_DB - float(olcum["input_tp"]))
+                ses_kazanc = max(-12.0, min(20.0, ses_kazanc))
+            except (KeyError, TypeError, ValueError):
+                ses_kazanc = 0.0
+        son = f"volume={ses_kazanc:.2f}dB"
         _ffmpeg_calistir(
             [
                 *girdiler,
@@ -2409,13 +2905,18 @@ def ses_mux(video: Path, mp3: Path, hedef: Path, muzik: Path | None = None) -> N
             ]
         )
         cikis = _lufs_olc(hedef)
-        print(f"   ↳ ses: giriş {olcum['input_i'] if olcum else '?'} LUFS → çıkış "
-              f"{cikis if cikis is not None else '?'} LUFS (hedef {SES_HEDEF_LUFS})"
+        print(f"   ↳ ses: giriş {olcum['input_i'] if olcum else '?'} LUFS / tepe "
+              f"{olcum['input_tp'] if olcum else '?'} dBTP → doğrusal kazanç "
+              f"{ses_kazanc:+.2f} dB (sınırlayıcı/sıkıştırma YOK) → çıkış "
+              f"{cikis if cikis is not None else '?'} LUFS (hedef {SES_HEDEF_LUFS}, "
+              f"tepe tavanı {SES_TEPE_DB} dBTP)"
               + (f" · müzik kazancı {kazanc:+.1f} dB" if kazanc is not None else ""),
               flush=True)
+        return muzik_var
     except Exception as h:
         print(f"   ↳ yeni ses karışımı başarısız ({str(h)[:100]}) → eski karışım", flush=True)
         _ses_mux_eski(video, mp3, hedef, muzik)
+        return bool(muzik and Path(muzik).exists())
 
 
 # ---------------------------------------------------------------------------
@@ -2448,12 +2949,18 @@ def _acil_durum_klipleri(sorgular: list, sure_sn: float, api_key: str, damga: st
             "ham": ham, "foto": _foto, "qc_red": _qcred, "bas": 0.0, "yakinlas": 1.0, "ayna": False,
             "parlat": 0.0, "foto_jpg": None, "hareket": None, "hazir_video": True,
             "etiket": _kaynak, "skor": None, "kip": "acil",
+            # 19 Ara (denetim): atıf/lisans indirme fonksiyonundan taşınır (eskiden
+            # Wikimedia CC BY fotoğrafı yazarsız, lisanssız 'Wikimedia Commons' yazılıyordu)
             "aday": {"kimlik": "", "kaynak": bilgi.get("kaynak", "pexels"),
                      "baslik": bilgi.get("title", kw), "boyut": bilgi.get("boyut", (0, 0)),
-                     "atif": ("NASA" if _kaynak.startswith("NASA:") else
+                     "atif": bilgi.get("atif") or (
+                              "NASA" if _kaynak.startswith("NASA:") else
                               "Wikimedia Commons" if _kaynak.startswith("Wikimedia:")
                               else f"{_kaynak} / Pexels"),
-                     "lisans": "", "sayfa": bilgi.get("url", ""), "tur": "foto" if _foto else "video"},
+                     "atif_zorunlu": bool(bilgi.get("atif_zorunlu")),
+                     "lisans": bilgi.get("lisans", ""),
+                     "sayfa": bilgi.get("sayfa") or bilgi.get("url", ""),
+                     "tur": "foto" if _foto else "video"},
         })
     return kayitlar, [klip_basina] * len(secim), secim
 
@@ -2476,7 +2983,14 @@ def main() -> int:
         # vision QC klibi yalniz arama kelimesiyle kiyasliyor, AI gorsel ureteci de
         # konuyu bilmiyordu. Senaryonun ilk cumlesi konu olarak gecirilir.
         _konu = (re.split(r"(?<=[.!?])\s+", senaryo.strip())[0] or senaryo)[:180]
-        _baslik = _konu_basligi_oku()
+        # 19 Ara (denetim): başlık + KONU paketinin hazır özne alanları (bkz. _haber_oku)
+        _haber = _haber_oku()
+        _baslik = _haber["baslik"]
+        try:
+            import gorsel_kaynak as _gk0
+            _gk0.ag_sifirla()                 # devre kesici defteri koşu başında temiz
+        except Exception:
+            pass
 
         # 19 Ara — TEMPO: sabit 3 klip yerine süreye göre plan (bkz. KLIP_HEDEF_SN).
         try:
@@ -2494,10 +3008,12 @@ def main() -> int:
 
         _adim(3, f"Senaryo Gemini'ye → özne + {len(sureler)} çekim sorgusu (tek çağrı)...")
         metinler = dilim_metinleri(sureler, ass, senaryo)
-        cekim = cekim_sorgulari_uret(senaryo, metinler, _baslik)
+        cekim = cekim_sorgulari_uret(senaryo, metinler, _baslik,
+                                     ozne_ad=_haber["ozne"], konu_kategori=_haber["kategori"])
         keywords = cekim["sorgular"]
         ozne, kategori = cekim["ozne"], cekim["kategori"]
-        _alt(f"özne: '{ozne or '?'}' · kategori: '{kategori or '?'}'")
+        _ozne_kaynak = cekim.get("ozne_kaynak", "tahmin")
+        _alt(f"özne: '{ozne or '?'}' (kaynak: {_ozne_kaynak}) · kategori: '{kategori or '?'}'")
         for i, (k, m) in enumerate(zip(keywords, metinler), 1):
             _alt(f"#{i} [{sureler[i-1]:.1f} sn] {k}   ⟵ “{m[:46]}”")
 
@@ -2506,13 +3022,23 @@ def main() -> int:
         _konu_qc = " — ".join(x for x in (_baslik, _konu) if x)[:260]
         try:
             kayitlar = gorselleri_topla(keywords, ozne, kategori, _konu_qc, sureler,
-                                        api_key, damga)
+                                        api_key, damga, wiki_baslik=_haber["wiki"])
         except Exception as _h:
             # FAIL-SOFT: yeni zincir ne sebeple çökerse çöksün eski akış çalışsın.
             _alt(f"⚠️ yeni görsel zinciri başarısız ({type(_h).__name__}: {str(_h)[:90]}) "
                  f"→ ACİL DURUM: eski {KLIP_SAYISI} kliplik akış")
-            kayitlar, sureler, keywords = _acil_durum_klipleri(
-                keywords, sure_sn, api_key, damga, _konu)
+            # 19 Ara (denetim): acil akış da süre bütçeli; kapanan sunucular kapalı kalır
+            try:
+                import gorsel_kaynak as _gk0
+                _gk0.ag_butce_baslat(ACIL_DURUM_BUTCE_SN)
+            except Exception:
+                _gk0 = None
+            try:
+                kayitlar, sureler, keywords = _acil_durum_klipleri(
+                    keywords, sure_sn, api_key, damga, _konu)
+            finally:
+                if _gk0 is not None:
+                    _gk0.ag_butce_baslat(None)
         ham_klipler: list[Path] = [k["ham"] for k in kayitlar]
         kaynak_foto_mu: list[bool] = [bool(k["foto"]) for k in kayitlar]
         # 29 Kas: NASA da fotograf → Ken Burns; hareketsiz oldugu icin hook
@@ -2607,10 +3133,9 @@ def main() -> int:
 
         _adim(5, f"Her klip 1080×1920'a kırpılıp normalize ediliyor...")
         normal_klipler: list[Path] = []
-        for sira, (k, klip_sure) in enumerate(zip(kayitlar, sureler), 1):
-            normal = GECICI_KLASOR / f"normal_{damga}_{sira}.mp4"
-            # son klibe küçük pay: -shortest sesi son kelimede kesmesin
-            _sure = klip_sure + (0.12 if sira == len(kayitlar) else 0.0)
+
+        def _normalize_et(k: dict, normal: Path, _sure: float, sira: int,
+                          ek_yakinlas: float = 1.0) -> None:
             kaynak = k["ham"]
             if k.get("foto_jpg") is not None and not k.get("hazir_video"):
                 # 19 Ara: fotoğraf burada, klibin KESİN süresiyle hareketlendirilir
@@ -2619,8 +3144,41 @@ def main() -> int:
                                hareket=k.get("hareket") or "yakinlas")
             klip_kirp_normalize(kaynak, normal, _sure, bas_sn=k.get("bas") or 0.0,
                                 parlat=k.get("parlat") or 0.0,
-                                yakinlas=k.get("yakinlas") or 1.0,
+                                yakinlas=(k.get("yakinlas") or 1.0) * ek_yakinlas,
                                 ayna=bool(k.get("ayna")))
+            if not normal.exists() or normal.stat().st_size < 2000:
+                raise RuntimeError("normalize çıktısı boş")
+
+        for sira, (k, klip_sure) in enumerate(zip(kayitlar, sureler), 1):
+            normal = GECICI_KLASOR / f"normal_{damga}_{sira}.mp4"
+            # son klibe küçük pay: -shortest sesi son kelimede kesmesin
+            _sure = klip_sure + (0.12 if sira == len(kayitlar) else 0.0)
+            try:
+                _normalize_et(k, normal, _sure, sira)
+            except Exception as _nh:
+                # 19 Ara (denetim): TEK BOZUK DOSYA KOŞUYU ÖLDÜRMESİN. Eskiden buradaki
+                # ffmpeg hatası doğrudan rc=4 idi (acil durum yedeği bu adımı kapsamıyordu).
+                # Yedek: videonun BAŞKA bir klibinin kaynağı, %12 yakın kadrajla (komşu
+                # olmayan önce). Hiçbiri işlenemezse hata yükseltilir (eski davranış).
+                _alt(f"⚠️ #{sira} normalize edilemedi ({str(_nh)[:70]}) → başka klibin kaynağı")
+                _bagis = sorted((j for j in range(len(kayitlar)) if j != sira - 1),
+                                key=lambda j: (abs(j - (sira - 1)) <= 1, abs(j - (sira - 1))))
+                _oldu = False
+                for j in _bagis:
+                    try:
+                        normal.unlink(missing_ok=True)
+                        _normalize_et(kayitlar[j], normal, _sure, sira, ek_yakinlas=1.12)
+                    except Exception:
+                        continue
+                    kayitlar[sira - 1] = dict(
+                        kayitlar[j], etiket=str(kayitlar[j].get("etiket", ""))
+                        + f" · #{sira} bozuk dosya yerine (tekrar)")
+                    parlakliklar[sira - 1] = parlakliklar[j]
+                    _alt(f"   #{sira} ← #{j+1} klibinin kaynağı (yakın kadraj)")
+                    _oldu = True
+                    break
+                if not _oldu:
+                    raise RuntimeError(f"#{sira} ve yedekleri normalize edilemedi: {str(_nh)[:120]}")
             normal_klipler.append(normal)
             _alt(f"#{sira} → {normal.name} ({normal.stat().st_size/1024:.0f} KB, {_sure:.2f} sn)")
         # 19 Ara: video SİYAH KAREDE bitmesin — son klibin son saniyesi ölçülür.
@@ -2652,12 +3210,20 @@ def main() -> int:
         _adim(7, "ASS altyazı (sarı keyword highlight) videoya gömülüyor...")
         altyazili = GECICI_KLASOR / f"altyazili_{damga}.mp4"
         # hook yazısı: SENARYO paketi hook_<damga>.txt bıraktıysa o, yoksa özne adı
+        # 19 Ara (denetim): öncelik hook_<damga>.txt → ozne_ad (haberler.json) →
+        # Gemini öznesi. Başlıktan TAHMİN edilen özne yalnız 2+ kelimeyse ya da rakam
+        # içeriyorsa yazılır: tek kelimelik tahmin ('DID', 'BIG', 'LIGHT' ölçüldü)
+        # 150 puntoyla ekrana basılmasın — yanlış yazı, yazı olmamasından kötüdür.
+        _hook_ozne = ozne
+        if _ozne_kaynak == "tahmin" and not (
+                len(ozne.split()) >= 2 or any(c.isdigit() for c in ozne)):
+            _hook_ozne = ""
         _hook_dosya = SES_KLASORU / f"hook_{damga}.txt"
         try:
             _hook_yazi = (_hook_dosya.read_text(encoding="utf-8").strip()
-                          if _hook_dosya.exists() else "") or ozne
+                          if _hook_dosya.exists() else "") or _hook_ozne
         except Exception:
-            _hook_yazi = ozne
+            _hook_yazi = _hook_ozne
         _hook_var = altyazi_yak(birlesik, ass, altyazili, hook_metni=_hook_yazi,
                                 hook_sure=min(HOOK_YAZI_SURE_SN, max(1.2, sureler[0])))
         _alt(f"altyazılı → {altyazili.name} ({altyazili.stat().st_size/1024:.0f} KB)"
@@ -2686,7 +3252,6 @@ def main() -> int:
                 _SON_MUZIK.update({"id": f"suno:{Path(suno_yolu).name}",
                                    "ad": Path(suno_yolu).name, "kaynak": "suno",
                                    "t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
-                muzik_gecmisi_ekle(dict(_SON_MUZIK))
                 _alt(f"Müzik (Suno): {Path(suno_yolu).name} → {muzik_yolu.name}")
         except Exception as h:
             _alt(f"Suno kütüphane atlandı: {h}")
@@ -2722,16 +3287,32 @@ def main() -> int:
 
         _adim(9, "TTS + müzik mux'lanıyor → final MP4...")
         final = CIKTI_KLASOR / f"shorts_{damga}.mp4"
-        ses_mux(altyazili, mp3, final, muzik_yolu if muzik_var else None)
+        _muzik_karisti = ses_mux(altyazili, mp3, final, muzik_yolu if muzik_var else None)
+        muzik_var = bool(muzik_var and _muzik_karisti)
         boyut_mb = final.stat().st_size / (1024 * 1024)
         _alt(f"FİNAL: {final.name} ({boyut_mb:.2f} MB)")
+        # 19 Ara (denetim / yönetici kararı): müzik geçmişi YALNIZ müzikli final video
+        # çıktıysa yazılır; aynı parça yeniden kullanıldıysa kaydının `t`si güncellenir
+        # (muzik_gecmisi_ekle). Müziksiz videoda deftere dokunulmaz.
+        if muzik_var and _SON_MUZIK.get("id"):
+            _SON_MUZIK["t"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            _SON_MUZIK["video"] = damga
+            muzik_gecmisi_ekle(dict(_SON_MUZIK))
+            _alt(f"müzik geçmişi: {_SON_MUZIK.get('ad', '?')[:40]} (video {damga})")
+        elif not muzik_var:
+            _SON_MUZIK.clear()
 
         # 19 Ara: atıf dosyası (CC BY 4.0 kaynaklar için ZORUNLU) + klip hafızası.
         # İkisi de video hazır olduktan SONRA yazılır; hata videoyu etkilemez.
         try:
             import gorsel_kaynak as _gk
+            # 19 Ara (denetim): görsel denetim durumu atıf dosyasına (YAYIN paketi isteği)
+            _gd = ("acil" if any(k.get("kip") == "acil" for k in kayitlar) else
+                   "denetimsiz" if all(k.get("denetimsiz") for k in kayitlar) else
+                   "denetimli")
             _atif = _gk.atif_yaz(damga, [k["aday"] for k in kayitlar], CIKTI_KLASOR,
-                                 muzik=(dict(_SON_MUZIK) if muzik_var and _SON_MUZIK else None))
+                                 muzik=(dict(_SON_MUZIK) if muzik_var and _SON_MUZIK else None),
+                                 gorsel_denetim=_gd)
             if _atif:
                 _alt(f"atıf dosyası: {_atif.name}")
             _kimlikler = [k["aday"].get("kimlik") for k in kayitlar if k["aday"].get("kimlik")]

@@ -337,6 +337,22 @@ def video_render(mp3, gorseller_klasor, hedef_mp4, muzik=None):
     log(f"  ✓ Video render bitti: {hedef_mp4.name} (son 18sn SUBSCRIBE CTA dahil)")
 
 
+# 19 Ara (denetim): UZUN VİDEODA PEXELS KAPAĞI YAZIMI KAPALI.
+# Shorts tarafında kapak yazan her yol 19 Ara'da kapatıldı (thumbnail_ab.
+# PEXELS_KAPAK_YAZIMI_ACIK = False: denetimsiz Pexels fotoğrafı canlı videoya kapak
+# oluyordu). Depoda thumbnails().set çağıran AÇIK tek yol burasıydı (grep: long_form_
+# uretici.py, kapak_onar.py [elle araç], thumbnail_ab.py [kilitli]). Aynı bayrağa bağlandı:
+# bayrak kapalıyken kapak ÜRETİLMEZ (Pexels'e istek gitmez) ve thumbnails().set ÇAĞRILMAZ;
+# uzun video YouTube'un videodan seçtiği kendi karesiyle kalır. Videonun üretimi,
+# yüklemesi ve cron DEĞİŞMEDİ. thumbnail_ab içe aktarılamazsa güvenli taraf: KAPALI.
+def kapak_yazimi_acik() -> bool:
+    try:
+        import thumbnail_ab
+        return bool(getattr(thumbnail_ab, "PEXELS_KAPAK_YAZIMI_ACIK", False))
+    except Exception:
+        return False
+
+
 def thumbnail_uret(baslik, hedef_png):
     """Bold all-caps dramatic thumbnail (Erkan Kolcu tarzı)."""
     from PIL import Image, ImageDraw, ImageFont
@@ -491,6 +507,10 @@ def youtube_yukle(video_mp4, thumbnail_png, senaryo, kuru=False):
     log(f"  ✓ Yayında: https://youtu.be/{video_id}")
 
     # Thumbnail set
+    # 19 Ara (denetim): bayrak kapalıyken / kapak dosyası yokken ÇAĞRILMAZ (bkz. kapak_yazimi_acik)
+    if not kapak_yazimi_acik() or thumbnail_png is None or not Path(thumbnail_png).exists():
+        log("  Kapak yazımı KAPALI (19 Ara) — video YouTube'un kendi karesiyle kalır")
+        return video_id
     try:
         yt.thumbnails().set(
             videoId=video_id,
@@ -558,7 +578,11 @@ def main():
 
     log("5) Thumbnail...")
     thumbnail_png = is_kok / "thumbnail.png"
-    thumbnail_uret(senaryo.get("title", konu), thumbnail_png)
+    # 19 Ara (denetim): kapak yazımı kapalıyken Pexels'ten kapak ÜRETİLMEZ (boşa istek)
+    if kapak_yazimi_acik():
+        thumbnail_uret(senaryo.get("title", konu), thumbnail_png)
+    else:
+        log("  Kapak üretimi atlandı (Pexels kapağı yazımı KAPALI — 19 Ara)")
 
     log("6) YouTube yükle...")
     video_id = youtube_yukle(video_mp4, thumbnail_png, senaryo, kuru=args.kuru)

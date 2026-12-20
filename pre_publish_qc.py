@@ -19,6 +19,35 @@ from pathlib import Path
 PANEL_KOK = Path(__file__).parent
 
 
+def skor_ayikla(cevap: str) -> tuple[int | None, str]:
+    r"""Model yanıtından (puan 0-10, gerekçe). Okunamazsa (None, 'parse fail: …').
+
+    # 19 Ara (denetim): eski ayrıştırma `re.search(r"(\d+)…")` yanıttaki İLK rakamı
+    # alıyordu. Ölçüm (gerçek hook_qc, stub yanıt): 'The 1st frame shows a vivid red star.
+    # 8|Striking' → 1 · '1st second frame: 9|excellent' → 1 · 'Rating 0-10: 7|good' → 0 ·
+    # '12|x' → 12 · '4.5|ok' → 4. İstem '1st second' ve '0-10' dediği için modelin bunları
+    # yinelemesi olası; yanlış okunan düşük puan artık videoyu ÇÖPE atıyor (yukleyici ret).
+    # Yeni kural: puan, biçim işareti olan '|' çizgisinin hemen solundaki tam sayıdır
+    # ('8|…', '**8**|…', '8/10|…'); çizgi yoksa yalnız yanıt doğrudan tam sayıyla başlıyorsa
+    # ('7', '7 - clear', '7/10 clear') kabul edilir. 0-10 dışı ya da ondalık → ölçülemedi
+    # (None) → çağıran HİÇBİR ŞEYİ override etmez (video reddedilmez)."""
+    import re
+    c = (cevap or "").strip()
+    if not c:
+        return None, "parse fail: boş yanıt"
+    m = re.search(r"(?<![\d.,/])(\d{1,2})\s*[*`'\"]*\s*(?:/\s*10\b)?\s*[*`'\"]*\s*\|\s*(.*)", c)
+    if not m:
+        # çizgisiz yanıt: tam sayı + (satır sonu | ':' '-' '–' '—' ayırıcı | '/10'); nokta/virgül
+        # ya da düz sözcük izliyorsa ('2. The…', '1 of the…') puan SAYILMAZ
+        m = re.match(r"[\s*`'\"]*(\d{1,2})[*`'\"]*(?:\s*/\s*10\b\s*[:;–—\-]?|\s*(?:[:;–—]|-(?!\s*\d))|\s*$)\s*(.*)", c)
+    if not m:
+        return None, f"parse fail: {c[:80]}"
+    skor = int(m.group(1))
+    if not (0 <= skor <= 10):
+        return None, f"parse fail (0-10 dışı): {c[:80]}"
+    return skor, (m.group(2).strip().splitlines() or ["—"])[0].strip() or "—"
+
+
 def hook_qc(mp4_yolu: Path, baslik: str = "", konu_keyword: str = "") -> tuple[int, str]:
     """Returns (skor 0-10, sebep). Skor <5 yayında flag açar."""
     try:
@@ -65,7 +94,9 @@ def hook_qc(mp4_yolu: Path, baslik: str = "", konu_keyword: str = "") -> tuple[i
             f"  6-7 = good (clear subject + visual interest)\n"
             f"  8-10 = excellent (instant grab)\n\n"
             f"Output a single integer 0-10 then a 1-line reason.\n"
-            f"Format: '7|Clear octopus shot but dim lighting'"
+            f"Format: '7|Clear octopus shot but dim lighting'\n"
+            # 19 Ara (denetim): yanıtın başına açıklama/başlık eklenmesin (ayrıştırma '|' arar)
+            f"Reply with ONLY that one line: <integer>|<reason>. No preamble, no other numbers before it."
         )
         # 23 Ağu: bridge retry + anahtar rotasyonu (bkz vision_ortak.py)
         from vision_ortak import vision_uret
@@ -80,13 +111,7 @@ def hook_qc(mp4_yolu: Path, baslik: str = "", konu_keyword: str = "") -> tuple[i
             ),
         )
         cevap = (resp.text or "").strip()
-        import re
-        m = re.search(r"(\d+)\s*\|?\s*(.*)", cevap)
-        if not m:
-            return None, f"parse fail: {cevap[:80]}"
-        skor = int(m.group(1))
-        sebep = m.group(2).strip() or "—"
-        return skor, sebep
+        return skor_ayikla(cevap)   # 19 Ara (denetim): ilk rakam değil, '|' solundaki puan
     except Exception as h:
         # 18 Tem FIX: eskiden 10 donuyordu -> Gemini kota/503 hatasinda
         # kalite kapisi "mukemmel" sanip zayif hook'lu videoyu hic filtrelemeden

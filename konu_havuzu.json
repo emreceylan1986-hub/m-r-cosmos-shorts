@@ -700,7 +700,8 @@
    "tanim": "Region of space dominated by the Sun",
    "takma": [
     "heliopause"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Olympus Mons",
@@ -722,7 +723,8 @@
    "takma": [
     "Jupiter's Great Red Spot"
    ],
-   "grup": "jupiter"
+   "grup": "jupiter",
+   "dikkat": "continuous observations only go back to the 19th century; do not claim it is the same storm seen since the 1600s."
   },
   {
    "ad": "Saturn's Rings",
@@ -761,7 +763,8 @@
    "wiki": "Maxwell Montes",
    "kategori": "olusum",
    "tanim": "Montes on Venus",
-   "grup": "venus"
+   "grup": "venus",
+   "olgu_yok": true
   },
   {
    "ad": "Tharsis",
@@ -770,7 +773,8 @@
    "tanim": "Volcanic plateau on Mars",
    "takma": [
     "Tharsis Bulge"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Hellas Planitia",
@@ -847,7 +851,8 @@
    "takma": [
     "Shackleton"
    ],
-   "grup": "moon"
+   "grup": "moon",
+   "olgu_yok": true
   },
   {
    "ad": "Kraken Mare",
@@ -874,7 +879,8 @@
     "Titan lakes",
     "Lakes and rivers of Titan"
    ],
-   "grup": "titan"
+   "grup": "titan",
+   "olgu_yok": true
   },
   {
    "ad": "Titan's Atmosphere",
@@ -953,7 +959,8 @@
    "ad": "Ahuna Mons",
    "wiki": "Ahuna Mons",
    "kategori": "olusum",
-   "tanim": "Largest mountain on Ceres"
+   "tanim": "Largest mountain on Ceres",
+   "olgu_yok": true
   },
   {
    "ad": "Herschel Crater",
@@ -1025,7 +1032,8 @@
     "Stellar corona"
    ],
    "grup": "sun",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Sunspots",
@@ -1049,7 +1057,8 @@
     "Solar flare"
    ],
    "grup": "sun",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Coronal Mass Ejections",
@@ -1121,7 +1130,8 @@
     "aurora borealis",
     "Aurora"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Van Allen Belts",
@@ -1137,13 +1147,15 @@
    "ad": "Arsia Mons",
    "wiki": "Arsia Mons",
    "kategori": "olusum",
-   "tanim": "Martian volcano"
+   "tanim": "Martian volcano",
+   "olgu_yok": true
   },
   {
    "ad": "Noctis Labyrinthus",
    "wiki": "Noctis Labyrinthus",
    "kategori": "olusum",
-   "tanim": "Labyrinthus on Mars"
+   "tanim": "Labyrinthus on Mars",
+   "olgu_yok": true
   },
   {
    "ad": "Mars's North Polar Cap",
@@ -1170,7 +1182,8 @@
    "tanim": "Tallest mountain of Jupiter's moon Io",
    "takma": [
     "Boosaule"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Tvashtar Paterae",
@@ -1185,7 +1198,8 @@
    "ad": "Conamara Chaos",
    "wiki": "Conamara Chaos",
    "kategori": "olusum",
-   "tanim": "Region on Europa"
+   "tanim": "Region on Europa",
+   "olgu_yok": true
   },
   {
    "ad": "Ithaca Chasma",
@@ -1215,15 +1229,6 @@
    "kategori": "olusum",
    "tanim": "Vast lunar mare filling a basin on Earth's Moon",
    "grup": "moon"
-  },
-  {
-   "ad": "Cydonia",
-   "wiki": "Cydonia (Mars)",
-   "kategori": "olusum",
-   "tanim": "Area of Mars",
-   "takma": [
-    "Face on Mars"
-   ]
   },
   {
    "ad": "Utopia Planitia",
@@ -1258,7 +1263,8 @@
    "wiki": "Wright Mons",
    "kategori": "olusum",
    "tanim": "Mountain on Pluto",
-   "grup": "pluto"
+   "grup": "pluto",
+   "olgu_yok": true
   },
   {
    "ad": "Betelgeuse",
@@ -1563,7 +1569,8 @@
    "takma": [
     "KIC 8462852",
     "Boyajian's Star"
-   ]
+   ],
+   "dikkat": "evidence discounts the alien megastructure idea; mention it only as a rejected idea, dust is the leading explanation."
   },
   {
    "ad": "Przybylski's Star",
@@ -1578,7 +1585,8 @@
    "tanim": "Star in the constellation Libra",
    "takma": [
     "HD 140283"
-   ]
+   ],
+   "dikkat": "its age estimate overlaps the age of the universe within its uncertainty; never say it is older than the universe."
   },
   {
    "ad": "S5-HVS1",
@@ -1595,15 +1603,6 @@
     "star S2"
    ],
    "grup": "sgra"
-  },
-  {
-   "ad": "Earendel",
-   "wiki": "Earendel (astronomical object)",
-   "kategori": "yildiz",
-   "tanim": "Distant star or star cluster",
-   "takma": [
-    "WHL0137-LS"
-   ]
   },
   {
    "ad": "Icarus",
@@ -1746,7 +1745,8 @@
    "tanim": "Triple star system in the constellation Pictor",
    "takma": [
     "EBLM J0555−57"
-   ]
+   ],
+   "dikkat": "the Saturn-sized star is the small component (EBLM J0555-57Ab); the Sun-like values belong to the primary."
   },
   {
    "ad": "Luhman 16",
@@ -2081,13 +2081,15 @@
    "ad": "Cygnus X-1",
    "wiki": "Cygnus X-1",
    "kategori": "kalinti",
-   "tanim": "X-ray binary in Cygnus containing a stellar black hole"
+   "tanim": "X-ray binary in Cygnus containing a stellar black hole",
+   "dikkat": "radius, temperature and luminosity values belong to the companion supergiant, not to the black hole."
   },
   {
    "ad": "V404 Cygni",
    "wiki": "V404 Cygni",
    "kategori": "kalinti",
-   "tanim": "Multiple system in the constellation Cygnus"
+   "tanim": "Multiple system in the constellation Cygnus",
+   "dikkat": "radius and temperature values belong to the companion star, not to the black hole."
   },
   {
    "ad": "GRS 1915+105",
@@ -2291,7 +2293,8 @@
    "ad": "Holmberg 15A",
    "wiki": "Holmberg 15A",
    "kategori": "kara_delik",
-   "tanim": "Galaxy in the constellation Cetus"
+   "tanim": "Galaxy in the constellation Cetus",
+   "dikkat": "the claim that it has the largest galaxy core was later refuted; do not call its core the largest."
   },
   {
    "ad": "S5 0014+81",
@@ -2398,7 +2401,8 @@
     "supermassive black holes",
     "Supermassive black hole"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Quasars",
@@ -2409,7 +2413,8 @@
     "quasars",
     "Quasar"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Blazars",
@@ -2419,7 +2424,8 @@
    "takma": [
     "Blazar"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Hercules A",
@@ -2443,7 +2449,8 @@
    "ad": "PKS 1302−102",
    "wiki": "PKS 1302−102",
    "kategori": "kara_delik",
-   "tanim": "Quasar"
+   "tanim": "Quasar",
+   "dikkat": "the binary black hole is only a CANDIDATE; it is very far away (billions of light-years, not a few)."
   },
   {
    "ad": "4C +37.11",
@@ -2495,7 +2502,8 @@
    "takma": [
     "Accretion disk"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Tidal Disruption Events",
@@ -2785,7 +2793,8 @@
    "tanim": "Dark nebula in the constellation Crux",
    "takma": [
     "Coalsack"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Barnard 68",
@@ -2931,7 +2940,8 @@
    "tanim": "Planetary nebula in the constellation of Lupus",
    "takma": [
     "IC 4406"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Blue Snowball Nebula",
@@ -3021,7 +3031,8 @@
    "ad": "Henize 70",
    "wiki": "Henize 70",
    "kategori": "bulutsu",
-   "tanim": "H II region in the Large Magellanic Cloud"
+   "tanim": "H II region in the Large Magellanic Cloud",
+   "olgu_yok": true
   },
   {
    "ad": "HH 46/47",
@@ -3085,7 +3096,8 @@
    "takma": [
     "Dark nebula"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Pleiades",
@@ -3106,7 +3118,8 @@
    "ad": "Omega Centauri",
    "wiki": "Omega Centauri",
    "kategori": "kume",
-   "tanim": "Globular cluster in the constellation Centaurus"
+   "tanim": "Globular cluster in the constellation Centaurus",
+   "dikkat": "its central intermediate-mass black hole is disputed; distance estimates from different sources differ slightly."
   },
   {
    "ad": "Hercules Cluster M13",
@@ -3583,7 +3596,8 @@
    "ad": "Leo Triplet",
    "wiki": "Leo Triplet",
    "kategori": "galaksi",
-   "tanim": "Group of galaxies in the constellation Leo"
+   "tanim": "Group of galaxies in the constellation Leo",
+   "olgu_yok": true
   },
   {
    "ad": "NGC 4993",
@@ -3853,12 +3867,6 @@
    ]
   },
   {
-   "ad": "CEERS-93316",
-   "wiki": "CEERS-93316",
-   "kategori": "galaksi",
-   "tanim": "Possibly one of the oldest galaxies observed"
-  },
-  {
    "ad": "SPT0418-47",
    "wiki": "SPT0418−47",
    "kategori": "galaksi",
@@ -3918,28 +3926,21 @@
    "ad": "Sloan Great Wall",
    "wiki": "Sloan Great Wall",
    "kategori": "buyuk_yapi",
-   "tanim": "Cosmic structure formed by a galaxy filament"
+   "tanim": "Cosmic structure formed by a galaxy filament",
+   "olgu_yok": true
   },
   {
    "ad": "CfA2 Great Wall",
    "wiki": "CfA2 Great Wall",
    "kategori": "buyuk_yapi",
-   "tanim": "Galaxy wall in the constellation Coma"
+   "tanim": "Galaxy wall in the constellation Coma",
+   "olgu_yok": true
   },
   {
    "ad": "Shapley Supercluster",
    "wiki": "Shapley Supercluster",
    "kategori": "buyuk_yapi",
    "tanim": "Supercluster in the constellation Centaurus"
-  },
-  {
-   "ad": "KBC Void",
-   "wiki": "Local Hole",
-   "kategori": "buyuk_yapi",
-   "tanim": "Large, comparatively empty region of space",
-   "takma": [
-    "Local Hole"
-   ]
   },
   {
    "ad": "Local Void",
@@ -3960,28 +3961,14 @@
    "ad": "Dipole Repeller",
    "wiki": "Dipole repeller",
    "kategori": "buyuk_yapi",
-   "tanim": "Center of effective repulsion in the large-scale flow of galaxies near the Milky Way"
-  },
-  {
-   "ad": "Giant Arc",
-   "wiki": "Giant Arc",
-   "kategori": "buyuk_yapi",
-   "tanim": "Large-scale structure in the observable universe seen in 2021"
+   "tanim": "Center of effective repulsion in the large-scale flow of galaxies near the Milky Way",
+   "olgu_yok": true
   },
   {
    "ad": "Big Ring",
    "wiki": "Big Ring",
    "kategori": "buyuk_yapi",
    "tanim": "Ring-shaped large-scale structure near the constellation Boötes"
-  },
-  {
-   "ad": "Huge Large Quasar Group",
-   "wiki": "Huge-LQG",
-   "kategori": "buyuk_yapi",
-   "tanim": "Large Quasar Group",
-   "takma": [
-    "Huge-LQG"
-   ]
   },
   {
    "ad": "Local Bubble",
@@ -4056,7 +4043,8 @@
    "ad": "Zone of Avoidance",
    "wiki": "Zone of Avoidance",
    "kategori": "buyuk_yapi",
-   "tanim": "Area of sky obscured by the Milky Way"
+   "tanim": "Area of sky obscured by the Milky Way",
+   "olgu_yok": true
   },
   {
    "ad": "Saraswati Supercluster",
@@ -4071,7 +4059,8 @@
    "tanim": "Galaxy supercluster complex containing the Virgo Supercluster",
    "takma": [
     "Pisces–Cetus Supercluster Complex"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "South Pole Wall",
@@ -4101,7 +4090,8 @@
    "tanim": "Cosmic superstructure; galaxy hypercluster",
    "takma": [
     "Quipu"
-   ]
+   ],
+   "olgu_yok": true
   },
   {
    "ad": "Bullet Cluster",
@@ -4128,7 +4118,8 @@
    "ad": "Abell 1689",
    "wiki": "Abell 1689",
    "kategori": "buyuk_yapi",
-   "tanim": "Large galaxy cluster in the constellation Virgo"
+   "tanim": "Large galaxy cluster in the constellation Virgo",
+   "olgu_yok": true
   },
   {
    "ad": "Abell 370",
@@ -4189,7 +4180,8 @@
    "takma": [
     "Einstein ring"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Gravitational Lensing",
@@ -4438,7 +4430,8 @@
    "wiki": "K2-18b",
    "kategori": "otegezegen",
    "tanim": "Sub-Neptune orbiting the red dwarf K2-18",
-   "nasa": "K2-18 b"
+   "nasa": "K2-18 b",
+   "dikkat": "possible biosignature (DMS) claims are controversial and unconfirmed; never say life or a biosignature was found."
   },
   {
    "ad": "K2-141b",
@@ -4988,7 +4981,8 @@
    "wiki": "Kepler-1625b",
    "kategori": "otegezegen",
    "tanim": "Gas giant orbiting Kepler-1625",
-   "nasa": "Kepler-1625 b"
+   "nasa": "Kepler-1625 b",
+   "dikkat": "its exomoon is only a candidate; mass estimates conflict, avoid precise mass claims."
   },
   {
    "ad": "TOI-4603 b",
@@ -5034,7 +5028,8 @@
    "takma": [
     "Super-Earth"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "PSO J318.5-22",
@@ -6216,7 +6211,8 @@
    "ad": "ASASSN-15lh",
    "wiki": "ASASSN-15lh",
    "kategori": "olay",
-   "tanim": "2015 hypernova event in the constellation Indus"
+   "tanim": "2015 hypernova event in the constellation Indus",
+   "dikkat": "its nature is debated (an extreme supernova or a star torn apart by a black hole); present both, never as settled."
   },
   {
    "ad": "SN 2006gy",
@@ -6239,7 +6235,8 @@
    "ad": "Wow! Signal",
    "wiki": "Wow! signal",
    "kategori": "olay",
-   "tanim": "1977 radio signal detected as part of SETI"
+   "tanim": "1977 radio signal detected as part of SETI",
+   "dikkat": "its source is unknown; there is no evidence it came from aliens."
   },
   {
    "ad": "May 2024 Solar Storm",
@@ -6388,7 +6385,8 @@
    "tanim": "Martian meteorite discovered in Antarctica in 1984",
    "takma": [
     "ALH84001"
-   ]
+   ],
+   "dikkat": "the 1996 claim of fossil microbes is rejected by most scientists; never present it as evidence of life."
   },
   {
    "ad": "Murchison Meteorite",
@@ -6400,7 +6398,8 @@
    "ad": "Perseids",
    "wiki": "Perseids",
    "kategori": "olay",
-   "tanim": "Prolific meteor shower associated with the comet Swift-Tuttle"
+   "tanim": "Prolific meteor shower associated with the comet Swift-Tuttle",
+   "olgu_yok": true
   },
   {
    "ad": "Leonids",
@@ -6485,7 +6484,8 @@
    "takma": [
     "Kilonova"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Gamma-Ray Bursts",
@@ -6497,7 +6497,8 @@
     "gamma ray burst",
     "Gamma-ray burst"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Gravitational Waves",
@@ -6508,14 +6509,16 @@
     "gravitational waves",
     "Gravitational wave"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Big Bang",
    "wiki": "Big Bang",
    "kategori": "kavram",
    "tanim": "Physical theory of the cosmos",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Expansion of the Universe",
@@ -6549,7 +6552,8 @@
    "wiki": "Roche limit",
    "kategori": "kavram",
    "tanim": "Orbital radius at which a satellite might break up due to gravitational force",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Tidal Locking",
@@ -6559,7 +6563,8 @@
    "takma": [
     "tidally locked"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Cryovolcanoes",
@@ -6570,7 +6575,8 @@
     "ice volcano",
     "Cryovolcano"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Zodiacal Light",
@@ -6588,7 +6594,8 @@
     "Wolf-Rayet",
     "Wolf–Rayet star"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Cepheid Variables",
@@ -6609,7 +6616,8 @@
    "takma": [
     "Protoplanetary disk"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Cosmic Rays",
@@ -6630,7 +6638,8 @@
    "takma": [
     "space junk"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Olbers' Paradox",
@@ -6641,7 +6650,8 @@
     "Olbers paradox",
     "Olbers's paradox"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Solar Eclipses",
@@ -6663,7 +6673,8 @@
     "Lunar eclipse"
    ],
    "grup": "moon",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Red Giants",
@@ -6693,7 +6704,8 @@
    "takma": [
     "Blue straggler"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Stellar nucleosynthesis",
@@ -6714,7 +6726,8 @@
    "wiki": "Escape velocity",
    "kategori": "kavram",
    "tanim": "Concept in celestial mechanics",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Speed of Light",
@@ -6739,7 +6752,8 @@
     "Goldilocks zone",
     "Circumstellar habitable zone"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Type Ia Supernovae",
@@ -6749,7 +6763,8 @@
    "takma": [
     "Type Ia supernova"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Stellar Black Holes",
@@ -6759,14 +6774,16 @@
    "takma": [
     "Stellar black hole"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Micrometeoroid",
    "wiki": "Micrometeoroid",
    "kategori": "kavram",
    "tanim": "Meteoroid with a mass of less than one gram",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Meteor Showers",
@@ -6797,7 +6814,8 @@
    "wiki": "Interstellar medium",
    "kategori": "kavram",
    "tanim": "Matter and radiation in the space between the star systems in a galaxy",
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Galactic Year",
@@ -6836,7 +6854,8 @@
    "takma": [
     "Ocean world"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Ice Giants",
@@ -6876,7 +6895,8 @@
    "takma": [
     "Extraterrestrial diamonds"
    ],
-   "genel": true
+   "genel": true,
+   "olgu_yok": true
   },
   {
    "ad": "Great Oxidation Event",
@@ -6885,5 +6905,6 @@
    "tanim": "Paleoproterozoic surge in atmospheric oxygen",
    "genel": true
   }
- ]
+ ],
+ "denetim_19ara": "19 Ara denetim: 6 konu çıkarıldı (tartışmalı/çürütülmüş ya da paket üretmeyen: CEERS-93316, Cydonia, Earendel, Giant Arc, Huge Large Quasar Group, KBC Void); 14 konuya 'dikkat' notu (SOURCE FACTS'e editör notu olarak girer); çevrimdışı ölçümde sayısal olgusu yetersiz 54 konuya 'olgu_yok': true (olgu yolunda sona alınır, yalnız sayısız yedekte kullanılabilir)."
 }

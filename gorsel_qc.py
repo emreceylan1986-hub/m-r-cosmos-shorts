@@ -147,41 +147,116 @@ def _api_anahtari_var_mi() -> bool:
 
 
 def toplu_puan_ayristir(metin: str, adet: int) -> list:
-    """Model çıktısından `adet` uzunlukta skor listesi (0-10 ya da None).
-    Saf Python — ağsız sınanabilir. Kabul edilen biçimler: [7,2,9] ·
-    {"scores":[..]} · "1: 7\n2: 2" · düz "7 2 9"."""
+    """Model çıktısından `adet` uzunlukta skor listesi (0-10 ya da None) — SIRAYA
+    DAYALI eski biçimler: [7,2,9] · {"scores":[..]} · [{"frame":1,"score":7},..] ·
+    "1: 7\n2: 2". Saf Python — ağsız sınanabilir.
+
+    19 Ara (denetim): sıra kayması koruması. Eski sürüm gelen diziyi `adet`e kırpıp
+    sonuna None ekliyordu: 8 kare için 7 skor gelince (3. atlanmış) 3., 5., 7. kareler
+    YANLIŞ ONAY, 4. ve 6. haksız red alıyordu (denetim ölçümü, d05_vision.py). Artık:
+      • çıktıdaki dizilerden TAM `adet` elemanlı olan seçilir (açıklamadaki '[3]' değil)
+      • nesne listesinde frame/id alanı varsa skor O KAREYE yazılır (sıra önemsiz)
+      • eleman sayısı tutmuyorsa sonuç TÜMÜYLE geçersizdir → hepsi None
+        (hangi karenin atlandığı bilinemez; çağıran denetimsiz kipe düşer)."""
     import json, re
-    skorlar: list = []
-    m = re.search(r"\[[^\[\]]*\]", metin or "", re.S)
-    if m:
+    bos = [None] * adet
+
+    def _skor(x):
+        try:
+            return max(0, min(10, int(round(float(x)))))
+        except (TypeError, ValueError):
+            return None
+
+    diziler = []
+    for m in re.finditer(r"\[[^\[\]]*\]", metin or "", re.S):
         try:
             ham = json.loads(m.group(0))
-            for x in ham:
-                if isinstance(x, dict):
-                    x = x.get("score", x.get("skor"))
-                try:
-                    skorlar.append(max(0, min(10, int(round(float(x))))))
-                except (TypeError, ValueError):
-                    skorlar.append(None)
         except Exception:
-            skorlar = []
-    if not skorlar:
-        ciftler = re.findall(r"(?m)^\s*(\d{1,2})\s*[:.)\-]\s*(\d{1,2})\b", metin or "")
-        if ciftler:
-            tablo = {int(a): int(b) for a, b in ciftler}
-            skorlar = [(max(0, min(10, tablo[i])) if i in tablo else None)
-                       for i in range(1, adet + 1)]
-    if not skorlar:
-        return [None] * adet
-    skorlar = skorlar[:adet]
-    return skorlar + [None] * (adet - len(skorlar))
+            continue
+        if isinstance(ham, list) and ham:
+            diziler.append(ham)
+    for ham in diziler:
+        if all(isinstance(x, dict) for x in ham):
+            kimlikli = {}
+            for x in ham:
+                kid = x.get("frame", x.get("id", x.get("kare")))
+                try:
+                    kid = int(str(kid).strip().lstrip("Ff#"))
+                except (TypeError, ValueError):
+                    kid = None
+                if kid is not None:
+                    if kid in kimlikli:
+                        return bos                    # aynı kare iki kez: güvenilmez
+                    kimlikli[kid] = _skor(x.get("score", x.get("skor")))
+            if kimlikli:
+                if set(kimlikli) - set(range(1, adet + 1)):
+                    return bos                        # var olmayan kare numarası
+                return [kimlikli.get(i) for i in range(1, adet + 1)]
+    tam = [d for d in diziler if len(d) == adet and not any(isinstance(x, dict) for x in d)]
+    if tam:
+        return [_skor(x) for x in tam[0]]
+    if diziler:
+        return bos                                    # dizi var ama eleman sayısı tutmuyor
+    ciftler = re.findall(r"(?m)^\s*(\d{1,2})\s*[:.)\-]\s*(\d{1,2})\b", metin or "")
+    if ciftler:
+        tablo = {}
+        for a, b in ciftler:
+            if int(a) in tablo or not 1 <= int(a) <= adet:
+                return bos
+            tablo[int(a)] = _skor(b)
+        return [tablo.get(i) for i in range(1, adet + 1)]
+    return bos
+
+
+# 19 Ara (denetim / yönetici kararı): KİMLİKLİ TOPLU PUANLAMA.
+# Her kare, sırayla SAYILAMAYAN rastgele bir kodla etiketlenir ("Frame K7"); model
+# {"K7": 7, "M2": 2, …} döndürür ve skor koda göre eşlenir. Böylece model bir kareyi
+# atlar, başa özet skoru koyar ya da sırayı karıştırırsa skorlar yine doğru kareye
+# gider; atlanan kare yalnız kendisi 'ölçülemedi' olur. Bilinmeyen kod / aynı koda iki
+# farklı skor / yarıdan az eşleşme → yanıt TÜMÜYLE geçersiz (hepsi None).
+_KOD_HARF = "ABCDEFGHJKLMNPQRSTUVWXYZ"          # I ve O yok (1/0 ile karışmasın)
+
+
+def kare_kodlari(adet: int, tohum: int | None = None) -> list:
+    """`adet` benzersiz 2 karakterli kod (harf+rakam). Sıra rastgele: 'A1,A2,A3…'
+    gibi sayılabilir bir dizi DEĞİL (model etikete bakmak zorunda kalsın)."""
+    import random
+    tum = [h + r for h in _KOD_HARF for r in "23456789"]
+    random.Random(tohum).shuffle(tum)
+    return tum[:adet]
+
+
+def kimlikli_puan_ayristir(metin: str, kodlar: list) -> tuple:
+    """(skor listesi, durum). durum: 'tam' | 'eksik:<n>' | 'gecersiz:<neden>'.
+    Yalnız "KOD": sayı çiftlerine bakar (kesik JSON'da da çalışır)."""
+    import re
+    n = len(kodlar)
+    bos = [None] * n
+    ciftler = re.findall(r"[\"']?\b([A-Z][0-9])\b[\"']?\s*[:=]\s*(-?\d+(?:\.\d+)?)",
+                         metin or "")
+    if not ciftler:
+        return bos, "gecersiz:kod yok"
+    gecerli = set(kodlar)
+    tablo: dict = {}
+    for kod, deger in ciftler:
+        if kod not in gecerli:
+            return bos, f"gecersiz:bilinmeyen kod {kod}"
+        sk = max(0, min(10, int(round(float(deger)))))
+        if kod in tablo and tablo[kod] != sk:
+            return bos, f"gecersiz:{kod} iki farklı skor"
+        tablo[kod] = sk
+    if len(tablo) * 2 < n:
+        return bos, f"gecersiz:yalnız {len(tablo)}/{n} kod"
+    skorlar = [tablo.get(k) for k in kodlar]
+    return skorlar, ("tam" if len(tablo) == n else f"eksik:{n - len(tablo)}")
 
 
 def toplu_puanla(ogeler: list, konu: str) -> list:
     """ogeler: [{"yol": Path, "hedef": "bu çekim ne göstermeli"}...]
     Dönüş: her öge için 0-10 skor; ölçülemeyen None. TEK Gemini çağrısı.
     Hata/kota/anahtar yok → hepsi None (çağıran 'denetimsiz' kipine düşer;
-    koşu ölmez)."""
+    koşu ölmez). 19 Ara (denetim): skorlar kare KODUYLA eşlenir (sıra kaymasına
+    karşı), bkz. kimlikli_puan_ayristir."""
     n = len(ogeler)
     if n == 0:
         return []
@@ -212,9 +287,13 @@ def toplu_puanla(ogeler: list, konu: str) -> list:
         return bos
 
     k = len(gecerli)
+    kodlar = kare_kodlari(k)
+    ornek = ", ".join(f'"{c}": {v}' for c, v in zip(kodlar[:3], (7, 2, 9)))
     giris = (
         f"You are checking candidate frames for a YouTube Shorts video about: '{konu[:200]}'.\n"
-        f"Below are {k} numbered frames. Each has a TARGET = what that shot should show.\n"
+        f"Below are {k} frames. Each frame is introduced by a line 'Frame <ID>' where <ID> "
+        f"is a two-character code (for example {kodlar[0]}), followed by its TARGET = what "
+        f"that shot should show, followed by the image itself.\n"
         f"Some frames are a two-panel strip (start and end of the SAME clip, side by side): "
         f"rate the strip by its WORSE panel.\n\n"
         f"Rate EACH frame 0-10 for how well it matches its TARGET:\n"
@@ -226,29 +305,41 @@ def toplu_puanla(ogeler: list, konu: str) -> list:
         f"  4-5 = space-related and looks fine, but generic — not the target\n"
         f"  6-7 = same category as the target (e.g. a gas giant for 'Jupiter'); plausible\n"
         f"  8-10 = shows the target itself\n\n"
-        f"Output ONLY a JSON array of exactly {k} integers, in frame order. "
-        f"Example for 3 frames: [7,2,9]. No other text."
+        f"Output ONLY one JSON object that maps EVERY frame ID to its integer score, "
+        f"using the IDs exactly as given, {k} entries, e.g. {{{ornek}}}. "
+        f"Never invent, skip or renumber IDs. No other text."
     )
     parcalar = [gtypes.Part.from_text(text=giris)]
-    for sira, (_i, veri, mime, hedef) in enumerate(gecerli, 1):
-        parcalar.append(gtypes.Part.from_text(text=f"Frame {sira} — TARGET: {hedef}"))
+    for kod, (_i, veri, mime, hedef) in zip(kodlar, gecerli):
+        parcalar.append(gtypes.Part.from_text(text=f"Frame {kod} — TARGET: {hedef}"))
         parcalar.append(gtypes.Part.from_bytes(data=veri, mime_type=mime))
     try:
         from vision_ortak import vision_uret
         resp = vision_uret(
             contents=[gtypes.Content(role="user", parts=parcalar)],
             config=gtypes.GenerateContentConfig(
-                temperature=0.1, max_output_tokens=max(96, 24 + 8 * k),
+                temperature=0.1, max_output_tokens=max(128, 48 + 12 * k),
                 thinking_config=gtypes.ThinkingConfig(thinking_budget=0),
             ),
         )
         _sayac_artir()
         _ham = (resp.text or "").strip()
-        skorlar = toplu_puan_ayristir(_ham, k)
-        _gelen = len([x for x in skorlar if x is not None])
-        if 0 < _gelen < k:
-            print(f"  [vision] UYARI: {k} kare için {_gelen} skor geldi — eksikler "
-                  f"'ölçülemedi' sayıldı (çıktı: {_ham[:80]!r})")
+        skorlar, durum = kimlikli_puan_ayristir(_ham, kodlar)
+        if durum.startswith("gecersiz:kod yok"):
+            # model kodsuz, düz dizi döndürdü: yalnız eleman sayısı TAM tutuyorsa kabul
+            skorlar = toplu_puan_ayristir(_ham, k)
+            durum = ("sirali" if any(x is not None for x in skorlar)
+                     else "gecersiz:kod yok, dizi de tutmuyor")
+        if durum.startswith("gecersiz"):
+            print(f"  [vision] UYARI: toplu yanıt GEÇERSİZ ({durum}) — hiçbir skor "
+                  f"kullanılmadı, denetimsiz kip (çıktı: {_ham[:80]!r})")
+            return bos
+        if durum.startswith("eksik"):
+            _yok = [c for c, s_ in zip(kodlar, skorlar) if s_ is None]
+            print(f"  [vision] UYARI: {k} kareden {len(_yok)} tanesi yanıtta yok "
+                  f"({', '.join(_yok[:6])}) — yalnız onlar 'ölçülemedi' sayıldı")
+        elif durum == "sirali":
+            print(f"  [vision] not: yanıt kodsuz ama tam {k} elemanlı dizi — sırayla eşlendi")
     except Exception as h:
         print(f"  [vision] toplu denetim hatası: {str(h)[:140]} — denetimsiz devam")
         return bos
@@ -257,7 +348,7 @@ def toplu_puanla(ogeler: list, konu: str) -> list:
     olculen = [s for s in bos if s is not None]
     if olculen:
         print(f"  [vision] toplu denetim: {len(olculen)}/{n} görsel puanlandı, "
-              f"ort {sum(olculen)/len(olculen):.1f}/10 (tek çağrı)")
+              f"ort {sum(olculen)/len(olculen):.1f}/10 (tek çağrı, kimlikli eşleme)")
     return bos
 
 

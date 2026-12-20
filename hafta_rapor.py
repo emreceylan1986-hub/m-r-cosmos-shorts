@@ -18,6 +18,7 @@ Kullanım:
 import argparse
 import json
 import re
+import statistics
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -52,6 +53,115 @@ def _sure_sn(iso: str) -> int:
         return 0
     g, sa, dk, sn = (int(x or 0) for x in m.groups())
     return g * 86400 + sa * 3600 + dk * 60 + sn
+
+
+def _medyan(sayilar) -> float | int:
+    """# 19 Ara (denetim): eski `izl[len(izl)//2]` çift sayıda ÜST ortayı alıyordu
+    ([10,20,30,40] → 30). statistics.median → 25. Boş liste → 0."""
+    s = list(sayilar)
+    if not s:
+        return 0
+    m = statistics.median(s)
+    return int(m) if float(m).is_integer() else round(m, 1)
+
+
+OLGUN_SAAT = 72        # kırılım tablosuna giren video en az 3 günlük olmalı
+ASGARI_N = 3           # n < 3 → "yetersiz" (medyan yine yazılır ama karar verisi değildir)
+YUKLEMELER = PANEL_KOK / "yuklemeler.json"
+HOOK_RET = PANEL_KOK / "hook_ret.json"
+
+
+def kayitlari_oku(yol: Path | None = None) -> dict:
+    """yuklemeler.json → {video_id: kayıt}. Yok/bozuk → {} (rapor kırılımsız çıkar)."""
+    try:
+        ham = json.loads((yol or YUKLEMELER).read_text(encoding="utf-8"))
+        return {k["video_id"]: k for k in ham if isinstance(k, dict) and k.get("video_id")}
+    except Exception:
+        return {}
+
+
+def _hook_bandi(k: dict) -> str:
+    if "hook_skor" not in k:
+        return "(eski kayıt — alan yok)"
+    h = k.get("hook_skor")
+    if h is None:
+        return "ölçülemedi"
+    try:
+        h = int(h)
+    except Exception:
+        return "ölçülemedi"
+    return "7+" if h >= 7 else ("5-6" if h >= 5 else "<5")
+
+
+# (tablo başlığı, kayıttan etiket çıkaran işlev). Alan kayıtta HİÇ yoksa "eski kayıt":
+# 19 Ara paketinden ÖNCE yüklenen videolar — yeni hattın etkisi bu satırla kıyaslanır.
+KIRILIMLAR = [
+    ("Başlık kalıbı (baslik_kalibi)", lambda k: k.get("baslik_kalibi") or ("(kalıpsız)" if "baslik_kalibi" in k else "(eski kayıt — alan yok)")),
+    ("Anlatı iskeleti (iskelet)", lambda k: k.get("iskelet") or ("(kayıtsız)" if "iskelet" in k else "(eski kayıt — alan yok)")),
+    ("Metadata yolu", lambda k: k.get("metadata_yolu") or ("(kayıtsız)" if "metadata_yolu" in k else "(eski kayıt — alan yok)")),
+    ("Hook QC puanı", _hook_bandi),
+    ("Hat sürümü", lambda k: "yeni hat (19 Ara+ kayıt)" if "metadata_yolu" in k else "eski hat"),
+]
+
+
+def kirilim_hesapla(public_shorts: list, kayitlar: dict) -> dict:
+    """
+    # 19 Ara (denetim / yönetici kararı): başlık kalıbı ve anlatı iskeletine göre
+    # n + MEDYAN izlenme. Yalnız herkese açık Shorts (ozet_hesapla'nın 'vlist'i: gizli ve
+    # ≥3 dk videolar zaten ayrılmış) ve en az OLGUN_SAAT saatlik videolar (taze videonun
+    # izlenmesi henüz oturmamıştır). Video ↔ kayıt eşlemesi video_id ile; yuklemeler.json'da
+    # kaydı olmayan video "(kayıt yok)" satırına düşer. Dönüş:
+    #   {"olgun": n, "tablolar": [(başlık, [(etiket, n, medyan, yeterli_mi), …]), …]}
+    """
+    olgun = [v for v in public_shorts if v.get("age_h", 0) >= OLGUN_SAAT]
+    tablolar = []
+    for baslik, etiketle in KIRILIMLAR:
+        grup = {}
+        for v in olgun:
+            k = kayitlar.get(v["id"])
+            try:
+                et = str(etiketle(k)) if k is not None else "(kayıt yok)"
+            except Exception:
+                et = "(okunamadı)"
+            grup.setdefault(et, []).append(v["views"])
+        satirlar = sorted(((et, len(iz), _medyan(iz), len(iz) >= ASGARI_N) for et, iz in grup.items()),
+                          key=lambda s: (-s[1], s[0]))
+        tablolar.append((baslik, satirlar))
+    return {"olgun": len(olgun), "tablolar": tablolar}
+
+
+def kirilim_md(kir: dict) -> list:
+    """kirilim_hesapla çıktısı → markdown satırları."""
+    md = [f"## 🧪 Kırılım — herkese açık Shorts, en az {OLGUN_SAAT // 24} günlük ({kir['olgun']} video)",
+          f"_n < {ASGARI_N} olan satır karar verisi değildir. Medyan = YouTube herkese açık izlenme sayacı._"]
+    if not kir["olgun"]:
+        md.append("- Olgun video yok (hepsi 3 günden yeni) — tablo sonraki raporda dolacak.")
+        return md
+    for baslik, satirlar in kir["tablolar"]:
+        md += ["", f"**{baslik}**", "", "| değer | n | medyan izlenme | not |", "|---|---:|---:|---|"]
+        for et, n, med, yeterli in satirlar:
+            md.append(f"| {et} | {n} | {med:,} | {'' if yeterli else 'yetersiz (n<' + str(ASGARI_N) + ')'} |")
+    return md
+
+
+def hook_ret_sayisi(now: datetime, yol: Path | None = None) -> int | None:
+    """Son 7 günde hook QC'nin reddettiği (hiç yüklenmeyen) video sayısı. Dosya yok → None."""
+    try:
+        ham = json.loads((yol or HOOK_RET).read_text(encoding="utf-8"))
+        liste = ham.get("retler", []) if isinstance(ham, dict) else ham
+        n = 0
+        for k in liste or []:
+            try:
+                t = datetime.fromisoformat(str(k.get("t", "")).replace("Z", "+00:00"))
+                if t.tzinfo is None:
+                    t = t.replace(tzinfo=timezone.utc)
+                if (now - t).total_seconds() < 7 * 86400:
+                    n += 1
+            except Exception:
+                continue
+        return n
+    except Exception:
+        return None
 
 
 def ozet_hesapla(items: list, now: datetime) -> dict:
@@ -97,7 +207,8 @@ def ozet_hesapla(items: list, now: datetime) -> dict:
         "bot": sorted(son7, key=lambda x: x["views"])[:3],
         "toplam_view": toplam,
         "ort_view": toplam // max(1, len(son7)),
-        "medyan_view": izl[len(izl) // 2] if izl else 0,
+        "medyan_view": _medyan(izl),   # 19 Ara (denetim): statistics.median (üst orta değil)
+        "public_shorts": vlist,        # 19 Ara (denetim): kırılım tablosu için (tüm pencere)
         "alt50": sum(1 for x in izl if x < 50),
         "gizli7": [v for v in gizli if v["age_h"] < 168],
         "uzun7": [v for v in uzun if v["age_h"] < 168],
@@ -137,6 +248,15 @@ def main() -> int:
     uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
     pi = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50).execute()
     ids = [it["contentDetails"]["videoId"] for it in pi["items"]]
+    # 19 Ara (denetim): kırılım tablosu için ikinci sayfa (toplam ≤100 video ≈ 25 gün).
+    # Kota: +1 birim (playlistItems) +1 birim (videos.list). Alınamazsa ilk 50 ile devam.
+    try:
+        if pi.get("nextPageToken"):
+            pi2 = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50,
+                                          pageToken=pi["nextPageToken"]).execute()
+            ids += [it["contentDetails"]["videoId"] for it in pi2.get("items", [])]
+    except Exception as _h:
+        print(f"[hafta_rapor] ikinci sayfa alınamadı ({str(_h)[:80]}) — ilk 50 video ile devam")
     ham = []
     for i in range(0, len(ids), 50):
         r = yt.videos().list(part="snippet,statistics,status,contentDetails",
@@ -170,6 +290,19 @@ def main() -> int:
     for v in s7_bot:
         md.append(f"- **{v['views']:,}v** · {v['likes']}👍 · {v['comments']}💬 — {v['title']}")
     md.append("")
+    # 19 Ara (denetim): kalıp / iskelet / metadata yolu / hook puanı kırılımı. Rapor yalnız
+    # Özet/Top/Alt basıyordu; "hangi başlık kalıbı / hangi iskelet tuttu" ölçülemiyordu.
+    # Fail-soft: kırılım kurulamazsa raporun geri kalanı aynen çıkar.
+    try:
+        _ret7 = hook_ret_sayisi(now)
+        if _ret7 is not None:
+            md.insert(md.index("## 🚀 Top 3 (son 7 gün, herkese açık Shorts)") - 1,
+                      f"- **Hook QC reddi (son 7 gün, hiç yüklenmeyen):** {_ret7}")
+        md += kirilim_md(kirilim_hesapla(o.get("public_shorts", []), kayitlari_oku()))
+        md.append("")
+    except Exception as _h:
+        md.append(f"_Kırılım tablosu kurulamadı: {str(_h)[:100]}_")
+        md.append("")
     md.append("## Karar verileri")
     md.append(f"- Faz 1 hedef: 500+ abone + günde 1000+ ort view → şu an: **{abone} abone / {s7_ort_view} ort**")
     md.append(f"- Aşıldı mı: {'✅ AŞILDI — Faz 2' if abone >= 500 and s7_ort_view >= 1000 else '❌ Henüz aşılmadı'}")
