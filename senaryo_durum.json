@@ -5,7 +5,8 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
     {
@@ -83,6 +84,18 @@
         "The galaxy itself is estimated to be about sixty thousand light-years across.",
         "Invisible power stretches far beyond the visible stars.",
         "Hidden jets shoot into space."
+      ]
+    },
+    {
+      "zaman": "2026-12-21T19:13:09Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Too wide to be real.",
+        "That is HAT-P-67b, a gas giant sitting one thousand two hundred ten light-years away.",
+        "It has a density nearly one twentieth that of water.",
+        "But its radius balloons to twenty-four times that of Earth while holding a fraction of Jupiter's mass.",
+        "This puffiness comes from baking under starlight two thousand thirty times stronger than Earth gets, keeping its temperature at one thousand nine hundred Kelvin.",
+        "It swells so large because intense starlight puffs its atmosphere wide."
       ]
     }
   ]

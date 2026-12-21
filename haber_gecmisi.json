@@ -623,7 +623,8 @@
     "https://en.wikipedia.org/wiki/Arcturus#cb-2026-12-20T2104-soru",
     "https://en.wikipedia.org/wiki/Lagoon_Nebula#cb-2026-12-20T2311-cumle",
     "https://en.wikipedia.org/wiki/InSight#cb-2026-12-21T0054-nasil_neden",
-    "https://en.wikipedia.org/wiki/NGC_4261#cb-2026-12-21T1811-ya_olsaydi"
+    "https://en.wikipedia.org/wiki/NGC_4261#cb-2026-12-21T1811-ya_olsaydi",
+    "https://en.wikipedia.org/wiki/HAT-P-67b#cb-2026-12-21T1912-cumle"
   ],
   "ozneler": [
     {
@@ -673,6 +674,14 @@
       "kategori": "kara_delik",
       "kalip": "ya_olsaydi",
       "tarih": "2026-12-21T18:11:17+00:00"
+    },
+    {
+      "ozne": "hat-p-67b",
+      "ad": "HAT-P-67b",
+      "wiki": "HAT-P-67b",
+      "kategori": "otegezegen",
+      "kalip": "cumle",
+      "tarih": "2026-12-21T19:12:35+00:00"
     }
   ]
 }
