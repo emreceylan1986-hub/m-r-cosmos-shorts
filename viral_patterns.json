@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-21T21:18:27Z",
+  "uretim": "2026-12-21T22:13:14Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 171.80327868852459,
+    "ortalama_izlenme": 171.8087431693989,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -539,8 +539,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 12,
-      "medyan": 44.0
+      "n": 13,
+      "medyan": 43.0
     },
     "kavram": {
       "n": 1,
@@ -575,7 +575,7 @@
       "medyan": 33.0
     },
     "sayi": {
-      "n": 107,
+      "n": 108,
       "medyan": 39.0
     },
     "ustunluk": {
@@ -584,7 +584,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 146,
+  "olgun_video": 147,
   "eslesmeyen": 18,
   "asgari_gun": 3,
   "pencere_gun": 45,

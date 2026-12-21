@@ -1,60 +1,42 @@
 {
-  "uretim_zamani": "2026-12-21T21:11:15.017701+00:00",
+  "uretim_zamani": "2026-12-21T22:11:03.047628+00:00",
   "haberler": [
     {
-      "baslik": "T Coronae Borealis is a binary star system about 3000 light-years away that changes in brightness by about 3300 times.",
-      "url": "https://en.wikipedia.org/wiki/T_Coronae_Borealis",
+      "baslik": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017.",
+      "url": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_2017",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "When Will This Binary Star Explode?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "How a Total Eclipse Crossed 14 US States",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "T Coronae Borealis is a binary star system about 3000 light-years away that changes in brightness by about 3300 times.",
-      "kanca": "Can a dying star suddenly explode in brightness?",
-      "ozne_anahtar": "t coronae borealis",
-      "ozne_ad": "T Coronae Borealis",
-      "wiki_baslik": "T Coronae Borealis",
-      "konu_kategori": "yildiz",
-      "ozet": "T Coronae Borealis is a binary star and a recurrent nova about 3,000 light-years (920 parsecs) away in the constellation Corona Borealis. Its apparent magnitude varies between 2.0 in outburst and 10.8 in quiescence, representing about a 3300-fold change in brightness. T Coronae Borealis is its variable-star designation and the name most frequently used in the astronomical literature, but it also has the official proper name Blaze Star and is also discussed under its designations in the Bright Star and Henry Draper Catalogues. The system was first observed in outburst in 1866 by John Birmingham, but it had been catalogued earlier in quiescence as an unremarkable 10th magnitude star. It may have been observed in outburst in 1217 and in 1787 as well. Its February 1946 flare-up was discovered independently by three observers: the Soviet amateur astronomer A. S. Kamenchuk, the 15-year-old Welsh schoolboy Michael Woodman, and the British variable star observer N. F. H. Knight. This led to the guess that the star flares every 80 years with the next nova outburst then predicted to occur before 2027. T Coronae Borealis enters solar conjunction in late November and becomes hidden by the Sun's glare for a few months.",
+      "aci": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017.",
+      "kanca": "When did a total eclipse last cross the entire United States?",
+      "ozne_anahtar": "solar eclipse of august 21, 2017",
+      "ozne_ad": "2017 Great American Eclipse",
+      "wiki_baslik": "Solar eclipse of August 21, 2017",
+      "konu_kategori": "olay",
+      "ozet": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017. It was visible within a band that spanned the contiguous United States from the Pacific to the Atlantic coasts. It was also visible as a partial solar eclipse from as far north as Nunavut in northern Canada to as far south as northern South America. In northwestern Europe and Africa, it was partially visible in the late evening. In northeastern Asia, it was partially visible at sunrise. Prior to this event, no solar eclipse had been visible across the entirety of the United States since June 8, 1918; not since the February 1979 eclipse had a total eclipse been visible from anywhere in the contiguous United States. The path of totality touched 14 states, and the rest of the U.S. had a partial eclipse. The area of the path of totality was about 16 percent of the area of the United States, with most of this area over the ocean, not land. The event's shadow began to cover land on the Oregon coast as a partial eclipse at 4:05 p.m. UTC (9:05 a.m. PDT), with the total eclipse beginning there at 5:16 p.m. UTC (10:16 a.m. PDT); the total eclipse's land coverage ended along the South Carolina coast at about 6:44 p.m. UTC (2:44 p.m. EDT). Visibility as a partial eclipse in Honolulu, Hawaii began with sunrise at 4:20 p.m. UTC (6:20 a.m. HST) and ended by 5:25 p.m. UTC (7:25 a.m. HST).",
       "olgular": [
-        "radius: 69 solar radii — component: Red giant (Wikipedia)",
-        "mass: 0.93 solar masses — component: Red giant (Wikipedia)",
-        "surface temperature: 3561 K (3,290 °C / 5,950 °F) — component: Red giant (Wikipedia)",
-        "luminosity: 583 times the Sun's luminosity — component: Red giant (Wikipedia)",
-        "rotational velocity: 4.75 km/s — component: Red giant (Wikipedia)",
-        "apparent magnitude: 2.0–10.8 (Wikipedia)",
-        "T Coronae Borealis is a binary star and a recurrent nova about 3,000 light-years (920 parsecs) away in the constellation Corona Borealis. (Wikipedia summary)",
-        "Its apparent magnitude varies between 2.0 in outburst and 10.8 in quiescence, representing about a 3300-fold change in brightness. (Wikipedia summary)",
-        "The system was first observed in outburst in 1866 by John Birmingham, but it had been catalogued earlier in quiescence as an unremarkable 10th magnitude star. (Wikipedia summary)",
-        "It may have been observed in outburst in 1217 and in 1787 as well. (Wikipedia summary)",
-        "Its February 1946 flare-up was discovered independently by three observers: the Soviet amateur astronomer A. S. Kamenchuk, the 15-year-old Welsh schoolboy Michael Woodman, and the British variable star observer N. F. H. Knight. (Wikipedia summary)",
-        "constellation: Corona Borealis (Wikipedia)",
-        "type: Red giant + white dwarf (Wikipedia)",
-        "spectral type: M3III+p (Wikipedia)"
+        "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017. (Wikipedia summary)",
+        "Prior to this event, no solar eclipse had been visible across the entirety of the United States since June 8, 1918; not since the February 1979 eclipse had a total eclipse been visible from anywhere in the contiguous United States. (Wikipedia summary)",
+        "The path of totality touched 14 states, and the rest of the U.S. had a partial eclipse. (Wikipedia summary)",
+        "The area of the path of totality was about 16 percent of the area of the United States, with most of this area over the ocean, not land. (Wikipedia summary)",
+        "The event's shadow began to cover land on the Oregon coast as a partial eclipse at 4:05 p.m. UTC (9:05 a.m. PDT), with the total eclipse beginning there at 5:16 p.m. UTC (10:16 a.m. PDT); the total eclipse's land coverage ended along the South Carolina coast at about 6:44 p.m. UTC (2:44 p.m. EDT). (Wikipedia summary)"
       ],
       "olgu_turleri": [
-        "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "hiz",
-        "kadir",
         "ozet",
         "ozet",
         "ozet",
         "ozet",
-        "ozet",
-        "ad",
-        "ad",
-        "ad"
+        "ozet"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/T_Coronae_Borealis"
+        "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_2017"
       ],
       "gemini_cagri": 1,
-      "ozne": "t coronae borealis"
+      "ozne": "solar eclipse of august 21, 2017"
     }
   ]
 }

@@ -625,7 +625,8 @@
     "https://en.wikipedia.org/wiki/InSight#cb-2026-12-21T0054-nasil_neden",
     "https://en.wikipedia.org/wiki/NGC_4261#cb-2026-12-21T1811-ya_olsaydi",
     "https://en.wikipedia.org/wiki/HAT-P-67b#cb-2026-12-21T1912-cumle",
-    "https://en.wikipedia.org/wiki/T_Coronae_Borealis#cb-2026-12-21T2111-soru"
+    "https://en.wikipedia.org/wiki/T_Coronae_Borealis#cb-2026-12-21T2111-soru",
+    "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_2017#cb-2026-12-21T2211-nasil_neden"
   ],
   "ozneler": [
     {
@@ -691,6 +692,14 @@
       "kategori": "yildiz",
       "kalip": "soru",
       "tarih": "2026-12-21T21:11:15+00:00"
+    },
+    {
+      "ozne": "solar eclipse of august 21, 2017",
+      "ad": "2017 Great American Eclipse",
+      "wiki": "Solar eclipse of August 21, 2017",
+      "kategori": "olay",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-21T22:11:03+00:00"
     }
   ]
 }

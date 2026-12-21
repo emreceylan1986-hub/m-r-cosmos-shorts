@@ -7,7 +7,8 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
     {
@@ -110,6 +111,17 @@
         "Records show outbursts were spotted in 1866 and 1946.",
         "Researchers guess the system flares every 80 years.",
         "Astronomers are watching now to see when the next outburst begins."
+      ]
+    },
+    {
+      "zaman": "2026-12-21T22:11:31Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Day instantly turns to night.",
+        "The 2017 Great American Eclipse carved a shadow straight from the Oregon coast to South Carolina.",
+        "Standing in the path of totality, you see the sun vanish across 14 states while the rest of the country dims.",
+        "No solar eclipse had been visible across the entirety of the United States since June 8, 1918.",
+        "Yet most of this shadow fell over open ocean, not land, missing the Pacific coast or the Atlantic shore."
       ]
     }
   ]
