@@ -182,5 +182,18 @@
     "toplam_video": 650,
     "son7_view": 2108,
     "son7_ort": 72
+  },
+  {
+    "tarih": "2026-12-21T00:55+00:00",
+    "abone": 299,
+    "toplam_view": 143846,
+    "toplam_video": 673,
+    "son7_view": 1673,
+    "son7_ort": 69,
+    "son7_public_shorts": 24,
+    "son7_medyan": 20.5,
+    "son7_gizli": 4,
+    "son7_uzun": 0,
+    "sayim": "public-shorts"
   }
 ]
