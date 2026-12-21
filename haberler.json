@@ -1,42 +1,70 @@
 {
-  "uretim_zamani": "2026-12-21T22:11:03.047628+00:00",
+  "uretim_zamani": "2026-12-21T23:11:00.795468+00:00",
   "haberler": [
     {
-      "baslik": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017.",
-      "url": "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_2017",
+      "baslik": "The near-Earth asteroid Apophis will pass 31,600 kilometres above the surface of Earth in 2029.",
+      "url": "https://en.wikipedia.org/wiki/99942_Apophis",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "How a Total Eclipse Crossed 14 US States",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "The Highest Torino Scale Rating Ever",
+      "baslik_kalibi": "ustunluk",
       "baslik_kaynagi": "gemini",
-      "aci": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017.",
-      "kanca": "When did a total eclipse last cross the entire United States?",
-      "ozne_anahtar": "solar eclipse of august 21, 2017",
-      "ozne_ad": "2017 Great American Eclipse",
-      "wiki_baslik": "Solar eclipse of August 21, 2017",
-      "konu_kategori": "olay",
-      "ozet": "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017. It was visible within a band that spanned the contiguous United States from the Pacific to the Atlantic coasts. It was also visible as a partial solar eclipse from as far north as Nunavut in northern Canada to as far south as northern South America. In northwestern Europe and Africa, it was partially visible in the late evening. In northeastern Asia, it was partially visible at sunrise. Prior to this event, no solar eclipse had been visible across the entirety of the United States since June 8, 1918; not since the February 1979 eclipse had a total eclipse been visible from anywhere in the contiguous United States. The path of totality touched 14 states, and the rest of the U.S. had a partial eclipse. The area of the path of totality was about 16 percent of the area of the United States, with most of this area over the ocean, not land. The event's shadow began to cover land on the Oregon coast as a partial eclipse at 4:05 p.m. UTC (9:05 a.m. PDT), with the total eclipse beginning there at 5:16 p.m. UTC (10:16 a.m. PDT); the total eclipse's land coverage ended along the South Carolina coast at about 6:44 p.m. UTC (2:44 p.m. EDT). Visibility as a partial eclipse in Honolulu, Hawaii began with sunrise at 4:20 p.m. UTC (6:20 a.m. HST) and ended by 5:25 p.m. UTC (7:25 a.m. HST).",
+      "aci": "The near-Earth asteroid Apophis will pass 31,600 kilometres above the surface of Earth in 2029.",
+      "kanca": "Could this massive asteroid hit Earth?",
+      "ozne_anahtar": "99942 apophis",
+      "ozne_ad": "Apophis",
+      "wiki_baslik": "99942 Apophis",
+      "konu_kategori": "kucuk_cisim",
+      "ozet": "99942 Apophis (provisional designation 2004 MN4) is a near-Earth asteroid classified as a potentially hazardous object. Its mean diameter is about 340–370 metres (1,120–1,210 ft), while radar observations indicate an elongated shape with a long axis of about 450 metres (1,480 ft) and suggest that it may be bilobed. It was discovered on 19 June 2004 by Roy A. Tucker, David J. Tholen, and Fabrizio Bernardi at Kitt Peak National Observatory. The asteroid was numbered 99942 in 2005 and named after Apophis, the Greek name of the ancient Egyptian serpent deity Apep. Apophis attracted widespread attention shortly after its discovery because early orbit calculations indicated a possible collision with Earth on 13 April 2029. The estimated probability reached 2.7% on 27 December 2004, and Apophis was rated level 4 on the Torino scale, the highest rating attained by any object. Later that day, the identification of a precovery image from March 2004 extended the observation arc and eliminated the possibility of a 2029 impact. Small probabilities of impacts on later approaches, including in 2036 and 2068, remained for several years, but increasingly precise observations reduced those risks. In 2021, Apophis was removed from the Sentry Risk Table after an impact during the following 100 years was ruled out. Apophis will nevertheless make an exceptionally close approach to Earth on 13 April 2029, passing about 31,600 kilometres (19,600 mi) above the surface.",
       "olgular": [
-        "A total solar eclipse, dubbed the \"Great American Eclipse\" by some media, occurred on Monday, August 21, 2017. (Wikipedia summary)",
-        "Prior to this event, no solar eclipse had been visible across the entirety of the United States since June 8, 1918; not since the February 1979 eclipse had a total eclipse been visible from anywhere in the contiguous United States. (Wikipedia summary)",
-        "The path of totality touched 14 states, and the rest of the U.S. had a partial eclipse. (Wikipedia summary)",
-        "The area of the path of totality was about 16 percent of the area of the United States, with most of this area over the ocean, not land. (Wikipedia summary)",
-        "The event's shadow began to cover land on the Oregon coast as a partial eclipse at 4:05 p.m. UTC (9:05 a.m. PDT), with the total eclipse beginning there at 5:16 p.m. UTC (10:16 a.m. PDT); the total eclipse's land coverage ended along the South Carolina coast at about 6:44 p.m. UTC (2:44 p.m. EDT). (Wikipedia summary)"
+        "dimensions: 0.370 km (0.23 mi); 0.45 × 0.17 km (Wikipedia)",
+        "mean radius: 0.185 km (0.115 mi); 0.17 km (Wikipedia)",
+        "mass: 6.1e10 kg (assumed) (Wikipedia)",
+        "density: ~3.2 g/cm^3; 2.6 g/cm^3 (assumed) (Wikipedia)",
+        "temperature: 270 K (-3.15 °C / 26.3 °F) (Wikipedia)",
+        "orbital period: 0.886 yr (323.6 d) (Wikipedia)",
+        "farthest point from its star: 1.0987 AU (164 million km) (Wikipedia)",
+        "orbital distance (semi-major axis): 0.9224 AU (138 million km) (Wikipedia)",
+        "closest approach to its star: 0.7461 AU (112 million km) (Wikipedia)",
+        "average orbital speed: 30.73 km/s (Wikipedia)",
+        "discovered: 19 June 2004 (Wikipedia)",
+        "observation arc: 6599 days (18.07 yr) (Wikipedia)",
+        "orbital eccentricity: 0.1911 (Wikipedia)",
+        "99942 Apophis (provisional designation 2004 MN4) is a near-Earth asteroid classified as a potentially hazardous object. (Wikipedia summary)",
+        "Its mean diameter is about 340–370 metres (1,120–1,210 ft), while radar observations indicate an elongated shape with a long axis of about 450 metres (1,480 ft) and suggest that it may be bilobed. (Wikipedia summary)",
+        "It was discovered on 19 June 2004 by Roy A. Tucker, David J. Tholen, and Fabrizio Bernardi at Kitt Peak National Observatory. (Wikipedia summary)",
+        "The estimated probability reached 2.7% on 27 December 2004, and Apophis was rated level 4 on the Torino scale, the highest rating attained by any object. (Wikipedia summary)",
+        "Apophis will nevertheless make an exceptionally close approach to Earth on 13 April 2029, passing about 31,600 kilometres (19,600 mi) above the surface. (Wikipedia summary)",
+        "discovered by: Roy A. Tucker; David J. Tholen; Fabrizio Bernardi (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
+        "boyut",
+        "kutle",
+        "yogunluk",
+        "sicaklik",
+        "yorunge_suresi",
+        "yorunge_uzakligi",
+        "yorunge_uzakligi",
+        "yorunge_uzakligi",
+        "hiz",
+        "kesif",
+        "sure",
+        "dismerkezlik",
         "ozet",
         "ozet",
         "ozet",
         "ozet",
-        "ozet"
+        "ozet",
+        "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Solar_eclipse_of_August_21,_2017"
+        "https://en.wikipedia.org/wiki/99942_Apophis"
       ],
       "gemini_cagri": 1,
-      "ozne": "solar eclipse of august 21, 2017"
+      "ozne": "99942 apophis"
     }
   ]
 }

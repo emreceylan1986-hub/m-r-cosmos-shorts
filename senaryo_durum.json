@@ -8,7 +8,8 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
     {
@@ -122,6 +123,18 @@
         "Standing in the path of totality, you see the sun vanish across 14 states while the rest of the country dims.",
         "No solar eclipse had been visible across the entirety of the United States since June 8, 1918.",
         "Yet most of this shadow fell over open ocean, not land, missing the Pacific coast or the Atlantic shore."
+      ]
+    },
+    {
+      "zaman": "2026-12-21T23:11:59Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "Closer than our weather satellites.",
+        "That is Apophis, a near Earth asteroid discovered on June 19, 2004.",
+        "Early calculations feared a collision on April 13, 2029.",
+        "But extended observations eliminated that risk entirely.",
+        "Instead, it will pass 31,600 kilometres above the surface of Earth.",
+        "Closer than our weather satellites."
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-21T22:13:14Z",
+  "uretim": "2026-12-21T23:14:09Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 203,
-    "ortalama_izlenme": 25.502463054187192,
-    "ortalama_baslik_uzunluk": 62.8,
+    "video_sayisi": 204,
+    "ortalama_izlenme": 25.377450980392158,
+    "ortalama_baslik_uzunluk": 62.6,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        203
+        204
       ],
       [
         "shorts",
-        203
+        204
       ],
       [
         "space",
-        203
+        204
       ],
       [
         "spacefacts",
-        179
+        180
       ],
       [
         "science",
-        158
+        159
       ],
       [
         "cosmos",
-        105
+        106
       ],
       [
         "universe",
-        99
+        100
       ],
       [
         "fyp",
@@ -438,7 +438,7 @@
       ],
       [
         "solarsystem",
-        43
+        44
       ],
       [
         "blackhole",
@@ -557,8 +557,8 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 29,
-      "medyan": 37.0
+      "n": 28,
+      "medyan": 36.0
     },
     "uydu": {
       "n": 22,
@@ -575,7 +575,7 @@
       "medyan": 33.0
     },
     "sayi": {
-      "n": 108,
+      "n": 107,
       "medyan": 39.0
     },
     "ustunluk": {
@@ -584,7 +584,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 147,
+  "olgun_video": 146,
   "eslesmeyen": 18,
   "asgari_gun": 3,
   "pencere_gun": 45,
