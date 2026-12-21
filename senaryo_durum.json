@@ -3,7 +3,8 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
     {
@@ -56,6 +57,17 @@
         "Turn away from Earth, and you face a giant emission nebula spanning fifty-five by twenty light-years.",
         "Home is now four thousand one hundred light-years behind you.",
         "Do you focus on this distant star nursery, or look for the faint glow of Orion instead?"
+      ]
+    },
+    {
+      "zaman": "2026-12-21T00:54:55Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "Mars is shaking deep inside.",
+        "NASA's InSight lander placed a seismometer directly onto the dusty red ground at Elysium Planitia to listen for these hidden marsquakes.",
+        "The mission originally planned to launch in March 2016, but technical delays pushed the total cost up to 830 million dollars.",
+        "Once it landed, the probe picked up seismic vibrations traveling through the ground, confirming the red planet is still geologically alive.",
+        "InSight listened continuously for over four years, using those interior echoes to map the deep structure of Mars."
       ]
     }
   ]

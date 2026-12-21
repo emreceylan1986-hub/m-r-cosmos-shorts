@@ -1,46 +1,52 @@
 {
-  "uretim_zamani": "2026-12-20T23:11:55.459644+00:00",
+  "uretim_zamani": "2026-12-21T00:54:37.333877+00:00",
   "haberler": [
     {
-      "baslik": "The Lagoon Nebula is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes.",
-      "url": "https://en.wikipedia.org/wiki/Lagoon_Nebula",
+      "baslik": "NASA's InSight lander spent over four years on Mars listening for marsquakes to map its deep interior.",
+      "url": "https://en.wikipedia.org/wiki/InSight",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "A Star Nursery Visible Without a Telescope",
-      "baslik_kalibi": "cumle",
+      "yayin_basligi": "How NASA Listened to Marsquakes",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "The Lagoon Nebula is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes.",
-      "kanca": "You can faintly see a giant star nursery without a telescope.",
-      "ozne_anahtar": "lagoon nebula",
-      "ozne_ad": "Lagoon Nebula",
-      "wiki_baslik": "Lagoon Nebula",
-      "konu_kategori": "bulutsu",
-      "ozet": "The Lagoon Nebula (catalogued as Messier 8 or M8, NGC 6523, Sharpless 25, RCW 146, and Gum 72) is a giant emission nebula with an H II region located in the constellation Sagittarius. Discovered by Giovanni Hodierna in 1654, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes (the other being the Orion Nebula).",
+      "aci": "NASA's InSight lander spent over four years on Mars listening for marsquakes to map its deep interior.",
+      "kanca": "Did you know Mars is still active deep inside?",
+      "ozne_anahtar": "insight",
+      "ozne_ad": "InSight",
+      "wiki_baslik": "InSight",
+      "konu_kategori": "gorev",
+      "ozet": "The Interior Exploration using Seismic Investigations, Geodesy and Heat Transport (InSight) mission was a robotic lander designed to study the deep interior of the planet Mars. It was manufactured by Lockheed Martin Space, was managed by NASA's Jet Propulsion Laboratory (JPL), and two of its three scientific instruments were built by European agencies. InSight confirmed \"marsquakes\" on the planet and thus a still active interior. The mission launched on 5 May 2018 at 11:05:01 UTC aboard an Atlas V-401 launch vehicle and successfully landed at Elysium Planitia on Mars on 26 November 2018 at 19:52:59 UTC. InSight was active on Mars for 1440 sols (1480 days; 4 years, 19 days). InSight's objectives were to place a seismometer, called Seismic Experiment for Interior Structure (SEIS), on the surface of Mars to measure seismic activity and provide accurate 3D models of the planet's interior; and measure internal heat transfer using a heat probe called HP3 to study Mars's early geological evolution. This was intended to provide a new understanding of how the Solar System's terrestrial planets – Mercury, Venus, Earth, Mars – and Earth's Moon formed and evolved. The lander was originally planned for launch in March 2016. An instrument problem delayed the launch beyond the 2016 launch window. NASA officials rescheduled the InSight launch to May 2018 and during the wait the instrument was repaired. This increased the total cost from US$675 million to US$830 million.",
       "olgular": [
-        "radius: 55 × 20 light-years (Wikipedia)",
-        "distance from Earth: 4,100 light-years (Wikipedia)",
-        "apparent magnitude: 4.6 (Wikipedia)",
-        "The Lagoon Nebula (catalogued as Messier 8 or M8, NGC 6523, Sharpless 25, RCW 146, and Gum 72) is a giant emission nebula with an H II region located in the constellation Sagittarius. (Wikipedia summary)",
-        "Discovered by Giovanni Hodierna in 1654, it is one of only two star-forming nebulae faintly visible to the naked eye from mid-northern latitudes (the other being the Orion Nebula). (Wikipedia summary)",
-        "type: H II region (Wikipedia)",
-        "constellation: Sagittarius (Wikipedia)"
+        "dimensions: 6.0 × 1.56 × 1.0 m (19.7 × 5.12 × 3.28 ft) (deployed) (Wikipedia)",
+        "launch mass: 694 kg (1,530 lb) (Wikipedia)",
+        "launched: 5 May 2018, 11:05:01 UTC (Wikipedia)",
+        "It was manufactured by Lockheed Martin Space, was managed by NASA's Jet Propulsion Laboratory (JPL), and two of its three scientific instruments were built by European agencies. (Wikipedia summary)",
+        "The mission launched on 5 May 2018 at 11:05:01 UTC aboard an Atlas V-401 launch vehicle and successfully landed at Elysium Planitia on Mars on 26 November 2018 at 19:52:59 UTC. (Wikipedia summary)",
+        "InSight was active on Mars for 1440 sols (1480 days; 4 years, 19 days). (Wikipedia summary)",
+        "The lander was originally planned for launch in March 2016. (Wikipedia summary)",
+        "This increased the total cost from US$675 million to US$830 million. (Wikipedia summary)",
+        "mission type: Mars lander (Wikipedia)",
+        "operator: NASAJPL (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "uzaklik",
-        "kadir",
+        "kutle",
+        "tarih",
+        "ozet",
+        "ozet",
+        "ozet",
         "ozet",
         "ozet",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Lagoon_Nebula"
+        "https://en.wikipedia.org/wiki/InSight"
       ],
       "gemini_cagri": 1,
-      "ozne": "lagoon nebula"
+      "ozne": "insight"
     }
   ]
 }

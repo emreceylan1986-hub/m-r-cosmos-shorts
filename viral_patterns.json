@@ -1,14 +1,14 @@
 {
-  "uretim": "2026-12-20T23:23:54Z",
+  "uretim": "2026-12-21T00:57:51Z",
   "esik_izlenme": 500,
   "viral": {
-    "video_sayisi": 95,
-    "ortalama_izlenme": 800.6526315789474,
-    "ortalama_baslik_uzunluk": 60.1,
+    "video_sayisi": 96,
+    "ortalama_izlenme": 798.125,
+    "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
         "star",
-        24
+        25
       ],
       [
         "earth",
@@ -71,15 +71,15 @@
         7
       ],
       [
+        "suns",
+        7
+      ],
+      [
         "system",
         6
       ],
       [
         "sized",
-        6
-      ],
-      [
-        "suns",
         6
       ],
       [
@@ -90,31 +90,31 @@
     "top_tagler": [
       [
         "astronomy",
-        95
+        96
       ],
       [
         "shorts",
-        94
+        95
       ],
       [
         "space",
-        93
+        94
       ],
       [
         "spacefacts",
-        82
+        83
       ],
       [
         "science",
-        78
+        79
       ],
       [
         "universe",
-        49
+        50
       ],
       [
         "cosmos",
-        32
+        33
       ],
       [
         "exoplanet",
@@ -129,15 +129,15 @@
         19
       ],
       [
-        "jupiter",
-        11
-      ],
-      [
         "stars",
-        11
+        12
       ],
       [
         "astrophysics",
+        12
+      ],
+      [
+        "jupiter",
         11
       ],
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 172.30601092896174,
+    "ortalama_izlenme": 171.36885245901638,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -297,11 +297,11 @@
         35
       ],
       [
-        "astrophysics",
-        31
+        "saturn",
+        30
       ],
       [
-        "saturn",
+        "astrophysics",
         30
       ]
     ],
@@ -316,7 +316,7 @@
   "dip": {
     "video_sayisi": 201,
     "ortalama_izlenme": 25.63681592039801,
-    "ortalama_baslik_uzunluk": 63.1,
+    "ortalama_baslik_uzunluk": 63.0,
     "top_kelimeler": [
       [
         "earth",
@@ -347,12 +347,12 @@
         23
       ],
       [
-        "star",
+        "years",
         22
       ],
       [
-        "years",
-        22
+        "star",
+        21
       ],
       [
         "holds",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        201
+        200
       ],
       [
         "shorts",
-        201
+        200
       ],
       [
         "space",
-        201
+        200
       ],
       [
         "spacefacts",
-        177
+        176
       ],
       [
         "science",
-        156
+        155
       ],
       [
         "cosmos",
-        103
+        102
       ],
       [
         "universe",
-        97
+        96
       ],
       [
         "fyp",
@@ -496,17 +496,17 @@
       0
     ],
     [
+      "suns",
+      7,
+      0
+    ],
+    [
       "system",
       6,
       0
     ],
     [
       "sized",
-      6,
-      0
-    ],
-    [
-      "suns",
       6,
       0
     ]
