@@ -4,7 +4,8 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
     {
@@ -68,6 +69,20 @@
         "The mission originally planned to launch in March 2016, but technical delays pushed the total cost up to 830 million dollars.",
         "Once it landed, the probe picked up seismic vibrations traveling through the ground, confirming the red planet is still geologically alive.",
         "InSight listened continuously for over four years, using those interior echoes to map the deep structure of Mars."
+      ]
+    },
+    {
+      "zaman": "2026-12-21T18:12:10Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "Hidden jets shoot into space.",
+        "That is NGC 4261, an elliptical galaxy in Virgo.",
+        "You expect a quiet ball of old stars.",
+        "Yet two prominent radio jets emanate from the nucleus.",
+        "One jet spans about eighty-eight thousand light-years.",
+        "The galaxy itself is estimated to be about sixty thousand light-years across.",
+        "Invisible power stretches far beyond the visible stars.",
+        "Hidden jets shoot into space."
       ]
     }
   ]

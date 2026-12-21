@@ -1,39 +1,41 @@
 {
-  "uretim_zamani": "2026-12-21T00:54:37.333877+00:00",
+  "uretim_zamani": "2026-12-21T18:11:17.288934+00:00",
   "haberler": [
     {
-      "baslik": "NASA's InSight lander spent over four years on Mars listening for marsquakes to map its deep interior.",
-      "url": "https://en.wikipedia.org/wiki/InSight",
+      "baslik": "NGC 4261: its size is ~48.01 kpc (157,000 light-years) (estimated).",
+      "url": "https://en.wikipedia.org/wiki/NGC_4261",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "How NASA Listened to Marsquakes",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "What If You Visited This Elliptical Galaxy",
+      "baslik_kalibi": "ya_olsaydi",
       "baslik_kaynagi": "gemini",
-      "aci": "NASA's InSight lander spent over four years on Mars listening for marsquakes to map its deep interior.",
-      "kanca": "Did you know Mars is still active deep inside?",
-      "ozne_anahtar": "insight",
-      "ozne_ad": "InSight",
-      "wiki_baslik": "InSight",
-      "konu_kategori": "gorev",
-      "ozet": "The Interior Exploration using Seismic Investigations, Geodesy and Heat Transport (InSight) mission was a robotic lander designed to study the deep interior of the planet Mars. It was manufactured by Lockheed Martin Space, was managed by NASA's Jet Propulsion Laboratory (JPL), and two of its three scientific instruments were built by European agencies. InSight confirmed \"marsquakes\" on the planet and thus a still active interior. The mission launched on 5 May 2018 at 11:05:01 UTC aboard an Atlas V-401 launch vehicle and successfully landed at Elysium Planitia on Mars on 26 November 2018 at 19:52:59 UTC. InSight was active on Mars for 1440 sols (1480 days; 4 years, 19 days). InSight's objectives were to place a seismometer, called Seismic Experiment for Interior Structure (SEIS), on the surface of Mars to measure seismic activity and provide accurate 3D models of the planet's interior; and measure internal heat transfer using a heat probe called HP3 to study Mars's early geological evolution. This was intended to provide a new understanding of how the Solar System's terrestrial planets – Mercury, Venus, Earth, Mars – and Earth's Moon formed and evolved. The lander was originally planned for launch in March 2016. An instrument problem delayed the launch beyond the 2016 launch window. NASA officials rescheduled the InSight launch to May 2018 and during the wait the instrument was repaired. This increased the total cost from US$675 million to US$830 million.",
+      "aci": "NGC 4261: its size is ~48.01 kpc (157,000 light-years) (estimated).",
+      "kanca": "Can you see the massive jets shooting from this galaxy?",
+      "ozne_anahtar": "ngc 4261",
+      "ozne_ad": "NGC 4261",
+      "wiki_baslik": "NGC 4261",
+      "konu_kategori": "kara_delik",
+      "ozet": "NGC 4261 is an elliptical galaxy located around 100 million light-years away in the constellation Virgo. It was discovered by German-British astronomer William Herschel on April 13, 1784. The galaxy is a member of its own somewhat meager galaxy group known as the NGC 4261 group, which is part of the Virgo Cluster. The morphological classification of this galaxy is E2, indicating an elliptical galaxy with a 5:4 ratio between the major and minor axes. The stellar population of the galaxy is old, showing no indications of recent mergers or interactions with other members of its group. Large-scale isophotes of the galaxy are generally boxy in form, with no markers that would suggest a disruptive interaction within the last billion years. There is a dust lane along the north–south axis of the galaxy and a disk of dust around the nucleus. Two prominent jets emanating from the nucleus can be observed in the radio band. It has an active galactic nucleus with a supermassive black hole somewhat offset from the center of the core. The black hole is estimated to have a mass of (1.62±0.04)×109 M☉. The galaxy is estimated to be about 60 thousand light-years across, and a jet emanating from it is estimated to span about 88 thousand light-years. A Type Ia supernova event in this galaxy was reported on January 1, 2001. It was designated SN 2001A, marking the first supernova discovery of the year. The position of the event was 3.1″ west and 10.7″ north of the galactic nucleus.",
       "olgular": [
-        "dimensions: 6.0 × 1.56 × 1.0 m (19.7 × 5.12 × 3.28 ft) (deployed) (Wikipedia)",
-        "launch mass: 694 kg (1,530 lb) (Wikipedia)",
-        "launched: 5 May 2018, 11:05:01 UTC (Wikipedia)",
-        "It was manufactured by Lockheed Martin Space, was managed by NASA's Jet Propulsion Laboratory (JPL), and two of its three scientific instruments were built by European agencies. (Wikipedia summary)",
-        "The mission launched on 5 May 2018 at 11:05:01 UTC aboard an Atlas V-401 launch vehicle and successfully landed at Elysium Planitia on Mars on 26 November 2018 at 19:52:59 UTC. (Wikipedia summary)",
-        "InSight was active on Mars for 1440 sols (1480 days; 4 years, 19 days). (Wikipedia summary)",
-        "The lander was originally planned for launch in March 2016. (Wikipedia summary)",
-        "This increased the total cost from US$675 million to US$830 million. (Wikipedia summary)",
-        "mission type: Mars lander (Wikipedia)",
-        "operator: NASAJPL (Wikipedia)"
+        "size: ~48.01 kpc (157,000 light-years) (estimated) (Wikipedia)",
+        "distance from Earth: 29.4 ± 2.6 Mpc (95.9 million light-years) (Wikipedia)",
+        "redshift: 0.007261 (Wikipedia)",
+        "apparent magnitude: 12.87 (Wikipedia)",
+        "NGC 4261 is an elliptical galaxy located around 100 million light-years away in the constellation Virgo. (Wikipedia summary)",
+        "It was discovered by German-British astronomer William Herschel on April 13, 1784. (Wikipedia summary)",
+        "Large-scale isophotes of the galaxy are generally boxy in form, with no markers that would suggest a disruptive interaction within the last billion years. (Wikipedia summary)",
+        "The black hole is estimated to have a mass of (1.62±0.04)×109 M☉. (Wikipedia summary)",
+        "The galaxy is estimated to be about 60 thousand light-years across, and a jet emanating from it is estimated to span about 88 thousand light-years. (Wikipedia summary)",
+        "constellation: Virgo (Wikipedia)",
+        "type: E2 (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "kutle",
-        "tarih",
+        "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
         "ozet",
         "ozet",
         "ozet",
@@ -43,10 +45,10 @@
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/InSight"
+        "https://en.wikipedia.org/wiki/NGC_4261"
       ],
       "gemini_cagri": 1,
-      "ozne": "insight"
+      "ozne": "ngc 4261"
     }
   ]
 }

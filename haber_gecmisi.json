@@ -622,7 +622,8 @@
     "https://en.wikipedia.org/wiki/Sedna_(dwarf_planet)#cb-2026-12-20T1911-ustunluk",
     "https://en.wikipedia.org/wiki/Arcturus#cb-2026-12-20T2104-soru",
     "https://en.wikipedia.org/wiki/Lagoon_Nebula#cb-2026-12-20T2311-cumle",
-    "https://en.wikipedia.org/wiki/InSight#cb-2026-12-21T0054-nasil_neden"
+    "https://en.wikipedia.org/wiki/InSight#cb-2026-12-21T0054-nasil_neden",
+    "https://en.wikipedia.org/wiki/NGC_4261#cb-2026-12-21T1811-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -664,6 +665,14 @@
       "kategori": "gorev",
       "kalip": "nasil_neden",
       "tarih": "2026-12-21T00:54:37+00:00"
+    },
+    {
+      "ozne": "ngc 4261",
+      "ad": "NGC 4261",
+      "wiki": "NGC 4261",
+      "kategori": "kara_delik",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-21T18:11:17+00:00"
     }
   ]
 }
