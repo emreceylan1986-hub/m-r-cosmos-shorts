@@ -624,7 +624,8 @@
     "https://en.wikipedia.org/wiki/Lagoon_Nebula#cb-2026-12-20T2311-cumle",
     "https://en.wikipedia.org/wiki/InSight#cb-2026-12-21T0054-nasil_neden",
     "https://en.wikipedia.org/wiki/NGC_4261#cb-2026-12-21T1811-ya_olsaydi",
-    "https://en.wikipedia.org/wiki/HAT-P-67b#cb-2026-12-21T1912-cumle"
+    "https://en.wikipedia.org/wiki/HAT-P-67b#cb-2026-12-21T1912-cumle",
+    "https://en.wikipedia.org/wiki/T_Coronae_Borealis#cb-2026-12-21T2111-soru"
   ],
   "ozneler": [
     {
@@ -682,6 +683,14 @@
       "kategori": "otegezegen",
       "kalip": "cumle",
       "tarih": "2026-12-21T19:12:35+00:00"
+    },
+    {
+      "ozne": "t coronae borealis",
+      "ad": "T Coronae Borealis",
+      "wiki": "T Coronae Borealis",
+      "kategori": "yildiz",
+      "kalip": "soru",
+      "tarih": "2026-12-21T21:11:15+00:00"
     }
   ]
 }

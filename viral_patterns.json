@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-21T19:16:13Z",
+  "uretim": "2026-12-21T21:18:27Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 799.375,
+    "ortalama_izlenme": 799.3854166666666,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 171.7568306010929,
+    "ortalama_izlenme": 171.80327868852459,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -315,7 +315,7 @@
   },
   "dip": {
     "video_sayisi": 203,
-    "ortalama_izlenme": 25.423645320197043,
+    "ortalama_izlenme": 25.502463054187192,
     "ortalama_baslik_uzunluk": 62.8,
     "top_kelimeler": [
       [
@@ -517,8 +517,8 @@
       "medyan": 65.0
     },
     "buyuk_yapi": {
-      "n": 6,
-      "medyan": 27.5
+      "n": 5,
+      "medyan": 9.0
     },
     "galaksi": {
       "n": 8,
@@ -557,8 +557,8 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 30,
-      "medyan": 38.5
+      "n": 29,
+      "medyan": 37.0
     },
     "uydu": {
       "n": 22,
@@ -571,20 +571,20 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 38,
+      "n": 37,
       "medyan": 33.0
     },
     "sayi": {
-      "n": 108,
+      "n": 107,
       "medyan": 39.0
     },
     "ustunluk": {
       "n": 2,
-      "medyan": 59.5,
+      "medyan": 60.5,
       "yetersiz": true
     }
   },
-  "olgun_video": 148,
+  "olgun_video": 146,
   "eslesmeyen": 18,
   "asgari_gun": 3,
   "pencere_gun": 45,

@@ -6,7 +6,8 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
     {
@@ -96,6 +97,19 @@
         "But its radius balloons to twenty-four times that of Earth while holding a fraction of Jupiter's mass.",
         "This puffiness comes from baking under starlight two thousand thirty times stronger than Earth gets, keeping its temperature at one thousand nine hundred Kelvin.",
         "It swells so large because intense starlight puffs its atmosphere wide."
+      ]
+    },
+    {
+      "zaman": "2026-12-21T21:11:40Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "A fading star suddenly blazes.",
+        "T Coronae Borealis looks like a plain red giant most of the time.",
+        "You would expect it to stay quiet forever.",
+        "Instead, its brightness shifts by about 3300 times.",
+        "Records show outbursts were spotted in 1866 and 1946.",
+        "Researchers guess the system flares every 80 years.",
+        "Astronomers are watching now to see when the next outburst begins."
       ]
     }
   ]
