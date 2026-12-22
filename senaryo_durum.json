@@ -9,22 +9,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-20T18:12:02Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "One million stars need watching.",
-        "In April 2027, ESA will launch PLATO to scan them for hidden, rocky worlds.",
-        "Finding an Earth-like planet feels almost impossible when starshine drowns out tiny transits.",
-        "But this space observatory targets yellow dwarf stars like our Sun to catch worlds in the habitable zone where liquid water can exist.",
-        "It even listens to stellar seismic activity.",
-        "Listening to a star's interior oscillations reveals its true age, mass, and evolution.",
-        "Precision star tracking finds the rocky planets."
-      ]
-    },
     {
       "zaman": "2026-12-20T19:12:09Z",
       "iskelet": "olcek",
@@ -135,6 +123,19 @@
         "But extended observations eliminated that risk entirely.",
         "Instead, it will pass 31,600 kilometres above the surface of Earth.",
         "Closer than our weather satellites."
+      ]
+    },
+    {
+      "zaman": "2026-12-22T00:03:32Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "Light crosses space fast.",
+        "The Speed of Light is the top limit for how fast electromagnetic waves can go.",
+        "You might think it always moves at this peak.",
+        "But light actually slows down.",
+        "Inside materials like glass or water, it travels at slower speed.",
+        "That happens because its highest speed is in a vacuum.",
+        "Light crosses space fast."
       ]
     }
   ]

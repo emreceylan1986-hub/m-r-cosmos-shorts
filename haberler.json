@@ -1,70 +1,38 @@
 {
-  "uretim_zamani": "2026-12-21T23:11:00.795468+00:00",
+  "uretim_zamani": "2026-12-22T00:01:14.322798+00:00",
   "haberler": [
     {
-      "baslik": "The near-Earth asteroid Apophis will pass 31,600 kilometres above the surface of Earth in 2029.",
-      "url": "https://en.wikipedia.org/wiki/99942_Apophis",
+      "baslik": "Light in a vacuum travels at a speed of 1 billion kilometres per hour, which is the upper limit for speed in space.",
+      "url": "https://en.wikipedia.org/wiki/Speed_of_light",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The Highest Torino Scale Rating Ever",
-      "baslik_kalibi": "ustunluk",
+      "yayin_basligi": "One Billion Kilometres Per Hour",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "The near-Earth asteroid Apophis will pass 31,600 kilometres above the surface of Earth in 2029.",
-      "kanca": "Could this massive asteroid hit Earth?",
-      "ozne_anahtar": "99942 apophis",
-      "ozne_ad": "Apophis",
-      "wiki_baslik": "99942 Apophis",
-      "konu_kategori": "kucuk_cisim",
-      "ozet": "99942 Apophis (provisional designation 2004 MN4) is a near-Earth asteroid classified as a potentially hazardous object. Its mean diameter is about 340–370 metres (1,120–1,210 ft), while radar observations indicate an elongated shape with a long axis of about 450 metres (1,480 ft) and suggest that it may be bilobed. It was discovered on 19 June 2004 by Roy A. Tucker, David J. Tholen, and Fabrizio Bernardi at Kitt Peak National Observatory. The asteroid was numbered 99942 in 2005 and named after Apophis, the Greek name of the ancient Egyptian serpent deity Apep. Apophis attracted widespread attention shortly after its discovery because early orbit calculations indicated a possible collision with Earth on 13 April 2029. The estimated probability reached 2.7% on 27 December 2004, and Apophis was rated level 4 on the Torino scale, the highest rating attained by any object. Later that day, the identification of a precovery image from March 2004 extended the observation arc and eliminated the possibility of a 2029 impact. Small probabilities of impacts on later approaches, including in 2036 and 2068, remained for several years, but increasingly precise observations reduced those risks. In 2021, Apophis was removed from the Sentry Risk Table after an impact during the following 100 years was ruled out. Apophis will nevertheless make an exceptionally close approach to Earth on 13 April 2029, passing about 31,600 kilometres (19,600 mi) above the surface.",
+      "aci": "Light in a vacuum travels at a speed of 1 billion kilometres per hour, which is the upper limit for speed in space.",
+      "kanca": "How fast does light actually travel?",
+      "ozne_anahtar": "speed of light",
+      "ozne_ad": "Speed of Light",
+      "wiki_baslik": "Speed of light",
+      "konu_kategori": "kavram",
+      "ozet": "The speed of light is the speed of electromagnetic waves. Light travels at slower speed inside materials like glass or water; its highest speed is in a vacuum. The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0), exactly equal to 299792458 m⋅s−1. It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. For other approximations of c, valid for various units and size scales see the infobox. The shorter form, speed of light, means speed of light in vacuum in any context where the vacuum is implied. All forms of electromagnetic radiation, including visible light, travel in vacuum at the speed c as do massless particles and field perturbations, such as gravitational waves. The speed of light in vacuum is the same for all observers, no matter their relative velocity. As a result, massless particles and waves travel at c in a vacuum regardless of the motion of the source or the inertial reference frame of the observer. The speed of light in vacuum is the upper limit for the speed at which information, matter, or energy can travel through space. Particles with nonzero rest mass can be accelerated to approach c but can never reach it, regardless of the frame of reference in which their speed is measured.",
       "olgular": [
-        "dimensions: 0.370 km (0.23 mi); 0.45 × 0.17 km (Wikipedia)",
-        "mean radius: 0.185 km (0.115 mi); 0.17 km (Wikipedia)",
-        "mass: 6.1e10 kg (assumed) (Wikipedia)",
-        "density: ~3.2 g/cm^3; 2.6 g/cm^3 (assumed) (Wikipedia)",
-        "temperature: 270 K (-3.15 °C / 26.3 °F) (Wikipedia)",
-        "orbital period: 0.886 yr (323.6 d) (Wikipedia)",
-        "farthest point from its star: 1.0987 AU (164 million km) (Wikipedia)",
-        "orbital distance (semi-major axis): 0.9224 AU (138 million km) (Wikipedia)",
-        "closest approach to its star: 0.7461 AU (112 million km) (Wikipedia)",
-        "average orbital speed: 30.73 km/s (Wikipedia)",
-        "discovered: 19 June 2004 (Wikipedia)",
-        "observation arc: 6599 days (18.07 yr) (Wikipedia)",
-        "orbital eccentricity: 0.1911 (Wikipedia)",
-        "99942 Apophis (provisional designation 2004 MN4) is a near-Earth asteroid classified as a potentially hazardous object. (Wikipedia summary)",
-        "Its mean diameter is about 340–370 metres (1,120–1,210 ft), while radar observations indicate an elongated shape with a long axis of about 450 metres (1,480 ft) and suggest that it may be bilobed. (Wikipedia summary)",
-        "It was discovered on 19 June 2004 by Roy A. Tucker, David J. Tholen, and Fabrizio Bernardi at Kitt Peak National Observatory. (Wikipedia summary)",
-        "The estimated probability reached 2.7% on 27 December 2004, and Apophis was rated level 4 on the Torino scale, the highest rating attained by any object. (Wikipedia summary)",
-        "Apophis will nevertheless make an exceptionally close approach to Earth on 13 April 2029, passing about 31,600 kilometres (19,600 mi) above the surface. (Wikipedia summary)",
-        "discovered by: Roy A. Tucker; David J. Tholen; Fabrizio Bernardi (Wikipedia)"
+        "The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0), exactly equal to 299792458 m⋅s−1. (Wikipedia summary)",
+        "It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. (Wikipedia summary)",
+        "The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. (Wikipedia summary)"
       ],
       "olgu_turleri": [
-        "boyut",
-        "boyut",
-        "kutle",
-        "yogunluk",
-        "sicaklik",
-        "yorunge_suresi",
-        "yorunge_uzakligi",
-        "yorunge_uzakligi",
-        "yorunge_uzakligi",
-        "hiz",
-        "kesif",
-        "sure",
-        "dismerkezlik",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ad"
+        "ozet"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/99942_Apophis"
+        "https://en.wikipedia.org/wiki/Speed_of_light"
       ],
       "gemini_cagri": 1,
-      "ozne": "99942 apophis"
+      "ozne": "speed of light"
     }
   ]
 }
