@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-22T00:05:28+00:00",
+  "uretim": "2026-12-22T18:23:29+00:00",
   "video_analizi": {
     "l5EZ7Ks2w_0": {
       "veri_nokta": 100,
@@ -140,41 +140,6 @@
           "saniye_yaklasik": 3.8
         }
       ]
-    },
-    "P1iKlm1yAdY": {
-      "veri_nokta": 100,
-      "sure_sn": 35,
-      "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1,
-      "son_5sn_watch": 0.333,
-      "ilk_3sn_tutma": 1.083,
-      "ilk_5sn_tutma": 1,
-      "top_3_drop": [
-        {
-          "ratio_baslangic": 0.19,
-          "ratio_son": 0.2,
-          "watch_baslangic": 0.917,
-          "watch_son": 0.75,
-          "drop": 0.167,
-          "saniye_yaklasik": 7.0
-        },
-        {
-          "ratio_baslangic": 0.03,
-          "ratio_son": 0.04,
-          "watch_baslangic": 1.25,
-          "watch_son": 1.167,
-          "drop": 0.083,
-          "saniye_yaklasik": 1.4
-        },
-        {
-          "ratio_baslangic": 0.08,
-          "ratio_son": 0.09,
-          "watch_baslangic": 1.167,
-          "watch_son": 1.083,
-          "drop": 0.083,
-          "saniye_yaklasik": 3.1
-        }
-      ]
     }
   },
   "ortalama_drop_noktalari": {
@@ -185,27 +150,27 @@
       ],
       [
         6,
-        4
-      ],
-      [
-        0,
-        2
-      ],
-      [
-        2,
-        2
+        3
       ],
       [
         8,
         1
+      ],
+      [
+        36,
+        1
+      ],
+      [
+        0,
+        1
       ]
     ],
-    "toplam_video": 5
+    "toplam_video": 4
   },
   "giris_tutma": {
     "ilk_3sn_medyan": 1.348,
-    "ilk_5sn_medyan": 1.217,
-    "video": 5
+    "ilk_5sn_medyan": 1.245,
+    "video": 4
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 5), (6, 4), (0, 2), (2, 2), (8, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.348 (median of 5 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 5), (6, 3), (8, 1), (36, 1), (0, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.348 (median of 4 videos; 1.0 = everyone).\n"
 }

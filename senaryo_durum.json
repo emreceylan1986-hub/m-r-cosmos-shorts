@@ -10,23 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-20T19:12:09Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "One orbit lasts eleven thousand years.",
-        "The dwarf planet Sedna travels on one of the widest paths in the Solar System.",
-        "Its farthest point reaches nineteen times farther from the Sun than Pluto.",
-        "Without a single known moon, its true mass remains entirely unknown.",
-        "Sedna takes roughly eleven thousand four hundred years to loop around our Sun just once."
-      ],
-      "kapi_tutmadi": [
-        "acilis: OPENING: \"One orbit lasts eleven thousand years.\" is 6 spoken words (~2.9 s). The maximum is 5 spoken words (~2.4 s); nu"
-      ]
-    },
     {
       "zaman": "2026-12-20T21:06:09Z",
       "iskelet": "kesif",
@@ -136,6 +123,19 @@
         "Inside materials like glass or water, it travels at slower speed.",
         "That happens because its highest speed is in a vacuum.",
         "Light crosses space fast."
+      ]
+    },
+    {
+      "zaman": "2026-12-22T18:12:18Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Stars form a flying flock.",
+        "The Wild Duck Cluster is an open cluster in the constellation Scutum, discovered by Gottfried Kirch in 1681.",
+        "Its brightest stars shape a triangle like ducks in flight.",
+        "It holds 870 members squeezed into a core radius of just four light-years.",
+        "But the entire cluster stretches out to ninety-five light-years.",
+        "It weighs up to 11,000 solar masses, making it one of the most massive open clusters known.",
+        "This compact gathering packs hundreds of suns together into a single glowing swarm."
       ]
     }
   ]

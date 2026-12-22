@@ -1,38 +1,54 @@
 {
-  "uretim_zamani": "2026-12-22T00:01:14.322798+00:00",
+  "uretim_zamani": "2026-12-22T18:11:48.689051+00:00",
   "haberler": [
     {
-      "baslik": "Light in a vacuum travels at a speed of 1 billion kilometres per hour, which is the upper limit for speed in space.",
-      "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+      "baslik": "The Wild Duck Cluster contains almost nine hundred bright stars that look like a flying flock of ducks.",
+      "url": "https://en.wikipedia.org/wiki/Wild_Duck_Cluster",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "One Billion Kilometres Per Hour",
-      "baslik_kalibi": "sayi",
+      "yayin_basligi": "A Star Cluster Shaped Like Flying Ducks",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "Light in a vacuum travels at a speed of 1 billion kilometres per hour, which is the upper limit for speed in space.",
-      "kanca": "How fast does light actually travel?",
-      "ozne_anahtar": "speed of light",
-      "ozne_ad": "Speed of Light",
-      "wiki_baslik": "Speed of light",
-      "konu_kategori": "kavram",
-      "ozet": "The speed of light is the speed of electromagnetic waves. Light travels at slower speed inside materials like glass or water; its highest speed is in a vacuum. The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0), exactly equal to 299792458 m⋅s−1. It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. For other approximations of c, valid for various units and size scales see the infobox. The shorter form, speed of light, means speed of light in vacuum in any context where the vacuum is implied. All forms of electromagnetic radiation, including visible light, travel in vacuum at the speed c as do massless particles and field perturbations, such as gravitational waves. The speed of light in vacuum is the same for all observers, no matter their relative velocity. As a result, massless particles and waves travel at c in a vacuum regardless of the motion of the source or the inertial reference frame of the observer. The speed of light in vacuum is the upper limit for the speed at which information, matter, or energy can travel through space. Particles with nonzero rest mass can be accelerated to approach c but can never reach it, regardless of the frame of reference in which their speed is measured.",
+      "aci": "The Wild Duck Cluster contains almost nine hundred bright stars that look like a flying flock of ducks.",
+      "kanca": "Can you spot a flying flock of ducks made of stars?",
+      "ozne_anahtar": "wild duck cluster",
+      "ozne_ad": "Wild Duck Cluster",
+      "wiki_baslik": "Wild Duck Cluster",
+      "konu_kategori": "kume",
+      "ozet": "The Wild Duck Cluster (also known as Messier 11, or NGC 6705) is an open cluster of stars in the constellation Scutum (the Shield). It was discovered by Gottfried Kirch in 1681. Charles Messier included it in his catalogue of diffuse objects in 1764. Its popular name derives from the brighter stars forming a triangle which could resemble a flying flock of ducks (or, from other angles, one swimming duck). The cluster is located just to the east of the Scutum Star Cloud midpoint. The Wild Duck Cluster is one of the richest and most compact of the known open clusters. It is one of the most massive open clusters known, and it has been extensively studied. Its age has been estimated to about 316 million years. The core radius is 1.23 pc (4.0 ly) while the tidal radius is 29 pc (95 ly). Estimates for the cluster's mass range from 3,700 M☉ to 11,000 M☉, depending on the method chosen. The brightest cluster member is visual magnitude 8, and it has 870 members of at least magnitude 16.5. It has an integrated absolute magnitude of –6.5, and a visual extinction of 1.3. The cluster is metal-rich with an iron abundance of [Fe/H] = 0.17±0.04. Despite its youth, it shows an enhancement of alpha process elements. Possibly this is due to an enhancement of its birth molecular cloud by a nearby Type II supernova explosion. At least nine variable star members have been identified with high probability, plus 29 lower probability members. The former include two eclipsing binary star systems.",
       "olgular": [
-        "The speed of light in vacuum is a universal physical constant denoted c (in ISO and IEC standards c0), exactly equal to 299792458 m⋅s−1. (Wikipedia summary)",
-        "It is exact because, by international agreement, a metre is defined as the length of the path travelled by light in vacuum during a time interval of 1⁄299792458 second. (Wikipedia summary)",
-        "The value 299,792,458 metres per second is approximately 1 billion kilometres per hour; 700 million miles per hour. (Wikipedia summary)"
+        "radius: 29 pc (94.6 light-years) (Wikipedia)",
+        "mass: 11,000 solar masses (Wikipedia)",
+        "distance from Earth: 1877 pc (6,120 light-years) (Wikipedia)",
+        "age: 316 million years (Wikipedia)",
+        "apparent magnitude: 5.8 (Wikipedia)",
+        "The Wild Duck Cluster (also known as Messier 11, or NGC 6705) is an open cluster of stars in the constellation Scutum (the Shield). (Wikipedia summary)",
+        "Its age has been estimated to about 316 million years. (Wikipedia summary)",
+        "The core radius is 1.23 pc (4.0 ly) while the tidal radius is 29 pc (95 ly). (Wikipedia summary)",
+        "Estimates for the cluster's mass range from 3,700 M☉ to 11,000 M☉, depending on the method chosen. (Wikipedia summary)",
+        "The brightest cluster member is visual magnitude 8, and it has 870 members of at least magnitude 16.5. (Wikipedia summary)",
+        "constellation: Scutum (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
+        "kutle",
+        "uzaklik",
+        "yas",
+        "kadir",
         "ozet",
         "ozet",
-        "ozet"
+        "ozet",
+        "ozet",
+        "ozet",
+        "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Speed_of_light"
+        "https://en.wikipedia.org/wiki/Wild_Duck_Cluster"
       ],
       "gemini_cagri": 1,
-      "ozne": "speed of light"
+      "ozne": "wild duck cluster"
     }
   ]
 }
