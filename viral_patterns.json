@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-22T18:23:28Z",
+  "uretim": "2026-12-22T19:17:35Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 799.7083333333334,
+    "ortalama_izlenme": 799.6979166666666,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 206,
-    "ortalama_izlenme": 25.344660194174757,
-    "ortalama_baslik_uzunluk": 62.4,
+    "video_sayisi": 207,
+    "ortalama_izlenme": 25.22705314009662,
+    "ortalama_baslik_uzunluk": 62.3,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        206
+        207
       ],
       [
         "shorts",
-        206
+        207
       ],
       [
         "space",
-        206
+        207
       ],
       [
         "spacefacts",
-        182
+        183
       ],
       [
         "science",
-        161
+        162
       ],
       [
         "cosmos",
-        108
+        109
       ],
       [
         "universe",
-        102
+        103
       ],
       [
         "fyp",
@@ -513,8 +513,8 @@
   ],
   "kategori_medyan": {
     "bulutsu": {
-      "n": 9,
-      "medyan": 65.0
+      "n": 8,
+      "medyan": 44.0
     },
     "buyuk_yapi": {
       "n": 5,
@@ -571,12 +571,12 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 35,
-      "medyan": 32.0
+      "n": 34,
+      "medyan": 31.0
     },
     "sayi": {
-      "n": 108,
-      "medyan": 38.0
+      "n": 109,
+      "medyan": 39.0
     },
     "ustunluk": {
       "n": 2,
@@ -585,7 +585,7 @@
     }
   },
   "olgun_video": 145,
-  "eslesmeyen": 19,
+  "eslesmeyen": 20,
   "asgari_gun": 3,
   "pencere_gun": 45,
   "asgari_n": 5

@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,22 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-20T21:06:09Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "Sixteen thousand Suns fit inside.",
-        "Arcturus is a red giant 36.7 light-years away, and the fourth-brightest star in the night sky.",
-        "You might expect a star that swollen to hold vast amounts of matter.",
-        "Yet this red giant has just 1.08 solar masses, stretched across 25.4 solar radii.",
-        "It spins slowly, taking 2.0 years to finish a single rotation.",
-        "Its age is estimated at 7.1 billion years.",
-        "Astronomers continue tracking this faint-spinning star, which holds sixteen thousand Suns."
-      ]
-    },
     {
       "zaman": "2026-12-20T23:17:15Z",
       "iskelet": "orada",
@@ -136,6 +123,18 @@
         "But the entire cluster stretches out to ninety-five light-years.",
         "It weighs up to 11,000 solar masses, making it one of the most massive open clusters known.",
         "This compact gathering packs hundreds of suns together into a single glowing swarm."
+      ]
+    },
+    {
+      "zaman": "2026-12-22T19:11:59Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "Nobody had landed here before.",
+        "India sent Chandrayaan-3 to touch down near the lunar south pole at 69°S on 23 August 2023.",
+        "Earlier, the previous lander had crashed trying to hit the surface.",
+        "This time, the craft settled softly onto the dust, making ISRO the fourth national space agency to reach the Moon.",
+        "The lander could not survive the freezing lunar night and shut down after twelve days.",
+        "Yet its orbiting module shifted back into high Earth orbit, where it remains in service today."
       ]
     }
   ]
