@@ -1,52 +1,44 @@
 {
-  "uretim_zamani": "2026-12-22T19:11:18.574095+00:00",
+  "uretim_zamani": "2026-12-22T21:11:15.645441+00:00",
   "haberler": [
     {
-      "baslik": "India's Chandrayaan-3 achieved the first soft landing near the lunar south pole in human history.",
-      "url": "https://en.wikipedia.org/wiki/Chandrayaan-3",
+      "baslik": "Sharpless 2-106 is an emission nebula shaped like an angel that spans about 2 light-years across.",
+      "url": "https://en.wikipedia.org/wiki/Sh_2-106",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Who Reached the Lunar South Pole First?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "How Space Formed a Celestial Snow Angel",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "India's Chandrayaan-3 achieved the first soft landing near the lunar south pole in human history.",
-      "kanca": "Who landed near the lunar south pole first?",
-      "ozne_anahtar": "chandrayaan-3",
-      "ozne_ad": "Chandrayaan-3",
-      "wiki_baslik": "Chandrayaan-3",
-      "konu_kategori": "gorev",
-      "ozet": "Chandrayaan-3 (CHUN-drə-YAHN ; ; from Sanskrit: Chandra, \"Moon\" and yāna, \"craft, vehicle\") is the third mission in the Chandrayaan programme, a series of lunar-exploration missions developed by ISRO. The mission consists of Vikram, a lunar lander, and Pragyan, a lunar rover, as replacements for the equivalents on Chandrayaan-2, which had crashed on landing in 2019. Chandrayaan-3 was launched on 14 July 2023, at 14:35 IST from Satish Dhawan Space Centre (SDSC) in Sriharikota, Andhra Pradesh. It entered lunar orbit on 5 August, and touched down near the lunar south pole, at 69°S, on 23 August 2023 at 18:04 IST (12:34 UTC). With this landing, ISRO became the fourth national space agency to successfully land on the Moon, after the Soviet space program, NASA and CNSA, and the first in human history to achieve a soft landing near the lunar south pole. The lander was not built to withstand the cold temperatures of the lunar night, so it was shut down at sunset over the landing site, twelve days after landing. The orbiting propulsion module remained operational and was repurposed for scientific observations of Earth; it was shifted from lunar orbit to a high Earth orbit on 22 November 2023, where it remains in service.",
+      "aci": "Sharpless 2-106 is an emission nebula shaped like an angel that spans about 2 light-years across.",
+      "kanca": "Did you know there is a giant snow angel floating in space?",
+      "ozne_anahtar": "sh 2-106",
+      "ozne_ad": "Sharpless 2-106",
+      "wiki_baslik": "Sh 2-106",
+      "konu_kategori": "bulutsu",
+      "ozet": "Sh 2-106, also known as the Celestial Snow Angel, is an emission nebula and a star formation region in the constellation Cygnus. It is a H II region estimated to be around 2,000 light years (600 pc) from Earth, in an isolated area of the Milky Way. In the center of the nebula is a young and massive star that emits jets of hot gas from its poles, forming the bipolar structure. Dust that surrounds the star is also ionized by it. The nebula spans about 2 light-years across.",
       "olgular": [
-        "launch mass: 3900 kg (8600 lb) (Wikipedia)",
-        "launched: 14 July 2023, 14:35:17 IST (09:05:17 UTC) (Wikipedia)",
-        "Chandrayaan-3 (CHUN-drə-YAHN ; ; from Sanskrit: Chandra, \"Moon\" and yāna, \"craft, vehicle\") is the third mission in the Chandrayaan programme, a series of lunar-exploration missions developed by ISRO. (Wikipedia summary)",
-        "The mission consists of Vikram, a lunar lander, and Pragyan, a lunar rover, as replacements for the equivalents on Chandrayaan-2, which had crashed on landing in 2019. (Wikipedia summary)",
-        "Chandrayaan-3 was launched on 14 July 2023, at 14:35 IST from Satish Dhawan Space Centre (SDSC) in Sriharikota, Andhra Pradesh. (Wikipedia summary)",
-        "It entered lunar orbit on 5 August, and touched down near the lunar south pole, at 69°S, on 23 August 2023 at 18:04 IST (12:34 UTC). (Wikipedia summary)",
-        "The lander was not built to withstand the cold temperatures of the lunar night, so it was shut down at sunset over the landing site, twelve days after landing. (Wikipedia summary)",
-        "mission type: Lander; Rover (Wikipedia)",
-        "operator: ISRO (Wikipedia)",
-        "launch rocket: LVM3 M4 (Wikipedia)"
+        "distance from Earth: 2,000 light-years (Wikipedia)",
+        "Sh 2-106, also known as the Celestial Snow Angel, is an emission nebula and a star formation region in the constellation Cygnus. (Wikipedia summary)",
+        "It is a H II region estimated to be around 2,000 light years (600 pc) from Earth, in an isolated area of the Milky Way. (Wikipedia summary)",
+        "The nebula spans about 2 light-years across. (Wikipedia summary)",
+        "type: H II region (Wikipedia)",
+        "constellation: Cygnus (Wikipedia)"
       ],
       "olgu_turleri": [
-        "kutle",
-        "tarih",
+        "uzaklik",
         "ozet",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Chandrayaan-3"
+        "https://en.wikipedia.org/wiki/Sh_2-106"
       ],
       "gemini_cagri": 1,
-      "ozne": "chandrayaan-3"
+      "ozne": "sh 2-106"
     }
   ]
 }

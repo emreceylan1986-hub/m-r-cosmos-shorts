@@ -630,7 +630,8 @@
     "https://en.wikipedia.org/wiki/99942_Apophis#cb-2026-12-21T2311-ustunluk",
     "https://en.wikipedia.org/wiki/Speed_of_light#cb-2026-12-22T0001-sayi",
     "https://en.wikipedia.org/wiki/Wild_Duck_Cluster#cb-2026-12-22T1811-cumle",
-    "https://en.wikipedia.org/wiki/Chandrayaan-3#cb-2026-12-22T1911-soru"
+    "https://en.wikipedia.org/wiki/Chandrayaan-3#cb-2026-12-22T1911-soru",
+    "https://en.wikipedia.org/wiki/Sh_2-106#cb-2026-12-22T2111-nasil_neden"
   ],
   "ozneler": [
     {
@@ -736,6 +737,14 @@
       "kategori": "gorev",
       "kalip": "soru",
       "tarih": "2026-12-22T19:11:18+00:00"
+    },
+    {
+      "ozne": "sh 2-106",
+      "ad": "Sharpless 2-106",
+      "wiki": "Sh 2-106",
+      "kategori": "bulutsu",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-22T21:11:15+00:00"
     }
   ]
 }
