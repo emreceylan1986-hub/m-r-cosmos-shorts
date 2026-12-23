@@ -632,7 +632,8 @@
     "https://en.wikipedia.org/wiki/Wild_Duck_Cluster#cb-2026-12-22T1811-cumle",
     "https://en.wikipedia.org/wiki/Chandrayaan-3#cb-2026-12-22T1911-soru",
     "https://en.wikipedia.org/wiki/Sh_2-106#cb-2026-12-22T2111-nasil_neden",
-    "https://en.wikipedia.org/wiki/NGC_2775#cb-2026-12-23T0303-sayi"
+    "https://en.wikipedia.org/wiki/NGC_2775#cb-2026-12-23T0303-sayi",
+    "https://en.wikipedia.org/wiki/Mizar#cb-2026-12-23T1813-soru"
   ],
   "ozneler": [
     {
@@ -754,6 +755,14 @@
       "kategori": "galaksi",
       "kalip": "sayi",
       "tarih": "2026-12-23T03:03:45+00:00"
+    },
+    {
+      "ozne": "mizar",
+      "ad": "Mizar",
+      "wiki": "Mizar",
+      "kategori": "yildiz",
+      "kalip": "soru",
+      "tarih": "2026-12-23T18:13:34+00:00"
     }
   ]
 }

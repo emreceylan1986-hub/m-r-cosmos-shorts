@@ -1,54 +1,50 @@
 {
-  "uretim_zamani": "2026-12-23T03:03:45.900334+00:00",
+  "uretim_zamani": "2026-12-23T18:13:34.882526+00:00",
   "haberler": [
     {
-      "baslik": "Galaxy NGC 2775 features an unusually calm center almost completely free of gas and star formation.",
-      "url": "https://en.wikipedia.org/wiki/NGC_2775",
+      "baslik": "Mizar, located in the Big Dipper, looks like one star but is actually a system of four stars.",
+      "url": "https://en.wikipedia.org/wiki/Mizar",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "A Galaxy 67 Million Light Years Away",
-      "baslik_kalibi": "sayi",
-      "baslik_kaynagi": "gemini",
-      "aci": "Galaxy NGC 2775 features an unusually calm center almost completely free of gas and star formation.",
-      "kanca": "Imagine a giant spiral galaxy with a completely quiet, empty center.",
-      "ozne_anahtar": "ngc 2775",
-      "ozne_ad": "NGC 2775",
-      "wiki_baslik": "NGC 2775",
-      "konu_kategori": "galaksi",
-      "ozet": "NGC 2775, also known as Caldwell 48, is a spiral galaxy in the constellation Cancer. It is 67 million light-years (20.5 megaparsecs) away from the Milky Way. It was discovered by German-British astronomer William Herschel on 19 December 1783. This object has a morphological classification of SA(r)ab, which indicates an unbarred spiral galaxy (SA) with a prominent ring structure (r) and flocculent, tightly wound spiral arms (ab). The galaxy is inclined by an angle of 44° to the line of sight from the Earth. The galactic nucleus is not active and the large nuclear bulge, which extends out to an angular radius of 0.4′, is relatively gas free. An explanation for the latter could be a high supernova rate. Although star formation is taking place in the dusty outer ring, NGC 2775 does not display any current starburst activity, and the galactic nucleus is virtually free of any star formation whatsoever. The galaxy's hydrogen tail feature indicates a past interaction with a faint companion. A satellite galaxy appears to have orbited NGC 2775 multiple times, losing mass as it did so and creating faint, shell-like structures. Nearby irregular galaxy NGC 2777 displays a tidal tail of hydrogen gas that points back to NGC 2775, suggesting the two may be linked.",
+      "yayin_basligi": "What Exactly Is Mizar?",
+      "baslik_kalibi": "soru",
+      "baslik_kaynagi": "sablon",
+      "aci": "Mizar, located in the Big Dipper, looks like one star but is actually a system of four stars.",
+      "kanca": "Did you know this famous star is actually four stars in one?",
+      "ozne_anahtar": "mizar",
+      "ozne_ad": "Mizar",
+      "wiki_baslik": "Mizar",
+      "konu_kategori": "yildiz",
+      "ozet": "Mizar is a second-magnitude star in the handle of the Big Dipper asterism in the constellation of Ursa Major. It has the Bayer designation ζ Ursae Majoris (Latinised as Zeta Ursae Majoris). It forms a well-known naked eye double star with the fainter star Alcor (a binary system consisting of Alcor A and Alcor B), and is itself a quadruple star system. The Mizar and Alcor system lies about 83 light-years away from the Sun, as measured by the Hipparcos astrometry satellite, and is part of the Ursa Major Moving Group.",
       "olgular": [
-        "size: ~24.23 kpc (79,000 light-years) (estimated) (Wikipedia)",
-        "distance from Earth: 20.5 Mpc (66.9 million light-years) (Wikipedia)",
-        "redshift: 0.004500 (Wikipedia)",
-        "apparent magnitude: 10.4 (Wikipedia)",
-        "NGC 2775, also known as Caldwell 48, is a spiral galaxy in the constellation Cancer. (Wikipedia summary)",
-        "It is 67 million light-years (20.5 megaparsecs) away from the Milky Way. (Wikipedia summary)",
-        "The galaxy is inclined by an angle of 44° to the line of sight from the Earth. (Wikipedia summary)",
-        "The galactic nucleus is not active and the large nuclear bulge, which extends out to an angular radius of 0.4′, is relatively gas free. (Wikipedia summary)",
-        "A satellite galaxy appears to have orbited NGC 2775 multiple times, losing mass as it did so and creating faint, shell-like structures. (Wikipedia summary)",
-        "constellation: Cancer (Wikipedia)",
-        "type: SAa or SA(r)ab (Wikipedia)"
+        "radius: 2.4 solar radii — component: Aa (Wikipedia)",
+        "mass: 2.2224 solar masses — component: Aa (Wikipedia)",
+        "surface temperature: 9,000 K (8,730 °C / 15,700 °F) — component: Aa (Wikipedia)",
+        "luminosity: 33.3 times the Sun's luminosity — component: Aa (Wikipedia)",
+        "age: 370 million years — component: Aa (Wikipedia)",
+        "It forms a well-known naked eye double star with the fainter star Alcor (a binary system consisting of Alcor A and Alcor B), and is itself a quadruple star system. (Wikipedia summary)",
+        "The Mizar and Alcor system lies about 83 light-years away from the Sun, as measured by the Hipparcos astrometry satellite, and is part of the Ursa Major Moving Group. (Wikipedia summary)",
+        "constellation: Ursa Major (Wikipedia)",
+        "spectral type: A2Vp/A2Vp (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "uzaklik",
-        "kirmizi_kayma",
-        "kadir",
-        "ozet",
-        "ozet",
-        "ozet",
+        "kutle",
+        "sicaklik",
+        "parlaklik",
+        "yas",
         "ozet",
         "ozet",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/NGC_2775"
+        "https://en.wikipedia.org/wiki/Mizar"
       ],
       "gemini_cagri": 1,
-      "ozne": "ngc 2775"
+      "ozne": "mizar"
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-23T03:07:03Z",
+  "uretim": "2026-12-23T18:18:51Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 799.75,
+    "ortalama_izlenme": 799.8645833333334,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 171.96994535519124,
+    "ortalama_izlenme": 172.04371584699453,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 209,
-    "ortalama_izlenme": 25.220095693779903,
-    "ortalama_baslik_uzunluk": 62.0,
+    "video_sayisi": 210,
+    "ortalama_izlenme": 25.257142857142856,
+    "ortalama_baslik_uzunluk": 61.8,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        209
+        210
       ],
       [
         "shorts",
-        209
+        210
       ],
       [
         "space",
-        209
+        210
       ],
       [
         "spacefacts",
-        185
+        186
       ],
       [
         "science",
-        164
+        165
       ],
       [
         "cosmos",
-        111
+        112
       ],
       [
         "universe",
-        105
+        106
       ],
       [
         "fyp",
@@ -524,8 +524,8 @@
       "medyan": 30.0
     },
     "gorev": {
-      "n": 2,
-      "medyan": 62.5,
+      "n": 3,
+      "medyan": 83.0,
       "yetersiz": true
     },
     "kalinti": {
@@ -569,6 +569,11 @@
       "n": 33,
       "medyan": 32.0
     },
+    "nasil_neden": {
+      "n": 1,
+      "medyan": 96.0,
+      "yetersiz": true
+    },
     "sayi": {
       "n": 109,
       "medyan": 39.0
@@ -579,7 +584,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 144,
+  "olgun_video": 145,
   "eslesmeyen": 19,
   "asgari_gun": 3,
   "pencere_gun": 45,
