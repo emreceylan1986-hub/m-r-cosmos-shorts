@@ -1,50 +1,56 @@
 {
-  "uretim_zamani": "2026-12-23T18:13:34.882526+00:00",
+  "uretim_zamani": "2026-12-23T19:12:02.298711+00:00",
   "haberler": [
     {
-      "baslik": "Mizar, located in the Big Dipper, looks like one star but is actually a system of four stars.",
-      "url": "https://en.wikipedia.org/wiki/Mizar",
+      "baslik": "Japan's Hayabusa2 spacecraft successfully brought physical samples from the near-Earth asteroid Ryugu back to Earth in 2020.",
+      "url": "https://en.wikipedia.org/wiki/Hayabusa2",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "What Exactly Is Mizar?",
-      "baslik_kalibi": "soru",
-      "baslik_kaynagi": "sablon",
-      "aci": "Mizar, located in the Big Dipper, looks like one star but is actually a system of four stars.",
-      "kanca": "Did you know this famous star is actually four stars in one?",
-      "ozne_anahtar": "mizar",
-      "ozne_ad": "Mizar",
-      "wiki_baslik": "Mizar",
-      "konu_kategori": "yildiz",
-      "ozet": "Mizar is a second-magnitude star in the handle of the Big Dipper asterism in the constellation of Ursa Major. It has the Bayer designation ζ Ursae Majoris (Latinised as Zeta Ursae Majoris). It forms a well-known naked eye double star with the fainter star Alcor (a binary system consisting of Alcor A and Alcor B), and is itself a quadruple star system. The Mizar and Alcor system lies about 83 light-years away from the Sun, as measured by the Hipparcos astrometry satellite, and is part of the Ursa Major Moving Group.",
+      "yayin_basligi": "First Mission to Return Asteroid Samples",
+      "baslik_kalibi": "cumle",
+      "baslik_kaynagi": "gemini",
+      "aci": "Japan's Hayabusa2 spacecraft successfully brought physical samples from the near-Earth asteroid Ryugu back to Earth in 2020.",
+      "kanca": "A Japanese spacecraft collected pieces of an asteroid and brought them home.",
+      "ozne_anahtar": "hayabusa2",
+      "ozne_ad": "Hayabusa2",
+      "wiki_baslik": "Hayabusa2",
+      "konu_kategori": "gorev",
+      "ozet": "Hayabusa2 (Japanese: はやぶさ2; lit. 'Peregrine falcon 2') is an asteroid sample-return mission operated by the Japanese state space agency JAXA. It is a successor to the Hayabusa mission, which returned asteroid samples for the first time in June 2010. Hayabusa2 was launched on 3 December 2014 and rendezvoused in space with near-Earth asteroid 162173 Ryugu on 27 June 2018. It surveyed the asteroid for a year and a half and took samples. It left the asteroid in November 2019 and returned the samples to Earth on 5 December 2020 UTC. Its mission was extended through at least 2028, during which it flew by the contact binary asteroid 98943 Torifune in July 2026, and has a planned flyby with the small, rapidly-spinning near-Earth asteroid 2015 BM510 in 2028. Hayabusa2 carries multiple science payloads for remote sensing and sampling, and four small rovers to investigate the asteroid surface and analyze the environmental and geological context of the samples collected.",
       "olgular": [
-        "radius: 2.4 solar radii — component: Aa (Wikipedia)",
-        "mass: 2.2224 solar masses — component: Aa (Wikipedia)",
-        "surface temperature: 9,000 K (8,730 °C / 15,700 °F) — component: Aa (Wikipedia)",
-        "luminosity: 33.3 times the Sun's luminosity — component: Aa (Wikipedia)",
-        "age: 370 million years — component: Aa (Wikipedia)",
-        "It forms a well-known naked eye double star with the fainter star Alcor (a binary system consisting of Alcor A and Alcor B), and is itself a quadruple star system. (Wikipedia summary)",
-        "The Mizar and Alcor system lies about 83 light-years away from the Sun, as measured by the Hipparcos astrometry satellite, and is part of the Ursa Major Moving Group. (Wikipedia summary)",
-        "constellation: Ursa Major (Wikipedia)",
-        "spectral type: A2Vp/A2Vp (Wikipedia)"
+        "launch mass: 600 kg (Wikipedia)",
+        "launched: 3 December 2014,; 04:22:04 UTC (Wikipedia)",
+        "returned to Earth: Re-entry capsule:; 5 December 2020 UTC (Wikipedia)",
+        "mission duration: 6 years (planned) (Wikipedia)",
+        "'Peregrine falcon 2') is an asteroid sample-return mission operated by the Japanese state space agency JAXA. (Wikipedia summary)",
+        "It is a successor to the Hayabusa mission, which returned asteroid samples for the first time in June 2010. (Wikipedia summary)",
+        "Hayabusa2 was launched on 3 December 2014 and rendezvoused in space with near-Earth asteroid 162173 Ryugu on 27 June 2018. (Wikipedia summary)",
+        "It surveyed the asteroid for a year and a half and took samples. (Wikipedia summary)",
+        "It left the asteroid in November 2019 and returned the samples to Earth on 5 December 2020 UTC. (Wikipedia summary)",
+        "mission type: Asteroid sample-return (Wikipedia)",
+        "operator: JAXA (Wikipedia)",
+        "launch rocket: H-IIA 202 (Wikipedia)"
       ],
       "olgu_turleri": [
-        "boyut",
         "kutle",
-        "sicaklik",
-        "parlaklik",
-        "yas",
+        "tarih",
+        "tarih",
+        "sure",
         "ozet",
         "ozet",
+        "ozet",
+        "ozet",
+        "ozet",
+        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Mizar"
+        "https://en.wikipedia.org/wiki/Hayabusa2"
       ],
       "gemini_cagri": 1,
-      "ozne": "mizar"
+      "ozne": "hayabusa2"
     }
   ]
 }

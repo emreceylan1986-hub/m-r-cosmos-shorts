@@ -633,7 +633,8 @@
     "https://en.wikipedia.org/wiki/Chandrayaan-3#cb-2026-12-22T1911-soru",
     "https://en.wikipedia.org/wiki/Sh_2-106#cb-2026-12-22T2111-nasil_neden",
     "https://en.wikipedia.org/wiki/NGC_2775#cb-2026-12-23T0303-sayi",
-    "https://en.wikipedia.org/wiki/Mizar#cb-2026-12-23T1813-soru"
+    "https://en.wikipedia.org/wiki/Mizar#cb-2026-12-23T1813-soru",
+    "https://en.wikipedia.org/wiki/Hayabusa2#cb-2026-12-23T1912-cumle"
   ],
   "ozneler": [
     {
@@ -763,6 +764,14 @@
       "kategori": "yildiz",
       "kalip": "soru",
       "tarih": "2026-12-23T18:13:34+00:00"
+    },
+    {
+      "ozne": "hayabusa2",
+      "ad": "Hayabusa2",
+      "wiki": "Hayabusa2",
+      "kategori": "gorev",
+      "kalip": "cumle",
+      "tarih": "2026-12-23T19:12:02+00:00"
     }
   ]
 }

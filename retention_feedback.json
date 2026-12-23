@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-23T18:18:51+00:00",
+  "uretim": "2026-12-23T19:16:57+00:00",
   "video_analizi": {
     "TPvDXcfZveI": {
       "veri_nokta": 100,
@@ -210,52 +210,17 @@
           "saniye_yaklasik": 5.5
         }
       ]
-    },
-    "e0tRZBb_M6I": {
-      "veri_nokta": 100,
-      "sure_sn": 28,
-      "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1.077,
-      "son_5sn_watch": 0.385,
-      "ilk_3sn_tutma": 1.154,
-      "ilk_5sn_tutma": 1.077,
-      "top_3_drop": [
-        {
-          "ratio_baslangic": 0.16,
-          "ratio_son": 0.17,
-          "watch_baslangic": 1.154,
-          "watch_son": 1.077,
-          "drop": 0.077,
-          "saniye_yaklasik": 4.8
-        },
-        {
-          "ratio_baslangic": 0.2,
-          "ratio_son": 0.21,
-          "watch_baslangic": 1.077,
-          "watch_son": 1,
-          "drop": 0.077,
-          "saniye_yaklasik": 5.9
-        },
-        {
-          "ratio_baslangic": 0.25,
-          "ratio_son": 0.26,
-          "watch_baslangic": 1,
-          "watch_son": 0.923,
-          "drop": 0.077,
-          "saniye_yaklasik": 7.3
-        }
-      ]
     }
   },
   "ortalama_drop_noktalari": {
     "en_sik_kayb_saniyeleri": [
       [
         4,
-        10
+        8
       ],
       [
         6,
-        5
+        4
       ],
       [
         8,
@@ -270,12 +235,12 @@
         1
       ]
     ],
-    "toplam_video": 7
+    "toplam_video": 6
   },
   "giris_tutma": {
-    "ilk_3sn_medyan": 1.161,
-    "ilk_5sn_medyan": 1.107,
-    "video": 7
+    "ilk_3sn_medyan": 1.255,
+    "ilk_5sn_medyan": 1.162,
+    "video": 6
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 10), (6, 5), (8, 2), (10, 2), (0, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.161 (median of 7 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 8), (6, 4), (8, 2), (10, 2), (0, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.255 (median of 6 videos; 1.0 = everyone).\n"
 }

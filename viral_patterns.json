@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-23T18:18:51Z",
+  "uretim": "2026-12-23T19:16:56Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 172.04371584699453,
+    "ortalama_izlenme": 172.07650273224044,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 210,
-    "ortalama_izlenme": 25.257142857142856,
-    "ortalama_baslik_uzunluk": 61.8,
+    "video_sayisi": 211,
+    "ortalama_izlenme": 25.165876777251185,
+    "ortalama_baslik_uzunluk": 61.7,
     "top_kelimeler": [
       [
         "earth",
@@ -543,8 +543,8 @@
       "yetersiz": true
     },
     "kucuk_cisim": {
-      "n": 3,
-      "medyan": 52.0,
+      "n": 4,
+      "medyan": 63.5,
       "yetersiz": true
     },
     "olusum": {
@@ -575,17 +575,17 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 109,
+      "n": 108,
       "medyan": 39.0
     },
     "ustunluk": {
-      "n": 2,
-      "medyan": 60.5,
+      "n": 3,
+      "medyan": 88.0,
       "yetersiz": true
     }
   },
   "olgun_video": 145,
-  "eslesmeyen": 19,
+  "eslesmeyen": 18,
   "asgari_gun": 3,
   "pencere_gun": 45,
   "asgari_n": 5

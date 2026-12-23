@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,21 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-21T19:13:09Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "Too wide to be real.",
-        "That is HAT-P-67b, a gas giant sitting one thousand two hundred ten light-years away.",
-        "It has a density nearly one twentieth that of water.",
-        "But its radius balloons to twenty-four times that of Earth while holding a fraction of Jupiter's mass.",
-        "This puffiness comes from baking under starlight two thousand thirty times stronger than Earth gets, keeping its temperature at one thousand nine hundred Kelvin.",
-        "It swells so large because intense starlight puffs its atmosphere wide."
-      ]
-    },
     {
       "zaman": "2026-12-21T21:11:40Z",
       "iskelet": "kesif",
@@ -137,6 +125,19 @@
         "Powerful telescopes proved Mizar is not one star.",
         "It is a quadruple star system, bound together about 83 light-years away from the Sun.",
         "Look closely, and one point becomes four."
+      ]
+    },
+    {
+      "zaman": "2026-12-23T19:12:26Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Dirt from space landed home.",
+        "The Japanese spacecraft Hayabusa2 traveled to the near-Earth asteroid Ryugu, surveying it for a year and a half.",
+        "The probe dropped four small rovers onto the surface to analyze the landscape before gathering physical samples.",
+        "After a six-year journey through space, its re-entry capsule safely returned those rock pieces to Earth in December 2020.",
+        "Yet the craft was not done.",
+        "Hayabusa2 kept flying, extending its mission toward another asteroid flyby.",
+        "A robotic traveler brought pristine space dust all the way home."
       ]
     }
   ]
