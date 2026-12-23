@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,22 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-21T21:11:40Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "A fading star suddenly blazes.",
-        "T Coronae Borealis looks like a plain red giant most of the time.",
-        "You would expect it to stay quiet forever.",
-        "Instead, its brightness shifts by about 3300 times.",
-        "Records show outbursts were spotted in 1866 and 1946.",
-        "Researchers guess the system flares every 80 years.",
-        "Astronomers are watching now to see when the next outburst begins."
-      ]
-    },
     {
       "zaman": "2026-12-21T22:11:31Z",
       "iskelet": "orada",
@@ -138,6 +125,18 @@
         "Yet the craft was not done.",
         "Hayabusa2 kept flying, extending its mission toward another asteroid flyby.",
         "A robotic traveler brought pristine space dust all the way home."
+      ]
+    },
+    {
+      "zaman": "2026-12-23T21:11:45Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "A distant point flared silently.",
+        "In 1991, instruments recorded 3C 279 in Virgo.",
+        "Observers had tracked a faint point at Rosemary Hill Observatory since 1971.",
+        "Instead, the Compton Gamma Ray Observatory revealed one of the brightest gamma ray objects in the sky.",
+        "It had undergone extreme activity from 1987 until 1991.",
+        "The Fermi Gamma-ray Space Telescope still monitors this violently changing source today."
       ]
     }
   ]

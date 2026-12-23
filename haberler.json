@@ -1,56 +1,46 @@
 {
-  "uretim_zamani": "2026-12-23T19:12:02.298711+00:00",
+  "uretim_zamani": "2026-12-23T21:10:57.171861+00:00",
   "haberler": [
     {
-      "baslik": "Japan's Hayabusa2 spacecraft successfully brought physical samples from the near-Earth asteroid Ryugu back to Earth in 2020.",
-      "url": "https://en.wikipedia.org/wiki/Hayabusa2",
+      "baslik": "Quasar 3C 279 in Virgo unexpectedly turned out to be one of the brightest gamma ray objects in the sky.",
+      "url": "https://en.wikipedia.org/wiki/3C_279",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "First Mission to Return Asteroid Samples",
-      "baslik_kalibi": "cumle",
+      "yayin_basligi": "Why This Quasar Shines in Gamma Rays",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "Japan's Hayabusa2 spacecraft successfully brought physical samples from the near-Earth asteroid Ryugu back to Earth in 2020.",
-      "kanca": "A Japanese spacecraft collected pieces of an asteroid and brought them home.",
-      "ozne_anahtar": "hayabusa2",
-      "ozne_ad": "Hayabusa2",
-      "wiki_baslik": "Hayabusa2",
-      "konu_kategori": "gorev",
-      "ozet": "Hayabusa2 (Japanese: はやぶさ2; lit. 'Peregrine falcon 2') is an asteroid sample-return mission operated by the Japanese state space agency JAXA. It is a successor to the Hayabusa mission, which returned asteroid samples for the first time in June 2010. Hayabusa2 was launched on 3 December 2014 and rendezvoused in space with near-Earth asteroid 162173 Ryugu on 27 June 2018. It surveyed the asteroid for a year and a half and took samples. It left the asteroid in November 2019 and returned the samples to Earth on 5 December 2020 UTC. Its mission was extended through at least 2028, during which it flew by the contact binary asteroid 98943 Torifune in July 2026, and has a planned flyby with the small, rapidly-spinning near-Earth asteroid 2015 BM510 in 2028. Hayabusa2 carries multiple science payloads for remote sensing and sampling, and four small rovers to investigate the asteroid surface and analyze the environmental and geological context of the samples collected.",
+      "aci": "Quasar 3C 279 in Virgo unexpectedly turned out to be one of the brightest gamma ray objects in the sky.",
+      "kanca": "Imagine seeing one of the brightest gamma ray sources in space.",
+      "ozne_anahtar": "3c 279",
+      "ozne_ad": "3C 279",
+      "wiki_baslik": "3C 279",
+      "konu_kategori": "kara_delik",
+      "ozet": "3C 279 (also known as 4C–05.55, NRAO 413, and PKS 1253–05) is an optically violent variable quasar (OVV), which is known in the astronomical community for its variations in the visible, radio and X-ray bands. The quasar was observed to have undergone a period of extreme activity from 1987 until 1991. The Rosemary Hill Observatory (RHO) started observing 3C 279 in 1971, the object was further observed by the Compton Gamma Ray Observatory in 1991, when it was unexpectedly discovered to be one of the brightest gamma ray objects in the sky. It is also one of the brightest and most variable sources in the gamma ray sky monitored by the Fermi Gamma-ray Space Telescope. It was used as a calibrator source for Event Horizon Telescope observations of M87* that resulted in the first image of a black hole.",
       "olgular": [
-        "launch mass: 600 kg (Wikipedia)",
-        "launched: 3 December 2014,; 04:22:04 UTC (Wikipedia)",
-        "returned to Earth: Re-entry capsule:; 5 December 2020 UTC (Wikipedia)",
-        "mission duration: 6 years (planned) (Wikipedia)",
-        "'Peregrine falcon 2') is an asteroid sample-return mission operated by the Japanese state space agency JAXA. (Wikipedia summary)",
-        "It is a successor to the Hayabusa mission, which returned asteroid samples for the first time in June 2010. (Wikipedia summary)",
-        "Hayabusa2 was launched on 3 December 2014 and rendezvoused in space with near-Earth asteroid 162173 Ryugu on 27 June 2018. (Wikipedia summary)",
-        "It surveyed the asteroid for a year and a half and took samples. (Wikipedia summary)",
-        "It left the asteroid in November 2019 and returned the samples to Earth on 5 December 2020 UTC. (Wikipedia summary)",
-        "mission type: Asteroid sample-return (Wikipedia)",
-        "operator: JAXA (Wikipedia)",
-        "launch rocket: H-IIA 202 (Wikipedia)"
+        "distance from Earth: 5.0 Gly (Wikipedia)",
+        "redshift: 0.5362 ± 0.0004 (Wikipedia)",
+        "apparent magnitude: 17.8 (Wikipedia)",
+        "3C 279 (also known as 4C–05.55, NRAO 413, and PKS 1253–05) is an optically violent variable quasar (OVV), which is known in the astronomical community for its variations in the visible, radio and X-ray bands. (Wikipedia summary)",
+        "The quasar was observed to have undergone a period of extreme activity from 1987 until 1991. (Wikipedia summary)",
+        "The Rosemary Hill Observatory (RHO) started observing 3C 279 in 1971, the object was further observed by the Compton Gamma Ray Observatory in 1991, when it was unexpectedly discovered to be one of the brightest gamma ray objects in the sky. (Wikipedia summary)",
+        "constellation: Virgo (Wikipedia)"
       ],
       "olgu_turleri": [
-        "kutle",
-        "tarih",
-        "tarih",
-        "sure",
+        "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
         "ozet",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ad",
-        "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Hayabusa2"
+        "https://en.wikipedia.org/wiki/3C_279"
       ],
       "gemini_cagri": 1,
-      "ozne": "hayabusa2"
+      "ozne": "3c 279"
     }
   ]
 }

@@ -1,37 +1,37 @@
 {
-  "uretim": "2026-12-23T19:16:57+00:00",
+  "uretim": "2026-12-23T21:14:21+00:00",
   "video_analizi": {
     "TPvDXcfZveI": {
       "veri_nokta": 100,
       "sure_sn": 35,
       "sure_kaynagi": "api",
       "ilk_5sn_watch": 1,
-      "son_5sn_watch": 0.194,
-      "ilk_3sn_tutma": 1.161,
+      "son_5sn_watch": 0.2,
+      "ilk_3sn_tutma": 1.143,
       "ilk_5sn_tutma": 1,
       "top_3_drop": [
         {
           "ratio_baslangic": 0.12,
           "ratio_son": 0.13,
-          "watch_baslangic": 1.161,
-          "watch_son": 1.032,
-          "drop": 0.129,
+          "watch_baslangic": 1.143,
+          "watch_son": 1.029,
+          "drop": 0.114,
           "saniye_yaklasik": 4.5
         },
         {
           "ratio_baslangic": 0.26,
           "ratio_son": 0.27,
-          "watch_baslangic": 0.548,
-          "watch_son": 0.419,
-          "drop": 0.129,
+          "watch_baslangic": 0.543,
+          "watch_son": 0.429,
+          "drop": 0.114,
           "saniye_yaklasik": 9.5
         },
         {
           "ratio_baslangic": 0.17,
           "ratio_son": 0.18,
-          "watch_baslangic": 0.935,
-          "watch_son": 0.839,
-          "drop": 0.097,
+          "watch_baslangic": 0.914,
+          "watch_son": 0.829,
+          "drop": 0.086,
           "saniye_yaklasik": 6.3
         }
       ]
@@ -40,33 +40,33 @@
       "veri_nokta": 100,
       "sure_sn": 39,
       "sure_kaynagi": "api",
-      "ilk_5sn_watch": 0.956,
-      "son_5sn_watch": 0.139,
-      "ilk_3sn_tutma": 1.095,
-      "ilk_5sn_tutma": 0.956,
+      "ilk_5sn_watch": 0.963,
+      "son_5sn_watch": 0.144,
+      "ilk_3sn_tutma": 1.1,
+      "ilk_5sn_tutma": 0.963,
       "top_3_drop": [
         {
           "ratio_baslangic": 0.13,
           "ratio_son": 0.14,
-          "watch_baslangic": 0.956,
-          "watch_son": 0.827,
-          "drop": 0.129,
+          "watch_baslangic": 0.963,
+          "watch_son": 0.836,
+          "drop": 0.127,
           "saniye_yaklasik": 5.5
         },
         {
           "ratio_baslangic": 0.12,
           "ratio_son": 0.13,
-          "watch_baslangic": 1.041,
-          "watch_son": 0.956,
-          "drop": 0.085,
+          "watch_baslangic": 1.047,
+          "watch_son": 0.963,
+          "drop": 0.084,
           "saniye_yaklasik": 5.1
         },
         {
           "ratio_baslangic": 0.14,
           "ratio_son": 0.15,
-          "watch_baslangic": 0.827,
-          "watch_son": 0.752,
-          "drop": 0.075,
+          "watch_baslangic": 0.836,
+          "watch_son": 0.762,
+          "drop": 0.074,
           "saniye_yaklasik": 5.8
         }
       ]
@@ -75,33 +75,33 @@
       "veri_nokta": 100,
       "sure_sn": 24,
       "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1.485,
-      "son_5sn_watch": 0.761,
-      "ilk_3sn_tutma": 1.604,
-      "ilk_5sn_tutma": 1.485,
+      "ilk_5sn_watch": 1.5,
+      "son_5sn_watch": 0.775,
+      "ilk_3sn_tutma": 1.623,
+      "ilk_5sn_tutma": 1.5,
       "top_3_drop": [
         {
           "ratio_baslangic": 0.24,
           "ratio_son": 0.25,
-          "watch_baslangic": 1.351,
-          "watch_son": 1.284,
-          "drop": 0.067,
+          "watch_baslangic": 1.37,
+          "watch_son": 1.304,
+          "drop": 0.065,
           "saniye_yaklasik": 6.0
         },
         {
           "ratio_baslangic": 0.22,
           "ratio_son": 0.23,
-          "watch_baslangic": 1.44,
-          "watch_son": 1.381,
-          "drop": 0.06,
+          "watch_baslangic": 1.457,
+          "watch_son": 1.399,
+          "drop": 0.058,
           "saniye_yaklasik": 5.5
         },
         {
           "ratio_baslangic": 0.3,
           "ratio_son": 0.31,
-          "watch_baslangic": 1.149,
-          "watch_son": 1.09,
-          "drop": 0.06,
+          "watch_baslangic": 1.167,
+          "watch_son": 1.109,
+          "drop": 0.058,
           "saniye_yaklasik": 7.4
         }
       ]
@@ -110,33 +110,33 @@
       "veri_nokta": 100,
       "sure_sn": 37,
       "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1.107,
-      "son_5sn_watch": 0.286,
-      "ilk_3sn_tutma": 1.107,
-      "ilk_5sn_tutma": 1.107,
+      "ilk_5sn_watch": 1.103,
+      "son_5sn_watch": 0.276,
+      "ilk_3sn_tutma": 1.103,
+      "ilk_5sn_tutma": 1.103,
       "top_3_drop": [
-        {
-          "ratio_baslangic": 0.26,
-          "ratio_son": 0.27,
-          "watch_baslangic": 0.893,
-          "watch_son": 0.821,
-          "drop": 0.072,
-          "saniye_yaklasik": 10.0
-        },
         {
           "ratio_baslangic": 0.04,
           "ratio_son": 0.05,
-          "watch_baslangic": 1.214,
-          "watch_son": 1.143,
-          "drop": 0.071,
+          "watch_baslangic": 1.207,
+          "watch_son": 1.138,
+          "drop": 0.069,
           "saniye_yaklasik": 1.9
+        },
+        {
+          "ratio_baslangic": 0.26,
+          "ratio_son": 0.27,
+          "watch_baslangic": 0.897,
+          "watch_son": 0.828,
+          "drop": 0.069,
+          "saniye_yaklasik": 10.0
         },
         {
           "ratio_baslangic": 0.28,
           "ratio_son": 0.29,
-          "watch_baslangic": 0.821,
-          "watch_son": 0.75,
-          "drop": 0.071,
+          "watch_baslangic": 0.828,
+          "watch_son": 0.759,
+          "drop": 0.069,
           "saniye_yaklasik": 10.7
         }
       ]
@@ -238,9 +238,9 @@
     "toplam_video": 6
   },
   "giris_tutma": {
-    "ilk_3sn_medyan": 1.255,
-    "ilk_5sn_medyan": 1.162,
+    "ilk_3sn_medyan": 1.246,
+    "ilk_5sn_medyan": 1.16,
     "video": 6
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 8), (6, 4), (8, 2), (10, 2), (0, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.255 (median of 6 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 8), (6, 4), (8, 2), (10, 2), (0, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.246 (median of 6 videos; 1.0 = everyone).\n"
 }

@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-23T19:16:56Z",
+  "uretim": "2026-12-23T21:14:21Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 799.8645833333334,
+    "ortalama_izlenme": 799.875,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 366,
-    "ortalama_izlenme": 172.07650273224044,
+    "ortalama_izlenme": 172.0928961748634,
     "ortalama_baslik_uzunluk": 62.7,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 211,
-    "ortalama_izlenme": 25.165876777251185,
-    "ortalama_baslik_uzunluk": 61.7,
+    "video_sayisi": 212,
+    "ortalama_izlenme": 25.12735849056604,
+    "ortalama_baslik_uzunluk": 61.6,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        210
+        212
       ],
       [
         "shorts",
-        210
+        212
       ],
       [
         "space",
-        210
+        212
       ],
       [
         "spacefacts",
-        186
+        188
       ],
       [
         "science",
-        165
+        167
       ],
       [
         "cosmos",
-        112
+        114
       ],
       [
         "universe",
-        106
+        108
       ],
       [
         "fyp",
@@ -442,7 +442,7 @@
       ],
       [
         "blackhole",
-        30
+        31
       ],
       [
         "saturn",
@@ -560,8 +560,8 @@
       "medyan": 35.0
     },
     "yildiz": {
-      "n": 15,
-      "medyan": 59.0
+      "n": 16,
+      "medyan": 65.0
     }
   },
   "kalip_medyan": {
@@ -575,8 +575,13 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 108,
+      "n": 107,
       "medyan": 39.0
+    },
+    "soru": {
+      "n": 1,
+      "medyan": 692.0,
+      "yetersiz": true
     },
     "ustunluk": {
       "n": 3,
@@ -585,7 +590,7 @@
     }
   },
   "olgun_video": 145,
-  "eslesmeyen": 18,
+  "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,
   "asgari_n": 5
