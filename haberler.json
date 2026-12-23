@@ -1,33 +1,43 @@
 {
-  "uretim_zamani": "2026-12-22T21:11:15.645441+00:00",
+  "uretim_zamani": "2026-12-23T03:03:45.900334+00:00",
   "haberler": [
     {
-      "baslik": "Sharpless 2-106 is an emission nebula shaped like an angel that spans about 2 light-years across.",
-      "url": "https://en.wikipedia.org/wiki/Sh_2-106",
+      "baslik": "Galaxy NGC 2775 features an unusually calm center almost completely free of gas and star formation.",
+      "url": "https://en.wikipedia.org/wiki/NGC_2775",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "How Space Formed a Celestial Snow Angel",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "A Galaxy 67 Million Light Years Away",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "Sharpless 2-106 is an emission nebula shaped like an angel that spans about 2 light-years across.",
-      "kanca": "Did you know there is a giant snow angel floating in space?",
-      "ozne_anahtar": "sh 2-106",
-      "ozne_ad": "Sharpless 2-106",
-      "wiki_baslik": "Sh 2-106",
-      "konu_kategori": "bulutsu",
-      "ozet": "Sh 2-106, also known as the Celestial Snow Angel, is an emission nebula and a star formation region in the constellation Cygnus. It is a H II region estimated to be around 2,000 light years (600 pc) from Earth, in an isolated area of the Milky Way. In the center of the nebula is a young and massive star that emits jets of hot gas from its poles, forming the bipolar structure. Dust that surrounds the star is also ionized by it. The nebula spans about 2 light-years across.",
+      "aci": "Galaxy NGC 2775 features an unusually calm center almost completely free of gas and star formation.",
+      "kanca": "Imagine a giant spiral galaxy with a completely quiet, empty center.",
+      "ozne_anahtar": "ngc 2775",
+      "ozne_ad": "NGC 2775",
+      "wiki_baslik": "NGC 2775",
+      "konu_kategori": "galaksi",
+      "ozet": "NGC 2775, also known as Caldwell 48, is a spiral galaxy in the constellation Cancer. It is 67 million light-years (20.5 megaparsecs) away from the Milky Way. It was discovered by German-British astronomer William Herschel on 19 December 1783. This object has a morphological classification of SA(r)ab, which indicates an unbarred spiral galaxy (SA) with a prominent ring structure (r) and flocculent, tightly wound spiral arms (ab). The galaxy is inclined by an angle of 44° to the line of sight from the Earth. The galactic nucleus is not active and the large nuclear bulge, which extends out to an angular radius of 0.4′, is relatively gas free. An explanation for the latter could be a high supernova rate. Although star formation is taking place in the dusty outer ring, NGC 2775 does not display any current starburst activity, and the galactic nucleus is virtually free of any star formation whatsoever. The galaxy's hydrogen tail feature indicates a past interaction with a faint companion. A satellite galaxy appears to have orbited NGC 2775 multiple times, losing mass as it did so and creating faint, shell-like structures. Nearby irregular galaxy NGC 2777 displays a tidal tail of hydrogen gas that points back to NGC 2775, suggesting the two may be linked.",
       "olgular": [
-        "distance from Earth: 2,000 light-years (Wikipedia)",
-        "Sh 2-106, also known as the Celestial Snow Angel, is an emission nebula and a star formation region in the constellation Cygnus. (Wikipedia summary)",
-        "It is a H II region estimated to be around 2,000 light years (600 pc) from Earth, in an isolated area of the Milky Way. (Wikipedia summary)",
-        "The nebula spans about 2 light-years across. (Wikipedia summary)",
-        "type: H II region (Wikipedia)",
-        "constellation: Cygnus (Wikipedia)"
+        "size: ~24.23 kpc (79,000 light-years) (estimated) (Wikipedia)",
+        "distance from Earth: 20.5 Mpc (66.9 million light-years) (Wikipedia)",
+        "redshift: 0.004500 (Wikipedia)",
+        "apparent magnitude: 10.4 (Wikipedia)",
+        "NGC 2775, also known as Caldwell 48, is a spiral galaxy in the constellation Cancer. (Wikipedia summary)",
+        "It is 67 million light-years (20.5 megaparsecs) away from the Milky Way. (Wikipedia summary)",
+        "The galaxy is inclined by an angle of 44° to the line of sight from the Earth. (Wikipedia summary)",
+        "The galactic nucleus is not active and the large nuclear bulge, which extends out to an angular radius of 0.4′, is relatively gas free. (Wikipedia summary)",
+        "A satellite galaxy appears to have orbited NGC 2775 multiple times, losing mass as it did so and creating faint, shell-like structures. (Wikipedia summary)",
+        "constellation: Cancer (Wikipedia)",
+        "type: SAa or SA(r)ab (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
         "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
+        "ozet",
+        "ozet",
         "ozet",
         "ozet",
         "ozet",
@@ -35,10 +45,10 @@
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Sh_2-106"
+        "https://en.wikipedia.org/wiki/NGC_2775"
       ],
       "gemini_cagri": 1,
-      "ozne": "sh 2-106"
+      "ozne": "ngc 2775"
     }
   ]
 }

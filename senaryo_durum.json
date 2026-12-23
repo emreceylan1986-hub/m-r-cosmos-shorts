@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,20 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-21T00:54:55Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "Mars is shaking deep inside.",
-        "NASA's InSight lander placed a seismometer directly onto the dusty red ground at Elysium Planitia to listen for these hidden marsquakes.",
-        "The mission originally planned to launch in March 2016, but technical delays pushed the total cost up to 830 million dollars.",
-        "Once it landed, the probe picked up seismic vibrations traveling through the ground, confirming the red planet is still geologically alive.",
-        "InSight listened continuously for over four years, using those interior echoes to map the deep structure of Mars."
-      ]
-    },
     {
       "zaman": "2026-12-21T18:12:10Z",
       "iskelet": "yanlis_dogru",
@@ -136,6 +125,19 @@
         "But twin jets of hot gas erupt from the star's poles, carving out huge glowing lobes.",
         "Home is 2,000 light-years behind you.",
         "Are you looking at a cosmic demon or a celestial snow angel?"
+      ]
+    },
+    {
+      "zaman": "2026-12-23T03:03:51Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "One galaxy tore another apart.",
+        "NGC 2775 sits 67 million light-years away in the constellation Cancer.",
+        "A smaller satellite galaxy orbited it multiple times, losing mass until it left faint shell-like structures around the host.",
+        "Meanwhile, star formation completely shut down in its vast, gas-free center.",
+        "But its dusty outer ring still glows with newborn stars.",
+        "A high supernova rate may explain those tightly wound spiral arms.",
+        "That ancient collision left a dead core wrapped in a ring of fire."
       ]
     }
   ]
