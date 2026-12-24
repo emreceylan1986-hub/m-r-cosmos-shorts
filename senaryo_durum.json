@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,21 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-21T23:11:59Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "Closer than our weather satellites.",
-        "That is Apophis, a near Earth asteroid discovered on June 19, 2004.",
-        "Early calculations feared a collision on April 13, 2029.",
-        "But extended observations eliminated that risk entirely.",
-        "Instead, it will pass 31,600 kilometres above the surface of Earth.",
-        "Closer than our weather satellites."
-      ]
-    },
     {
       "zaman": "2026-12-22T00:03:32Z",
       "iskelet": "yanlis_dogru",
@@ -139,6 +127,18 @@
         "They swap positions instead.",
         "Janus takes less than a day to circle Saturn, surviving at extremely freezing temperatures.",
         "Did you picture a collision, or a dance?"
+      ]
+    },
+    {
+      "zaman": "2026-12-24T18:11:34Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "A year passes in days.",
+        "Astronomers confirmed Barnard's Star b in October 2024, using radial velocity measurements from the Very Large Telescope.",
+        "It began as a candidate in a four planet system, just six light-years from Earth.",
+        "Then researchers refuted the original candidate before finding this true sub-Earth world.",
+        "Now we know it orbits a red dwarf star at a tiny distance of 0.0229 AU.",
+        "It completes one full orbit every 3.15 days, receiving over six times the starlight Earth gets."
       ]
     }
   ]

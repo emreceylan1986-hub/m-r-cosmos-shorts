@@ -636,7 +636,8 @@
     "https://en.wikipedia.org/wiki/Mizar#cb-2026-12-23T1813-soru",
     "https://en.wikipedia.org/wiki/Hayabusa2#cb-2026-12-23T1912-cumle",
     "https://en.wikipedia.org/wiki/3C_279#cb-2026-12-23T2110-nasil_neden",
-    "https://en.wikipedia.org/wiki/Janus_(moon)#cb-2026-12-24T0300-ya_olsaydi"
+    "https://en.wikipedia.org/wiki/Janus_(moon)#cb-2026-12-24T0300-ya_olsaydi",
+    "https://en.wikipedia.org/wiki/Barnard's_Star_b#cb-2026-12-24T1811-cumle"
   ],
   "ozneler": [
     {
@@ -790,6 +791,14 @@
       "kategori": "uydu",
       "kalip": "ya_olsaydi",
       "tarih": "2026-12-24T03:00:24+00:00"
+    },
+    {
+      "ozne": "barnard star b",
+      "ad": "Barnard's Star b",
+      "wiki": "Barnard's Star b",
+      "kategori": "otegezegen",
+      "kalip": "cumle",
+      "tarih": "2026-12-24T18:11:15+00:00"
     }
   ]
 }
