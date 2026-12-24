@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,22 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-22T00:03:32Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "Light crosses space fast.",
-        "The Speed of Light is the top limit for how fast electromagnetic waves can go.",
-        "You might think it always moves at this peak.",
-        "But light actually slows down.",
-        "Inside materials like glass or water, it travels at slower speed.",
-        "That happens because its highest speed is in a vacuum.",
-        "Light crosses space fast."
-      ]
-    },
     {
       "zaman": "2026-12-22T18:12:18Z",
       "iskelet": "olcek",
@@ -139,6 +126,19 @@
         "Then researchers refuted the original candidate before finding this true sub-Earth world.",
         "Now we know it orbits a red dwarf star at a tiny distance of 0.0229 AU.",
         "It completes one full orbit every 3.15 days, receiving over six times the starlight Earth gets."
+      ]
+    },
+    {
+      "zaman": "2026-12-24T19:12:27Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "A gas cloud formed recently.",
+        "The Westbrook Nebula seems like an ancient deep space structure because it spans light-years across the constellation Auriga.",
+        "Gas clouds this large usually take eons to grow.",
+        "But line measurements show this cloud began forming only about 200 years ago.",
+        "A dying star at the center stopped nuclear fusion and started blasting out dust at velocities up to 200 kilometers per second.",
+        "Shocked gas in the lobes now glows with scattered light.",
+        "A dying star built this whole cloud in just two centuries."
       ]
     }
   ]

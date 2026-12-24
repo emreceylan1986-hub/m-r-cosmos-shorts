@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-24T18:15:36Z",
+  "uretim": "2026-12-24T19:15:23Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 211,
-    "ortalama_izlenme": 25.0521327014218,
-    "ortalama_baslik_uzunluk": 61.6,
+    "video_sayisi": 212,
+    "ortalama_izlenme": 24.95754716981132,
+    "ortalama_baslik_uzunluk": 61.5,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        210
+        212
       ],
       [
         "shorts",
-        210
+        212
       ],
       [
         "space",
-        210
+        212
       ],
       [
         "spacefacts",
-        186
+        188
       ],
       [
         "science",
-        166
+        168
       ],
       [
         "cosmos",
-        113
+        115
       ],
       [
         "universe",
-        106
+        108
       ],
       [
         "fyp",
@@ -434,7 +434,7 @@
       ],
       [
         "exoplanet",
-        48
+        49
       ],
       [
         "solarsystem",
@@ -534,8 +534,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 13,
-      "medyan": 43.0
+      "n": 14,
+      "medyan": 42.5
     },
     "kavram": {
       "n": 1,
@@ -587,9 +587,14 @@
       "n": 3,
       "medyan": 88.0,
       "yetersiz": true
+    },
+    "ya_olsaydi": {
+      "n": 1,
+      "medyan": 14.0,
+      "yetersiz": true
     }
   },
-  "olgun_video": 146,
+  "olgun_video": 147,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,
