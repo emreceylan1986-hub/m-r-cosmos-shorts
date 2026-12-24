@@ -1,46 +1,60 @@
 {
-  "uretim_zamani": "2026-12-23T21:10:57.171861+00:00",
+  "uretim_zamani": "2026-12-24T03:00:24.394297+00:00",
   "haberler": [
     {
-      "baslik": "Quasar 3C 279 in Virgo unexpectedly turned out to be one of the brightest gamma ray objects in the sky.",
-      "url": "https://en.wikipedia.org/wiki/3C_279",
+      "baslik": "Janus is a moon of Saturn that shares a unique orbital relationship with another moon, Epimetheus.",
+      "url": "https://en.wikipedia.org/wiki/Janus_(moon)",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Why This Quasar Shines in Gamma Rays",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "What If Two Moons Shared One Orbit",
+      "baslik_kalibi": "ya_olsaydi",
       "baslik_kaynagi": "gemini",
-      "aci": "Quasar 3C 279 in Virgo unexpectedly turned out to be one of the brightest gamma ray objects in the sky.",
-      "kanca": "Imagine seeing one of the brightest gamma ray sources in space.",
-      "ozne_anahtar": "3c 279",
-      "ozne_ad": "3C 279",
-      "wiki_baslik": "3C 279",
-      "konu_kategori": "kara_delik",
-      "ozet": "3C 279 (also known as 4C–05.55, NRAO 413, and PKS 1253–05) is an optically violent variable quasar (OVV), which is known in the astronomical community for its variations in the visible, radio and X-ray bands. The quasar was observed to have undergone a period of extreme activity from 1987 until 1991. The Rosemary Hill Observatory (RHO) started observing 3C 279 in 1971, the object was further observed by the Compton Gamma Ray Observatory in 1991, when it was unexpectedly discovered to be one of the brightest gamma ray objects in the sky. It is also one of the brightest and most variable sources in the gamma ray sky monitored by the Fermi Gamma-ray Space Telescope. It was used as a calibrator source for Event Horizon Telescope observations of M87* that resulted in the first image of a black hole.",
+      "aci": "Janus is a moon of Saturn that shares a unique orbital relationship with another moon, Epimetheus.",
+      "kanca": "Did you know two moons of Saturn actually share an orbit?",
+      "ozne_anahtar": "janus (moon)",
+      "ozne_ad": "Janus",
+      "wiki_baslik": "Janus (moon)",
+      "konu_kategori": "uydu",
+      "ozet": "Janus is an inner satellite of Saturn. It is named after the mythological Janus, the Roman god of beginnings. This natural satellite was first identified by Audouin Dollfus on December 15, 1966, although it had been unknowingly photographed earlier by Jean Texereau. Further observations led to the realization that Janus shares a unique orbital relationship with another moon, Epimetheus. The discovery of these two moons' peculiar co-orbital configuration was later confirmed by Voyager 1 in 1980.",
       "olgular": [
-        "distance from Earth: 5.0 Gly (Wikipedia)",
-        "redshift: 0.5362 ± 0.0004 (Wikipedia)",
-        "apparent magnitude: 17.8 (Wikipedia)",
-        "3C 279 (also known as 4C–05.55, NRAO 413, and PKS 1253–05) is an optically violent variable quasar (OVV), which is known in the astronomical community for its variations in the visible, radio and X-ray bands. (Wikipedia summary)",
-        "The quasar was observed to have undergone a period of extreme activity from 1987 until 1991. (Wikipedia summary)",
-        "The Rosemary Hill Observatory (RHO) started observing 3C 279 in 1971, the object was further observed by the Compton Gamma Ray Observatory in 1991, when it was unexpectedly discovered to be one of the brightest gamma ray objects in the sky. (Wikipedia summary)",
-        "constellation: Virgo (Wikipedia)"
+        "dimensions: 203.4 × 185.8 × 149.0 km (Wikipedia)",
+        "mean diameter: 178.0 km (111 mi) (Wikipedia)",
+        "mass: 1.89388×10^18 kg (Wikipedia)",
+        "density: 0.6413 g/cm³ (Wikipedia)",
+        "temperature: 76 K (-197 °C / -323 °F) (Wikipedia)",
+        "orbital period: 0.694517 days (inner); 0.694661 days (outer) (Wikipedia)",
+        "orbital distance (semi-major axis): 151441 km (94,100 mi) (inner); 151462 km (outer) (Wikipedia)",
+        "surface gravity: 0.0111–0.0169 m/s² (Wikipedia)",
+        "discovered: 15 December 1966 (Wikipedia)",
+        "orbital eccentricity: 0.0068 (Wikipedia)",
+        "This natural satellite was first identified by Audouin Dollfus on December 15, 1966, although it had been unknowingly photographed earlier by Jean Texereau. (Wikipedia summary)",
+        "The discovery of these two moons' peculiar co-orbital configuration was later confirmed by Voyager 1 in 1980. (Wikipedia summary)",
+        "discovered by: Audouin Dollfus (Wikipedia)",
+        "orbits: Saturn (Wikipedia)"
       ],
       "olgu_turleri": [
-        "uzaklik",
-        "kirmizi_kayma",
-        "kadir",
+        "boyut",
+        "boyut",
+        "kutle",
+        "yogunluk",
+        "sicaklik",
+        "yorunge_suresi",
+        "yorunge_uzakligi",
+        "cekim",
+        "kesif",
+        "dismerkezlik",
         "ozet",
         "ozet",
-        "ozet",
+        "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/3C_279"
+        "https://en.wikipedia.org/wiki/Janus_(moon)"
       ],
       "gemini_cagri": 1,
-      "ozne": "3c 279"
+      "ozne": "janus (moon)"
     }
   ]
 }

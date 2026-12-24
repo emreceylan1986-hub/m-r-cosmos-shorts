@@ -635,7 +635,8 @@
     "https://en.wikipedia.org/wiki/NGC_2775#cb-2026-12-23T0303-sayi",
     "https://en.wikipedia.org/wiki/Mizar#cb-2026-12-23T1813-soru",
     "https://en.wikipedia.org/wiki/Hayabusa2#cb-2026-12-23T1912-cumle",
-    "https://en.wikipedia.org/wiki/3C_279#cb-2026-12-23T2110-nasil_neden"
+    "https://en.wikipedia.org/wiki/3C_279#cb-2026-12-23T2110-nasil_neden",
+    "https://en.wikipedia.org/wiki/Janus_(moon)#cb-2026-12-24T0300-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -781,6 +782,14 @@
       "kategori": "kara_delik",
       "kalip": "nasil_neden",
       "tarih": "2026-12-23T21:10:57+00:00"
+    },
+    {
+      "ozne": "janus (moon)",
+      "ad": "Janus",
+      "wiki": "Janus (moon)",
+      "kategori": "uydu",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-24T03:00:24+00:00"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,20 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-21T22:11:31Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "Day instantly turns to night.",
-        "The 2017 Great American Eclipse carved a shadow straight from the Oregon coast to South Carolina.",
-        "Standing in the path of totality, you see the sun vanish across 14 states while the rest of the country dims.",
-        "No solar eclipse had been visible across the entirety of the United States since June 8, 1918.",
-        "Yet most of this shadow fell over open ocean, not land, missing the Pacific coast or the Atlantic shore."
-      ]
-    },
     {
       "zaman": "2026-12-21T23:11:59Z",
       "iskelet": "zaman",
@@ -137,6 +126,19 @@
         "Instead, the Compton Gamma Ray Observatory revealed one of the brightest gamma ray objects in the sky.",
         "It had undergone extreme activity from 1987 until 1991.",
         "The Fermi Gamma-ray Space Telescope still monitors this violently changing source today."
+      ]
+    },
+    {
+      "zaman": "2026-12-24T03:01:34Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Two moons trade places here.",
+        "This is Janus.",
+        "Looking up, you would see another moon approaching as it shares this exact path around Saturn.",
+        "Instead of colliding, the inner moon pulls ahead and the outer one slows down.",
+        "They swap positions instead.",
+        "Janus takes less than a day to circle Saturn, surviving at extremely freezing temperatures.",
+        "Did you picture a collision, or a dance?"
       ]
     }
   ]

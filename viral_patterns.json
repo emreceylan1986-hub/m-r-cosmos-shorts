@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-23T21:14:21Z",
+  "uretim": "2026-12-24T03:06:47Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 799.875,
+    "ortalama_izlenme": 799.8854166666666,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -158,9 +158,9 @@
     ]
   },
   "orta": {
-    "video_sayisi": 366,
-    "ortalama_izlenme": 172.0928961748634,
-    "ortalama_baslik_uzunluk": 62.7,
+    "video_sayisi": 367,
+    "ortalama_izlenme": 171.7792915531335,
+    "ortalama_baslik_uzunluk": 62.6,
     "top_kelimeler": [
       [
         "earth",
@@ -220,7 +220,7 @@
       ],
       [
         "moon",
-        22
+        23
       ],
       [
         "one",
@@ -246,19 +246,19 @@
     "top_tagler": [
       [
         "astronomy",
-        364
+        365
       ],
       [
         "shorts",
-        364
+        365
       ],
       [
         "space",
-        362
+        363
       ],
       [
         "spacefacts",
-        316
+        317
       ],
       [
         "science",
@@ -266,7 +266,7 @@
       ],
       [
         "universe",
-        198
+        199
       ],
       [
         "cosmos",
@@ -278,7 +278,7 @@
       ],
       [
         "solarsystem",
-        90
+        91
       ],
       [
         "exoplanet",
@@ -315,8 +315,8 @@
   },
   "dip": {
     "video_sayisi": 212,
-    "ortalama_izlenme": 25.12735849056604,
-    "ortalama_baslik_uzunluk": 61.6,
+    "ortalama_izlenme": 25.099056603773583,
+    "ortalama_baslik_uzunluk": 61.5,
     "top_kelimeler": [
       [
         "earth",
@@ -359,10 +359,6 @@
         17
       ],
       [
-        "moon",
-        15
-      ],
-      [
         "galaxy",
         15
       ],
@@ -373,6 +369,10 @@
       [
         "four",
         15
+      ],
+      [
+        "moon",
+        14
       ],
       [
         "sagittarius",
@@ -402,19 +402,19 @@
     "top_tagler": [
       [
         "astronomy",
-        212
+        211
       ],
       [
         "shorts",
-        212
+        211
       ],
       [
         "space",
-        212
+        211
       ],
       [
         "spacefacts",
-        188
+        187
       ],
       [
         "science",
@@ -426,7 +426,7 @@
       ],
       [
         "universe",
-        108
+        107
       ],
       [
         "fyp",
@@ -438,7 +438,7 @@
       ],
       [
         "solarsystem",
-        44
+        43
       ],
       [
         "blackhole",
@@ -463,10 +463,10 @@
     ],
     "ornek_basliklar": [
       "Cygnus X-1 Black Hole Consumes Star 7,200 Light-Years Away",
-      "Uranus moon Umbriel reflects sixteen percent of sunlight",
       "Bootes Void is three hundred thirty million light years wide",
       "Supernova 1054 shone eight times brighter than Venus in daylight",
-      "Sombrero Galaxy dust lane spans nearly half a million light years across"
+      "Sombrero Galaxy dust lane spans nearly half a million light years across",
+      "Deep field image reveals ten thousand galaxies on a sand grain"
     ]
   },
   "viral_ozel_kelimeler": [
@@ -508,8 +508,8 @@
   ],
   "kategori_medyan": {
     "bulutsu": {
-      "n": 8,
-      "medyan": 44.5
+      "n": 9,
+      "medyan": 65.0
     },
     "buyuk_yapi": {
       "n": 5,
@@ -524,8 +524,8 @@
       "medyan": 30.0
     },
     "gorev": {
-      "n": 3,
-      "medyan": 83.0,
+      "n": 4,
+      "medyan": 62.5,
       "yetersiz": true
     },
     "kalinti": {
@@ -553,7 +553,7 @@
     },
     "otegezegen": {
       "n": 29,
-      "medyan": 37.0
+      "medyan": 39.0
     },
     "uydu": {
       "n": 22,
@@ -566,12 +566,12 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 33,
-      "medyan": 32.0
+      "n": 34,
+      "medyan": 32.5
     },
     "nasil_neden": {
-      "n": 1,
-      "medyan": 96.0,
+      "n": 2,
+      "medyan": 48.5,
       "yetersiz": true
     },
     "sayi": {
@@ -580,7 +580,7 @@
     },
     "soru": {
       "n": 1,
-      "medyan": 692.0,
+      "medyan": 691.0,
       "yetersiz": true
     },
     "ustunluk": {
@@ -589,7 +589,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 145,
+  "olgun_video": 147,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,
