@@ -1,48 +1,60 @@
 {
-  "uretim_zamani": "2026-12-24T19:11:13.611551+00:00",
+  "uretim_zamani": "2026-12-24T21:11:13.068119+00:00",
   "haberler": [
     {
-      "baslik": "The Westbrook Nebula began forming just 200 years ago as a dying star blasted out gas and dust.",
-      "url": "https://en.wikipedia.org/wiki/Westbrook_Nebula",
+      "baslik": "EBLM J0555-57Ab is currently the smallest known star with enough mass to fuse hydrogen.",
+      "url": "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Gas Blasting at 200 Kilometres a Second",
-      "baslik_kalibi": "sayi",
+      "yayin_basligi": "The Smallest Known Hydrogen Fusing Star",
+      "baslik_kalibi": "ustunluk",
       "baslik_kaynagi": "gemini",
-      "aci": "The Westbrook Nebula began forming just 200 years ago as a dying star blasted out gas and dust.",
-      "kanca": "A dying star began shaping this massive space cloud just 200 years ago.",
-      "ozne_anahtar": "westbrook nebula",
-      "ozne_ad": "Westbrook Nebula",
-      "wiki_baslik": "Westbrook Nebula",
-      "konu_kategori": "bulutsu",
-      "ozet": "Westbrook Nebula (CRL 618) is a bipolar protoplanetary nebula which is located around 3600 light years from Earth in the constellation of Auriga. It is being formed by a star that has passed through the red giant phase and has ceased nuclear fusion at its core. This star is concealed at the center of the nebula, and is ejecting gas and dust at velocities of up to 200 km/s. The nebula is named after William E. Westbrook, who died in 1975. This nebula began to form about 200 years ago, and primarily consists of molecular gas. The outer part of the nebula is the result of interaction between rapid bipolar outflow and the gas that was ejected when the star was passing through its asymptotic giant branch phase. The lobes are inclined about 24° to the line of sight. The energy being radiated from the nebula consists of scattered light from the star at the core, light being emitted from a compact HII region surrounding the star, and energy from the shock-excited gas in the lobes. The dynamics of the molecular gas envelope can be studied by examining microwave emission-line spectra from carbon monoxide rotational transitions. These spectra show two distinct velocity components. The narrow cores of the spectral lines show the familiar parabolic profile of a slow (20 km/sec), high optical depth stellar wind from an Asymptotic Giant Branch (AGB) star. This material was expelled before the object became a protoplanetary nebula and constitutes the bulk of the nebula's mass.",
+      "aci": "EBLM J0555-57Ab is currently the smallest known star with enough mass to fuse hydrogen.",
+      "kanca": "Did you know a star can be just large enough to fuse hydrogen?",
+      "ozne_anahtar": "eblm j0555-57",
+      "ozne_ad": "EBLM J0555-57",
+      "wiki_baslik": "EBLM J0555−57",
+      "konu_kategori": "yildiz",
+      "ozet": "EBLM J0555−57 is a triple star system approximately 670 light-years (205 parsecs) from Earth. The system's discovery was released on July 12, 2017. EBLM J0555−57Ab, the smallest star in the system, orbits its primary star with a period of 7.8 days, and currently is the smallest known star with a mass sufficient to enable the fusion of hydrogen in its core.",
       "olgular": [
-        "distance from Earth: 3600 ± 700 light-years (Wikipedia)",
-        "Westbrook Nebula (CRL 618) is a bipolar protoplanetary nebula which is located around 3600 light years from Earth in the constellation of Auriga. (Wikipedia summary)",
-        "This star is concealed at the center of the nebula, and is ejecting gas and dust at velocities of up to 200 km/s. (Wikipedia summary)",
-        "This nebula began to form about 200 years ago, and primarily consists of molecular gas. (Wikipedia summary)",
-        "The lobes are inclined about 24° to the line of sight. (Wikipedia summary)",
-        "The narrow cores of the spectral lines show the familiar parabolic profile of a slow (20 km/sec), high optical depth stellar wind from an Asymptotic Giant Branch (AGB) star. (Wikipedia summary)",
-        "type: protoplanetary (Wikipedia)",
-        "constellation: Auriga (Wikipedia)"
+        "caution: the Saturn-sized star is the small component (EBLM J0555-57Ab); the Sun-like values belong to the primary. (editor note — obey it)",
+        "radius: 1.00 solar radii — component: EBLM J0555-57Aa (Wikipedia)",
+        "mass: 1.180 solar masses — component: EBLM J0555-57Aa (Wikipedia)",
+        "surface temperature: 6368 K (6,090 °C / 11,000 °F) — component: EBLM J0555-57Aa (Wikipedia)",
+        "luminosity: 1.48 times the Sun's luminosity — component: EBLM J0555-57Aa (Wikipedia)",
+        "rotation period: 6.92 ± 1.61 days — component: EBLM J0555-57Aa (Wikipedia)",
+        "rotational velocity: 7.60 km/s — component: EBLM J0555-57Aa (Wikipedia)",
+        "age: 1.6 ± 1.2 billion years — component: EBLM J0555-57Aa (Wikipedia)",
+        "EBLM J0555−57 is a triple star system approximately 670 light-years (205 parsecs) from Earth. (Wikipedia summary)",
+        "The system's discovery was released on July 12, 2017. (Wikipedia summary)",
+        "EBLM J0555−57Ab, the smallest star in the system, orbits its primary star with a period of 7.8 days, and currently is the smallest known star with a mass sufficient to enable the fusion of hydrogen in its core. (Wikipedia summary)",
+        "constellation: Pictor (Wikipedia)",
+        "type: Main sequence (Wikipedia)",
+        "spectral type: F8 (Wikipedia)"
       ],
       "olgu_turleri": [
-        "uzaklik",
-        "ozet",
-        "ozet",
+        "not",
+        "boyut",
+        "kutle",
+        "sicaklik",
+        "parlaklik",
+        "donus",
+        "hiz",
+        "yas",
         "ozet",
         "ozet",
         "ozet",
         "ad",
+        "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Westbrook_Nebula"
+        "https://en.wikipedia.org/wiki/EBLM_J0555−57"
       ],
       "gemini_cagri": 1,
-      "ozne": "westbrook nebula"
+      "ozne": "eblm j0555-57"
     }
   ]
 }

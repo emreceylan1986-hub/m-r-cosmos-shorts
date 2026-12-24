@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-24T19:15:23Z",
+  "uretim": "2026-12-24T21:14:48Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 369,
-    "ortalama_izlenme": 171.69647696476966,
+    "ortalama_izlenme": 171.69376693766938,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 212,
-    "ortalama_izlenme": 24.95754716981132,
-    "ortalama_baslik_uzunluk": 61.5,
+    "video_sayisi": 213,
+    "ortalama_izlenme": 24.854460093896712,
+    "ortalama_baslik_uzunluk": 61.4,
     "top_kelimeler": [
       [
         "earth",
@@ -339,6 +339,10 @@
         25
       ],
       [
+        "star",
+        23
+      ],
+      [
         "sun",
         23
       ],
@@ -349,10 +353,6 @@
       [
         "water",
         23
-      ],
-      [
-        "star",
-        22
       ],
       [
         "holds",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        212
+        213
       ],
       [
         "shorts",
-        212
+        213
       ],
       [
         "space",
-        212
+        213
       ],
       [
         "spacefacts",
-        188
+        189
       ],
       [
         "science",
-        168
+        169
       ],
       [
         "cosmos",
-        115
+        116
       ],
       [
         "universe",
-        108
+        109
       ],
       [
         "fyp",
@@ -552,22 +552,22 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 29,
-      "medyan": 39.0
+      "n": 30,
+      "medyan": 37.0
     },
     "uydu": {
       "n": 22,
       "medyan": 35.5
     },
     "yildiz": {
-      "n": 15,
-      "medyan": 71.0
+      "n": 14,
+      "medyan": 65.0
     }
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 34,
-      "medyan": 32.5
+      "n": 35,
+      "medyan": 32.0
     },
     "nasil_neden": {
       "n": 2,
@@ -575,7 +575,7 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 106,
+      "n": 105,
       "medyan": 39.0
     },
     "soru": {

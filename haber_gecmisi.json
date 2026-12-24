@@ -638,7 +638,8 @@
     "https://en.wikipedia.org/wiki/3C_279#cb-2026-12-23T2110-nasil_neden",
     "https://en.wikipedia.org/wiki/Janus_(moon)#cb-2026-12-24T0300-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Barnard's_Star_b#cb-2026-12-24T1811-cumle",
-    "https://en.wikipedia.org/wiki/Westbrook_Nebula#cb-2026-12-24T1911-sayi"
+    "https://en.wikipedia.org/wiki/Westbrook_Nebula#cb-2026-12-24T1911-sayi",
+    "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk"
   ],
   "ozneler": [
     {
@@ -808,6 +809,14 @@
       "kategori": "bulutsu",
       "kalip": "sayi",
       "tarih": "2026-12-24T19:11:13+00:00"
+    },
+    {
+      "ozne": "eblm j0555-57",
+      "ad": "EBLM J0555-57",
+      "wiki": "EBLM J0555−57",
+      "kategori": "yildiz",
+      "kalip": "ustunluk",
+      "tarih": "2026-12-24T21:11:13+00:00"
     }
   ]
 }
