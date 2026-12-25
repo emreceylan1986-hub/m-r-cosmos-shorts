@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-25T19:14:28Z",
+  "uretim": "2026-12-25T21:16:42Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.1770833333334,
+    "ortalama_izlenme": 800.1875,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 370,
-    "ortalama_izlenme": 171.53243243243244,
+    "ortalama_izlenme": 171.55675675675676,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -315,7 +315,7 @@
   },
   "dip": {
     "video_sayisi": 215,
-    "ortalama_izlenme": 24.64651162790698,
+    "ortalama_izlenme": 24.655813953488373,
     "ortalama_baslik_uzunluk": 61.1,
     "top_kelimeler": [
       [
@@ -508,8 +508,8 @@
   ],
   "kategori_medyan": {
     "bulutsu": {
-      "n": 9,
-      "medyan": 65.0
+      "n": 10,
+      "medyan": 44.5
     },
     "buyuk_yapi": {
       "n": 5,
@@ -525,9 +525,8 @@
       "yetersiz": true
     },
     "gorev": {
-      "n": 4,
-      "medyan": 62.5,
-      "yetersiz": true
+      "n": 5,
+      "medyan": 42.0
     },
     "kalinti": {
       "n": 1,
@@ -575,8 +574,8 @@
       "medyan": 31.0
     },
     "nasil_neden": {
-      "n": 2,
-      "medyan": 49.5,
+      "n": 3,
+      "medyan": 12.0,
       "yetersiz": true
     },
     "sayi": {
@@ -584,8 +583,8 @@
       "medyan": 38.0
     },
     "soru": {
-      "n": 1,
-      "medyan": 691.0,
+      "n": 2,
+      "medyan": 362.5,
       "yetersiz": true
     },
     "ustunluk": {
@@ -599,7 +598,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 149,
+  "olgun_video": 151,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,

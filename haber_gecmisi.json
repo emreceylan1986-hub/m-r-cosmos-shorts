@@ -642,7 +642,8 @@
     "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk",
     "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru",
     "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi",
-    "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden"
+    "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden",
+    "https://en.wikipedia.org/wiki/Zodiacal_light#cb-2026-12-25T2111-cumle"
   ],
   "ozneler": [
     {
@@ -844,6 +845,14 @@
       "kategori": "kara_delik",
       "kalip": "nasil_neden",
       "tarih": "2026-12-25T19:11:17+00:00"
+    },
+    {
+      "ozne": "zodiacal light",
+      "ad": "Zodiacal Light",
+      "wiki": "Zodiacal light",
+      "kategori": "kavram",
+      "kalip": "cumle",
+      "tarih": "2026-12-25T21:11:15+00:00"
     }
   ]
 }

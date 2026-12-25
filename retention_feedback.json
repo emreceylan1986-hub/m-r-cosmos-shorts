@@ -1,37 +1,107 @@
 {
-  "uretim": "2026-12-25T19:14:29+00:00",
+  "uretim": "2026-12-25T21:16:42+00:00",
   "video_analizi": {
+    "APfpWHTjUcs": {
+      "veri_nokta": 100,
+      "sure_sn": 27,
+      "sure_kaynagi": "api",
+      "ilk_5sn_watch": 1.139,
+      "son_5sn_watch": 0.442,
+      "ilk_3sn_tutma": 1.209,
+      "ilk_5sn_tutma": 1.139,
+      "top_3_drop": [
+        {
+          "ratio_baslangic": 0.35,
+          "ratio_son": 0.36,
+          "watch_baslangic": 0.86,
+          "watch_son": 0.744,
+          "drop": 0.116,
+          "saniye_yaklasik": 9.7
+        },
+        {
+          "ratio_baslangic": 0.38,
+          "ratio_son": 0.39,
+          "watch_baslangic": 0.744,
+          "watch_son": 0.674,
+          "drop": 0.07,
+          "saniye_yaklasik": 10.5
+        },
+        {
+          "ratio_baslangic": 0.18,
+          "ratio_son": 0.19,
+          "watch_baslangic": 1.186,
+          "watch_son": 1.139,
+          "drop": 0.046,
+          "saniye_yaklasik": 5.1
+        }
+      ]
+    },
+    "Q0Yd2ur5WME": {
+      "veri_nokta": 100,
+      "sure_sn": 38,
+      "sure_kaynagi": "api",
+      "ilk_5sn_watch": 1.091,
+      "son_5sn_watch": 0.318,
+      "ilk_3sn_tutma": 1.091,
+      "ilk_5sn_tutma": 1.091,
+      "top_3_drop": [
+        {
+          "ratio_baslangic": 0.35,
+          "ratio_son": 0.36,
+          "watch_baslangic": 0.818,
+          "watch_son": 0.727,
+          "drop": 0.091,
+          "saniye_yaklasik": 13.7
+        },
+        {
+          "ratio_baslangic": 0.48,
+          "ratio_son": 0.49,
+          "watch_baslangic": 0.591,
+          "watch_son": 0.5,
+          "drop": 0.091,
+          "saniye_yaklasik": 18.6
+        },
+        {
+          "ratio_baslangic": 0.06,
+          "ratio_son": 0.07,
+          "watch_baslangic": 1.136,
+          "watch_son": 1.091,
+          "drop": 0.046,
+          "saniye_yaklasik": 2.7
+        }
+      ]
+    },
     "6d8B2z11dv4": {
       "veri_nokta": 100,
       "sure_sn": 36,
       "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1.1,
-      "son_5sn_watch": 0.4,
-      "ilk_3sn_tutma": 1.2,
-      "ilk_5sn_tutma": 1.1,
+      "ilk_5sn_watch": 1.091,
+      "son_5sn_watch": 0.364,
+      "ilk_3sn_tutma": 1.182,
+      "ilk_5sn_tutma": 1.091,
       "top_3_drop": [
         {
           "ratio_baslangic": 0.04,
           "ratio_son": 0.05,
-          "watch_baslangic": 1.3,
-          "watch_son": 1.2,
-          "drop": 0.1,
+          "watch_baslangic": 1.273,
+          "watch_son": 1.182,
+          "drop": 0.091,
           "saniye_yaklasik": 1.8
         },
         {
           "ratio_baslangic": 0.1,
           "ratio_son": 0.11,
-          "watch_baslangic": 1.2,
-          "watch_son": 1.1,
-          "drop": 0.1,
+          "watch_baslangic": 1.182,
+          "watch_son": 1.091,
+          "drop": 0.091,
           "saniye_yaklasik": 4.0
         },
         {
           "ratio_baslangic": 0.18,
           "ratio_son": 0.19,
-          "watch_baslangic": 1.1,
+          "watch_baslangic": 1.091,
           "watch_son": 1,
-          "drop": 0.1,
+          "drop": 0.091,
           "saniye_yaklasik": 6.8
         }
       ]
@@ -76,6 +146,10 @@
     "en_sik_kayb_saniyeleri": [
       [
         4,
+        3
+      ],
+      [
+        8,
         2
       ],
       [
@@ -83,20 +157,20 @@
         2
       ],
       [
-        0,
+        10,
         1
       ],
       [
-        8,
+        12,
         1
       ]
     ],
-    "toplam_video": 2
+    "toplam_video": 4
   },
   "giris_tutma": {
-    "ilk_3sn_medyan": 1.173,
-    "ilk_5sn_medyan": 1.05,
-    "video": 2
+    "ilk_3sn_medyan": 1.164,
+    "ilk_5sn_medyan": 1.091,
+    "video": 4
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 2), (6, 2), (0, 1), (8, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.173 (median of 2 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 3), (8, 2), (6, 2), (10, 1), (12, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.164 (median of 4 videos; 1.0 = everyone).\n"
 }

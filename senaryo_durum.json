@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,22 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-23T18:13:55Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "One star hides three others.",
-        "Mizar sits in the handle of the Big Dipper, looking like a single bright light to our eyes.",
-        "For centuries, people saw just one star paired with Alcor.",
-        "But modern measurements reveal that component Aa alone glows over 33 times brighter than the Sun.",
-        "Powerful telescopes proved Mizar is not one star.",
-        "It is a quadruple star system, bound together about 83 light-years away from the Sun.",
-        "Look closely, and one point becomes four."
-      ]
-    },
     {
       "zaman": "2026-12-23T19:12:26Z",
       "iskelet": "olcek",
@@ -139,6 +126,20 @@
         "Look with radio sensors, and everything changes.",
         "Cygnus A becomes one of the strongest radio sources in the sky, streaming across a redshift of 0.056075.",
         "What stays hidden in visual light dominates the radio universe."
+      ]
+    },
+    {
+      "zaman": "2026-12-25T21:13:31Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "Sunlight glows after dark.",
+        "The Zodiacal Light is a faint sky beam long blamed on distant comets.",
+        "That made sense, since icy comets shed debris across space.",
+        "Pioneer 10 confirmed an interplanetary dust cloud scatters this light.",
+        "But impact debris on the Juno spacecraft broke that assumption.",
+        "The dust distribution ends near Jupiter at 2.06 AU, pointing straight to Mars.",
+        "Microscopic grains from ten to 300 micrometres are escaping the Red Planet.",
+        "Sunset carries Martian dust."
       ]
     }
   ]

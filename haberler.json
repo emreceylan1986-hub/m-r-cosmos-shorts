@@ -1,44 +1,38 @@
 {
-  "uretim_zamani": "2026-12-25T19:11:17.443920+00:00",
+  "uretim_zamani": "2026-12-25T21:11:15.012425+00:00",
   "haberler": [
     {
-      "baslik": "Cygnus A is a radio galaxy 757 million light-years away that is one of the strongest radio sources in the sky.",
-      "url": "https://en.wikipedia.org/wiki/Cygnus_A",
+      "baslik": "Images of debris from the Juno spacecraft suggest that the dust causing zodiacal light comes from Mars.",
+      "url": "https://en.wikipedia.org/wiki/Zodiacal_light",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Why Cygnus A Shines in Radio Waves",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "The Pancake Shaped Dust Cloud",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "Cygnus A is a radio galaxy 757 million light-years away that is one of the strongest radio sources in the sky.",
-      "kanca": "",
-      "ozne_anahtar": "cygnus a",
-      "ozne_ad": "Cygnus A",
-      "wiki_baslik": "Cygnus A",
-      "konu_kategori": "kara_delik",
-      "ozet": "Cygnus A (3C 405) is a radio galaxy, one of the strongest radio sources in the sky.",
+      "aci": "Images of debris from the Juno spacecraft suggest that the dust causing zodiacal light comes from Mars.",
+      "kanca": "Did you know the faint glow at sunset might come from Mars?",
+      "ozne_anahtar": "zodiacal light",
+      "ozne_ad": "Zodiacal Light",
+      "wiki_baslik": "Zodiacal light",
+      "konu_kategori": "kavram",
+      "ozet": "The zodiacal light (also called false dawn when seen before sunrise) is a faint glow of diffuse sunlight scattered by interplanetary dust. Brighter around the Sun, it appears in a particularly dark night sky to extend from the Sun's direction in a roughly triangular shape along the zodiac, and appears with less intensity and visibility along the whole ecliptic as the zodiacal band. Zodiacal light spans the entire sky and contributes to the natural light of a clear and moonless night sky. A related phenomenon is gegenschein (or counterglow), sunlight backscattered from the interplanetary dust, which appears directly opposite to the Sun as a faint but slightly brighter oval glow. Zodiacal light contributes to the natural light of the sky, though since zodiacal light is very faint, it is often outshone and rendered invisible by moonlight or light pollution. The interplanetary dust in the Solar System forms a thick, pancake-shaped cloud called the zodiacal cloud which straddles the ecliptic plane. The particle sizes range from 10 to 300 micrometres, implying masses from one nanogram to tens of micrograms. The Pioneer 10 and Helios spacecraft observations in the 1970s revealed zodiacal light to be scattered by the interplanetary dust cloud in the Solar System. Analysis of images of impact debris from the Juno spacecraft shows that the distribution of the dust extends from Earth's orbit to the 4:1 orbital resonance with Jupiter at 2.06 AU, and suggests that the dust is from Mars.",
       "olgular": [
-        "distance from Earth: 232 Mpc (757 million light-years) (Wikipedia)",
-        "redshift: 0.056075 ± 0.000067 (Wikipedia)",
-        "apparent magnitude: 16.22 (Wikipedia)",
-        "Cygnus A (3C 405) is a radio galaxy, one of the strongest radio sources in the sky. (Wikipedia summary)",
-        "constellation: Cygnus (Wikipedia)",
-        "type: E (Wikipedia)"
+        "The particle sizes range from 10 to 300 micrometres, implying masses from one nanogram to tens of micrograms. (Wikipedia summary)",
+        "The Pioneer 10 and Helios spacecraft observations in the 1970s revealed zodiacal light to be scattered by the interplanetary dust cloud in the Solar System. (Wikipedia summary)",
+        "Analysis of images of impact debris from the Juno spacecraft shows that the distribution of the dust extends from Earth's orbit to the 4:1 orbital resonance with Jupiter at 2.06 AU, and suggests that the dust is from Mars. (Wikipedia summary)"
       ],
       "olgu_turleri": [
-        "uzaklik",
-        "kirmizi_kayma",
-        "kadir",
         "ozet",
-        "ad",
-        "ad"
+        "ozet",
+        "ozet"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Cygnus_A"
+        "https://en.wikipedia.org/wiki/Zodiacal_light"
       ],
       "gemini_cagri": 1,
-      "ozne": "cygnus a"
+      "ozne": "zodiacal light"
     }
   ]
 }
