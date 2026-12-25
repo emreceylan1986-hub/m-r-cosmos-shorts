@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,22 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-23T03:03:51Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "One galaxy tore another apart.",
-        "NGC 2775 sits 67 million light-years away in the constellation Cancer.",
-        "A smaller satellite galaxy orbited it multiple times, losing mass until it left faint shell-like structures around the host.",
-        "Meanwhile, star formation completely shut down in its vast, gas-free center.",
-        "But its dusty outer ring still glows with newborn stars.",
-        "A high supernova rate may explain those tightly wound spiral arms.",
-        "That ancient collision left a dead core wrapped in a ring of fire."
-      ]
-    },
     {
       "zaman": "2026-12-23T18:13:55Z",
       "iskelet": "yanlis_dogru",
@@ -139,6 +126,19 @@
         "Signals had to travel through the Queqiao satellite parked far overhead.",
         "A Long March 3B rocket had sent this probe across space to test if life could sprout on gray dust.",
         "Green leaves inside a steel hull, or a lone rover tracking through eternal shadow?"
+      ]
+    },
+    {
+      "zaman": "2026-12-25T19:11:46Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "Faint light hides roaring waves.",
+        "The radio galaxy Cygnus A sits in the constellation Cygnus, 757 million light-years away from Earth.",
+        "It began as a type E elliptical galaxy.",
+        "Its apparent magnitude of 16.22 makes it look dim to our optical eyes.",
+        "Look with radio sensors, and everything changes.",
+        "Cygnus A becomes one of the strongest radio sources in the sky, streaming across a redshift of 0.056075.",
+        "What stays hidden in visual light dominates the radio universe."
       ]
     }
   ]

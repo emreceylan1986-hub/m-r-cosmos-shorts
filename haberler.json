@@ -1,52 +1,44 @@
 {
-  "uretim_zamani": "2026-12-25T18:11:13.421404+00:00",
+  "uretim_zamani": "2026-12-25T19:11:17.443920+00:00",
   "haberler": [
     {
-      "baslik": "China's Chang'e 4 landed on the far side of the Moon and sprouted the first plants on the lunar surface.",
-      "url": "https://en.wikipedia.org/wiki/Chang'e_4",
+      "baslik": "Cygnus A is a radio galaxy 757 million light-years away that is one of the strongest radio sources in the sky.",
+      "url": "https://en.wikipedia.org/wiki/Cygnus_A",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The Lander Built for 12 Months on the Moon",
-      "baslik_kalibi": "sayi",
+      "yayin_basligi": "Why Cygnus A Shines in Radio Waves",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "China's Chang'e 4 landed on the far side of the Moon and sprouted the first plants on the lunar surface.",
-      "kanca": "Did you know the first plants sprouted on the Moon in 2019?",
-      "ozne_anahtar": "change 4",
-      "ozne_ad": "Chang'e 4",
-      "wiki_baslik": "Chang'e 4",
-      "konu_kategori": "gorev",
-      "ozet": "Chang'e 4 (; Chinese: 嫦娥四号; pinyin: Cháng'é Sìhào; lit. 'Chang'e No. 4') is a robotic spacecraft mission in the Chinese Lunar Exploration Program of the CNSA. It made a soft landing on the far side of the Moon, the first spacecraft to do so, on 3 January 2019. A communication relay satellite, Queqiao, was first launched to a halo orbit near the Earth–Moon L2 point in May 2018. The robotic lander and Yutu-2 (Chinese: 玉兔二号; pinyin: Yùtù Èrhào; lit. 'Jade Rabbit No. 2') rover were launched on 7 December 2018 and entered lunar orbit on 12 December 2018, before landing on the Moon's far side. On 15 January it was announced that seeds had sprouted in the lunar lander's biological experiment, the first plants to sprout on the Moon. The mission is the follow-up to Chang'e 3, the first Chinese landing on the Moon. The spacecraft was originally built as a backup for Chang'e 3 and became available after Chang'e 3 landed successfully in 2013. The configuration of Chang'e 4 was adjusted to meet new scientific and performance objectives. Like its predecessors, the mission is named after Chang'e, the Chinese Moon goddess. In November 2019, the Chang'e 4 mission team was awarded a Gold Medal by the Royal Aeronautical Society. In October 2020, the team was awarded the World Space Award by the International Astronautical Federation. Both marked the first time that a Chinese mission had won their respective reward.",
+      "aci": "Cygnus A is a radio galaxy 757 million light-years away that is one of the strongest radio sources in the sky.",
+      "kanca": "",
+      "ozne_anahtar": "cygnus a",
+      "ozne_ad": "Cygnus A",
+      "wiki_baslik": "Cygnus A",
+      "konu_kategori": "kara_delik",
+      "ozet": "Cygnus A (3C 405) is a radio galaxy, one of the strongest radio sources in the sky.",
       "olgular": [
-        "launched: 7 December 2018, 18:23 UTC (Wikipedia)",
-        "mission duration: Lander: 12 months (planned); Rover: 3 months (planned) (Wikipedia)",
-        "Chang'e 4 (; Chinese: 嫦娥四号; pinyin: Cháng'é Sìhào; lit. (Wikipedia summary)",
-        "'Chang'e No. 4') is a robotic spacecraft mission in the Chinese Lunar Exploration Program of the CNSA. (Wikipedia summary)",
-        "It made a soft landing on the far side of the Moon, the first spacecraft to do so, on 3 January 2019. (Wikipedia summary)",
-        "On 15 January it was announced that seeds had sprouted in the lunar lander's biological experiment, the first plants to sprout on the Moon. (Wikipedia summary)",
-        "The mission is the follow-up to Chang'e 3, the first Chinese landing on the Moon. (Wikipedia summary)",
-        "mission type: Lander, lunar rover (Wikipedia)",
-        "operator: CNSA (Wikipedia)",
-        "launch rocket: Long March 3B (Wikipedia)"
+        "distance from Earth: 232 Mpc (757 million light-years) (Wikipedia)",
+        "redshift: 0.056075 ± 0.000067 (Wikipedia)",
+        "apparent magnitude: 16.22 (Wikipedia)",
+        "Cygnus A (3C 405) is a radio galaxy, one of the strongest radio sources in the sky. (Wikipedia summary)",
+        "constellation: Cygnus (Wikipedia)",
+        "type: E (Wikipedia)"
       ],
       "olgu_turleri": [
-        "tarih",
-        "sure",
+        "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Chang'e_4"
+        "https://en.wikipedia.org/wiki/Cygnus_A"
       ],
       "gemini_cagri": 1,
-      "ozne": "change 4"
+      "ozne": "cygnus a"
     }
   ]
 }

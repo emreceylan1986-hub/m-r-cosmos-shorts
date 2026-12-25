@@ -641,7 +641,8 @@
     "https://en.wikipedia.org/wiki/Westbrook_Nebula#cb-2026-12-24T1911-sayi",
     "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk",
     "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru",
-    "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi"
+    "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi",
+    "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden"
   ],
   "ozneler": [
     {
@@ -835,6 +836,14 @@
       "kategori": "gorev",
       "kalip": "sayi",
       "tarih": "2026-12-25T18:11:13+00:00"
+    },
+    {
+      "ozne": "cygnus a",
+      "ad": "Cygnus A",
+      "wiki": "Cygnus A",
+      "kategori": "kara_delik",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-25T19:11:17+00:00"
     }
   ]
 }
