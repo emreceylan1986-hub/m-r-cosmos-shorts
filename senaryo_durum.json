@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-22T19:11:59Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "Nobody had landed here before.",
-        "India sent Chandrayaan-3 to touch down near the lunar south pole at 69°S on 23 August 2023.",
-        "Earlier, the previous lander had crashed trying to hit the surface.",
-        "This time, the craft settled softly onto the dust, making ISRO the fourth national space agency to reach the Moon.",
-        "The lander could not survive the freezing lunar night and shut down after twelve days.",
-        "Yet its orbiting module shifted back into high Earth orbit, where it remains in service today."
-      ]
-    },
     {
       "zaman": "2026-12-22T21:11:33Z",
       "iskelet": "orada",
@@ -139,6 +127,18 @@
         "But it does not live alone.",
         "It orbits a Sun-like star every 7.8 days, caught in a cosmic dance 670 light-years away.",
         "Any smaller, and its nuclear fire would die out completely."
+      ]
+    },
+    {
+      "zaman": "2026-12-25T02:54:27Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "Stars crowd into total darkness.",
+        "Messier 32 was discovered by Guillaume Le Gentil in 1749 in the constellation Andromeda.",
+        "As a satellite galaxy of the Andromeda Galaxy, it looks like a simple compact elliptical system filled with old red and yellow stars and no dust.",
+        "Half its stars sit packed within an inner core.",
+        "Hints of star formation appear in its recent past.",
+        "Astronomers still measure its redshift as stars crowd into total darkness."
       ]
     }
   ]

@@ -639,7 +639,8 @@
     "https://en.wikipedia.org/wiki/Janus_(moon)#cb-2026-12-24T0300-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Barnard's_Star_b#cb-2026-12-24T1811-cumle",
     "https://en.wikipedia.org/wiki/Westbrook_Nebula#cb-2026-12-24T1911-sayi",
-    "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk"
+    "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk",
+    "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru"
   ],
   "ozneler": [
     {
@@ -817,6 +818,14 @@
       "kategori": "yildiz",
       "kalip": "ustunluk",
       "tarih": "2026-12-24T21:11:13+00:00"
+    },
+    {
+      "ozne": "messier 32",
+      "ad": "Messier 32",
+      "wiki": "Messier 32",
+      "kategori": "galaksi",
+      "kalip": "soru",
+      "tarih": "2026-12-25T02:53:46+00:00"
     }
   ]
 }

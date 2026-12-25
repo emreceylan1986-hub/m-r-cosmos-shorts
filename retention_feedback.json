@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-24T21:14:49+00:00",
+  "uretim": "2026-12-25T02:58:53+00:00",
   "video_analizi": {
     "6d8B2z11dv4": {
       "veri_nokta": 100,
@@ -140,41 +140,6 @@
           "saniye_yaklasik": 5.5
         }
       ]
-    },
-    "R2o021W0anQ": {
-      "veri_nokta": 100,
-      "sure_sn": 37,
-      "sure_kaynagi": "api",
-      "ilk_5sn_watch": 1.133,
-      "son_5sn_watch": 0.3,
-      "ilk_3sn_tutma": 1.133,
-      "ilk_5sn_tutma": 1.133,
-      "top_3_drop": [
-        {
-          "ratio_baslangic": 0.04,
-          "ratio_son": 0.05,
-          "watch_baslangic": 1.233,
-          "watch_son": 1.167,
-          "drop": 0.067,
-          "saniye_yaklasik": 1.9
-        },
-        {
-          "ratio_baslangic": 0.26,
-          "ratio_son": 0.27,
-          "watch_baslangic": 0.9,
-          "watch_son": 0.833,
-          "drop": 0.067,
-          "saniye_yaklasik": 10.0
-        },
-        {
-          "ratio_baslangic": 0.28,
-          "ratio_son": 0.29,
-          "watch_baslangic": 0.833,
-          "watch_son": 0.767,
-          "drop": 0.067,
-          "saniye_yaklasik": 10.7
-        }
-      ]
     }
   },
   "ortalama_drop_noktalari": {
@@ -189,23 +154,19 @@
       ],
       [
         0,
-        2
-      ],
-      [
-        10,
-        2
+        1
       ],
       [
         8,
         1
       ]
     ],
-    "toplam_video": 5
+    "toplam_video": 4
   },
   "giris_tutma": {
-    "ilk_3sn_medyan": 1.147,
-    "ilk_5sn_medyan": 1.1,
-    "video": 5
+    "ilk_3sn_medyan": 1.173,
+    "ilk_5sn_medyan": 1.05,
+    "video": 4
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 6), (6, 4), (0, 2), (10, 2), (8, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.147 (median of 5 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(4, 6), (6, 4), (0, 1), (8, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.173 (median of 4 videos; 1.0 = everyone).\n"
 }

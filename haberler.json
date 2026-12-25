@@ -1,60 +1,52 @@
 {
-  "uretim_zamani": "2026-12-24T21:11:13.068119+00:00",
+  "uretim_zamani": "2026-12-25T02:53:46.794590+00:00",
   "haberler": [
     {
-      "baslik": "EBLM J0555-57Ab is currently the smallest known star with enough mass to fuse hydrogen.",
-      "url": "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257",
+      "baslik": "Messier 32: its size is 8,000 ly (2.46 kpc) (estimated).",
+      "url": "https://en.wikipedia.org/wiki/Messier_32",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The Smallest Known Hydrogen Fusing Star",
-      "baslik_kalibi": "ustunluk",
+      "yayin_basligi": "Can a Dwarf Galaxy Pack Stars This Tight?",
+      "baslik_kalibi": "soru",
       "baslik_kaynagi": "gemini",
-      "aci": "EBLM J0555-57Ab is currently the smallest known star with enough mass to fuse hydrogen.",
-      "kanca": "Did you know a star can be just large enough to fuse hydrogen?",
-      "ozne_anahtar": "eblm j0555-57",
-      "ozne_ad": "EBLM J0555-57",
-      "wiki_baslik": "EBLM J0555−57",
-      "konu_kategori": "yildiz",
-      "ozet": "EBLM J0555−57 is a triple star system approximately 670 light-years (205 parsecs) from Earth. The system's discovery was released on July 12, 2017. EBLM J0555−57Ab, the smallest star in the system, orbits its primary star with a period of 7.8 days, and currently is the smallest known star with a mass sufficient to enable the fusion of hydrogen in its core.",
+      "aci": "Messier 32: its size is 8,000 ly (2.46 kpc) (estimated).",
+      "kanca": "Imagine cramming half a galaxy's stars into a tiny central core.",
+      "ozne_anahtar": "messier 32",
+      "ozne_ad": "Messier 32",
+      "wiki_baslik": "Messier 32",
+      "konu_kategori": "galaksi",
+      "ozet": "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda. M32 is a satellite galaxy of the Andromeda Galaxy (M31) and was discovered by Guillaume Le Gentil in 1749. The galaxy is a prototype of the relatively rare compact elliptical (cE) class. Half the stars are concentrated within the inner core, which has an effective radius of 330 light-years (100 pc). Like more ordinary elliptical galaxies, M32 contains mostly old faint red and yellow stars with practically no dust or gas and consequently no current star formation. It does, however, show hints of star formation in the relatively recent past.",
       "olgular": [
-        "caution: the Saturn-sized star is the small component (EBLM J0555-57Ab); the Sun-like values belong to the primary. (editor note — obey it)",
-        "radius: 1.00 solar radii — component: EBLM J0555-57Aa (Wikipedia)",
-        "mass: 1.180 solar masses — component: EBLM J0555-57Aa (Wikipedia)",
-        "surface temperature: 6368 K (6,090 °C / 11,000 °F) — component: EBLM J0555-57Aa (Wikipedia)",
-        "luminosity: 1.48 times the Sun's luminosity — component: EBLM J0555-57Aa (Wikipedia)",
-        "rotation period: 6.92 ± 1.61 days — component: EBLM J0555-57Aa (Wikipedia)",
-        "rotational velocity: 7.60 km/s — component: EBLM J0555-57Aa (Wikipedia)",
-        "age: 1.6 ± 1.2 billion years — component: EBLM J0555-57Aa (Wikipedia)",
-        "EBLM J0555−57 is a triple star system approximately 670 light-years (205 parsecs) from Earth. (Wikipedia summary)",
-        "The system's discovery was released on July 12, 2017. (Wikipedia summary)",
-        "EBLM J0555−57Ab, the smallest star in the system, orbits its primary star with a period of 7.8 days, and currently is the smallest known star with a mass sufficient to enable the fusion of hydrogen in its core. (Wikipedia summary)",
-        "constellation: Pictor (Wikipedia)",
-        "type: Main sequence (Wikipedia)",
-        "spectral type: F8 (Wikipedia)"
+        "size: 8,000 ly (2.46 kpc) (estimated) (Wikipedia)",
+        "distance from Earth: 2.49 ± 0.08 Mly (763 ± 24 kpc) (Wikipedia)",
+        "redshift: -200 ± 6 km/s (Wikipedia)",
+        "apparent magnitude: 8.08 (Wikipedia)",
+        "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda. (Wikipedia summary)",
+        "M32 is a satellite galaxy of the Andromeda Galaxy (M31) and was discovered by Guillaume Le Gentil in 1749. (Wikipedia summary)",
+        "Half the stars are concentrated within the inner core, which has an effective radius of 330 light-years (100 pc). (Wikipedia summary)",
+        "type: cE2 (Wikipedia)",
+        "constellation: Andromeda (Wikipedia)",
+        "note: Satellite galaxy of the; Andromeda Galaxy (Wikipedia)"
       ],
       "olgu_turleri": [
-        "not",
         "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "donus",
-        "hiz",
-        "yas",
+        "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
         "ozet",
         "ozet",
         "ozet",
         "ad",
         "ad",
-        "ad"
+        "not"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/EBLM_J0555−57"
+        "https://en.wikipedia.org/wiki/Messier_32"
       ],
       "gemini_cagri": 1,
-      "ozne": "eblm j0555-57"
+      "ozne": "messier 32"
     }
   ]
 }

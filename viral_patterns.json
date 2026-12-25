@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-24T21:14:48Z",
+  "uretim": "2026-12-25T02:58:53Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.0208333333334,
+    "ortalama_izlenme": 800.0625,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -158,8 +158,8 @@
     ]
   },
   "orta": {
-    "video_sayisi": 369,
-    "ortalama_izlenme": 171.69376693766938,
+    "video_sayisi": 370,
+    "ortalama_izlenme": 171.4108108108108,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -180,7 +180,7 @@
       ],
       [
         "ocean",
-        36
+        37
       ],
       [
         "light",
@@ -220,7 +220,7 @@
       ],
       [
         "moon",
-        23
+        24
       ],
       [
         "one",
@@ -246,23 +246,23 @@
     "top_tagler": [
       [
         "astronomy",
-        367
+        368
       ],
       [
         "shorts",
-        367
+        368
       ],
       [
         "space",
-        365
+        366
       ],
       [
         "spacefacts",
-        319
+        320
       ],
       [
         "science",
-        268
+        269
       ],
       [
         "universe",
@@ -298,7 +298,7 @@
       ],
       [
         "saturn",
-        30
+        31
       ],
       [
         "astrophysics",
@@ -315,8 +315,8 @@
   },
   "dip": {
     "video_sayisi": 213,
-    "ortalama_izlenme": 24.854460093896712,
-    "ortalama_baslik_uzunluk": 61.4,
+    "ortalama_izlenme": 24.737089201877936,
+    "ortalama_baslik_uzunluk": 61.3,
     "top_kelimeler": [
       [
         "earth",
@@ -336,7 +336,7 @@
       ],
       [
         "ocean",
-        25
+        24
       ],
       [
         "star",
@@ -360,7 +360,7 @@
       ],
       [
         "galaxy",
-        15
+        16
       ],
       [
         "ten",
@@ -371,16 +371,16 @@
         15
       ],
       [
-        "moon",
-        14
-      ],
-      [
         "solar",
         14
       ],
       [
         "sagittarius",
         14
+      ],
+      [
+        "moon",
+        13
       ],
       [
         "thousand",
@@ -402,23 +402,23 @@
     "top_tagler": [
       [
         "astronomy",
-        213
+        212
       ],
       [
         "shorts",
-        213
+        212
       ],
       [
         "space",
-        213
+        212
       ],
       [
         "spacefacts",
-        189
+        188
       ],
       [
         "science",
-        169
+        168
       ],
       [
         "cosmos",
@@ -446,7 +446,7 @@
       ],
       [
         "saturn",
-        25
+        24
       ],
       [
         "jupiter",
@@ -520,8 +520,9 @@
       "medyan": 44.0
     },
     "gezegen": {
-      "n": 5,
-      "medyan": 30.0
+      "n": 4,
+      "medyan": 26.5,
+      "yetersiz": true
     },
     "gorev": {
       "n": 4,
@@ -538,14 +539,13 @@
       "medyan": 42.5
     },
     "kavram": {
-      "n": 1,
-      "medyan": 15.0,
+      "n": 2,
+      "medyan": 10.0,
       "yetersiz": true
     },
     "kucuk_cisim": {
-      "n": 4,
-      "medyan": 64.0,
-      "yetersiz": true
+      "n": 5,
+      "medyan": 52.0
     },
     "olusum": {
       "n": 13,
@@ -575,8 +575,8 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 105,
-      "medyan": 39.0
+      "n": 106,
+      "medyan": 38.0
     },
     "soru": {
       "n": 1,
@@ -585,7 +585,7 @@
     },
     "ustunluk": {
       "n": 3,
-      "medyan": 88.0,
+      "medyan": 34.0,
       "yetersiz": true
     },
     "ya_olsaydi": {
@@ -594,7 +594,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 147,
+  "olgun_video": 148,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,
