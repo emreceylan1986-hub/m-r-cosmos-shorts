@@ -1,46 +1,44 @@
 {
-  "uretim_zamani": "2026-12-25T22:11:10.285899+00:00",
+  "uretim_zamani": "2026-12-25T23:11:30.829225+00:00",
   "haberler": [
     {
-      "baslik": "The Tarantula Nebula: its radius is 931 light-years.",
-      "url": "https://en.wikipedia.org/wiki/Tarantula_Nebula",
+      "baslik": "Discovered by a volunteer in 2007, Hanny's Voorwerp is a bright blob located 650 million light-years away.",
+      "url": "https://en.wikipedia.org/wiki/Hanny's_Voorwerp",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "How Big Is the Tarantula Nebula Really?",
-      "baslik_kalibi": "nasil_neden",
-      "baslik_kaynagi": "sablon",
-      "aci": "The Tarantula Nebula: its radius is 931 light-years.",
-      "kanca": "This massive nebula looks like a giant spider stretching across space.",
-      "ozne_anahtar": "tarantula nebula",
-      "ozne_ad": "Tarantula Nebula",
-      "wiki_baslik": "Tarantula Nebula",
-      "konu_kategori": "bulutsu",
-      "ozet": "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective). The nebula is named for the arrangement of its bright, glowing gas filaments and dusty tendrils which stretch outward and look like the legs of a tarantula.",
+      "yayin_basligi": "What Is This Glowing Cosmic Blob?",
+      "baslik_kalibi": "soru",
+      "baslik_kaynagi": "gemini",
+      "aci": "Discovered by a volunteer in 2007, Hanny's Voorwerp is a bright blob located 650 million light-years away.",
+      "kanca": "Can a schoolteacher's volunteer project spot a glowing cosmic blob?",
+      "ozne_anahtar": "hanny voorwerp",
+      "ozne_ad": "Hanny's Voorwerp",
+      "wiki_baslik": "Hanny's Voorwerp",
+      "konu_kategori": "galaksi",
+      "ozet": "Hanny's Voorwerp (Dutch for Hanny's object) is an instance of an astronomical phenomenon called a quasar ionization echo. It was discovered in 2007 by Dutch schoolteacher Hanny van Arkel while she was participating as a volunteer in the Galaxy Zoo project, part of the Zooniverse group of citizen science websites. Photographically, it appears as a bright blob close to spiral galaxy IC 2497 in the constellation Leo Minor.",
       "olgular": [
-        "radius: 931 light-years (Wikipedia)",
-        "distance from Earth: 160 ± 10 k (Wikipedia)",
-        "apparent magnitude: +8 (Wikipedia)",
-        "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective). (Wikipedia summary)",
-        "type: H II REGION (Wikipedia)",
-        "constellation: Dorado (Wikipedia)",
-        "note: In LMC (Wikipedia)"
+        "distance from Earth: 650 million light-years (650 million light-years) (Wikipedia)",
+        "apparent magnitude: 19 (Wikipedia)",
+        "It was discovered in 2007 by Dutch schoolteacher Hanny van Arkel while she was participating as a volunteer in the Galaxy Zoo project, part of the Zooniverse group of citizen science websites. (Wikipedia summary)",
+        "Photographically, it appears as a bright blob close to spiral galaxy IC 2497 in the constellation Leo Minor. (Wikipedia summary)",
+        "type: Quasar ionization echo (Wikipedia)",
+        "note: Associated with spiral galaxy IC 2497 (Wikipedia)"
       ],
       "olgu_turleri": [
-        "boyut",
         "uzaklik",
         "kadir",
         "ozet",
-        "ad",
+        "ozet",
         "ad",
         "not"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Tarantula_Nebula"
+        "https://en.wikipedia.org/wiki/Hanny's_Voorwerp"
       ],
       "gemini_cagri": 1,
-      "ozne": "tarantula nebula"
+      "ozne": "hanny voorwerp"
     }
   ]
 }

@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-23T21:11:45Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "A distant point flared silently.",
-        "In 1991, instruments recorded 3C 279 in Virgo.",
-        "Observers had tracked a faint point at Rosemary Hill Observatory since 1971.",
-        "Instead, the Compton Gamma Ray Observatory revealed one of the brightest gamma ray objects in the sky.",
-        "It had undergone extreme activity from 1987 until 1991.",
-        "The Fermi Gamma-ray Space Telescope still monitors this violently changing source today."
-      ]
-    },
     {
       "zaman": "2026-12-24T03:01:34Z",
       "iskelet": "orada",
@@ -139,6 +127,18 @@
         "Yet this object sits far beyond our galaxy in the Large Magellanic Cloud.",
         "What seems like a single glowing web is a nursery spanning a radius of 931 light-years.",
         "Those dark filaments reach across deep space, framing the bright south-east corner of another galaxy."
+      ]
+    },
+    {
+      "zaman": "2026-12-25T23:12:09Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "A glowing green blob floats.",
+        "That is Hanny's Voorwerp, found in 2007 by a volunteer teacher.",
+        "You would expect to find a normal star cluster in that spot of the constellation Leo Minor.",
+        "But this apparent magnitude 19 blob is actually a quasar ionization echo.",
+        "It hangs close to spiral galaxy IC 2497, sitting 650 million light-years away from Earth.",
+        "That light echo is still being watched by astronomers today, lighting up space like a glowing green cloud."
       ]
     }
   ]

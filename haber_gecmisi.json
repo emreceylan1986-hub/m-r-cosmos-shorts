@@ -644,7 +644,8 @@
     "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi",
     "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden",
     "https://en.wikipedia.org/wiki/Zodiacal_light#cb-2026-12-25T2111-cumle",
-    "https://en.wikipedia.org/wiki/Tarantula_Nebula#cb-2026-12-25T2211-nasil_neden"
+    "https://en.wikipedia.org/wiki/Tarantula_Nebula#cb-2026-12-25T2211-nasil_neden",
+    "https://en.wikipedia.org/wiki/Hanny's_Voorwerp#cb-2026-12-25T2311-soru"
   ],
   "ozneler": [
     {
@@ -862,6 +863,14 @@
       "kategori": "bulutsu",
       "kalip": "nasil_neden",
       "tarih": "2026-12-25T22:11:10+00:00"
+    },
+    {
+      "ozne": "hanny voorwerp",
+      "ad": "Hanny's Voorwerp",
+      "wiki": "Hanny's Voorwerp",
+      "kategori": "galaksi",
+      "kalip": "soru",
+      "tarih": "2026-12-25T23:11:30+00:00"
     }
   ]
 }
