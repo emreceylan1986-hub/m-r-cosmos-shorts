@@ -1,52 +1,52 @@
 {
-  "uretim_zamani": "2026-12-25T02:53:46.794590+00:00",
+  "uretim_zamani": "2026-12-25T18:11:13.421404+00:00",
   "haberler": [
     {
-      "baslik": "Messier 32: its size is 8,000 ly (2.46 kpc) (estimated).",
-      "url": "https://en.wikipedia.org/wiki/Messier_32",
+      "baslik": "China's Chang'e 4 landed on the far side of the Moon and sprouted the first plants on the lunar surface.",
+      "url": "https://en.wikipedia.org/wiki/Chang'e_4",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Can a Dwarf Galaxy Pack Stars This Tight?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "The Lander Built for 12 Months on the Moon",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "Messier 32: its size is 8,000 ly (2.46 kpc) (estimated).",
-      "kanca": "Imagine cramming half a galaxy's stars into a tiny central core.",
-      "ozne_anahtar": "messier 32",
-      "ozne_ad": "Messier 32",
-      "wiki_baslik": "Messier 32",
-      "konu_kategori": "galaksi",
-      "ozet": "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda. M32 is a satellite galaxy of the Andromeda Galaxy (M31) and was discovered by Guillaume Le Gentil in 1749. The galaxy is a prototype of the relatively rare compact elliptical (cE) class. Half the stars are concentrated within the inner core, which has an effective radius of 330 light-years (100 pc). Like more ordinary elliptical galaxies, M32 contains mostly old faint red and yellow stars with practically no dust or gas and consequently no current star formation. It does, however, show hints of star formation in the relatively recent past.",
+      "aci": "China's Chang'e 4 landed on the far side of the Moon and sprouted the first plants on the lunar surface.",
+      "kanca": "Did you know the first plants sprouted on the Moon in 2019?",
+      "ozne_anahtar": "change 4",
+      "ozne_ad": "Chang'e 4",
+      "wiki_baslik": "Chang'e 4",
+      "konu_kategori": "gorev",
+      "ozet": "Chang'e 4 (; Chinese: 嫦娥四号; pinyin: Cháng'é Sìhào; lit. 'Chang'e No. 4') is a robotic spacecraft mission in the Chinese Lunar Exploration Program of the CNSA. It made a soft landing on the far side of the Moon, the first spacecraft to do so, on 3 January 2019. A communication relay satellite, Queqiao, was first launched to a halo orbit near the Earth–Moon L2 point in May 2018. The robotic lander and Yutu-2 (Chinese: 玉兔二号; pinyin: Yùtù Èrhào; lit. 'Jade Rabbit No. 2') rover were launched on 7 December 2018 and entered lunar orbit on 12 December 2018, before landing on the Moon's far side. On 15 January it was announced that seeds had sprouted in the lunar lander's biological experiment, the first plants to sprout on the Moon. The mission is the follow-up to Chang'e 3, the first Chinese landing on the Moon. The spacecraft was originally built as a backup for Chang'e 3 and became available after Chang'e 3 landed successfully in 2013. The configuration of Chang'e 4 was adjusted to meet new scientific and performance objectives. Like its predecessors, the mission is named after Chang'e, the Chinese Moon goddess. In November 2019, the Chang'e 4 mission team was awarded a Gold Medal by the Royal Aeronautical Society. In October 2020, the team was awarded the World Space Award by the International Astronautical Federation. Both marked the first time that a Chinese mission had won their respective reward.",
       "olgular": [
-        "size: 8,000 ly (2.46 kpc) (estimated) (Wikipedia)",
-        "distance from Earth: 2.49 ± 0.08 Mly (763 ± 24 kpc) (Wikipedia)",
-        "redshift: -200 ± 6 km/s (Wikipedia)",
-        "apparent magnitude: 8.08 (Wikipedia)",
-        "Messier 32 (also known as M32 and NGC 221) is a dwarf \"early-type\" galaxy about 2,490,000 light-years (760,000 pc) from the Solar System, appearing in the constellation Andromeda. (Wikipedia summary)",
-        "M32 is a satellite galaxy of the Andromeda Galaxy (M31) and was discovered by Guillaume Le Gentil in 1749. (Wikipedia summary)",
-        "Half the stars are concentrated within the inner core, which has an effective radius of 330 light-years (100 pc). (Wikipedia summary)",
-        "type: cE2 (Wikipedia)",
-        "constellation: Andromeda (Wikipedia)",
-        "note: Satellite galaxy of the; Andromeda Galaxy (Wikipedia)"
+        "launched: 7 December 2018, 18:23 UTC (Wikipedia)",
+        "mission duration: Lander: 12 months (planned); Rover: 3 months (planned) (Wikipedia)",
+        "Chang'e 4 (; Chinese: 嫦娥四号; pinyin: Cháng'é Sìhào; lit. (Wikipedia summary)",
+        "'Chang'e No. 4') is a robotic spacecraft mission in the Chinese Lunar Exploration Program of the CNSA. (Wikipedia summary)",
+        "It made a soft landing on the far side of the Moon, the first spacecraft to do so, on 3 January 2019. (Wikipedia summary)",
+        "On 15 January it was announced that seeds had sprouted in the lunar lander's biological experiment, the first plants to sprout on the Moon. (Wikipedia summary)",
+        "The mission is the follow-up to Chang'e 3, the first Chinese landing on the Moon. (Wikipedia summary)",
+        "mission type: Lander, lunar rover (Wikipedia)",
+        "operator: CNSA (Wikipedia)",
+        "launch rocket: Long March 3B (Wikipedia)"
       ],
       "olgu_turleri": [
-        "boyut",
-        "uzaklik",
-        "kirmizi_kayma",
-        "kadir",
+        "tarih",
+        "sure",
+        "ozet",
+        "ozet",
         "ozet",
         "ozet",
         "ozet",
         "ad",
         "ad",
-        "not"
+        "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Messier_32"
+        "https://en.wikipedia.org/wiki/Chang'e_4"
       ],
       "gemini_cagri": 1,
-      "ozne": "messier 32"
+      "ozne": "change 4"
     }
   ]
 }

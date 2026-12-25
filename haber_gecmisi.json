@@ -640,7 +640,8 @@
     "https://en.wikipedia.org/wiki/Barnard's_Star_b#cb-2026-12-24T1811-cumle",
     "https://en.wikipedia.org/wiki/Westbrook_Nebula#cb-2026-12-24T1911-sayi",
     "https://en.wikipedia.org/wiki/EBLM_J0555%E2%88%9257#cb-2026-12-24T2111-ustunluk",
-    "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru"
+    "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru",
+    "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi"
   ],
   "ozneler": [
     {
@@ -826,6 +827,14 @@
       "kategori": "galaksi",
       "kalip": "soru",
       "tarih": "2026-12-25T02:53:46+00:00"
+    },
+    {
+      "ozne": "change 4",
+      "ad": "Chang'e 4",
+      "wiki": "Chang'e 4",
+      "kategori": "gorev",
+      "kalip": "sayi",
+      "tarih": "2026-12-25T18:11:13+00:00"
     }
   ]
 }

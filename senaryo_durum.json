@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,22 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-22T21:11:33Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "Wings of fire glow blue.",
-        "Sharpless 2-106 spreads two light-years across the constellation Cygnus.",
-        "A young, massive star sits trapped in the narrow waist of this emission nebula.",
-        "Its intense radiation ionizes the surrounding dust.",
-        "But twin jets of hot gas erupt from the star's poles, carving out huge glowing lobes.",
-        "Home is 2,000 light-years behind you.",
-        "Are you looking at a cosmic demon or a celestial snow angel?"
-      ]
-    },
     {
       "zaman": "2026-12-23T03:03:51Z",
       "iskelet": "zaman",
@@ -139,6 +126,19 @@
         "Half its stars sit packed within an inner core.",
         "Hints of star formation appear in its recent past.",
         "Astronomers still measure its redshift as stars crowd into total darkness."
+      ]
+    },
+    {
+      "zaman": "2026-12-25T18:11:36Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Plants grew on another world.",
+        "In January 2019, Chang'e 4 landed on the far side of the Moon.",
+        "Inside the robotic lander, seeds sprouted inside a small biological experiment.",
+        "Outside, the Yutu-2 rover rolled onto untouched soil, entirely hidden from direct view of Earth.",
+        "Signals had to travel through the Queqiao satellite parked far overhead.",
+        "A Long March 3B rocket had sent this probe across space to test if life could sprout on gray dust.",
+        "Green leaves inside a steel hull, or a lone rover tracking through eternal shadow?"
       ]
     }
   ]
