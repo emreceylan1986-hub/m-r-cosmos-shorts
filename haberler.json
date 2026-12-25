@@ -1,38 +1,46 @@
 {
-  "uretim_zamani": "2026-12-25T21:11:15.012425+00:00",
+  "uretim_zamani": "2026-12-25T22:11:10.285899+00:00",
   "haberler": [
     {
-      "baslik": "Images of debris from the Juno spacecraft suggest that the dust causing zodiacal light comes from Mars.",
-      "url": "https://en.wikipedia.org/wiki/Zodiacal_light",
+      "baslik": "The Tarantula Nebula: its radius is 931 light-years.",
+      "url": "https://en.wikipedia.org/wiki/Tarantula_Nebula",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The Pancake Shaped Dust Cloud",
-      "baslik_kalibi": "cumle",
-      "baslik_kaynagi": "gemini",
-      "aci": "Images of debris from the Juno spacecraft suggest that the dust causing zodiacal light comes from Mars.",
-      "kanca": "Did you know the faint glow at sunset might come from Mars?",
-      "ozne_anahtar": "zodiacal light",
-      "ozne_ad": "Zodiacal Light",
-      "wiki_baslik": "Zodiacal light",
-      "konu_kategori": "kavram",
-      "ozet": "The zodiacal light (also called false dawn when seen before sunrise) is a faint glow of diffuse sunlight scattered by interplanetary dust. Brighter around the Sun, it appears in a particularly dark night sky to extend from the Sun's direction in a roughly triangular shape along the zodiac, and appears with less intensity and visibility along the whole ecliptic as the zodiacal band. Zodiacal light spans the entire sky and contributes to the natural light of a clear and moonless night sky. A related phenomenon is gegenschein (or counterglow), sunlight backscattered from the interplanetary dust, which appears directly opposite to the Sun as a faint but slightly brighter oval glow. Zodiacal light contributes to the natural light of the sky, though since zodiacal light is very faint, it is often outshone and rendered invisible by moonlight or light pollution. The interplanetary dust in the Solar System forms a thick, pancake-shaped cloud called the zodiacal cloud which straddles the ecliptic plane. The particle sizes range from 10 to 300 micrometres, implying masses from one nanogram to tens of micrograms. The Pioneer 10 and Helios spacecraft observations in the 1970s revealed zodiacal light to be scattered by the interplanetary dust cloud in the Solar System. Analysis of images of impact debris from the Juno spacecraft shows that the distribution of the dust extends from Earth's orbit to the 4:1 orbital resonance with Jupiter at 2.06 AU, and suggests that the dust is from Mars.",
+      "yayin_basligi": "How Big Is the Tarantula Nebula Really?",
+      "baslik_kalibi": "nasil_neden",
+      "baslik_kaynagi": "sablon",
+      "aci": "The Tarantula Nebula: its radius is 931 light-years.",
+      "kanca": "This massive nebula looks like a giant spider stretching across space.",
+      "ozne_anahtar": "tarantula nebula",
+      "ozne_ad": "Tarantula Nebula",
+      "wiki_baslik": "Tarantula Nebula",
+      "konu_kategori": "bulutsu",
+      "ozet": "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective). The nebula is named for the arrangement of its bright, glowing gas filaments and dusty tendrils which stretch outward and look like the legs of a tarantula.",
       "olgular": [
-        "The particle sizes range from 10 to 300 micrometres, implying masses from one nanogram to tens of micrograms. (Wikipedia summary)",
-        "The Pioneer 10 and Helios spacecraft observations in the 1970s revealed zodiacal light to be scattered by the interplanetary dust cloud in the Solar System. (Wikipedia summary)",
-        "Analysis of images of impact debris from the Juno spacecraft shows that the distribution of the dust extends from Earth's orbit to the 4:1 orbital resonance with Jupiter at 2.06 AU, and suggests that the dust is from Mars. (Wikipedia summary)"
+        "radius: 931 light-years (Wikipedia)",
+        "distance from Earth: 160 ± 10 k (Wikipedia)",
+        "apparent magnitude: +8 (Wikipedia)",
+        "The Tarantula Nebula (also known as 30 Doradus) is a large H II region in the Large Magellanic Cloud (LMC), forming its south-east corner (from Earth's perspective). (Wikipedia summary)",
+        "type: H II REGION (Wikipedia)",
+        "constellation: Dorado (Wikipedia)",
+        "note: In LMC (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
+        "uzaklik",
+        "kadir",
         "ozet",
-        "ozet",
-        "ozet"
+        "ad",
+        "ad",
+        "not"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Zodiacal_light"
+        "https://en.wikipedia.org/wiki/Tarantula_Nebula"
       ],
       "gemini_cagri": 1,
-      "ozne": "zodiacal light"
+      "ozne": "tarantula nebula"
     }
   ]
 }

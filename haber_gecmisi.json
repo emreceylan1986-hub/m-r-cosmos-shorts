@@ -643,7 +643,8 @@
     "https://en.wikipedia.org/wiki/Messier_32#cb-2026-12-25T0253-soru",
     "https://en.wikipedia.org/wiki/Chang'e_4#cb-2026-12-25T1811-sayi",
     "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden",
-    "https://en.wikipedia.org/wiki/Zodiacal_light#cb-2026-12-25T2111-cumle"
+    "https://en.wikipedia.org/wiki/Zodiacal_light#cb-2026-12-25T2111-cumle",
+    "https://en.wikipedia.org/wiki/Tarantula_Nebula#cb-2026-12-25T2211-nasil_neden"
   ],
   "ozneler": [
     {
@@ -853,6 +854,14 @@
       "kategori": "kavram",
       "kalip": "cumle",
       "tarih": "2026-12-25T21:11:15+00:00"
+    },
+    {
+      "ozne": "tarantula nebula",
+      "ad": "Tarantula Nebula",
+      "wiki": "Tarantula Nebula",
+      "kategori": "bulutsu",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-25T22:11:10+00:00"
     }
   ]
 }

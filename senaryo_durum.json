@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,22 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-23T19:12:26Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "Dirt from space landed home.",
-        "The Japanese spacecraft Hayabusa2 traveled to the near-Earth asteroid Ryugu, surveying it for a year and a half.",
-        "The probe dropped four small rovers onto the surface to analyze the landscape before gathering physical samples.",
-        "After a six-year journey through space, its re-entry capsule safely returned those rock pieces to Earth in December 2020.",
-        "Yet the craft was not done.",
-        "Hayabusa2 kept flying, extending its mission toward another asteroid flyby.",
-        "A robotic traveler brought pristine space dust all the way home."
-      ]
-    },
     {
       "zaman": "2026-12-23T21:11:45Z",
       "iskelet": "kesif",
@@ -140,6 +127,18 @@
         "The dust distribution ends near Jupiter at 2.06 AU, pointing straight to Mars.",
         "Microscopic grains from ten to 300 micrometres are escaping the Red Planet.",
         "Sunset carries Martian dust."
+      ]
+    },
+    {
+      "zaman": "2026-12-25T22:11:23Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Legs of light stretch outward.",
+        "The Tarantula Nebula in the constellation Dorado is a large region of glowing gas.",
+        "From Earth, its dusty tendrils look like the legs of a spider.",
+        "Yet this object sits far beyond our galaxy in the Large Magellanic Cloud.",
+        "What seems like a single glowing web is a nursery spanning a radius of 931 light-years.",
+        "Those dark filaments reach across deep space, framing the bright south-east corner of another galaxy."
       ]
     }
   ]
