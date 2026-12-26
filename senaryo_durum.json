@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,21 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-24T18:11:34Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "A year passes in days.",
-        "Astronomers confirmed Barnard's Star b in October 2024, using radial velocity measurements from the Very Large Telescope.",
-        "It began as a candidate in a four planet system, just six light-years from Earth.",
-        "Then researchers refuted the original candidate before finding this true sub-Earth world.",
-        "Now we know it orbits a red dwarf star at a tiny distance of 0.0229 AU.",
-        "It completes one full orbit every 3.15 days, receiving over six times the starlight Earth gets."
-      ]
-    },
     {
       "zaman": "2026-12-24T19:12:27Z",
       "iskelet": "yanlis_dogru",
@@ -138,6 +126,18 @@
         "Deep inside, a liquid outer core spins a invisible magnetosphere that deflects destructive solar wind while you coast at 29.7827 kilometers per second.",
         "One rotation lasts 1.0 days.",
         "Do you picture this planet as a world of dry land, or a world of endless ocean?"
+      ]
+    },
+    {
+      "zaman": "2026-12-26T18:12:19Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "A probe swept past Saturn.",
+        "Pioneer 11 reached the ringed world on September 1, 1979, flying within 21,000 km of its surface.",
+        "NASA launched the 258.5 kg spacecraft in 1973.",
+        "It first crossed the asteroid belt to reach Jupiter, using the planet's gravity to bend its path.",
+        "The craft snapped detailed polar images before slinging toward Saturn.",
+        "It became the second artificial object to reach the escape velocity needed to leave our Solar System entirely."
       ]
     }
   ]
