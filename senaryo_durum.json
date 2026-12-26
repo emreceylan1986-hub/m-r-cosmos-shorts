@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,22 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-24T21:11:31Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "One star matches Saturn's size.",
-        "Deep in the constellation Pictor, the star system EBLM J0555-57 holds a hidden record.",
-        "Its smallest member, EBLM J0555-57Ab, is barely bigger than the ringed planet.",
-        "Yet it packs enough mass into that tiny shell to fuse hydrogen in its core.",
-        "But it does not live alone.",
-        "It orbits a Sun-like star every 7.8 days, caught in a cosmic dance 670 light-years away.",
-        "Any smaller, and its nuclear fire would die out completely."
-      ]
-    },
     {
       "zaman": "2026-12-25T02:54:27Z",
       "iskelet": "kesif",
@@ -138,6 +125,18 @@
         "Dark bands in its disk show planets may already be sweeping up material.",
         "A gas jet called HH 150 even shoots from its axis into dust.",
         "World building starts almost immediately."
+      ]
+    },
+    {
+      "zaman": "2026-12-26T21:11:47Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "One world drowns in light.",
+        "Kepler-69c is a rocky super-Earth getting 2.69 times the starlight Earth receives from the Sun.",
+        "It orbits a Sun-like star at a distance of 0.64 AU, completing one year in 242 Earth days.",
+        "Astronomers once thought it might be habitable.",
+        "But updated analysis shows it sits on the inner edge of the habitable zone, with a surface temperature reaching 527 °F.",
+        "This massive planet likely acts like Venus, scorched under a glaring alien Sun."
       ]
     }
   ]

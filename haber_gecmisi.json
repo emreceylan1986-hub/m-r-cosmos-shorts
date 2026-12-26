@@ -648,7 +648,8 @@
     "https://en.wikipedia.org/wiki/Hanny's_Voorwerp#cb-2026-12-25T2311-soru",
     "https://en.wikipedia.org/wiki/Earth#cb-2026-12-26T0244-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Pioneer_11#cb-2026-12-26T1811-ustunluk",
-    "https://en.wikipedia.org/wiki/HL_Tauri#cb-2026-12-26T1914-cumle"
+    "https://en.wikipedia.org/wiki/HL_Tauri#cb-2026-12-26T1914-cumle",
+    "https://en.wikipedia.org/wiki/Kepler-69c#cb-2026-12-26T2111-nasil_neden"
   ],
   "ozneler": [
     {
@@ -898,6 +899,14 @@
       "kategori": "yildiz",
       "kalip": "cumle",
       "tarih": "2026-12-26T19:14:05+00:00"
+    },
+    {
+      "ozne": "kepler-69c",
+      "ad": "Kepler-69c",
+      "wiki": "Kepler-69c",
+      "kategori": "otegezegen",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-26T21:11:29+00:00"
     }
   ]
 }
