@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,22 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-24T19:12:27Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "A gas cloud formed recently.",
-        "The Westbrook Nebula seems like an ancient deep space structure because it spans light-years across the constellation Auriga.",
-        "Gas clouds this large usually take eons to grow.",
-        "But line measurements show this cloud began forming only about 200 years ago.",
-        "A dying star at the center stopped nuclear fusion and started blasting out dust at velocities up to 200 kilometers per second.",
-        "Shocked gas in the lobes now glows with scattered light.",
-        "A dying star built this whole cloud in just two centuries."
-      ]
-    },
     {
       "zaman": "2026-12-24T21:11:31Z",
       "iskelet": "olcek",
@@ -138,6 +125,19 @@
         "It first crossed the asteroid belt to reach Jupiter, using the planet's gravity to bend its path.",
         "The craft snapped detailed polar images before slinging toward Saturn.",
         "It became the second artificial object to reach the escape velocity needed to leave our Solar System entirely."
+      ]
+    },
+    {
+      "zaman": "2026-12-26T19:15:36Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "Baby stars build planets fast.",
+        "HL Tauri was thought to be far too young to host a world.",
+        "People assumed planet formation is a slow process that requires a vast amount of time.",
+        "But measurements show this star in Taurus is less than 100,000 years old.",
+        "Dark bands in its disk show planets may already be sweeping up material.",
+        "A gas jet called HH 150 even shoots from its axis into dust.",
+        "World building starts almost immediately."
       ]
     }
   ]

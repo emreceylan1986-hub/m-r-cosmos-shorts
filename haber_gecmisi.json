@@ -647,7 +647,8 @@
     "https://en.wikipedia.org/wiki/Tarantula_Nebula#cb-2026-12-25T2211-nasil_neden",
     "https://en.wikipedia.org/wiki/Hanny's_Voorwerp#cb-2026-12-25T2311-soru",
     "https://en.wikipedia.org/wiki/Earth#cb-2026-12-26T0244-ya_olsaydi",
-    "https://en.wikipedia.org/wiki/Pioneer_11#cb-2026-12-26T1811-ustunluk"
+    "https://en.wikipedia.org/wiki/Pioneer_11#cb-2026-12-26T1811-ustunluk",
+    "https://en.wikipedia.org/wiki/HL_Tauri#cb-2026-12-26T1914-cumle"
   ],
   "ozneler": [
     {
@@ -889,6 +890,14 @@
       "kategori": "gorev",
       "kalip": "ustunluk",
       "tarih": "2026-12-26T18:11:20+00:00"
+    },
+    {
+      "ozne": "hl tauri",
+      "ad": "HL Tauri",
+      "wiki": "HL Tauri",
+      "kategori": "yildiz",
+      "kalip": "cumle",
+      "tarih": "2026-12-26T19:14:05+00:00"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-26T18:14:34Z",
+  "uretim": "2026-12-26T19:22:13Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 217,
-    "ortalama_izlenme": 24.516129032258064,
-    "ortalama_baslik_uzunluk": 60.7,
+    "video_sayisi": 218,
+    "ortalama_izlenme": 24.422018348623855,
+    "ortalama_baslik_uzunluk": 60.6,
     "top_kelimeler": [
       [
         "earth",
@@ -328,7 +328,7 @@
       ],
       [
         "light",
-        28
+        29
       ],
       [
         "million",
@@ -339,6 +339,10 @@
         24
       ],
       [
+        "star",
+        23
+      ],
+      [
         "sun",
         23
       ],
@@ -347,12 +351,8 @@
         23
       ],
       [
-        "star",
-        22
-      ],
-      [
         "years",
-        22
+        23
       ],
       [
         "holds",
@@ -508,8 +508,8 @@
   ],
   "kategori_medyan": {
     "bulutsu": {
-      "n": 10,
-      "medyan": 44.5
+      "n": 9,
+      "medyan": 24.0
     },
     "buyuk_yapi": {
       "n": 5,
@@ -525,8 +525,8 @@
       "yetersiz": true
     },
     "gorev": {
-      "n": 5,
-      "medyan": 42.0
+      "n": 6,
+      "medyan": 50.5
     },
     "kalinti": {
       "n": 1,
@@ -564,14 +564,14 @@
       "medyan": 33.0
     },
     "yildiz": {
-      "n": 14,
-      "medyan": 65.0
+      "n": 15,
+      "medyan": 59.0
     }
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 34,
-      "medyan": 28.0
+      "n": 35,
+      "medyan": 30.0
     },
     "nasil_neden": {
       "n": 3,
@@ -579,12 +579,12 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 106,
-      "medyan": 38.0
+      "n": 105,
+      "medyan": 37.0
     },
     "soru": {
-      "n": 2,
-      "medyan": 362.5,
+      "n": 3,
+      "medyan": 34.0,
       "yetersiz": true
     },
     "ustunluk": {
@@ -598,7 +598,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 149,
+  "olgun_video": 150,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,

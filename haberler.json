@@ -1,39 +1,35 @@
 {
-  "uretim_zamani": "2026-12-26T18:11:20.828392+00:00",
+  "uretim_zamani": "2026-12-26T19:14:05.036058+00:00",
   "haberler": [
     {
-      "baslik": "Pioneer 11 became the first spacecraft in history to visit the planet Saturn in 1979.",
-      "url": "https://en.wikipedia.org/wiki/Pioneer_11",
+      "baslik": "HL Tauri: its distance from Earth is 450 light-years.",
+      "url": "https://en.wikipedia.org/wiki/HL_Tauri",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The First Spacecraft to Visit Saturn",
-      "baslik_kalibi": "ustunluk",
+      "yayin_basligi": "A Baby Star That Is 450 Light Years Away",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "Pioneer 11 became the first spacecraft in history to visit the planet Saturn in 1979.",
-      "kanca": "Which spacecraft became the very first probe to visit Saturn?",
-      "ozne_anahtar": "pioneer 11",
-      "ozne_ad": "Pioneer 11",
-      "wiki_baslik": "Pioneer 11",
-      "konu_kategori": "gorev",
-      "ozet": "Pioneer 11 (originally designated Pioneer G) is a NASA space probe launched in 1973 that completed the first mission to the planet Saturn. It was the first spacecraft to encounter Saturn, the second to fly through the asteroid belt, and the second to fly past Jupiter. It later became the fourth human-made object to pass beyond the orbits of the planets and the second of five artificial objects to reach the escape velocity needed to leave the Solar System. NASA Ames Research Center in California managed the mission, and TRW Inc. built the spacecraft. The spacecraft was built around a hexagonal satellite bus and used four radioisotope thermoelectric generators (RTGs) to supply electrical power, producing a combined 155 watts at launch. Pioneer 11 launched on April 6, 1973, at 02:11:00 UTC aboard an Atlas-Centaur rocket from Cape Canaveral Launch Complex 36B. After traversing the asteroid belt, it made its closest approach to Jupiter on December 3, 1974, passing within 42,500 km (26,400 mi) of the planet. The spacecraft returned detailed images of Jupiter, including the first close-up views of its polar regions, and about 200 images of its moons. It then used Jupiter's gravity to redirect its trajectory toward Saturn, where it made its closest approach on September 1, 1979, at a distance of 21,000 km (13,000 mi).",
+      "aci": "HL Tauri: its distance from Earth is 450 light-years.",
+      "kanca": "This newborn star is surrounded by planet-forming rings.",
+      "ozne_anahtar": "hl tauri",
+      "ozne_ad": "HL Tauri",
+      "wiki_baslik": "HL Tauri",
+      "konu_kategori": "yildiz",
+      "ozet": "HL Tauri (abbreviated HL Tau) is a young T Tauri star in the constellation Taurus, approximately 450 light-years (140 pc) from Earth in the Taurus Molecular Cloud. The luminosity and effective temperature of HL Tauri imply that its age is less than 100,000 years. At apparent magnitude 15.1, it is too faint to be seen with the unaided eye. It is surrounded by a protoplanetary disk marked by dark bands visible in submillimeter radiation that may indicate a number of planets in the process of formation. It is accompanied by the Herbig–Haro object HH 150, a jet of gas emitted along the rotational axis of the disk that is colliding with nearby interstellar dust and gas.",
       "olgular": [
-        "launch mass: 258.5 kg (570 lb) (Wikipedia)",
-        "launched: April 6, 1973, 02:11:00 UTC (Wikipedia)",
-        "Pioneer 11 (originally designated Pioneer G) is a NASA space probe launched in 1973 that completed the first mission to the planet Saturn. (Wikipedia summary)",
-        "It later became the fourth human-made object to pass beyond the orbits of the planets and the second of five artificial objects to reach the escape velocity needed to leave the Solar System. (Wikipedia summary)",
-        "After traversing the asteroid belt, it made its closest approach to Jupiter on December 3, 1974, passing within 42,500 km (26,400 mi) of the planet. (Wikipedia summary)",
-        "The spacecraft returned detailed images of Jupiter, including the first close-up views of its polar regions, and about 200 images of its moons. (Wikipedia summary)",
-        "It then used Jupiter's gravity to redirect its trajectory toward Saturn, where it made its closest approach on September 1, 1979, at a distance of 21,000 km (13,000 mi). (Wikipedia summary)",
-        "mission type: Planetary / Heliosphere exploration (Wikipedia)",
-        "operator: NASA / Ames (Wikipedia)",
-        "launch rocket: Atlas SLV-3D Centaur-D1A Star-37E (Wikipedia)"
+        "distance from Earth: 450 light-years (Wikipedia)",
+        "HL Tauri (abbreviated HL Tau) is a young T Tauri star in the constellation Taurus, approximately 450 light-years (140 pc) from Earth in the Taurus Molecular Cloud. (Wikipedia summary)",
+        "The luminosity and effective temperature of HL Tauri imply that its age is less than 100,000 years. (Wikipedia summary)",
+        "At apparent magnitude 15.1, it is too faint to be seen with the unaided eye. (Wikipedia summary)",
+        "It is accompanied by the Herbig–Haro object HH 150, a jet of gas emitted along the rotational axis of the disk that is colliding with nearby interstellar dust and gas. (Wikipedia summary)",
+        "constellation: Taurus (Wikipedia)",
+        "type: Pre-main-sequence star (Wikipedia)",
+        "spectral type: Class K9 (Wikipedia)"
       ],
       "olgu_turleri": [
-        "kutle",
-        "tarih",
-        "ozet",
+        "uzaklik",
         "ozet",
         "ozet",
         "ozet",
@@ -43,10 +39,10 @@
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Pioneer_11"
+        "https://en.wikipedia.org/wiki/HL_Tauri"
       ],
       "gemini_cagri": 1,
-      "ozne": "pioneer 11"
+      "ozne": "hl tauri"
     }
   ]
 }
