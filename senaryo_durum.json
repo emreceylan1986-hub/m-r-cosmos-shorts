@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,22 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-24T03:01:34Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "Two moons trade places here.",
-        "This is Janus.",
-        "Looking up, you would see another moon approaching as it shares this exact path around Saturn.",
-        "Instead of colliding, the inner moon pulls ahead and the outer one slows down.",
-        "They swap positions instead.",
-        "Janus takes less than a day to circle Saturn, surviving at extremely freezing temperatures.",
-        "Did you picture a collision, or a dance?"
-      ]
-    },
     {
       "zaman": "2026-12-24T18:11:34Z",
       "iskelet": "zaman",
@@ -139,6 +126,18 @@
         "But this apparent magnitude 19 blob is actually a quasar ionization echo.",
         "It hangs close to spiral galaxy IC 2497, sitting 650 million light-years away from Earth.",
         "That light echo is still being watched by astronomers today, lighting up space like a glowing green cloud."
+      ]
+    },
+    {
+      "zaman": "2026-12-26T02:45:04Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "You step onto endless liquid.",
+        "Earth carries an ocean across 70.8% of its crust, hiding almost all its water under the sky.",
+        "Tectonic plates shift slowly beneath your feet, pushing up mountain ranges and volcanoes.",
+        "Deep inside, a liquid outer core spins a invisible magnetosphere that deflects destructive solar wind while you coast at 29.7827 kilometers per second.",
+        "One rotation lasts 1.0 days.",
+        "Do you picture this planet as a world of dry land, or a world of endless ocean?"
       ]
     }
   ]

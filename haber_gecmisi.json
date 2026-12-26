@@ -645,7 +645,8 @@
     "https://en.wikipedia.org/wiki/Cygnus_A#cb-2026-12-25T1911-nasil_neden",
     "https://en.wikipedia.org/wiki/Zodiacal_light#cb-2026-12-25T2111-cumle",
     "https://en.wikipedia.org/wiki/Tarantula_Nebula#cb-2026-12-25T2211-nasil_neden",
-    "https://en.wikipedia.org/wiki/Hanny's_Voorwerp#cb-2026-12-25T2311-soru"
+    "https://en.wikipedia.org/wiki/Hanny's_Voorwerp#cb-2026-12-25T2311-soru",
+    "https://en.wikipedia.org/wiki/Earth#cb-2026-12-26T0244-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -871,6 +872,14 @@
       "kategori": "galaksi",
       "kalip": "soru",
       "tarih": "2026-12-25T23:11:30+00:00"
+    },
+    {
+      "ozne": "earth",
+      "ad": "Earth",
+      "wiki": "Earth",
+      "kategori": "gezegen",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-26T02:44:48+00:00"
     }
   ]
 }
