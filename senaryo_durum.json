@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-25T02:54:27Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "Stars crowd into total darkness.",
-        "Messier 32 was discovered by Guillaume Le Gentil in 1749 in the constellation Andromeda.",
-        "As a satellite galaxy of the Andromeda Galaxy, it looks like a simple compact elliptical system filled with old red and yellow stars and no dust.",
-        "Half its stars sit packed within an inner core.",
-        "Hints of star formation appear in its recent past.",
-        "Astronomers still measure its redshift as stars crowd into total darkness."
-      ]
-    },
     {
       "zaman": "2026-12-25T18:11:36Z",
       "iskelet": "orada",
@@ -137,6 +125,19 @@
         "Astronomers once thought it might be habitable.",
         "But updated analysis shows it sits on the inner edge of the habitable zone, with a surface temperature reaching 527 °F.",
         "This massive planet likely acts like Venus, scorched under a glaring alien Sun."
+      ]
+    },
+    {
+      "zaman": "2026-12-27T01:15:13Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "This asteroid is nearly round.",
+        "Hygiea orbits between Mars and Jupiter.",
+        "Most space rocks this size are lumpy and battered.",
+        "Measurements show its surface has two craters, 100 and 180 km wide, but the body remains almost spherical.",
+        "Its subsurface likely contains a large fraction of water ice.",
+        "Annibale de Gasparis discovered it on 12 April 1849.",
+        "Because of this smooth shape, some researchers consider it a dwarf planet."
       ]
     }
   ]

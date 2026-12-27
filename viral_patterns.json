@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-26T21:14:05Z",
+  "uretim": "2026-12-27T01:19:49Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.2395833333334,
+    "ortalama_izlenme": 800.25,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 371,
-    "ortalama_izlenme": 171.36118598382748,
+    "ortalama_izlenme": 171.3746630727763,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 219,
-    "ortalama_izlenme": 24.4337899543379,
-    "ortalama_baslik_uzunluk": 60.5,
+    "video_sayisi": 220,
+    "ortalama_izlenme": 24.45909090909091,
+    "ortalama_baslik_uzunluk": 60.4,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        218
+        220
       ],
       [
         "shorts",
-        218
+        220
       ],
       [
         "space",
-        218
+        220
       ],
       [
         "spacefacts",
-        194
+        196
       ],
       [
         "science",
-        175
+        177
       ],
       [
         "cosmos",
-        122
+        124
       ],
       [
         "universe",
-        115
+        117
       ],
       [
         "fyp",
@@ -434,11 +434,11 @@
       ],
       [
         "exoplanet",
-        49
+        50
       ],
       [
         "solarsystem",
-        44
+        45
       ],
       [
         "blackhole",
@@ -534,8 +534,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 14,
-      "medyan": 42.5
+      "n": 15,
+      "medyan": 42.0
     },
     "kavram": {
       "n": 2,
@@ -574,8 +574,8 @@
       "medyan": 30.0
     },
     "nasil_neden": {
-      "n": 3,
-      "medyan": 12.0,
+      "n": 4,
+      "medyan": 15.0,
       "yetersiz": true
     },
     "sayi": {
@@ -598,7 +598,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 150,
+  "olgun_video": 151,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,

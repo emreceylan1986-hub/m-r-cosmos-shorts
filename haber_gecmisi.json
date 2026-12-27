@@ -649,7 +649,8 @@
     "https://en.wikipedia.org/wiki/Earth#cb-2026-12-26T0244-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Pioneer_11#cb-2026-12-26T1811-ustunluk",
     "https://en.wikipedia.org/wiki/HL_Tauri#cb-2026-12-26T1914-cumle",
-    "https://en.wikipedia.org/wiki/Kepler-69c#cb-2026-12-26T2111-nasil_neden"
+    "https://en.wikipedia.org/wiki/Kepler-69c#cb-2026-12-26T2111-nasil_neden",
+    "https://en.wikipedia.org/wiki/10_Hygiea#cb-2026-12-27T0114-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -907,6 +908,14 @@
       "kategori": "otegezegen",
       "kalip": "nasil_neden",
       "tarih": "2026-12-26T21:11:29+00:00"
+    },
+    {
+      "ozne": "10 hygiea",
+      "ad": "Hygiea",
+      "wiki": "10 Hygiea",
+      "kategori": "kucuk_cisim",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-27T01:14:41+00:00"
     }
   ]
 }
