@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,21 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-26T02:45:04Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "You step onto endless liquid.",
-        "Earth carries an ocean across 70.8% of its crust, hiding almost all its water under the sky.",
-        "Tectonic plates shift slowly beneath your feet, pushing up mountain ranges and volcanoes.",
-        "Deep inside, a liquid outer core spins a invisible magnetosphere that deflects destructive solar wind while you coast at 29.7827 kilometers per second.",
-        "One rotation lasts 1.0 days.",
-        "Do you picture this planet as a world of dry land, or a world of endless ocean?"
-      ]
-    },
     {
       "zaman": "2026-12-26T18:12:19Z",
       "iskelet": "zaman",
@@ -140,6 +128,18 @@
         "Beneath that shape, dark discs of gas hide forming proto-stars.",
         "Expanding cocoons of gas push outward around young stars.",
         "Expanding gases continue to reshape both sides."
+      ]
+    },
+    {
+      "zaman": "2026-12-27T23:11:29Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "One star blazes like thousands.",
+        "P Cygni shines up to 790,000 times brighter than our Sun.",
+        "Drop it where our Sun sits, and its surface reaches past the orbit of Mercury.",
+        "Yet this hypergiant star squeezes 37 solar masses into a radius under 90 solar radii.",
+        "Its intense glare blew out material that once tricked astronomers into recording it as a nova.",
+        "From 5,300 light-years away in the constellation Cygnus, do you see a sudden nova or a blue hypergiant?"
       ]
     }
   ]
