@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,21 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-25T22:11:23Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "Legs of light stretch outward.",
-        "The Tarantula Nebula in the constellation Dorado is a large region of glowing gas.",
-        "From Earth, its dusty tendrils look like the legs of a spider.",
-        "Yet this object sits far beyond our galaxy in the Large Magellanic Cloud.",
-        "What seems like a single glowing web is a nursery spanning a radius of 931 light-years.",
-        "Those dark filaments reach across deep space, framing the bright south-east corner of another galaxy."
-      ]
-    },
     {
       "zaman": "2026-12-25T23:12:09Z",
       "iskelet": "kesif",
@@ -139,6 +127,18 @@
         "Daphnis is actually lighter than water and full of empty spaces.",
         "This tiny ice world, under eight kilometers wide, leaves waves in the ring material as it passes every fourteen hours.",
         "Space stays full of icy ripples."
+      ]
+    },
+    {
+      "zaman": "2026-12-27T21:11:59Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "This world gets less starlight.",
+        "Kepler-442b is a rocky exoplanet 1.34 times as wide as Earth.",
+        "It orbits 38 million miles from its star, closer than Earth is to the Sun.",
+        "Yet it receives only 66 percent of the light we get.",
+        "That happens because its host star is dimmer than our Sun.",
+        "The whole planet completes one full year in just 112 Earth days."
       ]
     }
   ]

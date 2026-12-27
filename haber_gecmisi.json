@@ -653,7 +653,8 @@
     "https://en.wikipedia.org/wiki/10_Hygiea#cb-2026-12-27T0114-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite#cb-2026-12-27T1811-sayi",
     "https://en.wikipedia.org/wiki/Bellatrix#cb-2026-12-27T1911-ustunluk",
-    "https://en.wikipedia.org/wiki/Daphnis_(moon)#cb-2026-12-27T2011-soru"
+    "https://en.wikipedia.org/wiki/Daphnis_(moon)#cb-2026-12-27T2011-soru",
+    "https://en.wikipedia.org/wiki/Kepler-442b#cb-2026-12-27T2111-sayi"
   ],
   "ozneler": [
     {
@@ -943,6 +944,14 @@
       "kategori": "uydu",
       "kalip": "soru",
       "tarih": "2026-12-27T20:11:22+00:00"
+    },
+    {
+      "ozne": "kepler-442b",
+      "ad": "Kepler-442b",
+      "wiki": "Kepler-442b",
+      "kategori": "otegezegen",
+      "kalip": "sayi",
+      "tarih": "2026-12-27T21:11:35+00:00"
     }
   ]
 }
