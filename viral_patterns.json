@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-27T01:19:49Z",
+  "uretim": "2026-12-27T18:21:16Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.25,
+    "ortalama_izlenme": 800.2916666666666,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 371,
-    "ortalama_izlenme": 171.3746630727763,
+    "ortalama_izlenme": 171.44474393531,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 220,
-    "ortalama_izlenme": 24.45909090909091,
-    "ortalama_baslik_uzunluk": 60.4,
+    "video_sayisi": 221,
+    "ortalama_izlenme": 24.497737556561084,
+    "ortalama_baslik_uzunluk": 60.2,
     "top_kelimeler": [
       [
         "earth",
@@ -324,7 +324,7 @@
       ],
       [
         "times",
-        46
+        47
       ],
       [
         "light",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        220
+        221
       ],
       [
         "shorts",
-        220
+        221
       ],
       [
         "space",
-        220
+        221
       ],
       [
         "spacefacts",
-        196
+        197
       ],
       [
         "science",
-        177
+        178
       ],
       [
         "cosmos",
-        124
+        125
       ],
       [
         "universe",
-        117
+        118
       ],
       [
         "fyp",
@@ -516,8 +516,8 @@
       "medyan": 12.0
     },
     "galaksi": {
-      "n": 9,
-      "medyan": 39.0
+      "n": 8,
+      "medyan": 38.0
     },
     "gezegen": {
       "n": 4,
@@ -556,12 +556,12 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 30,
-      "medyan": 37.0
+      "n": 31,
+      "medyan": 35.0
     },
     "uydu": {
-      "n": 19,
-      "medyan": 33.0
+      "n": 20,
+      "medyan": 35.0
     },
     "yildiz": {
       "n": 15,
@@ -570,8 +570,8 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 35,
-      "medyan": 30.0
+      "n": 36,
+      "medyan": 28.0
     },
     "nasil_neden": {
       "n": 4,
@@ -579,7 +579,7 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 105,
+      "n": 104,
       "medyan": 37.0
     },
     "soru": {
@@ -593,12 +593,12 @@
       "yetersiz": true
     },
     "ya_olsaydi": {
-      "n": 1,
-      "medyan": 15.0,
+      "n": 2,
+      "medyan": 117.5,
       "yetersiz": true
     }
   },
-  "olgun_video": 151,
+  "olgun_video": 152,
   "eslesmeyen": 17,
   "asgari_gun": 3,
   "pencere_gun": 45,
