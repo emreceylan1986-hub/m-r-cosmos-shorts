@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,23 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-25T21:13:31Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "Sunlight glows after dark.",
-        "The Zodiacal Light is a faint sky beam long blamed on distant comets.",
-        "That made sense, since icy comets shed debris across space.",
-        "Pioneer 10 confirmed an interplanetary dust cloud scatters this light.",
-        "But impact debris on the Juno spacecraft broke that assumption.",
-        "The dust distribution ends near Jupiter at 2.06 AU, pointing straight to Mars.",
-        "Microscopic grains from ten to 300 micrometres are escaping the Red Planet.",
-        "Sunset carries Martian dust."
-      ]
-    },
     {
       "zaman": "2026-12-25T22:11:23Z",
       "iskelet": "olcek",
@@ -141,6 +127,18 @@
         "Now, it shines 7,410 times brighter than our Sun with a surface temperature reaching 39,200 degrees Fahrenheit.",
         "Having burned through its core hydrogen, this massive star is evolving into a giant.",
         "Bellatrix remains the closest major star in Orion, glowing bright white-blue tonight."
+      ]
+    },
+    {
+      "zaman": "2026-12-27T20:12:18Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "A moon carves Saturn's rings.",
+        "Daphnis orbits inside the Keeler Gap within the A ring, looking solid.",
+        "Ring moons seem heavy enough to clear pathways through ice, but this one has remarkably low density.",
+        "Daphnis is actually lighter than water and full of empty spaces.",
+        "This tiny ice world, under eight kilometers wide, leaves waves in the ring material as it passes every fourteen hours.",
+        "Space stays full of icy ripples."
       ]
     }
   ]
