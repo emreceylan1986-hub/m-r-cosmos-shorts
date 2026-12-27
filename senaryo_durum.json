@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,22 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-25T19:11:46Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "Faint light hides roaring waves.",
-        "The radio galaxy Cygnus A sits in the constellation Cygnus, 757 million light-years away from Earth.",
-        "It began as a type E elliptical galaxy.",
-        "Its apparent magnitude of 16.22 makes it look dim to our optical eyes.",
-        "Look with radio sensors, and everything changes.",
-        "Cygnus A becomes one of the strongest radio sources in the sky, streaming across a redshift of 0.056075.",
-        "What stays hidden in visual light dominates the radio universe."
-      ]
-    },
     {
       "zaman": "2026-12-25T21:13:31Z",
       "iskelet": "yanlis_dogru",
@@ -142,6 +129,18 @@
       ],
       "kapi_tutmadi": [
         "kelime: LENGTH: the script is 78 words and would run about 42 seconds; the target is 30-35 seconds. Cut about 18 words: drop the"
+      ]
+    },
+    {
+      "zaman": "2026-12-27T19:12:13Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "One blue star burns fast.",
+        "Bellatrix anchors the upper shoulder of Orion, sitting just 244.6 light-years from Earth.",
+        "It began 28 million years ago as a massive hot ball of gas.",
+        "Now, it shines 7,410 times brighter than our Sun with a surface temperature reaching 39,200 degrees Fahrenheit.",
+        "Having burned through its core hydrogen, this massive star is evolving into a giant.",
+        "Bellatrix remains the closest major star in Orion, glowing bright white-blue tonight."
       ]
     }
   ]

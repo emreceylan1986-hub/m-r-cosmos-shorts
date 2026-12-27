@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-27T18:21:16Z",
+  "uretim": "2026-12-27T19:14:50Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 371,
-    "ortalama_izlenme": 171.44474393531,
+    "ortalama_izlenme": 171.45283018867926,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -315,7 +315,7 @@
   },
   "dip": {
     "video_sayisi": 221,
-    "ortalama_izlenme": 24.497737556561084,
+    "ortalama_izlenme": 24.502262443438916,
     "ortalama_baslik_uzunluk": 60.2,
     "top_kelimeler": [
       [
@@ -580,7 +580,7 @@
     },
     "sayi": {
       "n": 104,
-      "medyan": 37.0
+      "medyan": 37.5
     },
     "soru": {
       "n": 3,

@@ -651,7 +651,8 @@
     "https://en.wikipedia.org/wiki/HL_Tauri#cb-2026-12-26T1914-cumle",
     "https://en.wikipedia.org/wiki/Kepler-69c#cb-2026-12-26T2111-nasil_neden",
     "https://en.wikipedia.org/wiki/10_Hygiea#cb-2026-12-27T0114-ya_olsaydi",
-    "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite#cb-2026-12-27T1811-sayi"
+    "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite#cb-2026-12-27T1811-sayi",
+    "https://en.wikipedia.org/wiki/Bellatrix#cb-2026-12-27T1911-ustunluk"
   ],
   "ozneler": [
     {
@@ -925,6 +926,14 @@
       "kategori": "gorev",
       "kalip": "sayi",
       "tarih": "2026-12-27T18:11:24+00:00"
+    },
+    {
+      "ozne": "bellatrix",
+      "ad": "Bellatrix",
+      "wiki": "Bellatrix",
+      "kategori": "yildiz",
+      "kalip": "ustunluk",
+      "tarih": "2026-12-27T19:11:48+00:00"
     }
   ]
 }
