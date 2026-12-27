@@ -654,7 +654,8 @@
     "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite#cb-2026-12-27T1811-sayi",
     "https://en.wikipedia.org/wiki/Bellatrix#cb-2026-12-27T1911-ustunluk",
     "https://en.wikipedia.org/wiki/Daphnis_(moon)#cb-2026-12-27T2011-soru",
-    "https://en.wikipedia.org/wiki/Kepler-442b#cb-2026-12-27T2111-sayi"
+    "https://en.wikipedia.org/wiki/Kepler-442b#cb-2026-12-27T2111-sayi",
+    "https://en.wikipedia.org/wiki/NGC_6357#cb-2026-12-27T2211-cumle"
   ],
   "ozneler": [
     {
@@ -952,6 +953,14 @@
       "kategori": "otegezegen",
       "kalip": "sayi",
       "tarih": "2026-12-27T21:11:35+00:00"
+    },
+    {
+      "ozne": "ngc 6357",
+      "ad": "Lobster Nebula",
+      "wiki": "NGC 6357",
+      "kategori": "bulutsu",
+      "kalip": "cumle",
+      "tarih": "2026-12-27T22:11:18+00:00"
     }
   ]
 }

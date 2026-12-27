@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-25T23:12:09Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "A glowing green blob floats.",
-        "That is Hanny's Voorwerp, found in 2007 by a volunteer teacher.",
-        "You would expect to find a normal star cluster in that spot of the constellation Leo Minor.",
-        "But this apparent magnitude 19 blob is actually a quasar ionization echo.",
-        "It hangs close to spiral galaxy IC 2497, sitting 650 million light-years away from Earth.",
-        "That light echo is still being watched by astronomers today, lighting up space like a glowing green cloud."
-      ]
-    },
     {
       "zaman": "2026-12-26T02:45:04Z",
       "iskelet": "orada",
@@ -139,6 +127,19 @@
         "Yet it receives only 66 percent of the light we get.",
         "That happens because its host star is dimmer than our Sun.",
         "The whole planet completes one full year in just 112 Earth days."
+      ]
+    },
+    {
+      "zaman": "2026-12-27T22:11:43Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "Infrared light reveals two faces.",
+        "Scientists calling it the War and Peace Nebula saw a bright dove on its western side and a skull on its eastern side.",
+        "It is also known as the Lobster Nebula, an H II region in the constellation Scorpius about 5,500 light years away.",
+        "Thousands of people even petitioned to rename it the Madokami Nebula.",
+        "Beneath that shape, dark discs of gas hide forming proto-stars.",
+        "Expanding cocoons of gas push outward around young stars.",
+        "Expanding gases continue to reshape both sides."
       ]
     }
   ]

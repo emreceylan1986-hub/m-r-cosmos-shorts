@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-27T21:14:03Z",
+  "uretim": "2026-12-27T22:15:05Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 371,
-    "ortalama_izlenme": 171.45822102425876,
+    "ortalama_izlenme": 171.46361185983827,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -315,7 +315,7 @@
   },
   "dip": {
     "video_sayisi": 222,
-    "ortalama_izlenme": 24.40990990990991,
+    "ortalama_izlenme": 24.44144144144144,
     "ortalama_baslik_uzunluk": 60.1,
     "top_kelimeler": [
       [
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        221
+        222
       ],
       [
         "shorts",
-        221
+        222
       ],
       [
         "space",
-        221
+        222
       ],
       [
         "spacefacts",
-        197
+        198
       ],
       [
         "science",
-        178
+        179
       ],
       [
         "cosmos",
-        125
+        126
       ],
       [
         "universe",
-        118
+        119
       ],
       [
         "fyp",
@@ -434,7 +434,7 @@
       ],
       [
         "exoplanet",
-        50
+        51
       ],
       [
         "solarsystem",
@@ -534,8 +534,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 15,
-      "medyan": 42.0
+      "n": 14,
+      "medyan": 42.5
     },
     "kavram": {
       "n": 2,
@@ -564,8 +564,8 @@
       "medyan": 35.0
     },
     "yildiz": {
-      "n": 15,
-      "medyan": 59.0
+      "n": 16,
+      "medyan": 53.5
     }
   },
   "kalip_medyan": {
@@ -579,8 +579,8 @@
       "yetersiz": true
     },
     "sayi": {
-      "n": 105,
-      "medyan": 37.0
+      "n": 104,
+      "medyan": 37.5
     },
     "soru": {
       "n": 3,
@@ -588,8 +588,8 @@
       "yetersiz": true
     },
     "ustunluk": {
-      "n": 3,
-      "medyan": 35.0,
+      "n": 4,
+      "medyan": 31.5,
       "yetersiz": true
     },
     "ya_olsaydi": {
