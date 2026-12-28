@@ -656,7 +656,8 @@
     "https://en.wikipedia.org/wiki/Daphnis_(moon)#cb-2026-12-27T2011-soru",
     "https://en.wikipedia.org/wiki/Kepler-442b#cb-2026-12-27T2111-sayi",
     "https://en.wikipedia.org/wiki/NGC_6357#cb-2026-12-27T2211-cumle",
-    "https://en.wikipedia.org/wiki/P_Cygni#cb-2026-12-27T2311-nasil_neden"
+    "https://en.wikipedia.org/wiki/P_Cygni#cb-2026-12-27T2311-nasil_neden",
+    "https://en.wikipedia.org/wiki/LIGO#cb-2026-12-28T0156-soru"
   ],
   "ozneler": [
     {
@@ -970,6 +971,14 @@
       "kategori": "yildiz",
       "kalip": "nasil_neden",
       "tarih": "2026-12-27T23:11:09+00:00"
+    },
+    {
+      "ozne": "ligo",
+      "ad": "LIGO",
+      "wiki": "LIGO",
+      "kategori": "gorev",
+      "kalip": "soru",
+      "tarih": "2026-12-28T01:56:51+00:00"
     }
   ]
 }

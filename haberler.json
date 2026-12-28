@@ -1,62 +1,44 @@
 {
-  "uretim_zamani": "2026-12-27T23:11:09.096032+00:00",
+  "uretim_zamani": "2026-12-28T01:56:51.634682+00:00",
   "haberler": [
     {
-      "baslik": "P Cygni is a giant star so bright that it shines up to 790,000 times brighter than our Sun.",
-      "url": "https://en.wikipedia.org/wiki/P_Cygni",
+      "baslik": "LIGO uses mirrors 4 kilometers apart to measure length changes smaller than a tiny fraction of a proton's width.",
+      "url": "https://en.wikipedia.org/wiki/LIGO",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "How P Cygni Shines So Brightly",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "Can We Measure Space Shifting?",
+      "baslik_kalibi": "soru",
       "baslik_kaynagi": "gemini",
-      "aci": "P Cygni is a giant star so bright that it shines up to 790,000 times brighter than our Sun.",
-      "kanca": "Imagine a single star glowing nearly 800,000 times brighter than the Sun.",
-      "ozne_anahtar": "p cygni",
-      "ozne_ad": "P Cygni",
-      "wiki_baslik": "P Cygni",
-      "konu_kategori": "yildiz",
-      "ozet": "P Cygni (34 Cygni) is a variable star in the constellation Cygnus. The designation \"P\" was originally assigned by Johann Bayer in Uranometria as a nova. Located about 5,300 light-years (1,560 parsecs) from Earth, it is a hypergiant luminous blue variable (LBV) star of spectral type B1-2 Ia-0ep that is one of the most luminous stars in the Milky Way.",
+      "aci": "LIGO uses mirrors 4 kilometers apart to measure length changes smaller than a tiny fraction of a proton's width.",
+      "kanca": "Can a laser detect a movement smaller than a single proton?",
+      "ozne_anahtar": "ligo",
+      "ozne_ad": "LIGO",
+      "wiki_baslik": "LIGO",
+      "konu_kategori": "gorev",
+      "ozet": "The Laser Interferometer Gravitational-Wave Observatory (LIGO) is a large-scale physics experiment and observatory designed to detect cosmic gravitational waves. Prior to LIGO, all data about the universe had come in the form of light and other forms of electromagnetic radiation, from limited direct exploration on relatively nearby Solar System objects such as the Moon, Mars, Venus, Jupiter and their moons, asteroids etc., and from high energy cosmic particles. Initially, two large observatories were built in the United States with the aim of detecting gravitational waves by laser interferometry. Two additional, smaller gravitational wave observatories are now operational: one in Japan (KAGRA), and one in Italy (Virgo). The two LIGO observatories use mirrors spaced 4 kilometres (13,000 ft) apart to measure changes in length—over an effective span of 1,120 kilometres (700 mi)—of less than one ten-thousandth the charge diameter of a proton. The initial LIGO observatories were funded by the United States National Science Foundation (NSF). They were conceived, built, and are operated by Caltech and MIT in the 1990s. They started to collect data from 2002 to 2010, but no gravitational waves were detected during that period.",
       "olgular": [
-        "radius: 58–90 solar radii (Wikipedia)",
-        "mass: 37 solar masses (Wikipedia)",
-        "surface temperature: 18,500 to 20,500 K (18,200 °C / 32,800 °F) (Wikipedia)",
-        "luminosity: 500,000 to 790,000 times the Sun's luminosity (Wikipedia)",
-        "distance from Earth: 1610 pc (5,250 light-years) (Wikipedia)",
-        "rotational velocity: 35 km/s (Wikipedia)",
-        "apparent magnitude: 4.82 (3 to 6) (Wikipedia)",
-        "volume: 195,000–729,000 Suns could fit inside it (derived from radius)",
-        "radius in AU: 0.27–0.419 AU; placed where the Sun is, it would reach past the orbit of Mercury but NOT as far as the orbit of Venus (derived from radius)",
-        "light would need 0.235–0.365 hours to travel once around its circumference (derived from radius)",
-        "P Cygni (34 Cygni) is a variable star in the constellation Cygnus. (Wikipedia summary)",
-        "Located about 5,300 light-years (1,560 parsecs) from Earth, it is a hypergiant luminous blue variable (LBV) star of spectral type B1-2 Ia-0ep that is one of the most luminous stars in the Milky Way. (Wikipedia summary)",
-        "constellation: Cygnus (Wikipedia)",
-        "type: Blue Hypergiant (Wikipedia)",
-        "spectral type: B1-2 Ia-0ep (B1 Iapeq) (Wikipedia)"
+        "Initially, two large observatories were built in the United States with the aim of detecting gravitational waves by laser interferometry. (Wikipedia summary)",
+        "Two additional, smaller gravitational wave observatories are now operational: one in Japan (KAGRA), and one in Italy (Virgo). (Wikipedia summary)",
+        "The two LIGO observatories use mirrors spaced 4 kilometres (13,000 ft) apart to measure changes in length—over an effective span of 1,120 kilometres (700 mi)—of less than one ten-thousandth the charge diameter of a proton. (Wikipedia summary)",
+        "They were conceived, built, and are operated by Caltech and MIT in the 1990s. (Wikipedia summary)",
+        "They started to collect data from 2002 to 2010, but no gravitational waves were detected during that period. (Wikipedia summary)",
+        "location: Hanford Site, Washington, and Livingston, Louisiana, US (Wikipedia)"
       ],
       "olgu_turleri": [
-        "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "uzaklik",
-        "hiz",
-        "kadir",
-        "hacim",
-        "yaricap_au",
-        "isik_suresi",
         "ozet",
         "ozet",
-        "ad",
-        "ad",
+        "ozet",
+        "ozet",
+        "ozet",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/P_Cygni"
+        "https://en.wikipedia.org/wiki/LIGO"
       ],
       "gemini_cagri": 1,
-      "ozne": "p cygni"
+      "ozne": "ligo"
     }
   ]
 }

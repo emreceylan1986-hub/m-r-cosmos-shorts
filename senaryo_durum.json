@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,21 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-26T18:12:19Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "A probe swept past Saturn.",
-        "Pioneer 11 reached the ringed world on September 1, 1979, flying within 21,000 km of its surface.",
-        "NASA launched the 258.5 kg spacecraft in 1973.",
-        "It first crossed the asteroid belt to reach Jupiter, using the planet's gravity to bend its path.",
-        "The craft snapped detailed polar images before slinging toward Saturn.",
-        "It became the second artificial object to reach the escape velocity needed to leave our Solar System entirely."
-      ]
-    },
     {
       "zaman": "2026-12-26T19:15:36Z",
       "iskelet": "yanlis_dogru",
@@ -140,6 +128,18 @@
         "Yet this hypergiant star squeezes 37 solar masses into a radius under 90 solar radii.",
         "Its intense glare blew out material that once tricked astronomers into recording it as a nova.",
         "From 5,300 light-years away in the constellation Cygnus, do you see a sudden nova or a blue hypergiant?"
+      ]
+    },
+    {
+      "zaman": "2026-12-28T02:01:21Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "Space itself shifted.",
+        "The LIGO observatories spent years listening for ripples in spacetime, from 2002 to 2010, and heard nothing.",
+        "Caltech and MIT built these detectors in Washington and Louisiana to sense gravitational waves using laser interferometry.",
+        "Before this, all data about the universe came from light, cosmic particles, and nearby planetary probes.",
+        "But LIGO uses mirrors four kilometers apart to measure changes in length smaller than one ten-thousandth the width of a proton.",
+        "Smaller detectors now operate in Japan and Italy."
       ]
     }
   ]
