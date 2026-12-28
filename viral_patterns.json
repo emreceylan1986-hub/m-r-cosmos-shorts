@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-28T19:16:18Z",
+  "uretim": "2026-12-28T21:15:31Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.3958333333334,
+    "ortalama_izlenme": 800.40625,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 371,
-    "ortalama_izlenme": 171.59029649595686,
+    "ortalama_izlenme": 171.61185983827494,
     "ortalama_baslik_uzunluk": 62.5,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 225,
-    "ortalama_izlenme": 24.333333333333332,
-    "ortalama_baslik_uzunluk": 59.8,
+    "video_sayisi": 226,
+    "ortalama_izlenme": 24.243362831858406,
+    "ortalama_baslik_uzunluk": 59.7,
     "top_kelimeler": [
       [
         "earth",
@@ -367,6 +367,10 @@
         15
       ],
       [
+        "space",
+        15
+      ],
+      [
         "four",
         15
       ],
@@ -380,10 +384,6 @@
       ],
       [
         "sagittarius",
-        14
-      ],
-      [
-        "space",
         14
       ],
       [
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        225
+        226
       ],
       [
         "shorts",
-        225
+        226
       ],
       [
         "space",
-        225
+        226
       ],
       [
         "spacefacts",
-        201
+        202
       ],
       [
         "science",
-        182
+        183
       ],
       [
         "cosmos",
-        129
+        130
       ],
       [
         "universe",
-        122
+        123
       ],
       [
         "fyp",
@@ -583,7 +583,7 @@
     },
     "soru": {
       "n": 4,
-      "medyan": 26.0,
+      "medyan": 26.5,
       "yetersiz": true
     },
     "ustunluk": {

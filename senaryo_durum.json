@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,22 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T01:15:13Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "This asteroid is nearly round.",
-        "Hygiea orbits between Mars and Jupiter.",
-        "Most space rocks this size are lumpy and battered.",
-        "Measurements show its surface has two craters, 100 and 180 km wide, but the body remains almost spherical.",
-        "Its subsurface likely contains a large fraction of water ice.",
-        "Annibale de Gasparis discovered it on 12 April 1849.",
-        "Because of this smooth shape, some researchers consider it a dwarf planet."
-      ]
-    },
     {
       "zaman": "2026-12-27T18:12:36Z",
       "iskelet": "orada",
@@ -139,6 +126,18 @@
         "It weighs 0.91 Jupiter masses and orbits its star at 3.52 AU, taking over seven Earth years for one orbit.",
         "Yet it receives just 0.0306 times the starlight Earth gets.",
         "Out in that dim cold, it moves in a nearly circular path with an eccentricity of 0.04, remaining the only confirmed planet around its star."
+      ]
+    },
+    {
+      "zaman": "2026-12-28T21:12:03Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "A hole opened in space.",
+        "Astronomer Edward Emerson Barnard cataloged this patch in Ophiuchus in 1919 as Barnard 68.",
+        "Starlight simply stops at its edge, creating what looks like an empty void in the night sky.",
+        "The cloud turned out to be a dense Bok globule, about half a light-year across, sitting 407 light-years away.",
+        "Deep inside, its temperature drops to about 16 K. Its mass is twice that of the Sun.",
+        "Scientists are watching this dark cloud collapse into a new star."
       ]
     }
   ]
