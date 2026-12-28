@@ -658,7 +658,8 @@
     "https://en.wikipedia.org/wiki/NGC_6357#cb-2026-12-27T2211-cumle",
     "https://en.wikipedia.org/wiki/P_Cygni#cb-2026-12-27T2311-nasil_neden",
     "https://en.wikipedia.org/wiki/LIGO#cb-2026-12-28T0156-soru",
-    "https://en.wikipedia.org/wiki/NGC_4567_and_NGC_4568#cb-2026-12-28T1811-sayi"
+    "https://en.wikipedia.org/wiki/NGC_4567_and_NGC_4568#cb-2026-12-28T1811-sayi",
+    "https://en.wikipedia.org/wiki/Epsilon_Eridani_b#cb-2026-12-28T1912-cumle"
   ],
   "ozneler": [
     {
@@ -988,6 +989,14 @@
       "kategori": "galaksi",
       "kalip": "sayi",
       "tarih": "2026-12-28T18:11:21+00:00"
+    },
+    {
+      "ozne": "epsilon eridani b",
+      "ad": "Epsilon Eridani b",
+      "wiki": "Epsilon Eridani b",
+      "kategori": "otegezegen",
+      "kalip": "cumle",
+      "tarih": "2026-12-28T19:12:27+00:00"
     }
   ]
 }
