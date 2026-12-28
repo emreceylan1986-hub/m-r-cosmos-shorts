@@ -1,44 +1,48 @@
 {
-  "uretim_zamani": "2026-12-28T01:56:51.634682+00:00",
+  "uretim_zamani": "2026-12-28T18:11:21.406875+00:00",
   "haberler": [
     {
-      "baslik": "LIGO uses mirrors 4 kilometers apart to measure length changes smaller than a tiny fraction of a proton's width.",
-      "url": "https://en.wikipedia.org/wiki/LIGO",
+      "baslik": "The Butterfly Galaxies are two spiral galaxies that are colliding and will merge in about 500 million years.",
+      "url": "https://en.wikipedia.org/wiki/NGC_4567_and_NGC_4568",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Can We Measure Space Shifting?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "Two Galaxies Merge in 500 Million Years",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "LIGO uses mirrors 4 kilometers apart to measure length changes smaller than a tiny fraction of a proton's width.",
-      "kanca": "Can a laser detect a movement smaller than a single proton?",
-      "ozne_anahtar": "ligo",
-      "ozne_ad": "LIGO",
-      "wiki_baslik": "LIGO",
-      "konu_kategori": "gorev",
-      "ozet": "The Laser Interferometer Gravitational-Wave Observatory (LIGO) is a large-scale physics experiment and observatory designed to detect cosmic gravitational waves. Prior to LIGO, all data about the universe had come in the form of light and other forms of electromagnetic radiation, from limited direct exploration on relatively nearby Solar System objects such as the Moon, Mars, Venus, Jupiter and their moons, asteroids etc., and from high energy cosmic particles. Initially, two large observatories were built in the United States with the aim of detecting gravitational waves by laser interferometry. Two additional, smaller gravitational wave observatories are now operational: one in Japan (KAGRA), and one in Italy (Virgo). The two LIGO observatories use mirrors spaced 4 kilometres (13,000 ft) apart to measure changes in length—over an effective span of 1,120 kilometres (700 mi)—of less than one ten-thousandth the charge diameter of a proton. The initial LIGO observatories were funded by the United States National Science Foundation (NSF). They were conceived, built, and are operated by Caltech and MIT in the 1990s. They started to collect data from 2002 to 2010, but no gravitational waves were detected during that period.",
+      "aci": "The Butterfly Galaxies are two spiral galaxies that are colliding and will merge in about 500 million years.",
+      "kanca": "Two massive spiral galaxies are currently colliding into each other.",
+      "ozne_anahtar": "ngc 4567 and ngc 4568",
+      "ozne_ad": "Butterfly Galaxies",
+      "wiki_baslik": "NGC 4567 and NGC 4568",
+      "konu_kategori": "galaksi",
+      "ozet": "NGC 4567 and NGC 4568 (nicknamed the Butterfly Galaxies or Siamese Twins) are a set of unbarred spiral galaxies about 60 million light-years away in the constellation Virgo. They were both discovered by William Herschel in 1784. They are part of the Virgo Cluster of galaxies. These galaxies are in the process of colliding and merging with each other, as studies of their distributions of neutral and molecular hydrogen show, with the highest star-formation activity in the part where they overlap. However, the system is still in an early phase of interaction. In about 500 million years the galaxies will coalesce into a single elliptical galaxy.",
       "olgular": [
-        "Initially, two large observatories were built in the United States with the aim of detecting gravitational waves by laser interferometry. (Wikipedia summary)",
-        "Two additional, smaller gravitational wave observatories are now operational: one in Japan (KAGRA), and one in Italy (Virgo). (Wikipedia summary)",
-        "The two LIGO observatories use mirrors spaced 4 kilometres (13,000 ft) apart to measure changes in length—over an effective span of 1,120 kilometres (700 mi)—of less than one ten-thousandth the charge diameter of a proton. (Wikipedia summary)",
-        "They were conceived, built, and are operated by Caltech and MIT in the 1990s. (Wikipedia summary)",
-        "They started to collect data from 2002 to 2010, but no gravitational waves were detected during that period. (Wikipedia summary)",
-        "location: Hanford Site, Washington, and Livingston, Louisiana, US (Wikipedia)"
+        "distance from Earth: 19.1 Mpc (62.3 million light-years) (Wikipedia)",
+        "apparent magnitude: +10.9 (Wikipedia)",
+        "NGC 4567 and NGC 4568 (nicknamed the Butterfly Galaxies or Siamese Twins) are a set of unbarred spiral galaxies about 60 million light-years away in the constellation Virgo. (Wikipedia summary)",
+        "They were both discovered by William Herschel in 1784. (Wikipedia summary)",
+        "In about 500 million years the galaxies will coalesce into a single elliptical galaxy. (Wikipedia summary)",
+        "type: SA(rs)bc / SA(rs)bc (Wikipedia)",
+        "constellation: Virgo (Wikipedia)",
+        "note: colliding galaxies (Wikipedia)"
       ],
       "olgu_turleri": [
+        "uzaklik",
+        "kadir",
         "ozet",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ad"
+        "ad",
+        "ad",
+        "not"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/LIGO"
+        "https://en.wikipedia.org/wiki/NGC_4567_and_NGC_4568"
       ],
       "gemini_cagri": 1,
-      "ozne": "ligo"
+      "ozne": "ngc 4567 and ngc 4568"
     }
   ]
 }

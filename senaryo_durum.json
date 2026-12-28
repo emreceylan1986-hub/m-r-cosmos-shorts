@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,22 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-26T19:15:36Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "Baby stars build planets fast.",
-        "HL Tauri was thought to be far too young to host a world.",
-        "People assumed planet formation is a slow process that requires a vast amount of time.",
-        "But measurements show this star in Taurus is less than 100,000 years old.",
-        "Dark bands in its disk show planets may already be sweeping up material.",
-        "A gas jet called HH 150 even shoots from its axis into dust.",
-        "World building starts almost immediately."
-      ]
-    },
     {
       "zaman": "2026-12-26T21:11:47Z",
       "iskelet": "olcek",
@@ -140,6 +127,19 @@
         "Before this, all data about the universe came from light, cosmic particles, and nearby planetary probes.",
         "But LIGO uses mirrors four kilometers apart to measure changes in length smaller than one ten-thousandth the width of a proton.",
         "Smaller detectors now operate in Japan and Italy."
+      ]
+    },
+    {
+      "zaman": "2026-12-28T18:13:36Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "Two spiral galaxies are colliding.",
+        "The Butterfly Galaxies look like a violent cosmic wreck in the constellation Virgo.",
+        "It is easy to think they are already tore apart by gravity.",
+        "But their gas measurements reveal this system is still in an early phase of interaction.",
+        "Hydrogen is piling up where they overlap, sparking intense new stars.",
+        "In about 500 million years, they will finally merge into a single elliptical galaxy.",
+        "Right now, the collision is just getting started."
       ]
     }
   ]
