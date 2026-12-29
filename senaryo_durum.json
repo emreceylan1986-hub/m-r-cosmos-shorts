@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,21 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T19:12:13Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "One blue star burns fast.",
-        "Bellatrix anchors the upper shoulder of Orion, sitting just 244.6 light-years from Earth.",
-        "It began 28 million years ago as a massive hot ball of gas.",
-        "Now, it shines 7,410 times brighter than our Sun with a surface temperature reaching 39,200 degrees Fahrenheit.",
-        "Having burned through its core hydrogen, this massive star is evolving into a giant.",
-        "Bellatrix remains the closest major star in Orion, glowing bright white-blue tonight."
-      ]
-    },
     {
       "zaman": "2026-12-27T20:12:18Z",
       "iskelet": "yanlis_dogru",
@@ -133,6 +121,19 @@
         "Over four moonwalks, they collected 170 pounds of surface material.",
         "Overhead, Alfred Worden orbited alone in the command module for 74 lunar orbits, mapping the surface from space.",
         "Do you picture the tracks left in the dirt, or the lonely spacecraft overhead?"
+      ]
+    },
+    {
+      "zaman": "2026-12-29T18:18:26Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "This dead star spins faster.",
+        "The pulsar PSR J1719−1438 is 11.4 billion years old and sits 3,900 light-years away in Serpens.",
+        "It began as a normal pulsar.",
+        "Then it pulled in matter from a binary companion star.",
+        "That falling material whipped the old star up until it spun once every 5.7901 milliseconds.",
+        "It holds 1.44 solar masses.",
+        "That stolen matter keeps this ancient remnant spinning."
       ]
     }
   ]

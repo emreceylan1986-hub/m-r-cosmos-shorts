@@ -661,7 +661,8 @@
     "https://en.wikipedia.org/wiki/NGC_4567_and_NGC_4568#cb-2026-12-28T1811-sayi",
     "https://en.wikipedia.org/wiki/Epsilon_Eridani_b#cb-2026-12-28T1912-cumle",
     "https://en.wikipedia.org/wiki/Barnard_68#cb-2026-12-28T2111-nasil_neden",
-    "https://en.wikipedia.org/wiki/Apollo_15#cb-2026-12-29T0128-ustunluk"
+    "https://en.wikipedia.org/wiki/Apollo_15#cb-2026-12-29T0128-ustunluk",
+    "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438#cb-2026-12-29T1815-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -1015,6 +1016,14 @@
       "kategori": "gorev",
       "kalip": "ustunluk",
       "tarih": "2026-12-29T01:28:33+00:00"
+    },
+    {
+      "ozne": "psr j1719-1438",
+      "ad": "PSR J1719−1438",
+      "wiki": "PSR J1719−1438",
+      "kategori": "kalinti",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-29T18:15:19+00:00"
     }
   ]
 }

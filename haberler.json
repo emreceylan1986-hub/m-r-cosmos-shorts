@@ -1,56 +1,46 @@
 {
-  "uretim_zamani": "2026-12-29T01:28:33.665676+00:00",
+  "uretim_zamani": "2026-12-29T18:15:19.207870+00:00",
   "haberler": [
     {
-      "baslik": "Apollo 15 was the fourth Moon landing and the first mission to ever use the Lunar Roving Vehicle.",
-      "url": "https://en.wikipedia.org/wiki/Apollo_15",
+      "baslik": "PSR J1719-1438 is an 11.4 billion year old millisecond pulsar that spins once every 5.8 milliseconds.",
+      "url": "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The First Moon Landing With a Rover",
-      "baslik_kalibi": "ustunluk",
+      "yayin_basligi": "What If a Star Spun This Fast",
+      "baslik_kalibi": "ya_olsaydi",
       "baslik_kaynagi": "gemini",
-      "aci": "Apollo 15 was the fourth Moon landing and the first mission to ever use the Lunar Roving Vehicle.",
-      "kanca": "Did you know astronauts drove a car on the Moon in 1971?",
-      "ozne_anahtar": "apollo 15",
-      "ozne_ad": "Apollo 15",
-      "wiki_baslik": "Apollo 15",
-      "konu_kategori": "gorev",
-      "ozet": "Apollo 15 (July 26 – August 7, 1971) was the ninth crewed mission in the Apollo program and the fourth Moon landing. It was the first J mission, with a longer stay on the Moon and a greater focus on science than earlier landings. Apollo 15 saw the first use of the Lunar Roving Vehicle. The mission began on July 26 and ended on August 7, with the lunar surface exploration taking place between July 30 and August 2. Commander David Scott and Lunar Module Pilot James Irwin landed near Hadley Rille and explored the local area using the rover, allowing them to travel further from the Lunar Module than had been possible on previous missions. They spent 181⁄2 hours on the Moon's surface on four extravehicular activities (EVA), and collected 170 pounds (77 kg) of surface material. At the same time, Command Module Pilot Alfred Worden orbited the Moon, operating the sensors in the scientific instrument module (SIM) bay of the service module. This suite of instruments collected data on the Moon and its environment using a panoramic camera, a gamma-ray spectrometer, a mapping camera, a laser altimeter, a mass spectrometer, and a lunar subsatellite deployed at the end of the moonwalks. The Lunar Module returned safely to the command module and, at the end of Apollo 15's 74th lunar orbit, the engine was fired for the journey home. During the return trip, Worden performed the first spacewalk in cis-lunar space.",
+      "aci": "PSR J1719-1438 is an 11.4 billion year old millisecond pulsar that spins once every 5.8 milliseconds.",
+      "kanca": "This old star spins once every 5.8 milliseconds.",
+      "ozne_anahtar": "psr j1719-1438",
+      "ozne_ad": "PSR J1719−1438",
+      "wiki_baslik": "PSR J1719−1438",
+      "konu_kategori": "kalinti",
+      "ozet": "PSR J1719−1438 is a millisecond pulsar with a spin period of 5.7901 ms and is characteristic age of 11.4 billion years old located about 3,900 light years (1,200 parsecs) from Earth in the direction of Serpens Cauda, one minute from the border with Ophiuchus. Millisecond pulsars are generally thought to begin as normal pulsars and then spin up by accreting matter from a binary companion.",
       "olgular": [
-        "launch mass: 107142 lb (48,600 kg) (Wikipedia)",
-        "launched: July 26, 1971, 13:34:00 UTC (Wikipedia)",
-        "returned to Earth: August 7, 1971, 20:45:53 UTC (Wikipedia)",
-        "mission duration: 12 days, 7 hours, 11 minutes, 53 seconds (Wikipedia)",
-        "Apollo 15 (July 26 – August 7, 1971) was the ninth crewed mission in the Apollo program and the fourth Moon landing. (Wikipedia summary)",
-        "Apollo 15 saw the first use of the Lunar Roving Vehicle. (Wikipedia summary)",
-        "The mission began on July 26 and ended on August 7, with the lunar surface exploration taking place between July 30 and August 2. (Wikipedia summary)",
-        "They spent 181⁄2 hours on the Moon's surface on four extravehicular activities (EVA), and collected 170 pounds (77 kg) of surface material. (Wikipedia summary)",
-        "The Lunar Module returned safely to the command module and, at the end of Apollo 15's 74th lunar orbit, the engine was fired for the journey home. (Wikipedia summary)",
-        "mission type: Crewed lunar landing (J) (Wikipedia)",
-        "operator: NASA (Wikipedia)",
-        "launch rocket: Saturn V SA-510 (Wikipedia)"
+        "mass: 1.44 solar masses (Wikipedia)",
+        "distance from Earth: ~3,900 light-years (Wikipedia)",
+        "rotation period: 5.7901517700238 ms (Wikipedia)",
+        "age: 11.4 billion years (Wikipedia)",
+        "PSR J1719−1438 is a millisecond pulsar with a spin period of 5.7901 ms and is characteristic age of 11.4 billion years old located about 3,900 light years (1,200 parsecs) from Earth in the direction of Serpens Cauda, one minute from the border with Ophiuchus. (Wikipedia summary)",
+        "constellation: Serpens (Wikipedia)",
+        "spectral type: Millisecond pulsar (Wikipedia)"
       ],
       "olgu_turleri": [
         "kutle",
-        "tarih",
-        "tarih",
-        "sure",
+        "uzaklik",
+        "donus",
+        "yas",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Apollo_15"
+        "https://en.wikipedia.org/wiki/PSR_J1719−1438"
       ],
       "gemini_cagri": 1,
-      "ozne": "apollo 15"
+      "ozne": "psr j1719-1438"
     }
   ]
 }
