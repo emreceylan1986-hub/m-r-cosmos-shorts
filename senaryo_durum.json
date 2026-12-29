@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,26 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T18:12:36Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "One planet hunter sees all.",
-        "TESS sweeps through space on a 13.70-day orbit around Earth.",
-        "Its cameras survey 85% of the sky for transiting exoplanets.",
-        "That covers an area 400 times larger than the Kepler mission.",
-        "NASA expected about 1,250 planets around targeted stars during the two-year primary mission.",
-        "The actual tally went much higher.",
-        "As of 14 October 2026, TESS identified 8,148 candidate exoplanets, with 1,008 confirmed.",
-        "Does it catch faint starlight dips, or vast hidden worlds?"
-      ],
-      "kapi_tutmadi": [
-        "kelime: LENGTH: the script is 78 words and would run about 42 seconds; the target is 30-35 seconds. Cut about 18 words: drop the"
-      ]
-    },
     {
       "zaman": "2026-12-27T19:12:13Z",
       "iskelet": "zaman",
@@ -138,6 +121,18 @@
         "The cloud turned out to be a dense Bok globule, about half a light-year across, sitting 407 light-years away.",
         "Deep inside, its temperature drops to about 16 K. Its mass is twice that of the Sun.",
         "Scientists are watching this dark cloud collapse into a new star."
+      ]
+    },
+    {
+      "zaman": "2026-12-29T01:29:06Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Tires roll across lunar dirt.",
+        "In 1971, Apollo 15 brought the first car to the Moon.",
+        "Commander David Scott and James Irwin drove away from their lander near Hadley Rille, exploring much further than anyone before them.",
+        "Over four moonwalks, they collected 170 pounds of surface material.",
+        "Overhead, Alfred Worden orbited alone in the command module for 74 lunar orbits, mapping the surface from space.",
+        "Do you picture the tracks left in the dirt, or the lonely spacecraft overhead?"
       ]
     }
   ]
