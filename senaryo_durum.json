@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,22 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T22:11:43Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "Infrared light reveals two faces.",
-        "Scientists calling it the War and Peace Nebula saw a bright dove on its western side and a skull on its eastern side.",
-        "It is also known as the Lobster Nebula, an H II region in the constellation Scorpius about 5,500 light years away.",
-        "Thousands of people even petitioned to rename it the Madokami Nebula.",
-        "Beneath that shape, dark discs of gas hide forming proto-stars.",
-        "Expanding cocoons of gas push outward around young stars.",
-        "Expanding gases continue to reshape both sides."
-      ]
-    },
     {
       "zaman": "2026-12-27T23:11:29Z",
       "iskelet": "orada",
@@ -135,6 +122,18 @@
         "At first, scientists called it a waterworld.",
         "But it orbits its star at just 0.015 astronomical units.",
         "That close distance blasts the planet with over seventeen times the starlight Earth gets, heating its dayside to 536 degrees Fahrenheit."
+      ]
+    },
+    {
+      "zaman": "2026-12-29T23:07:18Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "It smashed near Gill crater.",
+        "Kaguya completed its mission when JAXA directed the lunar orbiter down to the lunar surface.",
+        "Anyone would expect a peaceful retirement in deep space.",
+        "Instead, the final impact ended a mission lasting one year and nine months following its launch in September of two thousand and seven.",
+        "The exact details of the final telemetry remain unmeasured.",
+        "Today, operators continue tracking new spacecraft launched into lunar orbit."
       ]
     }
   ]

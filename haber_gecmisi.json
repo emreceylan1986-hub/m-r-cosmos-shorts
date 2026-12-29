@@ -664,7 +664,8 @@
     "https://en.wikipedia.org/wiki/Apollo_15#cb-2026-12-29T0128-ustunluk",
     "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438#cb-2026-12-29T1815-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Beehive_Cluster#cb-2026-12-29T1911-cumle",
-    "https://en.wikipedia.org/wiki/GJ_1214_b#cb-2026-12-29T2111-nasil_neden"
+    "https://en.wikipedia.org/wiki/GJ_1214_b#cb-2026-12-29T2111-nasil_neden",
+    "https://en.wikipedia.org/wiki/SELENE#cb-2026-12-29T2306-soru"
   ],
   "ozneler": [
     {
@@ -1042,6 +1043,14 @@
       "kategori": "otegezegen",
       "kalip": "nasil_neden",
       "tarih": "2026-12-29T21:11:23+00:00"
+    },
+    {
+      "ozne": "selene",
+      "ad": "Kaguya",
+      "wiki": "SELENE",
+      "kategori": "gorev",
+      "kalip": "soru",
+      "tarih": "2026-12-29T23:06:44+00:00"
     }
   ]
 }
