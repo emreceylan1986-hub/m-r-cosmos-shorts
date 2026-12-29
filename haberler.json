@@ -1,46 +1,54 @@
 {
-  "uretim_zamani": "2026-12-29T18:15:19.207870+00:00",
+  "uretim_zamani": "2026-12-29T19:11:20.255393+00:00",
   "haberler": [
     {
-      "baslik": "PSR J1719-1438 is an 11.4 billion year old millisecond pulsar that spins once every 5.8 milliseconds.",
-      "url": "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438",
+      "baslik": "The Beehive Cluster gets its name because its swarm of about 1,000 stars looks like bees through binoculars.",
+      "url": "https://en.wikipedia.org/wiki/Beehive_Cluster",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "What If a Star Spun This Fast",
-      "baslik_kalibi": "ya_olsaydi",
+      "yayin_basligi": "This Star Swarm Looks Like Buzzing Bees",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "PSR J1719-1438 is an 11.4 billion year old millisecond pulsar that spins once every 5.8 milliseconds.",
-      "kanca": "This old star spins once every 5.8 milliseconds.",
-      "ozne_anahtar": "psr j1719-1438",
-      "ozne_ad": "PSR J1719−1438",
-      "wiki_baslik": "PSR J1719−1438",
-      "konu_kategori": "kalinti",
-      "ozet": "PSR J1719−1438 is a millisecond pulsar with a spin period of 5.7901 ms and is characteristic age of 11.4 billion years old located about 3,900 light years (1,200 parsecs) from Earth in the direction of Serpens Cauda, one minute from the border with Ophiuchus. Millisecond pulsars are generally thought to begin as normal pulsars and then spin up by accreting matter from a binary companion.",
+      "aci": "The Beehive Cluster gets its name because its swarm of about 1,000 stars looks like bees through binoculars.",
+      "kanca": "Through binoculars, this group of 1,000 stars looks like buzzing bees.",
+      "ozne_anahtar": "beehive cluster",
+      "ozne_ad": "Beehive Cluster",
+      "wiki_baslik": "Beehive Cluster",
+      "konu_kategori": "kume",
+      "ozet": "The Beehive Cluster (also known as Praesepe (Latin for \"manger\", \"cot\" or \"crib\"), M44, NGC 2632, or Cr 189) is an open cluster in the constellation Cancer. One of the nearest open clusters to Earth, it contains a larger population of stars than other nearby bright open clusters holding around 1,000 stars. Under dark skies, the Beehive Cluster looks like a small nebulous object to the naked eye, and has been known since ancient times. Classical astronomer Ptolemy described it as a \"nebulous mass in the breast of Cancer\". It was among the first objects that Galileo studied with his telescope. The Beehive Cluster gets its name because a tight swarm of roughly 1,000 stars in the constellation Cancer looks like a buzzing crowd of bees when viewed through binoculars or a telescope. Its age and proper motion coincide with those of the Hyades, suggesting they may share similar origins. Both clusters also contain red giants and white dwarfs, which represent later stages of stellar evolution, along with many main sequence stars. The distance to M44 is often cited to be between 160 and 187 parsecs (520–610 light years), but the revised Hipparcos parallaxes (2009) for Praesepe members and the latest infrared color-magnitude diagram favors an analogous distance of 182 pc. There are better age estimates of around 600 million years (compared to about 625 million years for the Hyades). The diameter of the bright inner cluster core is about 7.0 parsecs (23 light years).",
       "olgular": [
-        "mass: 1.44 solar masses (Wikipedia)",
-        "distance from Earth: ~3,900 light-years (Wikipedia)",
-        "rotation period: 5.7901517700238 ms (Wikipedia)",
-        "age: 11.4 billion years (Wikipedia)",
-        "PSR J1719−1438 is a millisecond pulsar with a spin period of 5.7901 ms and is characteristic age of 11.4 billion years old located about 3,900 light years (1,200 parsecs) from Earth in the direction of Serpens Cauda, one minute from the border with Ophiuchus. (Wikipedia summary)",
-        "constellation: Serpens (Wikipedia)",
-        "spectral type: Millisecond pulsar (Wikipedia)"
+        "radius: 11.42 ly (Wikipedia)",
+        "mass: ~500–600 solar masses (Wikipedia)",
+        "distance from Earth: 610 ly (Wikipedia)",
+        "age: ~600–700 million years (Wikipedia)",
+        "apparent magnitude: 3.7 (Wikipedia)",
+        "The Beehive Cluster (also known as Praesepe (Latin for \"manger\", \"cot\" or \"crib\"), M44, NGC 2632, or Cr 189) is an open cluster in the constellation Cancer. (Wikipedia summary)",
+        "One of the nearest open clusters to Earth, it contains a larger population of stars than other nearby bright open clusters holding around 1,000 stars. (Wikipedia summary)",
+        "The distance to M44 is often cited to be between 160 and 187 parsecs (520–610 light years), but the revised Hipparcos parallaxes (2009) for Praesepe members and the latest infrared color-magnitude diagram favors an analogous distance of 182 pc. (Wikipedia summary)",
+        "There are better age estimates of around 600 million years (compared to about 625 million years for the Hyades). (Wikipedia summary)",
+        "The diameter of the bright inner cluster core is about 7.0 parsecs (23 light years). (Wikipedia summary)",
+        "constellation: Cancer (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
         "kutle",
         "uzaklik",
-        "donus",
         "yas",
+        "kadir",
         "ozet",
-        "ad",
+        "ozet",
+        "ozet",
+        "ozet",
+        "ozet",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/PSR_J1719−1438"
+        "https://en.wikipedia.org/wiki/Beehive_Cluster"
       ],
       "gemini_cagri": 1,
-      "ozne": "psr j1719-1438"
+      "ozne": "beehive cluster"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-29T18:26:05Z",
+  "uretim": "2026-12-29T19:17:30Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 227,
-    "ortalama_izlenme": 24.334801762114537,
-    "ortalama_baslik_uzunluk": 59.6,
+    "video_sayisi": 228,
+    "ortalama_izlenme": 24.24561403508772,
+    "ortalama_baslik_uzunluk": 59.5,
     "top_kelimeler": [
       [
         "earth",
@@ -331,12 +331,12 @@
         29
       ],
       [
-        "million",
+        "star",
         26
       ],
       [
-        "star",
-        25
+        "million",
+        26
       ],
       [
         "ocean",
@@ -537,8 +537,8 @@
       "medyan": 42.0
     },
     "kavram": {
-      "n": 2,
-      "medyan": 10.0,
+      "n": 1,
+      "medyan": 5.0,
       "yetersiz": true
     },
     "kucuk_cisim": {
@@ -577,8 +577,8 @@
       "medyan": 12.0
     },
     "sayi": {
-      "n": 102,
-      "medyan": 38.0
+      "n": 101,
+      "medyan": 39.0
     },
     "soru": {
       "n": 5,
@@ -594,7 +594,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 154,
+  "olgun_video": 153,
   "eslesmeyen": 16,
   "asgari_gun": 3,
   "pencere_gun": 45,

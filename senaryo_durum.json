@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,21 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T20:12:18Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "A moon carves Saturn's rings.",
-        "Daphnis orbits inside the Keeler Gap within the A ring, looking solid.",
-        "Ring moons seem heavy enough to clear pathways through ice, but this one has remarkably low density.",
-        "Daphnis is actually lighter than water and full of empty spaces.",
-        "This tiny ice world, under eight kilometers wide, leaves waves in the ring material as it passes every fourteen hours.",
-        "Space stays full of icy ripples."
-      ]
-    },
     {
       "zaman": "2026-12-27T21:11:59Z",
       "iskelet": "olcek",
@@ -134,6 +122,19 @@
         "That falling material whipped the old star up until it spun once every 5.7901 milliseconds.",
         "It holds 1.44 solar masses.",
         "That stolen matter keeps this ancient remnant spinning."
+      ]
+    },
+    {
+      "zaman": "2026-12-29T19:11:32Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "A swarm of stars buzzes.",
+        "The Beehive Cluster looks like a cloud of insects through binoculars.",
+        "People long assumed it was just a faint fuzzy patch in the constellation Cancer.",
+        "Ancient observers even called it a nebulous mass.",
+        "But Galileo pointed his telescope at it and resolved individual suns.",
+        "Around 1,000 stars gather here, spanning a radius of 11.42 light years.",
+        "They are not a gas cloud at all, but a family of stars orbiting together 610 light years from Earth."
       ]
     }
   ]

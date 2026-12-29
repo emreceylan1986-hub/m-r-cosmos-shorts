@@ -662,7 +662,8 @@
     "https://en.wikipedia.org/wiki/Epsilon_Eridani_b#cb-2026-12-28T1912-cumle",
     "https://en.wikipedia.org/wiki/Barnard_68#cb-2026-12-28T2111-nasil_neden",
     "https://en.wikipedia.org/wiki/Apollo_15#cb-2026-12-29T0128-ustunluk",
-    "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438#cb-2026-12-29T1815-ya_olsaydi"
+    "https://en.wikipedia.org/wiki/PSR_J1719%E2%88%921438#cb-2026-12-29T1815-ya_olsaydi",
+    "https://en.wikipedia.org/wiki/Beehive_Cluster#cb-2026-12-29T1911-cumle"
   ],
   "ozneler": [
     {
@@ -1024,6 +1025,14 @@
       "kategori": "kalinti",
       "kalip": "ya_olsaydi",
       "tarih": "2026-12-29T18:15:19+00:00"
+    },
+    {
+      "ozne": "beehive cluster",
+      "ad": "Beehive Cluster",
+      "wiki": "Beehive Cluster",
+      "kategori": "kume",
+      "kalip": "cumle",
+      "tarih": "2026-12-29T19:11:20+00:00"
     }
   ]
 }
