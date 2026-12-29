@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,21 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T21:11:59Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "This world gets less starlight.",
-        "Kepler-442b is a rocky exoplanet 1.34 times as wide as Earth.",
-        "It orbits 38 million miles from its star, closer than Earth is to the Sun.",
-        "Yet it receives only 66 percent of the light we get.",
-        "That happens because its host star is dimmer than our Sun.",
-        "The whole planet completes one full year in just 112 Earth days."
-      ]
-    },
     {
       "zaman": "2026-12-27T22:11:43Z",
       "iskelet": "kesif",
@@ -135,6 +123,18 @@
         "But Galileo pointed his telescope at it and resolved individual suns.",
         "Around 1,000 stars gather here, spanning a radius of 11.42 light years.",
         "They are not a gas cloud at all, but a family of stars orbiting together 610 light years from Earth."
+      ]
+    },
+    {
+      "zaman": "2026-12-29T21:12:09Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Years last thirty-eight hours.",
+        "On exoplanet GJ 1214 b, a whole year ends before your second day does.",
+        "This world is 2.73 times as wide as Earth and sits 47.8 light-years away.",
+        "At first, scientists called it a waterworld.",
+        "But it orbits its star at just 0.015 astronomical units.",
+        "That close distance blasts the planet with over seventeen times the starlight Earth gets, heating its dayside to 536 degrees Fahrenheit."
       ]
     }
   ]
