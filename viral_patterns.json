@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-30T23:14:05Z",
+  "uretim": "2026-12-30T23:20:11Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.6770833333334,
+    "ortalama_izlenme": 800.6875,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.57258064516128,
+    "ortalama_izlenme": 171.5752688172043,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 232,
-    "ortalama_izlenme": 24.04741379310345,
-    "ortalama_baslik_uzunluk": 59.1,
+    "video_sayisi": 233,
+    "ortalama_izlenme": 23.90557939914163,
+    "ortalama_baslik_uzunluk": 59.0,
     "top_kelimeler": [
       [
         "earth",
@@ -383,12 +383,12 @@
         14
       ],
       [
-        "sagittarius",
+        "planet",
         14
       ],
       [
-        "planet",
-        13
+        "sagittarius",
+        14
       ],
       [
         "thousand",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        232
+        233
       ],
       [
         "shorts",
-        232
+        233
       ],
       [
         "space",
-        232
+        233
       ],
       [
         "spacefacts",
-        208
+        209
       ],
       [
         "science",
-        189
+        190
       ],
       [
         "cosmos",
-        136
+        137
       ],
       [
         "universe",
-        129
+        130
       ],
       [
         "fyp",
@@ -434,7 +434,7 @@
       ],
       [
         "exoplanet",
-        53
+        54
       ],
       [
         "solarsystem",

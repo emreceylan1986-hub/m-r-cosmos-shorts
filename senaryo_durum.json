@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,22 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-29T18:18:26Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "This dead star spins faster.",
-        "The pulsar PSR J1719−1438 is 11.4 billion years old and sits 3,900 light-years away in Serpens.",
-        "It began as a normal pulsar.",
-        "Then it pulled in matter from a binary companion star.",
-        "That falling material whipped the old star up until it spun once every 5.7901 milliseconds.",
-        "It holds 1.44 solar masses.",
-        "That stolen matter keeps this ancient remnant spinning."
-      ]
-    },
     {
       "zaman": "2026-12-29T19:11:32Z",
       "iskelet": "yanlis_dogru",
@@ -140,6 +127,18 @@
         "Yet you would watch this moon spin around its axis in a fraction of a day, while taking 360 days to crawl through one wildly stretched loop.",
         "That path swings you from freezing temperatures down to minus 352 degrees Fahrenheit.",
         "You are left wondering if you are orbiting out in the dark or tumbling back toward home."
+      ]
+    },
+    {
+      "zaman": "2026-12-30T23:18:31Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "A world glowing dark cherry.",
+        "That is the planet GJ 504 b, directly imaged in 2013 from a distance of 57.2 light-years.",
+        "It orbits far out at 43.5 astronomical units, receiving just 0.0011 times the starlight Earth gets.",
+        "Yet it shines with an equilibrium temperature of 510 Kelvin, holding heat from its birth.",
+        "It takes generations to complete one orbit around its star.",
+        "That lingering heat keeps the distant world glowing dark cherry."
       ]
     }
   ]
