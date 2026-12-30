@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-30T20:16:51Z",
+  "uretim": "2026-12-30T21:15:29Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.6458333333334,
+    "ortalama_izlenme": 800.65625,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.53494623655914,
+    "ortalama_izlenme": 171.54301075268816,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 231,
-    "ortalama_izlenme": 24.064935064935064,
-    "ortalama_baslik_uzunluk": 59.2,
+    "video_sayisi": 232,
+    "ortalama_izlenme": 23.969827586206897,
+    "ortalama_baslik_uzunluk": 59.1,
     "top_kelimeler": [
       [
         "earth",
@@ -331,12 +331,12 @@
         29
       ],
       [
-        "million",
+        "star",
         26
       ],
       [
-        "star",
-        25
+        "million",
+        26
       ],
       [
         "sun",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        231
+        232
       ],
       [
         "shorts",
-        231
+        232
       ],
       [
         "space",
-        231
+        232
       ],
       [
         "spacefacts",
-        207
+        208
       ],
       [
         "science",
-        188
+        189
       ],
       [
         "cosmos",
-        135
+        136
       ],
       [
         "universe",
-        128
+        129
       ],
       [
         "fyp",
@@ -560,7 +560,7 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 27,
+      "n": 28,
       "medyan": 35.0
     },
     "uydu": {
@@ -582,8 +582,8 @@
       "medyan": 15.0
     },
     "sayi": {
-      "n": 98,
-      "medyan": 38.0
+      "n": 99,
+      "medyan": 39.0
     },
     "soru": {
       "n": 5,
@@ -599,7 +599,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 152,
+  "olgun_video": 153,
   "eslesmeyen": 16,
   "asgari_gun": 3,
   "pencere_gun": 45,

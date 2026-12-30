@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,20 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-28T19:13:56Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "A Jupiter twin sits nearby.",
-        "Epsilon Eridani b is a gas giant located 10.4 light-years away in the constellation Eridanus.",
-        "It weighs 0.91 Jupiter masses and orbits its star at 3.52 AU, taking over seven Earth years for one orbit.",
-        "Yet it receives just 0.0306 times the starlight Earth gets.",
-        "Out in that dim cold, it moves in a nearly circular path with an eccentricity of 0.04, remaining the only confirmed planet around its star."
-      ]
-    },
     {
       "zaman": "2026-12-28T21:12:03Z",
       "iskelet": "kesif",
@@ -138,6 +127,18 @@
         "The Sun launched a solar flare, a solar particle event, and that ejection all at once.",
         "It began on the national day of France.",
         "Earth took a direct hit from solar space weather."
+      ]
+    },
+    {
+      "zaman": "2026-12-30T21:12:55Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Dust circles a young star.",
+        "Beta Pictoris shines 8.7 times brighter than our Sun from 63.4 light-years away.",
+        "At just 23 million years old, this main sequence star holds three massive worlds.",
+        "Astronomers imaged all three planets, but Beta Pictoris c sits closer to its host than any other photographed exoplanet.",
+        "It orbits inside a thick disk of gas and dust.",
+        "That disk glows with carbon monoxide, feeding the same young system we see today."
       ]
     }
   ]

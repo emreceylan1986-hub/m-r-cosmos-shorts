@@ -668,7 +668,8 @@
     "https://en.wikipedia.org/wiki/SELENE#cb-2026-12-29T2306-soru",
     "https://en.wikipedia.org/wiki/NGC_891#cb-2026-12-30T1812-sayi",
     "https://en.wikipedia.org/wiki/Gale_(crater)#cb-2026-12-30T1911-ya_olsaydi",
-    "https://en.wikipedia.org/wiki/Bastille_Day_solar_storm#cb-2026-12-30T2011-cumle"
+    "https://en.wikipedia.org/wiki/Bastille_Day_solar_storm#cb-2026-12-30T2011-cumle",
+    "https://en.wikipedia.org/wiki/Beta_Pictoris#cb-2026-12-30T2111-ustunluk"
   ],
   "ozneler": [
     {
@@ -1078,6 +1079,14 @@
       "kategori": "olay",
       "kalip": "cumle",
       "tarih": "2026-12-30T20:11:11+00:00"
+    },
+    {
+      "ozne": "beta pictoris",
+      "ad": "Beta Pictoris",
+      "wiki": "Beta Pictoris",
+      "kategori": "yildiz",
+      "kalip": "ustunluk",
+      "tarih": "2026-12-30T21:11:17+00:00"
     }
   ]
 }
