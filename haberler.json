@@ -1,44 +1,52 @@
 {
-  "uretim_zamani": "2026-12-30T22:11:28.188564+00:00",
+  "uretim_zamani": "2026-12-30T23:11:15.124002+00:00",
   "haberler": [
     {
-      "baslik": "The North America Nebula: its radius is 45 light-years.",
-      "url": "https://en.wikipedia.org/wiki/North_America_Nebula",
+      "baslik": "Neptune's moon Nereid takes 360 days to complete a single, highly stretched orbit around the ice giant.",
+      "url": "https://en.wikipedia.org/wiki/Nereid_(moon)",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Why Does This Nebula Look Like America?",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "A Year Here Lasts 360 Days",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "The North America Nebula: its radius is 45 light-years.",
-      "kanca": "Did you know a space cloud looks like North America?",
-      "ozne_anahtar": "north america nebula",
-      "ozne_ad": "North America Nebula",
-      "wiki_baslik": "North America Nebula",
-      "konu_kategori": "bulutsu",
-      "ozet": "The North America Nebula (NGC 7000 or Caldwell 20) is an emission nebula in the constellation Cygnus, close to Deneb (the tail of the swan and its brightest star) in the night sky. It is named because its shape resembles North America.",
+      "aci": "Neptune's moon Nereid takes 360 days to complete a single, highly stretched orbit around the ice giant.",
+      "kanca": "Why does this moon swing so wildly far from Neptune?",
+      "ozne_anahtar": "nereid (moon)",
+      "ozne_ad": "Nereid",
+      "wiki_baslik": "Nereid (moon)",
+      "konu_kategori": "uydu",
+      "ozet": "Nereid, or Neptune II, is the third-largest moon of Neptune. It was the second moon of Neptune to be discovered, by Gerard Kuiper in 1949. It is notable for its unusually eccentric orbit and relatively large size for an irregular satellite. Nereid also exhibits large brightness variations over long periods of time, the origin of which has yet to be conclusively explained.",
       "olgular": [
-        "radius: 45 light-years (Wikipedia)",
-        "distance from Earth: 2,590 ± 80 light-years (Wikipedia)",
-        "apparent magnitude: 4 (Wikipedia)",
-        "The North America Nebula (NGC 7000 or Caldwell 20) is an emission nebula in the constellation Cygnus, close to Deneb (the tail of the swan and its brightest star) in the night sky. (Wikipedia summary)",
-        "type: H II region (Wikipedia)",
-        "constellation: Cygnus (Wikipedia)"
+        "mean diameter: 335–345 km; (thermal/thermophysical); 340 km; (imaging) (Wikipedia)",
+        "temperature: 50–60 K (-213 °C / -352 °F); (equilibrium temperature) (Wikipedia)",
+        "orbital period: 360.13357815 days (Wikipedia)",
+        "rotation period: 11.594 hours (Wikipedia)",
+        "orbital distance (semi-major axis): 5513782 km (3,430,000 mi) (Wikipedia)",
+        "discovered: 1 May 1949 (Wikipedia)",
+        "orbital eccentricity: 0.75067 (Wikipedia)",
+        "It was the second moon of Neptune to be discovered, by Gerard Kuiper in 1949. (Wikipedia summary)",
+        "discovered by: Gerard P. Kuiper (Wikipedia)",
+        "orbits: Neptune (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "uzaklik",
-        "kadir",
+        "sicaklik",
+        "yorunge_suresi",
+        "donus",
+        "yorunge_uzakligi",
+        "kesif",
+        "dismerkezlik",
         "ozet",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/North_America_Nebula"
+        "https://en.wikipedia.org/wiki/Nereid_(moon)"
       ],
       "gemini_cagri": 1,
-      "ozne": "north america nebula"
+      "ozne": "nereid (moon)"
     }
   ]
 }

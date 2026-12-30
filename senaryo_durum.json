@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,21 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-29T01:29:06Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "Tires roll across lunar dirt.",
-        "In 1971, Apollo 15 brought the first car to the Moon.",
-        "Commander David Scott and James Irwin drove away from their lander near Hadley Rille, exploring much further than anyone before them.",
-        "Over four moonwalks, they collected 170 pounds of surface material.",
-        "Overhead, Alfred Worden orbited alone in the command module for 74 lunar orbits, mapping the surface from space.",
-        "Do you picture the tracks left in the dirt, or the lonely spacecraft overhead?"
-      ]
-    },
     {
       "zaman": "2026-12-29T18:18:26Z",
       "iskelet": "zaman",
@@ -140,6 +128,18 @@
         "It sits far away from us across deep space.",
         "We still do not know which star powers its light.",
         "Astronomers keep measuring this H II region to trace the full outline of the cosmic continent."
+      ]
+    },
+    {
+      "zaman": "2026-12-30T23:11:47Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Ice chills your breath.",
+        "This is Nereid.",
+        "Overhead, Neptune hangs far away from your frozen ground.",
+        "Yet you would watch this moon spin around its axis in a fraction of a day, while taking 360 days to crawl through one wildly stretched loop.",
+        "That path swings you from freezing temperatures down to minus 352 degrees Fahrenheit.",
+        "You are left wondering if you are orbiting out in the dark or tumbling back toward home."
       ]
     }
   ]

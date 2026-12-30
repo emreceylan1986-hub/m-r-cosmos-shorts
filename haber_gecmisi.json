@@ -670,7 +670,8 @@
     "https://en.wikipedia.org/wiki/Gale_(crater)#cb-2026-12-30T1911-ya_olsaydi",
     "https://en.wikipedia.org/wiki/Bastille_Day_solar_storm#cb-2026-12-30T2011-cumle",
     "https://en.wikipedia.org/wiki/Beta_Pictoris#cb-2026-12-30T2111-ustunluk",
-    "https://en.wikipedia.org/wiki/North_America_Nebula#cb-2026-12-30T2211-nasil_neden"
+    "https://en.wikipedia.org/wiki/North_America_Nebula#cb-2026-12-30T2211-nasil_neden",
+    "https://en.wikipedia.org/wiki/Nereid_(moon)#cb-2026-12-30T2311-cumle"
   ],
   "ozneler": [
     {
@@ -1096,6 +1097,14 @@
       "kategori": "bulutsu",
       "kalip": "nasil_neden",
       "tarih": "2026-12-30T22:11:28+00:00"
+    },
+    {
+      "ozne": "nereid (moon)",
+      "ad": "Nereid",
+      "wiki": "Nereid (moon)",
+      "kategori": "uydu",
+      "kalip": "cumle",
+      "tarih": "2026-12-30T23:11:15+00:00"
     }
   ]
 }
