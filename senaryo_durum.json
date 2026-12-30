@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-28T21:12:03Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "A hole opened in space.",
-        "Astronomer Edward Emerson Barnard cataloged this patch in Ophiuchus in 1919 as Barnard 68.",
-        "Starlight simply stops at its edge, creating what looks like an empty void in the night sky.",
-        "The cloud turned out to be a dense Bok globule, about half a light-year across, sitting 407 light-years away.",
-        "Deep inside, its temperature drops to about 16 K. Its mass is twice that of the Sun.",
-        "Scientists are watching this dark cloud collapse into a new star."
-      ]
-    },
     {
       "zaman": "2026-12-29T01:29:06Z",
       "iskelet": "orada",
@@ -139,6 +127,19 @@
         "Astronomers imaged all three planets, but Beta Pictoris c sits closer to its host than any other photographed exoplanet.",
         "It orbits inside a thick disk of gas and dust.",
         "That disk glows with carbon monoxide, feeding the same young system we see today."
+      ]
+    },
+    {
+      "zaman": "2026-12-30T22:12:58Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "One cloud mimics a continent.",
+        "The North America Nebula glows inside the constellation Cygnus, right near the bright star Deneb.",
+        "From Earth, it looks like a faint patch of light with an apparent magnitude of 4.",
+        "But its actual radius is 45 light-years.",
+        "It sits far away from us across deep space.",
+        "We still do not know which star powers its light.",
+        "Astronomers keep measuring this H II region to trace the full outline of the cosmic continent."
       ]
     }
   ]

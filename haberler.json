@@ -1,62 +1,44 @@
 {
-  "uretim_zamani": "2026-12-30T21:11:17.074326+00:00",
+  "uretim_zamani": "2026-12-30T22:11:28.188564+00:00",
   "haberler": [
     {
-      "baslik": "The star Beta Pictoris hosts the very first debris disk of dust and gas ever photographed around another star.",
-      "url": "https://en.wikipedia.org/wiki/Beta_Pictoris",
+      "baslik": "The North America Nebula: its radius is 45 light-years.",
+      "url": "https://en.wikipedia.org/wiki/North_America_Nebula",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "The First Disk Imaged Around a Star",
-      "baslik_kalibi": "ustunluk",
+      "yayin_basligi": "Why Does This Nebula Look Like America?",
+      "baslik_kalibi": "nasil_neden",
       "baslik_kaynagi": "gemini",
-      "aci": "The star Beta Pictoris hosts the very first debris disk of dust and gas ever photographed around another star.",
-      "kanca": "Did you know we once photographed a star's disk for the first time?",
-      "ozne_anahtar": "beta pictoris",
-      "ozne_ad": "Beta Pictoris",
-      "wiki_baslik": "Beta Pictoris",
-      "konu_kategori": "yildiz",
-      "ozet": "Beta Pictoris (abbreviated β Pictoris or β Pic) is the second brightest star in the constellation Pictor. It is located 63.4 light-years (19.4 pc) from the Solar System, and is 1.79 times as massive and 8.7 times as luminous as the Sun. The Beta Pictoris system is very young, only 23 million years old, although it is already in the main sequence stage of its evolution. Beta Pictoris is the title member of the Beta Pictoris moving group, an association of young stars which share the same motion through space and have the same age. Beta Pictoris has three confirmed planets, Beta Pictoris b, Beta Pictoris c, and Beta Pictoris d. All three planets have been detected through the use of direct imaging, although Beta Pictoris c was first confirmed using the radial velocity method. The three planets are orbiting in the plane of the debris disk surrounding the star. Beta Pictoris c is currently the closest extrasolar planet to its star ever photographed: the observed separation is roughly the same as the distance between the asteroid belt and the Sun. Beta Pictoris shows an excess of infrared emission compared to normal stars of its type, which is caused by large quantities of dust and gas (including carbon monoxide) near the star. Detailed observations reveal a large disk of dust and gas orbiting the star, which was the first debris disk to be imaged around another star.",
+      "aci": "The North America Nebula: its radius is 45 light-years.",
+      "kanca": "Did you know a space cloud looks like North America?",
+      "ozne_anahtar": "north america nebula",
+      "ozne_ad": "North America Nebula",
+      "wiki_baslik": "North America Nebula",
+      "konu_kategori": "bulutsu",
+      "ozet": "The North America Nebula (NGC 7000 or Caldwell 20) is an emission nebula in the constellation Cygnus, close to Deneb (the tail of the swan and its brightest star) in the night sky. It is named because its shape resembles North America.",
       "olgular": [
-        "radius: 1.53 solar radii (Wikipedia)",
-        "mass: 1.76 solar masses (Wikipedia)",
-        "surface temperature: 8054 K (7,780 °C / 14,000 °F) (Wikipedia)",
-        "luminosity: 8.7 times the Sun's luminosity (Wikipedia)",
-        "rotational velocity: 130 km/s (Wikipedia)",
-        "age: 23 million years (Wikipedia)",
-        "apparent magnitude: 3.86 (Wikipedia)",
-        "It is located 63.4 light-years (19.4 pc) from the Solar System, and is 1.79 times as massive and 8.7 times as luminous as the Sun. (Wikipedia summary)",
-        "The Beta Pictoris system is very young, only 23 million years old, although it is already in the main sequence stage of its evolution. (Wikipedia summary)",
-        "Beta Pictoris has three confirmed planets, Beta Pictoris b, Beta Pictoris c, and Beta Pictoris d. (Wikipedia summary)",
-        "All three planets have been detected through the use of direct imaging, although Beta Pictoris c was first confirmed using the radial velocity method. (Wikipedia summary)",
-        "The three planets are orbiting in the plane of the debris disk surrounding the star. (Wikipedia summary)",
-        "constellation: Pictor (Wikipedia)",
-        "type: main sequence (Wikipedia)",
-        "spectral type: A6V (Wikipedia)"
+        "radius: 45 light-years (Wikipedia)",
+        "distance from Earth: 2,590 ± 80 light-years (Wikipedia)",
+        "apparent magnitude: 4 (Wikipedia)",
+        "The North America Nebula (NGC 7000 or Caldwell 20) is an emission nebula in the constellation Cygnus, close to Deneb (the tail of the swan and its brightest star) in the night sky. (Wikipedia summary)",
+        "type: H II region (Wikipedia)",
+        "constellation: Cygnus (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "hiz",
-        "yas",
+        "uzaklik",
         "kadir",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Beta_Pictoris"
+        "https://en.wikipedia.org/wiki/North_America_Nebula"
       ],
       "gemini_cagri": 1,
-      "ozne": "beta pictoris"
+      "ozne": "north america nebula"
     }
   ]
 }
