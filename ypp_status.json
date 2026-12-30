@@ -1,20 +1,20 @@
 {
-  "uretim": "2026-12-30T19:15:25+00:00",
+  "uretim": "2026-12-30T20:17:05+00:00",
   "kanal": "CosmoBytes",
   "abone": 300,
   "toplam_video": 709,
   "toplam_izlenme_yaşam_boyu": 146675,
-  "son_90g_izlenme": 34773,
-  "son_14g_izlenme": 3302,
-  "gunluk_izlenme_tahmin": 235.9,
+  "son_90g_izlenme": 34891,
+  "son_14g_izlenme": 3420,
+  "gunluk_izlenme_tahmin": 244.3,
   "early_tier": {
     "abone_hedef": 500,
     "abone_yuzde": 60.0,
     "abone_kalan": 200,
     "shorts_hedef_90g": 3000000,
     "shorts_yuzde_90g": 1.16,
-    "shorts_kalan_90g": 2965227,
-    "tahmini_gun_shorts": 12572
+    "shorts_kalan_90g": 2965109,
+    "tahmini_gun_shorts": 12138
   },
   "full_tier": {
     "abone_hedef": 1000,
@@ -22,7 +22,7 @@
     "abone_kalan": 700,
     "shorts_hedef_90g": 10000000,
     "shorts_yuzde_90g": 0.35,
-    "shorts_kalan_90g": 9965227,
-    "tahmini_gun_shorts": 42251
+    "shorts_kalan_90g": 9965109,
+    "tahmini_gun_shorts": 40793
   }
 }

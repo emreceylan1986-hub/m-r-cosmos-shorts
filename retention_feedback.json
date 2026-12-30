@@ -1,38 +1,38 @@
 {
-  "uretim": "2026-12-30T19:15:11+00:00",
+  "uretim": "2026-12-30T20:16:52+00:00",
   "video_analizi": {
     "VHpDn448fl8": {
       "veri_nokta": 100,
       "sure_sn": 27,
       "sure_kaynagi": "api",
-      "ilk_5sn_watch": 0.917,
-      "son_5sn_watch": 0.333,
-      "ilk_3sn_tutma": 1.083,
-      "ilk_5sn_tutma": 0.917,
+      "ilk_5sn_watch": 1.077,
+      "son_5sn_watch": 0.538,
+      "ilk_3sn_tutma": 1.231,
+      "ilk_5sn_tutma": 1.077,
       "top_3_drop": [
         {
           "ratio_baslangic": 0.04,
           "ratio_son": 0.05,
-          "watch_baslangic": 1.333,
-          "watch_son": 1.25,
-          "drop": 0.083,
+          "watch_baslangic": 1.538,
+          "watch_son": 1.462,
+          "drop": 0.077,
           "saniye_yaklasik": 1.4
+        },
+        {
+          "ratio_baslangic": 0.05,
+          "ratio_son": 0.06,
+          "watch_baslangic": 1.462,
+          "watch_son": 1.385,
+          "drop": 0.077,
+          "saniye_yaklasik": 1.6
         },
         {
           "ratio_baslangic": 0.06,
           "ratio_son": 0.07,
-          "watch_baslangic": 1.25,
-          "watch_son": 1.167,
-          "drop": 0.083,
+          "watch_baslangic": 1.385,
+          "watch_son": 1.308,
+          "drop": 0.077,
           "saniye_yaklasik": 1.9
-        },
-        {
-          "ratio_baslangic": 0.1,
-          "ratio_son": 0.11,
-          "watch_baslangic": 1.167,
-          "watch_son": 1.083,
-          "drop": 0.083,
-          "saniye_yaklasik": 3.0
         }
       ]
     },
@@ -76,23 +76,19 @@
     "en_sik_kayb_saniyeleri": [
       [
         0,
-        3
+        4
       ],
       [
         4,
         2
-      ],
-      [
-        2,
-        1
       ]
     ],
     "toplam_video": 2
   },
   "giris_tutma": {
-    "ilk_3sn_medyan": 1.091,
-    "ilk_5sn_medyan": 0.959,
+    "ilk_3sn_medyan": 1.166,
+    "ilk_5sn_medyan": 1.038,
     "video": 2
   },
-  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(0, 3), (4, 2), (2, 1)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.091 (median of 2 videos; 1.0 = everyone).\n"
+  "seslendirici_feedback": "REGISTERED RETENTION DROP-OFF FEEDBACK (own channel data):\nTop drop seconds: [(0, 4), (4, 2)]\n→ Place a strong curiosity boost (number, comparison, surprise) AT and JUST BEFORE these seconds.\nViewers still watching at second 3: 1.166 (median of 2 videos; 1.0 = everyone).\n"
 }
