@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,21 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-27T23:11:29Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "One star blazes like thousands.",
-        "P Cygni shines up to 790,000 times brighter than our Sun.",
-        "Drop it where our Sun sits, and its surface reaches past the orbit of Mercury.",
-        "Yet this hypergiant star squeezes 37 solar masses into a radius under 90 solar radii.",
-        "Its intense glare blew out material that once tricked astronomers into recording it as a nova.",
-        "From 5,300 light-years away in the constellation Cygnus, do you see a sudden nova or a blue hypergiant?"
-      ]
-    },
     {
       "zaman": "2026-12-28T02:01:21Z",
       "iskelet": "zaman",
@@ -134,6 +122,19 @@
         "Instead, the final impact ended a mission lasting one year and nine months following its launch in September of two thousand and seven.",
         "The exact details of the final telemetry remain unmeasured.",
         "Today, operators continue tracking new spacecraft launched into lunar orbit."
+      ]
+    },
+    {
+      "zaman": "2026-12-30T18:13:51Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "One silver thread cuts space.",
+        "This is NGC 891, an edge-on spiral galaxy about 30 million light-years away in Andromeda.",
+        "Looking up from near its disk, you see a thin line of stars spanning 130,700 light-years.",
+        "Through a small telescope from Earth, it appears as a faint elongated smear of light.",
+        "With a larger lens, a dark dust lane slices straight through its core.",
+        "William Herschel first spotted it in 1784.",
+        "Do you see a faint smear, or a silver blade?"
       ]
     }
   ]

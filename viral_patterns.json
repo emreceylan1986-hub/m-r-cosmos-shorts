@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-29T23:09:50Z",
+  "uretim": "2026-12-30T18:17:01Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.5833333333334,
+    "ortalama_izlenme": 800.6458333333334,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -158,9 +158,9 @@
     ]
   },
   "orta": {
-    "video_sayisi": 371,
-    "ortalama_izlenme": 171.7520215633423,
-    "ortalama_baslik_uzunluk": 62.5,
+    "video_sayisi": 372,
+    "ortalama_izlenme": 171.54569892473117,
+    "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
         "earth",
@@ -168,7 +168,7 @@
       ],
       [
         "star",
-        83
+        84
       ],
       [
         "times",
@@ -246,31 +246,31 @@
     "top_tagler": [
       [
         "astronomy",
-        369
+        370
       ],
       [
         "shorts",
-        369
+        370
       ],
       [
         "space",
-        367
+        368
       ],
       [
         "spacefacts",
-        321
+        322
       ],
       [
         "science",
-        269
+        270
       ],
       [
         "universe",
-        202
+        203
       ],
       [
         "cosmos",
-        165
+        166
       ],
       [
         "fyp",
@@ -302,7 +302,7 @@
       ],
       [
         "astrophysics",
-        30
+        31
       ]
     ],
     "ornek_basliklar": [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 230,
-    "ortalama_izlenme": 24.16521739130435,
-    "ortalama_baslik_uzunluk": 59.3,
+    "video_sayisi": 229,
+    "ortalama_izlenme": 24.275109170305676,
+    "ortalama_baslik_uzunluk": 59.4,
     "top_kelimeler": [
       [
         "earth",
@@ -331,12 +331,12 @@
         29
       ],
       [
-        "star",
+        "million",
         26
       ],
       [
-        "million",
-        26
+        "star",
+        25
       ],
       [
         "ocean",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        230
+        229
       ],
       [
         "shorts",
-        230
+        229
       ],
       [
         "space",
-        230
+        229
       ],
       [
         "spacefacts",
-        206
+        205
       ],
       [
         "science",
-        187
+        186
       ],
       [
         "cosmos",
-        134
+        133
       ],
       [
         "universe",
-        127
+        126
       ],
       [
         "fyp",
@@ -538,8 +538,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 15,
-      "medyan": 42.0
+      "n": 14,
+      "medyan": 39.5
     },
     "kavram": {
       "n": 1,
@@ -547,8 +547,8 @@
       "yetersiz": true
     },
     "kucuk_cisim": {
-      "n": 5,
-      "medyan": 52.0
+      "n": 6,
+      "medyan": 40.0
     },
     "kume": {
       "n": 1,
@@ -560,7 +560,7 @@
       "medyan": 26.0
     },
     "otegezegen": {
-      "n": 29,
+      "n": 28,
       "medyan": 35.0
     },
     "uydu": {
@@ -568,13 +568,13 @@
       "medyan": 35.0
     },
     "yildiz": {
-      "n": 15,
-      "medyan": 59.0
+      "n": 14,
+      "medyan": 59.5
     }
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 35,
+      "n": 34,
       "medyan": 26.0
     },
     "nasil_neden": {
@@ -582,24 +582,24 @@
       "medyan": 15.0
     },
     "sayi": {
-      "n": 100,
+      "n": 98,
       "medyan": 39.0
     },
     "soru": {
       "n": 5,
-      "medyan": 22.0
+      "medyan": 23.0
     },
     "ustunluk": {
       "n": 5,
       "medyan": 35.0
     },
     "ya_olsaydi": {
-      "n": 3,
-      "medyan": 35.0,
+      "n": 4,
+      "medyan": 26.0,
       "yetersiz": true
     }
   },
-  "olgun_video": 154,
+  "olgun_video": 152,
   "eslesmeyen": 16,
   "asgari_gun": 3,
   "pencere_gun": 45,

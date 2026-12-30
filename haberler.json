@@ -1,44 +1,54 @@
 {
-  "uretim_zamani": "2026-12-29T23:06:44.548436+00:00",
+  "uretim_zamani": "2026-12-30T18:12:30.455984+00:00",
   "haberler": [
     {
-      "baslik": "Japan's Kaguya spacecraft orbited the Moon for a year and eight months before crashing into the lunar surface.",
-      "url": "https://en.wikipedia.org/wiki/SELENE",
+      "baslik": "NGC 891 is an edge-on galaxy known as the Silver Sliver Galaxy because of its appearance.",
+      "url": "https://en.wikipedia.org/wiki/NGC_891",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Where Did This Moon Orbiter Crash?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "A Galaxy 30 Million Light Years Away",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "Japan's Kaguya spacecraft orbited the Moon for a year and eight months before crashing into the lunar surface.",
-      "kanca": "Where did Japan's Kaguya spacecraft crash into the Moon?",
-      "ozne_anahtar": "selene",
-      "ozne_ad": "Kaguya",
-      "wiki_baslik": "SELENE",
-      "konu_kategori": "gorev",
-      "ozet": "SELENE (; Selenological and Engineering Explorer), better known in Japan by its nickname Kaguya (かぐや), was the second Japanese lunar orbiter spacecraft following the Hiten probe. Produced by the Institute of Space and Astronautical Science (ISAS) and the National Space Development Agency (NASDA), the spacecraft was launched on September 14, 2007. After orbiting the Moon for a year and eight months, the main orbiter was instructed to impact on the lunar surface near the crater Gill on June 10, 2009.",
+      "aci": "NGC 891 is an edge-on galaxy known as the Silver Sliver Galaxy because of its appearance.",
+      "kanca": "Have you ever seen a galaxy called the Silver Sliver?",
+      "ozne_anahtar": "ngc 891",
+      "ozne_ad": "NGC 891",
+      "wiki_baslik": "NGC 891",
+      "konu_kategori": "galaksi",
+      "ozet": "NGC 891 is an edge-on unbarred spiral galaxy about 30 million light-years away in the constellation Andromeda. Alternatively, it is known as Caldwell 23, the Silver Sliver Galaxy, or the Outer Limits Galaxy. It was discovered by William Herschel on October 6, 1784. The galaxy is a member of the NGC 1023 group of galaxies in the Local Supercluster. It has an H II nucleus. The object is visible in small to moderate size telescopes as a faint elongated smear of light with a dust lane visible in larger apertures. In 1999, the Hubble Space Telescope imaged NGC 891 in infrared. In 2005, due to its attractiveness and scientific interest, NGC 891 was selected to be the first light image of the Large Binocular Telescope. In 2012, it was again used as a first light image of the Lowell Discovery Telescope with the Large Monolithic Imager.",
       "olgular": [
-        "mission duration: 1 year and 9 months (launch date to decay date) (Wikipedia)",
-        "Produced by the Institute of Space and Astronautical Science (ISAS) and the National Space Development Agency (NASDA), the spacecraft was launched on September 14, 2007. (Wikipedia summary)",
-        "After orbiting the Moon for a year and eight months, the main orbiter was instructed to impact on the lunar surface near the crater Gill on June 10, 2009. (Wikipedia summary)",
-        "mission type: Lunar orbiter (Wikipedia)",
-        "operator: JAXA (Wikipedia)",
-        "launch rocket: H-IIA 2022 F13 (Wikipedia)"
+        "size: 130,700 light-years (estimated) (Wikipedia)",
+        "distance from Earth: 27.3 ± 1.8 million light-years (27.3 million light-years) (Wikipedia)",
+        "redshift: 528 km/s (Wikipedia)",
+        "apparent magnitude: 10.1 (Wikipedia)",
+        "NGC 891 is an edge-on unbarred spiral galaxy about 30 million light-years away in the constellation Andromeda. (Wikipedia summary)",
+        "Alternatively, it is known as Caldwell 23, the Silver Sliver Galaxy, or the Outer Limits Galaxy. (Wikipedia summary)",
+        "It was discovered by William Herschel on October 6, 1784. (Wikipedia summary)",
+        "The galaxy is a member of the NGC 1023 group of galaxies in the Local Supercluster. (Wikipedia summary)",
+        "In 2005, due to its attractiveness and scientific interest, NGC 891 was selected to be the first light image of the Large Binocular Telescope. (Wikipedia summary)",
+        "type: SA(s)b? (Wikipedia)",
+        "constellation: Andromeda (Wikipedia)"
       ],
       "olgu_turleri": [
-        "sure",
+        "boyut",
+        "uzaklik",
+        "kirmizi_kayma",
+        "kadir",
         "ozet",
         "ozet",
-        "ad",
+        "ozet",
+        "ozet",
+        "ozet",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/SELENE"
+        "https://en.wikipedia.org/wiki/NGC_891"
       ],
       "gemini_cagri": 1,
-      "ozne": "selene"
+      "ozne": "ngc 891"
     }
   ]
 }
