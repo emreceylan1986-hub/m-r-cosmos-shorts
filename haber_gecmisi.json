@@ -666,7 +666,8 @@
     "https://en.wikipedia.org/wiki/Beehive_Cluster#cb-2026-12-29T1911-cumle",
     "https://en.wikipedia.org/wiki/GJ_1214_b#cb-2026-12-29T2111-nasil_neden",
     "https://en.wikipedia.org/wiki/SELENE#cb-2026-12-29T2306-soru",
-    "https://en.wikipedia.org/wiki/NGC_891#cb-2026-12-30T1812-sayi"
+    "https://en.wikipedia.org/wiki/NGC_891#cb-2026-12-30T1812-sayi",
+    "https://en.wikipedia.org/wiki/Gale_(crater)#cb-2026-12-30T1911-ya_olsaydi"
   ],
   "ozneler": [
     {
@@ -1060,6 +1061,14 @@
       "kategori": "galaksi",
       "kalip": "sayi",
       "tarih": "2026-12-30T18:12:30+00:00"
+    },
+    {
+      "ozne": "gale (crater)",
+      "ad": "Gale Crater",
+      "wiki": "Gale (crater)",
+      "kategori": "olusum",
+      "kalip": "ya_olsaydi",
+      "tarih": "2026-12-30T19:11:44+00:00"
     }
   ]
 }

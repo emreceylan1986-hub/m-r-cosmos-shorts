@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,21 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-28T02:01:21Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "Space itself shifted.",
-        "The LIGO observatories spent years listening for ripples in spacetime, from 2002 to 2010, and heard nothing.",
-        "Caltech and MIT built these detectors in Washington and Louisiana to sense gravitational waves using laser interferometry.",
-        "Before this, all data about the universe came from light, cosmic particles, and nearby planetary probes.",
-        "But LIGO uses mirrors four kilometers apart to measure changes in length smaller than one ten-thousandth the width of a proton.",
-        "Smaller detectors now operate in Japan and Italy."
-      ]
-    },
     {
       "zaman": "2026-12-28T18:13:36Z",
       "iskelet": "yanlis_dogru",
@@ -135,6 +123,20 @@
         "With a larger lens, a dark dust lane slices straight through its core.",
         "William Herschel first spotted it in 1784.",
         "Do you see a faint smear, or a silver blade?"
+      ]
+    },
+    {
+      "zaman": "2026-12-30T19:13:02Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "A mountain fills a crater.",
+        "Gale Crater formed on Mars about 3.8 billion years ago.",
+        "An impact blasted out a basin 154 kilometers wide.",
+        "Evidence suggests a lake existed inside the rim shortly after it formed.",
+        "Water carved Peace Vallis as it flowed down from nearby hills.",
+        "Inside the basin today, Aeolis Mons rises 5.5 kilometers high.",
+        "In 2012, NASA's Curiosity rover landed on the plain below.",
+        "These layers preserve the moment water shaped this red world."
       ]
     }
   ]

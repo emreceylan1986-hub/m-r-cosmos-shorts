@@ -1,54 +1,44 @@
 {
-  "uretim_zamani": "2026-12-30T18:12:30.455984+00:00",
+  "uretim_zamani": "2026-12-30T19:11:44.849088+00:00",
   "haberler": [
     {
-      "baslik": "NGC 891 is an edge-on galaxy known as the Silver Sliver Galaxy because of its appearance.",
-      "url": "https://en.wikipedia.org/wiki/NGC_891",
+      "baslik": "Inside Mars's 154 km Gale Crater stands a giant mountain named Aeolis Mons that rises 5.5 km high.",
+      "url": "https://en.wikipedia.org/wiki/Gale_(crater)",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "A Galaxy 30 Million Light Years Away",
-      "baslik_kalibi": "sayi",
-      "baslik_kaynagi": "gemini",
-      "aci": "NGC 891 is an edge-on galaxy known as the Silver Sliver Galaxy because of its appearance.",
-      "kanca": "Have you ever seen a galaxy called the Silver Sliver?",
-      "ozne_anahtar": "ngc 891",
-      "ozne_ad": "NGC 891",
-      "wiki_baslik": "NGC 891",
-      "konu_kategori": "galaksi",
-      "ozet": "NGC 891 is an edge-on unbarred spiral galaxy about 30 million light-years away in the constellation Andromeda. Alternatively, it is known as Caldwell 23, the Silver Sliver Galaxy, or the Outer Limits Galaxy. It was discovered by William Herschel on October 6, 1784. The galaxy is a member of the NGC 1023 group of galaxies in the Local Supercluster. It has an H II nucleus. The object is visible in small to moderate size telescopes as a faint elongated smear of light with a dust lane visible in larger apertures. In 1999, the Hubble Space Telescope imaged NGC 891 in infrared. In 2005, due to its attractiveness and scientific interest, NGC 891 was selected to be the first light image of the Large Binocular Telescope. In 2012, it was again used as a first light image of the Lowell Discovery Telescope with the Large Monolithic Imager.",
+      "yayin_basligi": "What If You Stood on Gale Crater?",
+      "baslik_kalibi": "ya_olsaydi",
+      "baslik_kaynagi": "sablon",
+      "aci": "Inside Mars's 154 km Gale Crater stands a giant mountain named Aeolis Mons that rises 5.5 km high.",
+      "kanca": "Imagine a Martian crater with a mountain rising 5.5 kilometers inside.",
+      "ozne_anahtar": "gale (crater)",
+      "ozne_ad": "Gale Crater",
+      "wiki_baslik": "Gale (crater)",
+      "konu_kategori": "olusum",
+      "ozet": "Gale is a crater, and probable dry lake, at 5.4°S 137.8°E﻿ / -5.4; 137.8 in the northwestern part of the Aeolis quadrangle on Mars. It is 154 km (96 mi) in diameter and estimated to be about 3.5–3.8 billion years old. The crater was named after Walter Frederick Gale, an amateur astronomer from Sydney, Australia, who observed Mars in the late 19th century. Aeolis Mons, also known as Mount Sharp, is a mountain in the center of Gale and rises 5.5 km (18,000 ft) high. Aeolis Palus is the plain between the northern wall of Gale and the northern foothills of Aeolis Mons. Peace Vallis, a nearby outflow channel, 'flows' down from the hills to the Aeolis Palus below and seems to have been carved by flowing water. Several lines of evidence suggest that a lake existed inside Gale shortly after the formation of the crater. The NASA Mars rover Curiosity, of the Mars Science Laboratory (MSL) mission, landed in \"Yellowknife\" Quad 51 of Aeolis Palus in Gale at 05:32 UTC August 6, 2012. NASA named the landing location Bradbury Landing on August 22, 2012. Curiosity is exploring Aeolis Mons and surrounding areas.",
       "olgular": [
-        "size: 130,700 light-years (estimated) (Wikipedia)",
-        "distance from Earth: 27.3 ± 1.8 million light-years (27.3 million light-years) (Wikipedia)",
-        "redshift: 528 km/s (Wikipedia)",
-        "apparent magnitude: 10.1 (Wikipedia)",
-        "NGC 891 is an edge-on unbarred spiral galaxy about 30 million light-years away in the constellation Andromeda. (Wikipedia summary)",
-        "Alternatively, it is known as Caldwell 23, the Silver Sliver Galaxy, or the Outer Limits Galaxy. (Wikipedia summary)",
-        "It was discovered by William Herschel on October 6, 1784. (Wikipedia summary)",
-        "The galaxy is a member of the NGC 1023 group of galaxies in the Local Supercluster. (Wikipedia summary)",
-        "In 2005, due to its attractiveness and scientific interest, NGC 891 was selected to be the first light image of the Large Binocular Telescope. (Wikipedia summary)",
-        "type: SA(s)b? (Wikipedia)",
-        "constellation: Andromeda (Wikipedia)"
+        "diameter: 154 km (95.7 mi) (Wikipedia)",
+        "Gale is a crater, and probable dry lake, at 5.4°S 137.8°E﻿ / -5.4; 137.8 in the northwestern part of the Aeolis quadrangle on Mars. (Wikipedia summary)",
+        "It is 154 km (96 mi) in diameter and estimated to be about 3.5–3.8 billion years old. (Wikipedia summary)",
+        "The crater was named after Walter Frederick Gale, an amateur astronomer from Sydney, Australia, who observed Mars in the late 19th century. (Wikipedia summary)",
+        "Aeolis Mons, also known as Mount Sharp, is a mountain in the center of Gale and rises 5.5 km (18,000 ft) high. (Wikipedia summary)",
+        "The NASA Mars rover Curiosity, of the Mars Science Laboratory (MSL) mission, landed in \"Yellowknife\" Quad 51 of Aeolis Palus in Gale at 05:32 UTC August 6, 2012. (Wikipedia summary)"
       ],
       "olgu_turleri": [
         "boyut",
-        "uzaklik",
-        "kirmizi_kayma",
-        "kadir",
         "ozet",
         "ozet",
         "ozet",
         "ozet",
-        "ozet",
-        "ad",
-        "ad"
+        "ozet"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/NGC_891"
+        "https://en.wikipedia.org/wiki/Gale_(crater)"
       ],
       "gemini_cagri": 1,
-      "ozne": "ngc 891"
+      "ozne": "gale (crater)"
     }
   ]
 }
