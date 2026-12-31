@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,22 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-29T19:11:32Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "A swarm of stars buzzes.",
-        "The Beehive Cluster looks like a cloud of insects through binoculars.",
-        "People long assumed it was just a faint fuzzy patch in the constellation Cancer.",
-        "Ancient observers even called it a nebulous mass.",
-        "But Galileo pointed his telescope at it and resolved individual suns.",
-        "Around 1,000 stars gather here, spanning a radius of 11.42 light years.",
-        "They are not a gas cloud at all, but a family of stars orbiting together 610 light years from Earth."
-      ]
-    },
     {
       "zaman": "2026-12-29T21:12:09Z",
       "iskelet": "olcek",
@@ -139,6 +126,19 @@
         "Yet it shines with an equilibrium temperature of 510 Kelvin, holding heat from its birth.",
         "It takes generations to complete one orbit around its star.",
         "That lingering heat keeps the distant world glowing dark cherry."
+      ]
+    },
+    {
+      "zaman": "2026-12-31T18:14:27Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "This dead star throbs regularly.",
+        "Diamond Star BPM 37093 looks like a simple cooling white dwarf in the constellation Centaurus.",
+        "Most people assume these dead cores sit completely still while fading away.",
+        "But pulses cause its brightness to shift every 10 minutes.",
+        "Deep inside, its heavy center of carbon and oxygen vibrates like a giant ringed bell.",
+        "It holds more mass than our Sun squeezed down to a fraction of its radius.",
+        "A silent furnace became a beat."
       ]
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-30T23:20:11Z",
+  "uretim": "2026-12-31T18:17:47Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.6875,
+    "ortalama_izlenme": 800.7083333333334,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.5752688172043,
+    "ortalama_izlenme": 171.6451612903226,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 233,
-    "ortalama_izlenme": 23.90557939914163,
-    "ortalama_baslik_uzunluk": 59.0,
+    "video_sayisi": 234,
+    "ortalama_izlenme": 24.072649572649574,
+    "ortalama_baslik_uzunluk": 58.9,
     "top_kelimeler": [
       [
         "earth",
@@ -332,7 +332,7 @@
       ],
       [
         "star",
-        26
+        27
       ],
       [
         "million",
@@ -363,15 +363,15 @@
         16
       ],
       [
+        "space",
+        16
+      ],
+      [
         "moon",
         15
       ],
       [
         "ten",
-        15
-      ],
-      [
-        "space",
         15
       ],
       [
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        233
+        234
       ],
       [
         "shorts",
-        233
+        234
       ],
       [
         "space",
-        233
+        234
       ],
       [
         "spacefacts",
-        209
+        210
       ],
       [
         "science",
-        190
+        191
       ],
       [
         "cosmos",
-        137
+        138
       ],
       [
         "universe",
-        130
+        131
       ],
       [
         "fyp",
@@ -457,7 +457,7 @@
         23
       ],
       [
-        "galaxy",
+        "astrophysics",
         22
       ]
     ],
@@ -521,16 +521,16 @@
       "medyan": 12.0
     },
     "galaksi": {
-      "n": 10,
-      "medyan": 31.5
+      "n": 11,
+      "medyan": 26.0
     },
     "gezegen": {
       "n": 5,
       "medyan": 30.0
     },
     "gorev": {
-      "n": 9,
-      "medyan": 41.0
+      "n": 10,
+      "medyan": 37.5
     },
     "kalinti": {
       "n": 1,
@@ -538,8 +538,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 12,
-      "medyan": 39.5
+      "n": 11,
+      "medyan": 37.0
     },
     "kavram": {
       "n": 1,
@@ -556,8 +556,8 @@
       "yetersiz": true
     },
     "olusum": {
-      "n": 13,
-      "medyan": 26.0
+      "n": 12,
+      "medyan": 24.0
     },
     "otegezegen": {
       "n": 28,
@@ -582,12 +582,12 @@
       "medyan": 15.0
     },
     "sayi": {
-      "n": 97,
-      "medyan": 39.0
+      "n": 96,
+      "medyan": 36.5
     },
     "soru": {
-      "n": 5,
-      "medyan": 23.0
+      "n": 6,
+      "medyan": 17.0
     },
     "ustunluk": {
       "n": 5,

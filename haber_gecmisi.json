@@ -672,7 +672,8 @@
     "https://en.wikipedia.org/wiki/Beta_Pictoris#cb-2026-12-30T2111-ustunluk",
     "https://en.wikipedia.org/wiki/North_America_Nebula#cb-2026-12-30T2211-nasil_neden",
     "https://en.wikipedia.org/wiki/Nereid_(moon)#cb-2026-12-30T2311-cumle",
-    "https://en.wikipedia.org/wiki/Gliese_504_b#cb-2026-12-30T2315-soru"
+    "https://en.wikipedia.org/wiki/Gliese_504_b#cb-2026-12-30T2315-soru",
+    "https://en.wikipedia.org/wiki/BPM_37093#cb-2026-12-31T1813-nasil_neden"
   ],
   "ozneler": [
     {
@@ -1114,6 +1115,14 @@
       "kategori": "otegezegen",
       "kalip": "soru",
       "tarih": "2026-12-30T23:15:17+00:00"
+    },
+    {
+      "ozne": "bpm 37093",
+      "ad": "Diamond Star BPM 37093",
+      "wiki": "BPM 37093",
+      "kategori": "kalinti",
+      "kalip": "nasil_neden",
+      "tarih": "2026-12-31T18:13:05+00:00"
     }
   ]
 }
