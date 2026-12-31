@@ -1,54 +1,44 @@
 {
-  "uretim_zamani": "2026-12-31T18:13:05.098912+00:00",
+  "uretim_zamani": "2026-12-31T19:15:53.212981+00:00",
   "haberler": [
     {
-      "baslik": "BPM 37093 is a white dwarf star made mostly of carbon and oxygen that vibrates every 10 minutes.",
-      "url": "https://en.wikipedia.org/wiki/BPM_37093",
+      "baslik": "The Very Large Telescope can detect objects four billion times fainter than what human eyes can see.",
+      "url": "https://en.wikipedia.org/wiki/Very_Large_Telescope",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Why This Dead Star Pulses in Space",
-      "baslik_kalibi": "nasil_neden",
+      "yayin_basligi": "It Sees 4 Billion Times Fainter Than Us",
+      "baslik_kalibi": "sayi",
       "baslik_kaynagi": "gemini",
-      "aci": "BPM 37093 is a white dwarf star made mostly of carbon and oxygen that vibrates every 10 minutes.",
-      "kanca": "This heavy dead star vibrates once every ten minutes.",
-      "ozne_anahtar": "bpm 37093",
-      "ozne_ad": "Diamond Star BPM 37093",
-      "wiki_baslik": "BPM 37093",
-      "konu_kategori": "kalinti",
-      "ozet": "BPM 37093 (V886 Centauri) is a variable white dwarf star of the DAV, or ZZ Ceti, type, with a hydrogen atmosphere and an unusually high mass of approximately 1.1 times the Sun's. It is 48 light-years (15 parsecs) from Earth in the constellation Centaurus and vibrates; these pulsations cause its luminosity to vary with a period of around 10 minutes. Like other white dwarfs, BPM 37093 is thought to be composed primarily of carbon and oxygen, which are created by thermonuclear fusion of helium nuclei in the triple-alpha process.",
+      "aci": "The Very Large Telescope can detect objects four billion times fainter than what human eyes can see.",
+      "kanca": "This telescope sees things four billion times fainter than your eyes.",
+      "ozne_anahtar": "very large telescope",
+      "ozne_ad": "Very Large Telescope",
+      "wiki_baslik": "Very Large Telescope",
+      "konu_kategori": "gorev",
+      "ozet": "The Very Large Telescope (VLT) is an astronomical facility operated since 1998 by the European Southern Observatory, located on Cerro Paranal in the Atacama Desert of northern Chile. It consists of four individual telescopes, each equipped with a primary mirror that measures 8.2 metres (27 ft) in diameter. These optical telescopes, named Antu, Kueyen, Melipal, and Yepun (all words for astronomical objects in the Mapuche language), are generally used separately but can be combined to achieve a very high angular resolution. The VLT array is also complemented by four movable Auxiliary Telescopes (ATs) with 1.8-metre (5.9 ft) apertures. The VLT is capable of observing both visible and infrared wavelengths. Each individual telescope can detect objects that are roughly four billion times fainter than what can be seen with the naked eye. When all the telescopes are combined, the facility can achieve an angular resolution of approximately 0.002 arcseconds. In single telescope mode, the angular resolution is about 0.05 arcseconds. The VLT is one of the most productive facilities for astronomy, second only to the Hubble Space Telescope in terms of the number of scientific papers produced from facilities operating at visible wavelengths.",
       "olgular": [
-        "radius: 0.00583 solar radii (Wikipedia)",
-        "mass: 1.160 solar masses (Wikipedia)",
-        "surface temperature: 11650 K (11,400 °C / 20,500 °F) (Wikipedia)",
-        "luminosity: 5.62×10^-4 times the Sun's luminosity (Wikipedia)",
-        "apparent magnitude: 14.0 (Wikipedia)",
-        "BPM 37093 (V886 Centauri) is a variable white dwarf star of the DAV, or ZZ Ceti, type, with a hydrogen atmosphere and an unusually high mass of approximately 1.1 times the Sun's. (Wikipedia summary)",
-        "It is 48 light-years (15 parsecs) from Earth in the constellation Centaurus and vibrates; these pulsations cause its luminosity to vary with a period of around 10 minutes. (Wikipedia summary)",
-        "Like other white dwarfs, BPM 37093 is thought to be composed primarily of carbon and oxygen, which are created by thermonuclear fusion of helium nuclei in the triple-alpha process. (Wikipedia summary)",
-        "constellation: Centaurus (Wikipedia)",
-        "type: white dwarf (Wikipedia)",
-        "spectral type: DAV4.4 (Wikipedia)"
+        "diameter: 4 × 8.2-metre Unit Telescopes (UT); 4 × 1.8-metre moveable Auxiliary Telescopes (AT) (Wikipedia)",
+        "It consists of four individual telescopes, each equipped with a primary mirror that measures 8.2 metres (27 ft) in diameter. (Wikipedia summary)",
+        "The VLT array is also complemented by four movable Auxiliary Telescopes (ATs) with 1.8-metre (5.9 ft) apertures. (Wikipedia summary)",
+        "Each individual telescope can detect objects that are roughly four billion times fainter than what can be seen with the naked eye. (Wikipedia summary)",
+        "When all the telescopes are combined, the facility can achieve an angular resolution of approximately 0.002 arcseconds. (Wikipedia summary)",
+        "In single telescope mode, the angular resolution is about 0.05 arcseconds. (Wikipedia summary)"
       ],
       "olgu_turleri": [
         "boyut",
-        "kutle",
-        "sicaklik",
-        "parlaklik",
-        "kadir",
         "ozet",
         "ozet",
         "ozet",
-        "ad",
-        "ad",
-        "ad"
+        "ozet",
+        "ozet"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/BPM_37093"
+        "https://en.wikipedia.org/wiki/Very_Large_Telescope"
       ],
       "gemini_cagri": 1,
-      "ozne": "bpm 37093"
+      "ozne": "very large telescope"
     }
   ]
 }

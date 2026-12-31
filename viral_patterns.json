@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-31T18:17:47Z",
+  "uretim": "2026-12-31T19:21:10Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 234,
-    "ortalama_izlenme": 24.072649572649574,
-    "ortalama_baslik_uzunluk": 58.9,
+    "video_sayisi": 235,
+    "ortalama_izlenme": 24.0,
+    "ortalama_baslik_uzunluk": 58.8,
     "top_kelimeler": [
       [
         "earth",
@@ -324,7 +324,7 @@
       ],
       [
         "times",
-        47
+        48
       ],
       [
         "light",
@@ -556,11 +556,11 @@
       "yetersiz": true
     },
     "olusum": {
-      "n": 12,
-      "medyan": 24.0
+      "n": 11,
+      "medyan": 26.0
     },
     "otegezegen": {
-      "n": 28,
+      "n": 29,
       "medyan": 35.0
     },
     "uydu": {
@@ -574,7 +574,7 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 34,
+      "n": 35,
       "medyan": 26.0
     },
     "nasil_neden": {
@@ -582,8 +582,8 @@
       "medyan": 15.0
     },
     "sayi": {
-      "n": 96,
-      "medyan": 36.5
+      "n": 95,
+      "medyan": 37.0
     },
     "soru": {
       "n": 6,

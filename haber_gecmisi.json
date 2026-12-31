@@ -673,7 +673,8 @@
     "https://en.wikipedia.org/wiki/North_America_Nebula#cb-2026-12-30T2211-nasil_neden",
     "https://en.wikipedia.org/wiki/Nereid_(moon)#cb-2026-12-30T2311-cumle",
     "https://en.wikipedia.org/wiki/Gliese_504_b#cb-2026-12-30T2315-soru",
-    "https://en.wikipedia.org/wiki/BPM_37093#cb-2026-12-31T1813-nasil_neden"
+    "https://en.wikipedia.org/wiki/BPM_37093#cb-2026-12-31T1813-nasil_neden",
+    "https://en.wikipedia.org/wiki/Very_Large_Telescope#cb-2026-12-31T1915-sayi"
   ],
   "ozneler": [
     {
@@ -1123,6 +1124,14 @@
       "kategori": "kalinti",
       "kalip": "nasil_neden",
       "tarih": "2026-12-31T18:13:05+00:00"
+    },
+    {
+      "ozne": "very large telescope",
+      "ad": "Very Large Telescope",
+      "wiki": "Very Large Telescope",
+      "kategori": "gorev",
+      "kalip": "sayi",
+      "tarih": "2026-12-31T19:15:53+00:00"
     }
   ]
 }

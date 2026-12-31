@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,21 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-29T21:12:09Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "Years last thirty-eight hours.",
-        "On exoplanet GJ 1214 b, a whole year ends before your second day does.",
-        "This world is 2.73 times as wide as Earth and sits 47.8 light-years away.",
-        "At first, scientists called it a waterworld.",
-        "But it orbits its star at just 0.015 astronomical units.",
-        "That close distance blasts the planet with over seventeen times the starlight Earth gets, heating its dayside to 536 degrees Fahrenheit."
-      ]
-    },
     {
       "zaman": "2026-12-29T23:07:18Z",
       "iskelet": "kesif",
@@ -139,6 +127,19 @@
         "Deep inside, its heavy center of carbon and oxygen vibrates like a giant ringed bell.",
         "It holds more mass than our Sun squeezed down to a fraction of its radius.",
         "A silent furnace became a beat."
+      ]
+    },
+    {
+      "zaman": "2026-12-31T19:17:54Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "Some eyes catch faint light.",
+        "The Very Large Telescope sits on Cerro Paranal in the Atacama Desert.",
+        "Each of its four primary mirrors spans 8.2 metres across.",
+        "A single one sees light four billion times fainter than human eyes can detect.",
+        "Combined with four smaller auxiliary telescopes, the system turns to sharpen the sky.",
+        "Alone, it reaches an angular resolution of 0.05 arcseconds.",
+        "Joined together, that resolution reaches 0.002 arcseconds, gathering visible and infrared light from the deep dark."
       ]
     }
   ]
