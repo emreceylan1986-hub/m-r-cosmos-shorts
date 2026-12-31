@@ -675,7 +675,8 @@
     "https://en.wikipedia.org/wiki/Gliese_504_b#cb-2026-12-30T2315-soru",
     "https://en.wikipedia.org/wiki/BPM_37093#cb-2026-12-31T1813-nasil_neden",
     "https://en.wikipedia.org/wiki/Very_Large_Telescope#cb-2026-12-31T1915-sayi",
-    "https://en.wikipedia.org/wiki/Messier_4#cb-2026-12-31T2114-ustunluk"
+    "https://en.wikipedia.org/wiki/Messier_4#cb-2026-12-31T2114-ustunluk",
+    "https://en.wikipedia.org/wiki/TRAPPIST-1c#cb-2026-12-31T2309-cumle"
   ],
   "ozneler": [
     {
@@ -1141,6 +1142,14 @@
       "kategori": "kume",
       "kalip": "ustunluk",
       "tarih": "2026-12-31T21:14:32+00:00"
+    },
+    {
+      "ozne": "trappist-1c",
+      "ad": "TRAPPIST-1c",
+      "wiki": "TRAPPIST-1c",
+      "kategori": "otegezegen",
+      "kalip": "cumle",
+      "tarih": "2026-12-31T23:09:47+00:00"
     }
   ]
 }

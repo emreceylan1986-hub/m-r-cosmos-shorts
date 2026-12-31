@@ -1,5 +1,5 @@
 {
-  "uretim": "2026-12-31T21:20:03Z",
+  "uretim": "2026-12-31T23:15:14Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.65591397849462,
+    "ortalama_izlenme": 171.66397849462365,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 236,
-    "ortalama_izlenme": 23.923728813559322,
-    "ortalama_baslik_uzunluk": 58.7,
+    "video_sayisi": 237,
+    "ortalama_izlenme": 23.864978902953588,
+    "ortalama_baslik_uzunluk": 58.5,
     "top_kelimeler": [
       [
         "earth",

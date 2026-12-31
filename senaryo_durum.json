@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "olcek",
     "kesif",
     "orada",
     "zaman",
@@ -11,22 +10,10 @@
     "zaman",
     "yanlis_dogru",
     "olcek",
-    "kesif"
+    "kesif",
+    "orada"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-30T18:13:51Z",
-      "iskelet": "orada",
-      "cumleler": [
-        "One silver thread cuts space.",
-        "This is NGC 891, an edge-on spiral galaxy about 30 million light-years away in Andromeda.",
-        "Looking up from near its disk, you see a thin line of stars spanning 130,700 light-years.",
-        "Through a small telescope from Earth, it appears as a faint elongated smear of light.",
-        "With a larger lens, a dark dust lane slices straight through its core.",
-        "William Herschel first spotted it in 1784.",
-        "Do you see a faint smear, or a silver blade?"
-      ]
-    },
     {
       "zaman": "2026-12-30T19:13:02Z",
       "iskelet": "zaman",
@@ -141,6 +128,18 @@
         "Later measurements showed a mass of 8.4×10^4 solar masses within a radius of 35 light-years.",
         "Its estimated age of 12.2 Gyr is still studied.",
         "Telescopes still measure that original revealed swarm."
+      ]
+    },
+    {
+      "zaman": "2026-12-31T23:12:02Z",
+      "iskelet": "orada",
+      "cumleler": [
+        "Years pass in days.",
+        "On TRAPPIST-1c, you stand on a rocky surface forty light-years from Earth.",
+        "Overhead, the sky delivers more than twice the starlight our Sun gives Earth.",
+        "You might expect a swollen gas world, but underfoot lies solid rock with a density almost identical to Earth's.",
+        "It orbits so close to its star that a full year lasts just fifty-eight hours.",
+        "Is this world a sun-baked desert or a bare sphere stripped of its sky?"
       ]
     }
   ]
