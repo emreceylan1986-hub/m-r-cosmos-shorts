@@ -1,44 +1,50 @@
 {
-  "uretim_zamani": "2026-12-31T19:15:53.212981+00:00",
+  "uretim_zamani": "2026-12-31T21:14:32.409853+00:00",
   "haberler": [
     {
-      "baslik": "The Very Large Telescope can detect objects four billion times fainter than what human eyes can see.",
-      "url": "https://en.wikipedia.org/wiki/Very_Large_Telescope",
+      "baslik": "Messier 4 is the closest globular cluster to Earth, located about 6,000 light-years away.",
+      "url": "https://en.wikipedia.org/wiki/Messier_4",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "It Sees 4 Billion Times Fainter Than Us",
-      "baslik_kalibi": "sayi",
+      "yayin_basligi": "The Closest Star Cluster to Earth",
+      "baslik_kalibi": "ustunluk",
       "baslik_kaynagi": "gemini",
-      "aci": "The Very Large Telescope can detect objects four billion times fainter than what human eyes can see.",
-      "kanca": "This telescope sees things four billion times fainter than your eyes.",
-      "ozne_anahtar": "very large telescope",
-      "ozne_ad": "Very Large Telescope",
-      "wiki_baslik": "Very Large Telescope",
-      "konu_kategori": "gorev",
-      "ozet": "The Very Large Telescope (VLT) is an astronomical facility operated since 1998 by the European Southern Observatory, located on Cerro Paranal in the Atacama Desert of northern Chile. It consists of four individual telescopes, each equipped with a primary mirror that measures 8.2 metres (27 ft) in diameter. These optical telescopes, named Antu, Kueyen, Melipal, and Yepun (all words for astronomical objects in the Mapuche language), are generally used separately but can be combined to achieve a very high angular resolution. The VLT array is also complemented by four movable Auxiliary Telescopes (ATs) with 1.8-metre (5.9 ft) apertures. The VLT is capable of observing both visible and infrared wavelengths. Each individual telescope can detect objects that are roughly four billion times fainter than what can be seen with the naked eye. When all the telescopes are combined, the facility can achieve an angular resolution of approximately 0.002 arcseconds. In single telescope mode, the angular resolution is about 0.05 arcseconds. The VLT is one of the most productive facilities for astronomy, second only to the Hubble Space Telescope in terms of the number of scientific papers produced from facilities operating at visible wavelengths.",
+      "aci": "Messier 4 is the closest globular cluster to Earth, located about 6,000 light-years away.",
+      "kanca": "Did you know this star cluster is the closest one to Earth?",
+      "ozne_anahtar": "messier 4",
+      "ozne_ad": "Messier 4",
+      "wiki_baslik": "Messier 4",
+      "konu_kategori": "kume",
+      "ozet": "Messier 4 or M4 (also known as NGC 6121 or the Spider Globular Cluster) is a globular cluster in the constellation of Scorpius. It was discovered by Philippe Loys de Chéseaux in 1745 and catalogued by Charles Messier in 1764. It was the first globular cluster in which individual stars were resolved.",
       "olgular": [
-        "diameter: 4 × 8.2-metre Unit Telescopes (UT); 4 × 1.8-metre moveable Auxiliary Telescopes (AT) (Wikipedia)",
-        "It consists of four individual telescopes, each equipped with a primary mirror that measures 8.2 metres (27 ft) in diameter. (Wikipedia summary)",
-        "The VLT array is also complemented by four movable Auxiliary Telescopes (ATs) with 1.8-metre (5.9 ft) apertures. (Wikipedia summary)",
-        "Each individual telescope can detect objects that are roughly four billion times fainter than what can be seen with the naked eye. (Wikipedia summary)",
-        "When all the telescopes are combined, the facility can achieve an angular resolution of approximately 0.002 arcseconds. (Wikipedia summary)",
-        "In single telescope mode, the angular resolution is about 0.05 arcseconds. (Wikipedia summary)"
+        "radius: 35 light-years (Wikipedia)",
+        "mass: 8.4×10^4 solar masses (Wikipedia)",
+        "distance from Earth: 6.033 thousand light-years (6,030 light-years) (Wikipedia)",
+        "age: (12.2 ± 0.2) Gyr (Wikipedia)",
+        "apparent magnitude: 5.6 (Wikipedia)",
+        "Messier 4 or M4 (also known as NGC 6121 or the Spider Globular Cluster) is a globular cluster in the constellation of Scorpius. (Wikipedia summary)",
+        "It was discovered by Philippe Loys de Chéseaux in 1745 and catalogued by Charles Messier in 1764. (Wikipedia summary)",
+        "constellation: Scorpius (Wikipedia)",
+        "note: Closest globular cluster (Wikipedia)"
       ],
       "olgu_turleri": [
         "boyut",
+        "kutle",
+        "uzaklik",
+        "yas",
+        "kadir",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet"
+        "ad",
+        "not"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Very_Large_Telescope"
+        "https://en.wikipedia.org/wiki/Messier_4"
       ],
       "gemini_cagri": 1,
-      "ozne": "very large telescope"
+      "ozne": "messier 4"
     }
   ]
 }

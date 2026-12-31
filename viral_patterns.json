@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-31T19:21:10Z",
+  "uretim": "2026-12-31T21:20:03Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.7083333333334,
+    "ortalama_izlenme": 800.78125,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.6451612903226,
+    "ortalama_izlenme": 171.65591397849462,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,13 +314,13 @@
     ]
   },
   "dip": {
-    "video_sayisi": 235,
-    "ortalama_izlenme": 24.0,
-    "ortalama_baslik_uzunluk": 58.8,
+    "video_sayisi": 236,
+    "ortalama_izlenme": 23.923728813559322,
+    "ortalama_baslik_uzunluk": 58.7,
     "top_kelimeler": [
       [
         "earth",
-        48
+        49
       ],
       [
         "times",
@@ -332,7 +332,7 @@
       ],
       [
         "star",
-        27
+        28
       ],
       [
         "million",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        234
+        236
       ],
       [
         "shorts",
-        234
+        236
       ],
       [
         "space",
-        234
+        236
       ],
       [
         "spacefacts",
-        210
+        212
       ],
       [
         "science",
-        191
+        193
       ],
       [
         "cosmos",
-        138
+        140
       ],
       [
         "universe",
-        131
+        133
       ],
       [
         "fyp",
@@ -513,8 +513,8 @@
   ],
   "kategori_medyan": {
     "bulutsu": {
-      "n": 10,
-      "medyan": 23.0
+      "n": 11,
+      "medyan": 22.0
     },
     "buyuk_yapi": {
       "n": 5,
@@ -530,7 +530,7 @@
     },
     "gorev": {
       "n": 10,
-      "medyan": 37.5
+      "medyan": 38.0
     },
     "kalinti": {
       "n": 1,
@@ -578,8 +578,8 @@
       "medyan": 26.0
     },
     "nasil_neden": {
-      "n": 6,
-      "medyan": 15.0
+      "n": 7,
+      "medyan": 12.0
     },
     "sayi": {
       "n": 95,
@@ -599,7 +599,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 151,
+  "olgun_video": 152,
   "eslesmeyen": 16,
   "asgari_gun": 3,
   "pencere_gun": 45,

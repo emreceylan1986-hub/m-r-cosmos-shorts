@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,21 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-29T23:07:18Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "It smashed near Gill crater.",
-        "Kaguya completed its mission when JAXA directed the lunar orbiter down to the lunar surface.",
-        "Anyone would expect a peaceful retirement in deep space.",
-        "Instead, the final impact ended a mission lasting one year and nine months following its launch in September of two thousand and seven.",
-        "The exact details of the final telemetry remain unmeasured.",
-        "Today, operators continue tracking new spacecraft launched into lunar orbit."
-      ]
-    },
     {
       "zaman": "2026-12-30T18:13:51Z",
       "iskelet": "orada",
@@ -140,6 +128,19 @@
         "Combined with four smaller auxiliary telescopes, the system turns to sharpen the sky.",
         "Alone, it reaches an angular resolution of 0.05 arcseconds.",
         "Joined together, that resolution reaches 0.002 arcseconds, gathering visible and infrared light from the deep dark."
+      ]
+    },
+    {
+      "zaman": "2026-12-31T21:15:58Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "One star swarm stands closest.",
+        "Messier 4 sits 6,030 light-years away in the constellation Scorpius.",
+        "Early skywatchers expected a single blurry cloud.",
+        "In 1745, Philippe Loys de Chéseaux resolved individual stars inside a globular cluster for the very first time.",
+        "Later measurements showed a mass of 8.4×10^4 solar masses within a radius of 35 light-years.",
+        "Its estimated age of 12.2 Gyr is still studied.",
+        "Telescopes still measure that original revealed swarm."
       ]
     }
   ]
