@@ -1,54 +1,38 @@
 {
-  "uretim_zamani": "2027-01-01T21:11:11.322855+00:00",
+  "uretim_zamani": "2027-01-01T23:11:40.443822+00:00",
   "haberler": [
     {
-      "baslik": "SMSS J0313-6708 formed just 200 million years after the Big Bang and has been shining for 13.6 billion years.",
-      "url": "https://en.wikipedia.org/wiki/SMSS_J031300.36%E2%88%92670839.3",
+      "baslik": "The Magellanic Stream is a giant trail of gas stretching over 100 degrees behind two galaxies.",
+      "url": "https://en.wikipedia.org/wiki/Magellanic_Stream",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "Which Star Formed Right After the Big Bang?",
-      "baslik_kalibi": "soru",
+      "yayin_basligi": "A Massive Trail of Gas in Space",
+      "baslik_kalibi": "cumle",
       "baslik_kaynagi": "gemini",
-      "aci": "SMSS J0313-6708 formed just 200 million years after the Big Bang and has been shining for 13.6 billion years.",
-      "kanca": "This star has been shining for 13.6 billion years.",
-      "ozne_anahtar": "smss j031300.36-670839.3",
-      "ozne_ad": "SMSS J0313-6708",
-      "wiki_baslik": "SMSS J031300.36−670839.3",
-      "konu_kategori": "yildiz",
-      "ozet": "SMSS J031300.36−670839.3 (shortened as SMSS J0313−6708; informally abbreviated to SM0313) is a star in the Milky Way at a distance of 6,000 ly (1,800 pc) from Earth. With an age of approximately 13.6 billion years, it is one of the oldest stars known. Another star, HD 140283, was considered to be older, but there is uncertainty in values of its age. This makes SM0313 the oldest known star with an accurate determination of its age. The star formed only about 200 million years after the Big Bang and has been shining for 13.6 billion years. The star's very low upper limit of iron of less than one ten-millionth the iron level of the Sun, suggests that it is one of the first Population II stars, formed from a gas cloud enriched by some of the first (Population III) stars. SMSS J031300.36-670839.3 also has a much higher carbon supply compared to iron, more than a thousand times greater. Apart from hydrogen, which appeared in the Big Bang, the star also contains carbon, magnesium, and calcium, which could have been formed in a low-energy supernova. Methylidyne (CH) is also detected by its absorption line. No oxygen or nitrogen has been detected. The star is a K-class red giant. The star was discovered by a team led by Australian National University astronomers. The discovery was reported in Nature on 9 February 2014 and indicates that the supernovae of the population III stars may not have been as powerful as previously thought.",
+      "aci": "The Magellanic Stream is a giant trail of gas stretching over 100 degrees behind two galaxies.",
+      "kanca": "Have you seen the gas trail behind our neighboring galaxies?",
+      "ozne_anahtar": "magellanic stream",
+      "ozne_ad": "Magellanic Stream",
+      "wiki_baslik": "Magellanic Stream",
+      "konu_kategori": "buyuk_yapi",
+      "ozet": "The Magellanic Stream is a stream of high-velocity clouds of gas extending behind the Large and Small Magellanic Clouds over 100° through the Galactic south pole of the Milky Way. Associated with the stream is the leading arm feature. The stream was sighted in 1965 and its relation to the Magellanic Clouds was established in 1974.",
       "olgular": [
-        "surface temperature: 5,125 K (4,850 °C / 8,770 °F) (Wikipedia)",
-        "distance from Earth: 6000 light-years (Wikipedia)",
-        "age: 13.6 billion years (Wikipedia)",
-        "apparent magnitude: 14.7 (Wikipedia)",
-        "SMSS J031300.36−670839.3 (shortened as SMSS J0313−6708; informally abbreviated to SM0313) is a star in the Milky Way at a distance of 6,000 ly (1,800 pc) from Earth. (Wikipedia summary)",
-        "With an age of approximately 13.6 billion years, it is one of the oldest stars known. (Wikipedia summary)",
-        "Another star, HD 140283, was considered to be older, but there is uncertainty in values of its age. (Wikipedia summary)",
-        "The star formed only about 200 million years after the Big Bang and has been shining for 13.6 billion years. (Wikipedia summary)",
-        "The star's very low upper limit of iron of less than one ten-millionth the iron level of the Sun, suggests that it is one of the first Population II stars, formed from a gas cloud enriched by some of the first (Population III) stars. (Wikipedia summary)",
-        "constellation: Hydrus (Wikipedia)",
-        "type: red giant (Wikipedia)"
+        "The Magellanic Stream is a stream of high-velocity clouds of gas extending behind the Large and Small Magellanic Clouds over 100° through the Galactic south pole of the Milky Way. (Wikipedia summary)",
+        "The stream was sighted in 1965 and its relation to the Magellanic Clouds was established in 1974. (Wikipedia summary)",
+        "type: Intergalactic high-velocity cloud (Wikipedia)"
       ],
       "olgu_turleri": [
-        "sicaklik",
-        "uzaklik",
-        "yas",
-        "kadir",
         "ozet",
         "ozet",
-        "ozet",
-        "ozet",
-        "ozet",
-        "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/SMSS_J031300.36−670839.3"
+        "https://en.wikipedia.org/wiki/Magellanic_Stream"
       ],
       "gemini_cagri": 1,
-      "ozne": "smss j031300.36-670839.3"
+      "ozne": "magellanic stream"
     }
   ]
 }

@@ -679,7 +679,8 @@
     "https://en.wikipedia.org/wiki/TRAPPIST-1c#cb-2026-12-31T2309-cumle",
     "https://en.wikipedia.org/wiki/19P%2FBorrelly#cb-2027-01-01T1811-nasil_neden",
     "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens#cb-2027-01-01T1912-sayi",
-    "https://en.wikipedia.org/wiki/SMSS_J031300.36%E2%88%92670839.3#cb-2027-01-01T2111-soru"
+    "https://en.wikipedia.org/wiki/SMSS_J031300.36%E2%88%92670839.3#cb-2027-01-01T2111-soru",
+    "https://en.wikipedia.org/wiki/Magellanic_Stream#cb-2027-01-01T2311-cumle"
   ],
   "ozneler": [
     {
@@ -1177,6 +1178,14 @@
       "kategori": "yildiz",
       "kalip": "soru",
       "tarih": "2027-01-01T21:11:11+00:00"
+    },
+    {
+      "ozne": "magellanic stream",
+      "ad": "Magellanic Stream",
+      "wiki": "Magellanic Stream",
+      "kategori": "buyuk_yapi",
+      "kalip": "cumle",
+      "tarih": "2027-01-01T23:11:40+00:00"
     }
   ]
 }

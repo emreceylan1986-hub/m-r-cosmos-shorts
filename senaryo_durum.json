@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "yanlis_dogru",
     "olcek",
     "kesif",
     "orada",
@@ -11,22 +10,10 @@
     "orada",
     "zaman",
     "yanlis_dogru",
-    "olcek"
+    "olcek",
+    "kesif"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-30T22:12:58Z",
-      "iskelet": "kesif",
-      "cumleler": [
-        "One cloud mimics a continent.",
-        "The North America Nebula glows inside the constellation Cygnus, right near the bright star Deneb.",
-        "From Earth, it looks like a faint patch of light with an apparent magnitude of 4.",
-        "But its actual radius is 45 light-years.",
-        "It sits far away from us across deep space.",
-        "We still do not know which star powers its light.",
-        "Astronomers keep measuring this H II region to trace the full outline of the cosmic continent."
-      ]
-    },
     {
       "zaman": "2026-12-30T23:11:47Z",
       "iskelet": "orada",
@@ -138,6 +125,18 @@
         "Yet it contains less than one ten-millionth of the Sun's iron level.",
         "Instead, low-energy supernovas filled it with carbon, magnesium, and calcium.",
         "That tiny iron content proves how early this star began."
+      ]
+    },
+    {
+      "zaman": "2027-01-01T23:12:07Z",
+      "iskelet": "kesif",
+      "cumleler": [
+        "Gas trails behind our neighbors.",
+        "That is the Magellanic Stream, sighted behind two neighboring galaxies.",
+        "You would expect space to be empty between them.",
+        "Instead, the trail extends through the Galactic south pole over a hundred degrees.",
+        "Its connection to the clouds took years to establish, and a leading arm feature is also associated with it.",
+        "High-velocity clouds of gas are still being watched behind the galaxies."
       ]
     }
   ]
