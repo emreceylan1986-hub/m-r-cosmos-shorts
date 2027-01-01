@@ -1,38 +1,56 @@
 {
-  "uretim_zamani": "2027-01-01T23:11:40.443822+00:00",
+  "uretim_zamani": "2027-01-01T23:17:17.650514+00:00",
   "haberler": [
     {
-      "baslik": "The Magellanic Stream is a giant trail of gas stretching over 100 degrees behind two galaxies.",
-      "url": "https://en.wikipedia.org/wiki/Magellanic_Stream",
+      "baslik": "SS 433 in the constellation Aquila was the very first microquasar ever discovered.",
+      "url": "https://en.wikipedia.org/wiki/SS_433",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "A Massive Trail of Gas in Space",
-      "baslik_kalibi": "cumle",
+      "yayin_basligi": "The First Microquasar Ever Discovered",
+      "baslik_kalibi": "ustunluk",
       "baslik_kaynagi": "gemini",
-      "aci": "The Magellanic Stream is a giant trail of gas stretching over 100 degrees behind two galaxies.",
-      "kanca": "Have you seen the gas trail behind our neighboring galaxies?",
-      "ozne_anahtar": "magellanic stream",
-      "ozne_ad": "Magellanic Stream",
-      "wiki_baslik": "Magellanic Stream",
-      "konu_kategori": "buyuk_yapi",
-      "ozet": "The Magellanic Stream is a stream of high-velocity clouds of gas extending behind the Large and Small Magellanic Clouds over 100° through the Galactic south pole of the Milky Way. Associated with the stream is the leading arm feature. The stream was sighted in 1965 and its relation to the Magellanic Clouds was established in 1974.",
+      "aci": "SS 433 in the constellation Aquila was the very first microquasar ever discovered.",
+      "kanca": "Did you know SS 433 was the first microquasar ever found?",
+      "ozne_anahtar": "ss 433",
+      "ozne_ad": "SS 433",
+      "wiki_baslik": "SS 433",
+      "konu_kategori": "kalinti",
+      "ozet": "SS 433 is a microquasar or eclipsing X-ray binary system, consisting of a stellar-mass black hole accreting matter from an A-type companion star. SS 433 is the first discovered microquasar. It is at the centre of the supernova remnant W50. SS 433's designation comes from the initials of two astronomers at Case Western Reserve University: Nicholas Sanduleak and Charles Bruce Stephenson. It was the 433rd entry in their 1977 catalog of stars with strong emission lines. Its emission lines were studied by Mordehai Milgrom in 1979.",
       "olgular": [
-        "The Magellanic Stream is a stream of high-velocity clouds of gas extending behind the Large and Small Magellanic Clouds over 100° through the Galactic south pole of the Milky Way. (Wikipedia summary)",
-        "The stream was sighted in 1965 and its relation to the Magellanic Clouds was established in 1974. (Wikipedia summary)",
-        "type: Intergalactic high-velocity cloud (Wikipedia)"
+        "radius: 28 solar radii — component: Donor star (Wikipedia)",
+        "mass: 10.9 ± 3.1 solar masses — component: Donor star (Wikipedia)",
+        "surface temperature: 8500 K (8,230 °C / 14,800 °F) — component: Donor star (Wikipedia)",
+        "distance from Earth: 18,000 light-years (Wikipedia)",
+        "apparent magnitude: 13.0 - 17.3 (Wikipedia)",
+        "SS 433 is a microquasar or eclipsing X-ray binary system, consisting of a stellar-mass black hole accreting matter from an A-type companion star. (Wikipedia summary)",
+        "SS 433 is the first discovered microquasar. (Wikipedia summary)",
+        "SS 433's designation comes from the initials of two astronomers at Case Western Reserve University: Nicholas Sanduleak and Charles Bruce Stephenson. (Wikipedia summary)",
+        "It was the 433rd entry in their 1977 catalog of stars with strong emission lines. (Wikipedia summary)",
+        "Its emission lines were studied by Mordehai Milgrom in 1979. (Wikipedia summary)",
+        "constellation: Aquila (Wikipedia)",
+        "spectral type: A7Ib (Wikipedia)"
       ],
       "olgu_turleri": [
+        "boyut",
+        "kutle",
+        "sicaklik",
+        "uzaklik",
+        "kadir",
         "ozet",
         "ozet",
+        "ozet",
+        "ozet",
+        "ozet",
+        "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Magellanic_Stream"
+        "https://en.wikipedia.org/wiki/SS_433"
       ],
       "gemini_cagri": 1,
-      "ozne": "magellanic stream"
+      "ozne": "ss 433"
     }
   ]
 }

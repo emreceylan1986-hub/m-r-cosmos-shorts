@@ -1,7 +1,7 @@
 {
   "pasifik_gun": "2027-01-01",
-  "ana_cagri": 16,
+  "ana_cagri": 17,
   "senaryo_cagri": 4,
   "yedek_cagri": 7,
-  "ana_bitti": false
+  "ana_bitti": true
 }
