@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "orada",
     "zaman",
     "yanlis_dogru",
     "olcek",
@@ -11,23 +10,10 @@
     "olcek",
     "kesif",
     "orada",
-    "zaman"
+    "zaman",
+    "yanlis_dogru"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-30T20:11:30Z",
-      "iskelet": "yanlis_dogru",
-      "cumleler": [
-        "A solar storm struck Earth.",
-        "The Bastille Day solar storm hit between July 14 and July 16, 2000, right during solar maximum of solar cycle 23.",
-        "People often assume solar activity is just sunlight.",
-        "That feels right because the Sun usually looks calm from here.",
-        "A coronal mass ejection hit our magnetic field and caused a severe geomagnetic storm.",
-        "The Sun launched a solar flare, a solar particle event, and that ejection all at once.",
-        "It began on the national day of France.",
-        "Earth took a direct hit from solar space weather."
-      ]
-    },
     {
       "zaman": "2026-12-30T21:12:55Z",
       "iskelet": "olcek",
@@ -138,6 +124,19 @@
         "The body has a low density and a massive total bulk.",
         "It recently made its closest approach to the Sun.",
         "Now it travels outward, heading toward its farthest point, before returning again from deep space."
+      ]
+    },
+    {
+      "zaman": "2027-01-01T19:14:06Z",
+      "iskelet": "yanlis_dogru",
+      "cumleler": [
+        "A probe destroyed itself intentionally.",
+        "Cassini spent 13 years orbiting Saturn, and many assumed its final dive into the planet was a simple disposal of broken junk.",
+        "The spacecraft was nearly out of fuel after 20 years in space.",
+        "But operators at NASA, ESA, and ASI dove it into the atmosphere for a specific reason.",
+        "Earth microbes might have survived on board.",
+        "Vaporizing the craft protected Saturn's moons from contamination.",
+        "One dive kept foreign life off alien worlds."
       ]
     }
   ]

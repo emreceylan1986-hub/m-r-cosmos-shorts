@@ -1,5 +1,5 @@
 {
-  "uretim": "2027-01-01T18:25:44Z",
+  "uretim": "2027-01-01T19:17:03Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 238,
-    "ortalama_izlenme": 24.00420168067227,
-    "ortalama_baslik_uzunluk": 58.4,
+    "video_sayisi": 239,
+    "ortalama_izlenme": 23.92050209205021,
+    "ortalama_baslik_uzunluk": 58.3,
     "top_kelimeler": [
       [
         "earth",
@@ -339,15 +339,15 @@
         26
       ],
       [
+        "years",
+        25
+      ],
+      [
         "sun",
         24
       ],
       [
         "ocean",
-        24
-      ],
-      [
-        "years",
         24
       ],
       [
@@ -391,42 +391,42 @@
         14
       ],
       [
-        "thousand",
-        13
+        "saturn",
+        14
       ],
       [
-        "liquid",
+        "thousand",
         13
       ]
     ],
     "top_tagler": [
       [
         "astronomy",
-        238
+        239
       ],
       [
         "shorts",
-        238
+        239
       ],
       [
         "space",
-        238
+        239
       ],
       [
         "spacefacts",
-        214
+        215
       ],
       [
         "science",
-        195
+        196
       ],
       [
         "cosmos",
-        142
+        143
       ],
       [
         "universe",
-        135
+        136
       ],
       [
         "fyp",
@@ -533,8 +533,8 @@
       "medyan": 38.0
     },
     "kalinti": {
-      "n": 1,
-      "medyan": 15.0,
+      "n": 2,
+      "medyan": 35.0,
       "yetersiz": true
     },
     "kara_delik": {
@@ -564,8 +564,8 @@
       "medyan": 35.0
     },
     "uydu": {
-      "n": 20,
-      "medyan": 35.0
+      "n": 19,
+      "medyan": 37.0
     },
     "yildiz": {
       "n": 14,
@@ -582,8 +582,8 @@
       "medyan": 12.0
     },
     "sayi": {
-      "n": 94,
-      "medyan": 36.5
+      "n": 93,
+      "medyan": 37.0
     },
     "soru": {
       "n": 6,
@@ -594,9 +594,8 @@
       "medyan": 35.0
     },
     "ya_olsaydi": {
-      "n": 4,
-      "medyan": 26.5,
-      "yetersiz": true
+      "n": 5,
+      "medyan": 35.0
     }
   },
   "olgun_video": 151,
