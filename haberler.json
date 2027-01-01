@@ -1,52 +1,54 @@
 {
-  "uretim_zamani": "2027-01-01T19:12:09.727110+00:00",
+  "uretim_zamani": "2027-01-01T21:11:11.322855+00:00",
   "haberler": [
     {
-      "baslik": "The Cassini probe ended its 13-year orbit of Saturn by burning up in the planet's upper atmosphere.",
-      "url": "https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens",
+      "baslik": "SMSS J0313-6708 formed just 200 million years after the Big Bang and has been shining for 13.6 billion years.",
+      "url": "https://en.wikipedia.org/wiki/SMSS_J031300.36%E2%88%92670839.3",
       "kaynak": "olgu-havuzu",
       "skor": 1000,
       "yas_saat": 0,
       "yorum_sayisi": 0,
-      "yayin_basligi": "A Probe Orbiting Saturn for 13 Years",
-      "baslik_kalibi": "sayi",
+      "yayin_basligi": "Which Star Formed Right After the Big Bang?",
+      "baslik_kalibi": "soru",
       "baslik_kaynagi": "gemini",
-      "aci": "The Cassini probe ended its 13-year orbit of Saturn by burning up in the planet's upper atmosphere.",
-      "kanca": "Why did NASA deliberately burn up its Cassini spacecraft in 2017?",
-      "ozne_anahtar": "cassini-huygens",
-      "ozne_ad": "Cassini",
-      "wiki_baslik": "Cassini–Huygens",
-      "konu_kategori": "gorev",
-      "ozet": "Cassini–Huygens ( kə-SEE-nee HOY-gənz), commonly called Cassini, was a joint space-research mission by NASA, the European Space Agency (ESA), and the Italian Space Agency (ASI) to send a space probe to study the planet Saturn and its system, including its rings and natural satellites. The Flagship-class robotic spacecraft comprised both NASA's Cassini space probe and ESA's Huygens lander, which landed on Saturn's largest moon, Titan. Cassini was the fourth space probe to visit Saturn and the first to enter its orbit, where it stayed from 2004 to 2017. The two craft took their names from the astronomers Giovanni Cassini and Christiaan Huygens. Launched aboard a Titan IV-B with a Centaur D-1T upper stage on October 15, 1997, Cassini was active in space for nearly 20 years, spending almost 7 years in transit and 13 years orbiting Saturn, studying the planet and its system after entering orbit on July 1, 2004. The voyage to Saturn included flybys of Venus (April 1998 and July 1999), Earth (August 1999), the asteroid 2685 Masursky, and Jupiter (December 2000). The mission ended on September 15, 2017, when Cassini's trajectory took it into Saturn's upper atmosphere and it burned up in order to prevent any risk of contaminating Saturn's moons, which might have offered habitable environments to stowaway terrestrial microbes on the spacecraft.",
+      "aci": "SMSS J0313-6708 formed just 200 million years after the Big Bang and has been shining for 13.6 billion years.",
+      "kanca": "This star has been shining for 13.6 billion years.",
+      "ozne_anahtar": "smss j031300.36-670839.3",
+      "ozne_ad": "SMSS J0313-6708",
+      "wiki_baslik": "SMSS J031300.36−670839.3",
+      "konu_kategori": "yildiz",
+      "ozet": "SMSS J031300.36−670839.3 (shortened as SMSS J0313−6708; informally abbreviated to SM0313) is a star in the Milky Way at a distance of 6,000 ly (1,800 pc) from Earth. With an age of approximately 13.6 billion years, it is one of the oldest stars known. Another star, HD 140283, was considered to be older, but there is uncertainty in values of its age. This makes SM0313 the oldest known star with an accurate determination of its age. The star formed only about 200 million years after the Big Bang and has been shining for 13.6 billion years. The star's very low upper limit of iron of less than one ten-millionth the iron level of the Sun, suggests that it is one of the first Population II stars, formed from a gas cloud enriched by some of the first (Population III) stars. SMSS J031300.36-670839.3 also has a much higher carbon supply compared to iron, more than a thousand times greater. Apart from hydrogen, which appeared in the Big Bang, the star also contains carbon, magnesium, and calcium, which could have been formed in a low-energy supernova. Methylidyne (CH) is also detected by its absorption line. No oxygen or nitrogen has been detected. The star is a K-class red giant. The star was discovered by a team led by Australian National University astronomers. The discovery was reported in Nature on 9 February 2014 and indicates that the supernovae of the population III stars may not have been as powerful as previously thought.",
       "olgular": [
-        "launch mass: 5712 kg (12,600 lb) (Wikipedia)",
-        "launched: October 15, 1997, 08:43:00 UTC (Wikipedia)",
-        "Cassini was the fourth space probe to visit Saturn and the first to enter its orbit, where it stayed from 2004 to 2017. (Wikipedia summary)",
-        "The two craft took their names from the astronomers Giovanni Cassini and Christiaan Huygens. (Wikipedia summary)",
-        "Launched aboard a Titan IV-B with a Centaur D-1T upper stage on October 15, 1997, Cassini was active in space for nearly 20 years, spending almost 7 years in transit and 13 years orbiting Saturn, studying the planet and its system after entering orbit on July 1, 2004. (Wikipedia summary)",
-        "The voyage to Saturn included flybys of Venus (April 1998 and July 1999), Earth (August 1999), the asteroid 2685 Masursky, and Jupiter (December 2000). (Wikipedia summary)",
-        "The mission ended on September 15, 2017, when Cassini's trajectory took it into Saturn's upper atmosphere and it burned up in order to prevent any risk of contaminating Saturn's moons, which might have offered habitable environments to stowaway terrestrial microbes on the spacecraft. (Wikipedia summary)",
-        "mission type: Cassini: Saturn orbiter; Huygens: Titan lander (Wikipedia)",
-        "operator: Cassini: NASAJPL; Huygens: ESAASI (Wikipedia)",
-        "launch rocket: Titan IV-BCentaur D1T (B-33) (Wikipedia)"
+        "surface temperature: 5,125 K (4,850 °C / 8,770 °F) (Wikipedia)",
+        "distance from Earth: 6000 light-years (Wikipedia)",
+        "age: 13.6 billion years (Wikipedia)",
+        "apparent magnitude: 14.7 (Wikipedia)",
+        "SMSS J031300.36−670839.3 (shortened as SMSS J0313−6708; informally abbreviated to SM0313) is a star in the Milky Way at a distance of 6,000 ly (1,800 pc) from Earth. (Wikipedia summary)",
+        "With an age of approximately 13.6 billion years, it is one of the oldest stars known. (Wikipedia summary)",
+        "Another star, HD 140283, was considered to be older, but there is uncertainty in values of its age. (Wikipedia summary)",
+        "The star formed only about 200 million years after the Big Bang and has been shining for 13.6 billion years. (Wikipedia summary)",
+        "The star's very low upper limit of iron of less than one ten-millionth the iron level of the Sun, suggests that it is one of the first Population II stars, formed from a gas cloud enriched by some of the first (Population III) stars. (Wikipedia summary)",
+        "constellation: Hydrus (Wikipedia)",
+        "type: red giant (Wikipedia)"
       ],
       "olgu_turleri": [
-        "kutle",
-        "tarih",
+        "sicaklik",
+        "uzaklik",
+        "yas",
+        "kadir",
         "ozet",
         "ozet",
         "ozet",
         "ozet",
         "ozet",
-        "ad",
         "ad",
         "ad"
       ],
       "kaynaklar": [
-        "https://en.wikipedia.org/wiki/Cassini–Huygens"
+        "https://en.wikipedia.org/wiki/SMSS_J031300.36−670839.3"
       ],
       "gemini_cagri": 1,
-      "ozne": "cassini-huygens"
+      "ozne": "smss j031300.36-670839.3"
     }
   ]
 }

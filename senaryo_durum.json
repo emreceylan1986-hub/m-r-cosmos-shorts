@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "zaman",
     "yanlis_dogru",
     "olcek",
     "kesif",
@@ -11,21 +10,10 @@
     "kesif",
     "orada",
     "zaman",
-    "yanlis_dogru"
+    "yanlis_dogru",
+    "olcek"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-30T21:12:55Z",
-      "iskelet": "olcek",
-      "cumleler": [
-        "Dust circles a young star.",
-        "Beta Pictoris shines 8.7 times brighter than our Sun from 63.4 light-years away.",
-        "At just 23 million years old, this main sequence star holds three massive worlds.",
-        "Astronomers imaged all three planets, but Beta Pictoris c sits closer to its host than any other photographed exoplanet.",
-        "It orbits inside a thick disk of gas and dust.",
-        "That disk glows with carbon monoxide, feeding the same young system we see today."
-      ]
-    },
     {
       "zaman": "2026-12-30T22:12:58Z",
       "iskelet": "kesif",
@@ -137,6 +125,19 @@
         "Earth microbes might have survived on board.",
         "Vaporizing the craft protected Saturn's moons from contamination.",
         "One dive kept foreign life off alien worlds."
+      ]
+    },
+    {
+      "zaman": "2027-01-01T21:11:37Z",
+      "iskelet": "olcek",
+      "cumleler": [
+        "One star outlives our Sun.",
+        "The red giant SMSS J0313-6708 sits 6,000 light-years away in the constellation Hydrus.",
+        "It has been shining for 13.6 billion years, after forming just 200 million years after the Big Bang.",
+        "That makes it the oldest known star with an accurate age.",
+        "Yet it contains less than one ten-millionth of the Sun's iron level.",
+        "Instead, low-energy supernovas filled it with carbon, magnesium, and calcium.",
+        "That tiny iron content proves how early this star began."
       ]
     }
   ]

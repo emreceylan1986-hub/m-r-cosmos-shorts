@@ -1,5 +1,5 @@
 {
-  "uretim": "2027-01-01T19:17:03Z",
+  "uretim": "2027-01-01T21:14:49Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.7258064516129,
+    "ortalama_izlenme": 171.73655913978496,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,8 +314,8 @@
     ]
   },
   "dip": {
-    "video_sayisi": 239,
-    "ortalama_izlenme": 23.92050209205021,
+    "video_sayisi": 240,
+    "ortalama_izlenme": 23.891666666666666,
     "ortalama_baslik_uzunluk": 58.3,
     "top_kelimeler": [
       [
@@ -332,7 +332,7 @@
       ],
       [
         "star",
-        28
+        29
       ],
       [
         "million",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        239
+        240
       ],
       [
         "shorts",
-        239
+        240
       ],
       [
         "space",
-        239
+        240
       ],
       [
         "spacefacts",
-        215
+        216
       ],
       [
         "science",
-        196
+        197
       ],
       [
         "cosmos",
-        143
+        144
       ],
       [
         "universe",
-        136
+        137
       ],
       [
         "fyp",
@@ -458,7 +458,7 @@
       ],
       [
         "astrophysics",
-        22
+        23
       ]
     ],
     "ornek_basliklar": [
@@ -518,7 +518,7 @@
     },
     "buyuk_yapi": {
       "n": 5,
-      "medyan": 12.0
+      "medyan": 13.0
     },
     "galaksi": {
       "n": 11,
@@ -538,8 +538,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 10,
-      "medyan": 27.5
+      "n": 9,
+      "medyan": 18.0
     },
     "kavram": {
       "n": 1,
@@ -551,8 +551,8 @@
       "medyan": 40.0
     },
     "kume": {
-      "n": 1,
-      "medyan": 13.0,
+      "n": 2,
+      "medyan": 11.0,
       "yetersiz": true
     },
     "olusum": {
@@ -574,16 +574,16 @@
   },
   "kalip_medyan": {
     "cumle": {
-      "n": 35,
-      "medyan": 26.0
+      "n": 36,
+      "medyan": 22.5
     },
     "nasil_neden": {
       "n": 7,
       "medyan": 12.0
     },
     "sayi": {
-      "n": 93,
-      "medyan": 37.0
+      "n": 92,
+      "medyan": 36.5
     },
     "soru": {
       "n": 6,
