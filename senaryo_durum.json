@@ -1,6 +1,5 @@
 {
   "iskeletler": [
-    "kesif",
     "orada",
     "zaman",
     "yanlis_dogru",
@@ -11,23 +10,10 @@
     "yanlis_dogru",
     "olcek",
     "kesif",
-    "orada"
+    "orada",
+    "zaman"
   ],
   "senaryolar": [
-    {
-      "zaman": "2026-12-30T19:13:02Z",
-      "iskelet": "zaman",
-      "cumleler": [
-        "A mountain fills a crater.",
-        "Gale Crater formed on Mars about 3.8 billion years ago.",
-        "An impact blasted out a basin 154 kilometers wide.",
-        "Evidence suggests a lake existed inside the rim shortly after it formed.",
-        "Water carved Peace Vallis as it flowed down from nearby hills.",
-        "Inside the basin today, Aeolis Mons rises 5.5 kilometers high.",
-        "In 2012, NASA's Curiosity rover landed on the plain below.",
-        "These layers preserve the moment water shaped this red world."
-      ]
-    },
     {
       "zaman": "2026-12-30T20:11:30Z",
       "iskelet": "yanlis_dogru",
@@ -140,6 +126,18 @@
         "You might expect a swollen gas world, but underfoot lies solid rock with a density almost identical to Earth's.",
         "It orbits so close to its star that a full year lasts just fifty-eight hours.",
         "Is this world a sun-baked desert or a bare sphere stripped of its sky?"
+      ]
+    },
+    {
+      "zaman": "2027-01-01T18:18:58Z",
+      "iskelet": "zaman",
+      "cumleler": [
+        "A spacecraft passed a comet.",
+        "Alphonse Borrelly found this comet in nineteen hundred and four.",
+        "A spacecraft flew past it in two thousand and one, sending back high-resolution images of the nucleus.",
+        "The body has a low density and a massive total bulk.",
+        "It recently made its closest approach to the Sun.",
+        "Now it travels outward, heading toward its farthest point, before returning again from deep space."
       ]
     }
   ]

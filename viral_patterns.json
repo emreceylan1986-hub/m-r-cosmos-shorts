@@ -1,9 +1,9 @@
 {
-  "uretim": "2026-12-31T23:15:14Z",
+  "uretim": "2027-01-01T18:25:44Z",
   "esik_izlenme": 500,
   "viral": {
     "video_sayisi": 96,
-    "ortalama_izlenme": 800.78125,
+    "ortalama_izlenme": 800.875,
     "ortalama_baslik_uzunluk": 59.8,
     "top_kelimeler": [
       [
@@ -159,7 +159,7 @@
   },
   "orta": {
     "video_sayisi": 372,
-    "ortalama_izlenme": 171.66397849462365,
+    "ortalama_izlenme": 171.7258064516129,
     "ortalama_baslik_uzunluk": 62.4,
     "top_kelimeler": [
       [
@@ -314,9 +314,9 @@
     ]
   },
   "dip": {
-    "video_sayisi": 237,
-    "ortalama_izlenme": 23.864978902953588,
-    "ortalama_baslik_uzunluk": 58.5,
+    "video_sayisi": 238,
+    "ortalama_izlenme": 24.00420168067227,
+    "ortalama_baslik_uzunluk": 58.4,
     "top_kelimeler": [
       [
         "earth",
@@ -402,31 +402,31 @@
     "top_tagler": [
       [
         "astronomy",
-        236
+        238
       ],
       [
         "shorts",
-        236
+        238
       ],
       [
         "space",
-        236
+        238
       ],
       [
         "spacefacts",
-        212
+        214
       ],
       [
         "science",
-        193
+        195
       ],
       [
         "cosmos",
-        140
+        142
       ],
       [
         "universe",
-        133
+        135
       ],
       [
         "fyp",
@@ -434,11 +434,11 @@
       ],
       [
         "exoplanet",
-        54
+        55
       ],
       [
         "solarsystem",
-        46
+        47
       ],
       [
         "blackhole",
@@ -538,8 +538,8 @@
       "yetersiz": true
     },
     "kara_delik": {
-      "n": 11,
-      "medyan": 37.0
+      "n": 10,
+      "medyan": 27.5
     },
     "kavram": {
       "n": 1,
@@ -582,12 +582,12 @@
       "medyan": 12.0
     },
     "sayi": {
-      "n": 95,
-      "medyan": 37.0
+      "n": 94,
+      "medyan": 36.5
     },
     "soru": {
       "n": 6,
-      "medyan": 17.0
+      "medyan": 18.5
     },
     "ustunluk": {
       "n": 5,
@@ -599,7 +599,7 @@
       "yetersiz": true
     }
   },
-  "olgun_video": 152,
+  "olgun_video": 151,
   "eslesmeyen": 16,
   "asgari_gun": 3,
   "pencere_gun": 45,
